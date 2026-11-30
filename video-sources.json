@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "description": "Catalog de videoclipuri autorizate, grupate după ID AniList. Fiecare sursă poate avea season, number, label, kind (mp4 sau webm), url și opțional subtitles (URL WebVTT).",
+  "anime": {}
+}
