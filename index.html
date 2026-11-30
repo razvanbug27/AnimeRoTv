@@ -52,13 +52,17 @@ body{background:radial-gradient(ellipse at 50% 0%,#153b2a 0%,#07130f 62%);backgr
 
 /* Player de colinde – poziționat imediat sub copertă */
 .holiday-player{padding:30px 5vw 34px;background:linear-gradient(110deg,#0b2419,#123b29 55%,#35101a);border-top:1px solid #d5ae5544;border-bottom:1px solid #d5ae5544;display:grid;grid-template-columns:minmax(220px,.8fr) minmax(320px,1.2fr);align-items:center;gap:28px}.holiday-kicker{color:#e4bd67;font-size:10px;font-weight:850;letter-spacing:2px}.holiday-player h2{font-size:clamp(20px,3vw,30px);line-height:1.15;margin:10px 0;color:#fff;letter-spacing:.3px}.holiday-player p{font-size:12px;line-height:1.7;color:#d4e0d7;margin:0}.holiday-video{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;border:1px solid #d5ae5577;box-shadow:0 12px 35px #0007;background:#000}.holiday-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}@media(max-width:680px){.holiday-player{grid-template-columns:1fr;gap:16px;padding:24px 17px}.holiday-player h2{font-size:22px}}
+
+.logo.logo-image{display:flex;width:250px;height:58px;flex:0 0 250px;gap:0;align-items:center;overflow:visible}
+.logo.logo-image img{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:680px){.logo.logo-image{width:190px;height:46px;flex-basis:190px}}
 </style>
 </head>
 <body>
 <canvas class="xmas-snow" id="xmasSnow" aria-hidden="true"></canvas>
 
 <header class="top">
-<a class="logo" href="#home"><span class="logo-mark">▶<img class="santa-hat" src="https://www.nicepng.com/png/detail/310-3106721_santa-hat-transparent-gif-transparent-santa-hat-overlay.png" alt="" aria-hidden="true"></span><span class="logo-title">ANIME <b>RO TV</b></span><img class="xmas-logo-tree" src="https://www.clipartmax.com/png/middle/445-4453075_sosna-z-przezroczystym-klipsem-%C5%9Bniegu-christmas-graphics-clip-art-pine-tree-snow.png" alt="" aria-hidden="true"></a>
+<a class="logo logo-image" href="#home" aria-label="AnimeRoTv – Acasă"><img src="./assets/animerotv-christmas-logo.svg" alt="AnimeRoTv – emblemă ATV de Crăciun"></a>
 <nav><a class="active" href="#home">Acasă</a><a href="#catalog">Descoperă</a><a href="#genres">Categorii</a><a href="#favorites">Lista mea</a></nav>
 <div class="search"><input id="search" type="search" placeholder="Caută anime..." aria-label="Caută anime"></div>
 </header>
