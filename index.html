@@ -103,6 +103,7 @@ const queryText=`query ($page:Int,$perPage:Int,$search:String,$genre:String) {
   media(type:ANIME,sort:POPULARITY_DESC,search:$search,genre:$genre,isAdult:false) {
    id title { romaji english native } description(asHtml:false) seasonYear episodes averageScore genres
    coverImage { extraLarge large medium } bannerImage format status trailer { id site }
+   streamingEpisodes { title url site }
   }
  }
 }`;
@@ -186,7 +187,27 @@ Exemplu: 123: [{number:1,kind:'mp4',url:'https://example.com/episode.mp4'}] */
 /* Catalog video: numai surse autorizate. Fiecare ID AniList poate avea episoade cu
    season, number, label, kind ('youtube' sau 'mp4') si id/url. Mai multe surse pot avea acelasi sezon si episod. */
 const ATV_VIDEO_LIBRARY={};
-function atvEntries(a){return (ATV_VIDEO_LIBRARY[a.id]||[]).filter(e=>Number.isInteger(e.number)&&e.number>0&&e.kind==='mp4'&&String(e.url||'').startsWith('https://'))}
+// AniList returns official watch-page URLs, not playable media files.
+const ATV_OFFICIAL_HOSTS=['crunchyroll.com','hidive.com','hulu.com','netflix.com','primevideo.com','disneyplus.com','anime-planet.com','viz.com','tubitv.com','animationdigitalnetwork.fr','adn.tv','bilibili.tv','retrocrush.tv','animelab.com','funimation.com','wakanim.tv'];
+function atvOfficial(a){
+ const seen=new Set(),out=[];
+ for(const item of Array.isArray(a.streamingEpisodes)?a.streamingEpisodes:[]){
+  try{
+   const u=new URL(item.url);
+   if(u.protocol!=='https:'||u.username||u.password||!ATV_OFFICIAL_HOSTS.some(h=>u.hostname===h||u.hostname.endsWith('.'+h))||seen.has(u.href))continue;
+   seen.add(u.href);
+   const title=String(item.title||'Episod').trim();
+   const match=title.match(/^(?:episode|ep\.?|episod(?:ul)?)\s*(\d+)(?![\d.])(?:\b|$)/i)||title.match(/^(\d+)\s*[-:–]/);
+   const number=match?Number(match[1]):null;
+   out.push({season:1,number:Number.isSafeInteger(number)&&number>0&&number<=5000?number:null,kind:'external',url:u.href,label:String(item.site||u.hostname),title});
+  }catch(_){}
+ }
+ return out;
+}
+function atvEntries(a){
+ const local=(ATV_VIDEO_LIBRARY[a.id]||[]).filter(e=>Number.isInteger(e.number)&&e.number>0&&e.kind==='mp4'&&String(e.url||'').startsWith('https://'));
+ return [...local,...atvOfficial(a).filter(e=>e.number!==null)];
+}
 function atvTrailer(a){return false}
 function renderATVPlayer(a){
  return '<section class="atv-player" aria-label="Player AnimeRoTv"><div class="atv-player-head"><span>AnimeRoTv — Player video</span><span class="atv-status" id="atvStatus">PREVIZUALIZARE</span></div><div class="atv-selectors"><label>Sezon / serie<select id="atvSeason"></select></label><label>Episod<select id="atvEpisode"></select></label></div><div class="atv-screen" id="atvScreen"></div><div class="atv-preview" id="atvPreview" aria-hidden="true">▷ <span class="atv-track"></span> 00:00　◖))　⛶</div><div class="atv-source-line"><label for="atvSource">Sursă video</label><select id="atvSource"></select><button class="btn ghost" id="atvPlay" disabled>▷ Redă</button></div><div class="atv-navigation"><button class="btn ghost" id="atvPrev">← Episod anterior</button><button class="btn ghost" id="atvNext">Episod următor →</button></div><b>Selectează episodul</b><div class="atv-episodes" id="atvEpisodes"></div><div class="atv-page-buttons"><button id="atvPagePrev" class="btn ghost">←</button><span id="atvPageLabel"></span><button id="atvPageNext" class="btn ghost">→</button></div>'+(atvTrailer(a)?'<button class="btn ghost" id="atvTrailer">▷ Vezi trailerul</button>':'')+'<p class="atv-player-note" id="atvNote"></p></section>';
@@ -194,25 +215,28 @@ function renderATVPlayer(a){
 function initATVPlayer(a){
  const get=id=>document.getElementById(id),screen=get('atvScreen');if(!screen)return;
  const entries=atvEntries(a),seasonSelect=get('atvSeason'),episodeSelect=get('atvEpisode'),sourceSelect=get('atvSource'),grid=get('atvEpisodes'),status=get('atvStatus'),preview=get('atvPreview'),note=get('atvNote');
- const seasons=[...new Set(entries.map(e=>Number(e.season)||1))].sort((a,b)=>a-b);
- const seasonList=seasons.length?seasons:[1];
+ const seasons=[...new Set(entries.filter(e=>e.kind!=='external').map(e=>Number(e.season)||1))].sort((a,b)=>a-b);
+ const seasonList=[...new Set([...seasons,1])].sort((a,b)=>a-b);
  let season=seasonList[0],episode=1,page=0,activeSources=[],episodeNumbers=[];
  const pageSize=24;
  function option(el,value,label){const o=document.createElement('option');o.value=String(value);o.textContent=label;el.append(o)}
  seasonList.forEach(s=>option(seasonSelect,s,seasons.length?'Sezonul '+s:'Seria selectată'));
  function empty(message){screen.replaceChildren();const wrap=document.createElement('div');wrap.className='atv-empty';const symbol=document.createElement('strong');symbol.textContent='▷';wrap.append(symbol,document.createTextNode(message));screen.append(wrap);preview.hidden=false}
  function stop(){empty('Alege o sursă video disponibilă.')}
- function play(e,label){if(!e)return;screen.replaceChildren();const el=document.createElement(e.kind==='youtube'?'iframe':'video');if(e.kind==='youtube'){el.src='https://www.youtube-nocookie.com/embed/'+e.id+'?playsinline=1&hl=ro&cc_lang_pref=ro&cc_load_policy=1&rel=0';el.title=label;el.allow='encrypted-media; picture-in-picture; fullscreen';el.allowFullscreen=true;el.referrerPolicy='strict-origin-when-cross-origin'}else{el.src=e.url;el.controls=true;el.playsInline=true;el.preload='metadata';el.addEventListener('ended',()=>{if(!get('atvNext').disabled)get('atvNext').click()})}screen.append(el);preview.hidden=true;status.textContent=label}
- function numbers(s){const configured=entries.filter(e=>(Number(e.season)||1)===s).map(e=>e.number);const count=!seasons.length?Math.max(0,Math.min(5000,Math.floor(Number(a.episodes)||0))):0;return [...new Set([...Array.from({length:count},(_,i)=>i+1),...configured])].sort((a,b)=>a-b)}
+ function play(e,label){if(!e)return;if(e.kind==='external'){window.open(e.url,'_blank','noopener,noreferrer');status.textContent='SURSĂ EXTERNĂ';note.textContent='Episodul se deschide pe platforma oficială. Disponibilitatea și subtitrările depind de regiune.';return}screen.replaceChildren();const el=document.createElement(e.kind==='youtube'?'iframe':'video');if(e.kind==='youtube'){el.src='https://www.youtube-nocookie.com/embed/'+e.id+'?playsinline=1&hl=ro&cc_lang_pref=ro&cc_load_policy=1&rel=0';el.title=label;el.allow='encrypted-media; picture-in-picture; fullscreen';el.allowFullscreen=true;el.referrerPolicy='strict-origin-when-cross-origin'}else{el.src=e.url;el.controls=true;el.playsInline=true;el.preload='metadata';el.addEventListener('ended',()=>{if(!get('atvNext').disabled)get('atvNext').click()})}screen.append(el);preview.hidden=true;status.textContent=label}
+ function numbers(s){const configured=entries.filter(e=>(Number(e.season)||1)===s).map(e=>e.number);const count=s===1?Math.max(0,Math.min(5000,Math.floor(Number(a.episodes)||0))):0;return [...new Set([...Array.from({length:count},(_,i)=>i+1),...configured])].sort((a,b)=>a-b)}
  function showGrid(){grid.replaceChildren();const n=episodeNumbers.length;const pages=Math.max(1,Math.ceil(n/pageSize));page=Math.max(0,Math.min(page,pages-1));episodeNumbers.slice(page*pageSize,(page+1)*pageSize).forEach(num=>{const b=document.createElement('button');b.textContent='Ep. '+num;b.classList.toggle('active',num===episode);b.setAttribute('aria-pressed',String(num===episode));b.addEventListener('click',()=>selectEpisode(num));grid.append(b)});get('atvPagePrev').disabled=page===0;get('atvPageNext').disabled=page>=pages-1;get('atvPageLabel').textContent=n?'Pagina '+(page+1)+' / '+pages:'Număr de episoade necunoscut'}
- function selectEpisode(num){episode=num;episodeSelect.value=String(num);const i=episodeNumbers.indexOf(num);if(i>=0)page=Math.floor(i/pageSize);showGrid();activeSources=entries.filter(e=>(Number(e.season)||1)===season&&e.number===num);sourceSelect.replaceChildren();if(activeSources.length){activeSources.forEach((e,i)=>option(sourceSelect,i,e.label||('Sursa '+(i+1)+' · '+(e.kind==='youtube'?'YouTube':'MP4'))));sourceSelect.disabled=false;get('atvPlay').disabled=false;status.textContent='EP. '+num;note.textContent='Alege sursa și apasă Redă.';stop()}else{option(sourceSelect,'','Nicio sursă autorizată');sourceSelect.disabled=true;get('atvPlay').disabled=true;status.textContent='INDISPONIBIL';empty('Episodul nu are încă o sursă video.');note.textContent='Catalogul afișează episoadele cunoscute; redarea va fi disponibilă după conectarea unei surse autorizate.'}get('atvPrev').disabled=i<=0&&seasonList.indexOf(season)<=0;get('atvNext').disabled=i<0||(i===episodeNumbers.length-1&&seasonList.indexOf(season)===seasonList.length-1)}
+ function syncSourceButton(){get('atvPlay').textContent=activeSources[Number(sourceSelect.value)]?.kind==='external'?'Deschide ↗':'▷ Redă'}
+ function selectEpisode(num){episode=num;episodeSelect.value=String(num);const i=episodeNumbers.indexOf(num);if(i>=0)page=Math.floor(i/pageSize);showGrid();activeSources=entries.filter(e=>(Number(e.season)||1)===season&&e.number===num);sourceSelect.replaceChildren();if(activeSources.length){activeSources.forEach((e,i)=>option(sourceSelect,i,e.label||('Sursa '+(i+1)+' · '+(e.kind==='youtube'?'YouTube':'MP4'))));sourceSelect.disabled=false;get('atvPlay').disabled=false;status.textContent='EP. '+num;note.textContent='Alege o sursă. Linkurile oficiale se deschid pe platforma furnizoare.';stop();syncSourceButton()}else{option(sourceSelect,'','Nicio sursă autorizată');sourceSelect.disabled=true;get('atvPlay').disabled=true;get('atvPlay').textContent='▷ Redă';status.textContent='INDISPONIBIL';empty('Episodul nu are încă o sursă video.');note.textContent='AniList nu a furnizat o sursă oficială pentru acest episod. Disponibilitatea diferă în funcție de regiune.'}get('atvPrev').disabled=i<=0&&seasonList.indexOf(season)<=0;get('atvNext').disabled=i<0||(i===episodeNumbers.length-1&&seasonList.indexOf(season)===seasonList.length-1)}
  function selectSeason(s,last=false){season=s;seasonSelect.value=String(s);episodeNumbers=numbers(s);episodeSelect.replaceChildren();episodeNumbers.forEach(n=>option(episodeSelect,n,'Episodul '+n));episodeSelect.disabled=!episodeNumbers.length;if(!episodeNumbers.length)option(episodeSelect,'','Necunoscut');page=0;selectEpisode(last?episodeNumbers.at(-1)||0:episodeNumbers[0]||0)}
  function move(delta){const i=episodeNumbers.indexOf(episode),j=i+delta;if(j>=0&&j<episodeNumbers.length){selectEpisode(episodeNumbers[j]);return}const next=seasonList[seasonList.indexOf(season)+delta];if(next!==undefined)selectSeason(next,delta<0)}
- seasonSelect.onchange=()=>selectSeason(Number(seasonSelect.value));episodeSelect.onchange=()=>selectEpisode(Number(episodeSelect.value));sourceSelect.onchange=()=>{stop();status.textContent='EP. '+episode};
+ seasonSelect.onchange=()=>selectSeason(Number(seasonSelect.value));episodeSelect.onchange=()=>selectEpisode(Number(episodeSelect.value));sourceSelect.onchange=()=>{stop();status.textContent='EP. '+episode;syncSourceButton()};
  get('atvPlay').onclick=()=>play(activeSources[Number(sourceSelect.value)],'EP. '+episode);
  get('atvPrev').onclick=()=>move(-1);get('atvNext').onclick=()=>move(1);get('atvPagePrev').onclick=()=>{page--;showGrid()};get('atvPageNext').onclick=()=>{page++;showGrid()};
  get('atvTrailer')?.addEventListener('click',()=>{if(atvTrailer(a))play({kind:'youtube',id:a.trailer.id},'TRAILER')});
  selectSeason(season);
+ const other=atvOfficial(a).filter(e=>e.number===null);
+ if(other.length){const section=document.createElement('div');section.className='atv-player-note';const heading=document.createElement('b');heading.textContent='Alte episoade și surse oficiale';section.append(heading);for(const e of other){const p=document.createElement('p'),link=document.createElement('a');link.href=e.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=e.title+' · '+e.label+' ↗';link.style.color='inherit';p.append(link);section.append(p)}note.after(section)}
 }
 
 function openDetails(id){const a=anime.find(x=>x.id===id);if(!a)return;const t=titleOf(a),img=a.coverImage?.large||a.coverImage?.extraLarge||'';$('#detailBody').innerHTML=`<div class="detail">${img?`<img src="${escapeHTML(img)}" alt="Poster ${escapeHTML(t)}">`:''}<div><div class="eyebrow">ANIMETVRO · DETALII ANIME</div><h2>${escapeHTML(t)}</h2><div class="detail-meta">${a.seasonYear||'An necunoscut'} · ${escapeHTML(genresRO(a.genres||[]))} · ${a.episodes||'?'} episoade ${a.averageScore?' · ★ '+(a.averageScore/10).toFixed(1):''}</div><p id="detailDescription">Se pregătește descrierea în română...</p><button class="btn primary" onclick="toggleFavorite(${a.id});openDetails(${a.id})">${favorites.includes(a.id)?'♥ În lista mea':'♡ Adaugă la lista mea'}</button></div>${renderATVPlayer(a)}<div class="watchbox"><p><b>Unde îl poți urmări?</b><br>Verifică disponibilitatea pe platformele de streaming din România. Catalogul diferă în funcție de regiune.</p><button class="btn ghost" onclick="window.open('https://www.justwatch.com/ro/search?q='+encodeURIComponent('${escapeHTML(t)}'),'_blank','noopener')">Caută opțiuni de vizionare ↗</button></div></div>`;initATVPlayer(a);$ ('#modal').classList.add('open');document.body.style.overflow='hidden';translateRO(a.description||'Descriere indisponibilă.').then(t=>{const p=$('#detailDescription');if(p&&$('#modal').classList.contains('open'))p.textContent=t.slice(0,1200)})}
