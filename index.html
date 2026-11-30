@@ -68,15 +68,45 @@ const genreRO={Action:'Acțiune',Adventure:'Aventură',Fantasy:'Fantastic',Drama
 function genresRO(list=[]){return list.map(g=>genreRO[g]||g).join(' · ')}
 const translationCache=JSON.parse(localStorage.getItem('animetvro-translations')||'{}');
 async function translateRO(text){
- const source=plain(text||'');if(!source)return 'Descriere indisponibilă.';
- if(/[ăâîșț]/i.test(source))return source;
- const key=source.slice(0,1800);if(translationCache[key])return translationCache[key];
+ const source=plain(text||'');
+ if(!source)return 'Descriere indisponibilă.';
+ const key=source.slice(0,1800);
+ if(translationCache[key])return translationCache[key];
  try{
-  const chunks=[];let rest=source;while(rest.length){let cut=Math.min(450,rest.length);if(cut<rest.length){const p=rest.lastIndexOf(' ',cut);if(p>250)cut=p;}chunks.push(rest.slice(0,cut));rest=rest.slice(cut).trim();}
+  const chunks=[];let rest=source;
+  while(rest.length){
+   let cut=Math.min(380,rest.length);
+   if(cut<rest.length){const p=rest.lastIndexOf(' ',cut);if(p>180)cut=p;}
+   chunks.push(rest.slice(0,cut));rest=rest.slice(cut).trim();
+  }
   const translated=[];
-  for(const chunk of chunks){const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(chunk)+'&langpair=en|ro';const response=await fetch(url);if(!response.ok)throw new Error('Traducere indisponibilă');const data=await response.json();const value=data.responseData?.translatedText;if(!value||data.responseStatus!==200)throw new Error('Traducere indisponibilă');translated.push(value);}
-  const result=translated.join(' ');translationCache[key]=result;localStorage.setItem('animetvro-translations',JSON.stringify(translationCache));return result;
- }catch(e){return source}
+  for(const chunk of chunks){
+   let value='';
+   for(let attempt=0;attempt<2&&!value;attempt++){
+    try{
+     const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(chunk)+'&langpair=en|ro';
+     const response=await fetch(url,{headers:{'Accept':'application/json'}});
+     if(!response.ok)throw new Error('HTTP '+response.status);
+     const data=await response.json();
+     const candidate=data.responseData?.translatedText;
+     if(data.responseStatus===200&&candidate&&candidate.trim())value=candidate.trim();
+     else throw new Error('Răspuns de traducere invalid');
+    }catch(error){
+     if(attempt===1)throw error;
+     await new Promise(resolve=>setTimeout(resolve,700));
+    }
+   }
+   translated.push(value);
+  }
+  const result=translated.join(' ').replace(/\\s+/g,' ').trim();
+  if(!result)throw new Error('Traducere goală');
+  translationCache[key]=result;
+  try{localStorage.setItem('animetvro-translations',JSON.stringify(translationCache));}catch(_){}
+  return result;
+ }catch(error){
+  console.warn('Traducerea în română nu este disponibilă momentan.',error);
+  return 'Descrierea în română nu este disponibilă momentan. Încearcă din nou mai târziu.';
+ }
 }
 function titleOf(a){return a.title?.english||a.title?.romaji||'Anime'}
 function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
