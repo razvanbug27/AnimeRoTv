@@ -21,6 +21,24 @@ nav{display:flex;gap:26px}nav a{font-size:13px;font-weight:650;color:#d9cbd0;tex
 .footer{margin:40px 5vw 95px;border-top:1px solid var(--line);padding:25px 0;color:#927e85;font-size:11px;display:flex;justify-content:space-between;gap:20px;line-height:1.7}
 .modal{position:fixed;inset:0;z-index:60;background:#080306df;backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.dialog{width:min(760px,100%);max-height:90vh;overflow:auto;background:#1a0b10;border:1px solid #ffffff20;border-radius:16px;box-shadow:0 30px 100px #000;padding:28px;position:relative}.close{position:absolute;right:15px;top:15px;border:1px solid #ffffff25;background:#ffffff12;color:white;border-radius:50%;width:36px;height:36px}.detail{display:grid;grid-template-columns:175px 1fr;gap:23px}.detail img{width:100%;border-radius:9px}.detail h2{font-size:30px;margin:8px 0}.detail p{color:#cbb9bf;line-height:1.7;font-size:13px}.detail-meta{color:#ff7181;font-size:11px;font-weight:750}.watchbox{margin-top:20px;padding:16px;background:#290e17;border:1px solid #5a1c2b;border-radius:10px}.watchbox p{margin:0 0 12px;color:#d6c4ca;font-size:12px}.episodes{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.episode{background:#2a171e;border:1px solid #ffffff16;color:#e9dfe2;border-radius:6px;padding:9px 12px;font-size:11px}
 .bottom-nav{display:none}
+
+/* ANIMETVRO CHRISTMAS THEME */
+:root{--bg:#07130f;--panel:#0d2119;--panel2:#123326;--red:#c9233b;--red2:#8d1429;--line:#24523c}
+body{background:radial-gradient(ellipse at 50% 0%,#153b2a 0%,#07130f 62%);background-attachment:fixed}
+.top{background:#07130fe8;border-bottom-color:#b52b3c55}
+.logo-mark{border-color:#d5ae55;color:#f0d48a;box-shadow:0 0 22px #d5ae5535}
+.logo span:last-child b,.eyebrow{color:#e4bd67}
+.primary{background:linear-gradient(135deg,#bd1f38,#8d1429)}
+.chip.active,.chip:hover,.api-action.active,.api-action:hover{background:#17452f;border-color:#d5ae55}
+.poster{background:linear-gradient(145deg,#174b34,#190c17)}
+.poster-fallback{background:linear-gradient(145deg,#17613d,#17251c)}
+.watchbox{background:#10291e;border-color:#376c4d}
+.xmas-snow{position:fixed;inset:0;width:100%;height:100%;z-index:28;pointer-events:none}
+.xmas-tree{position:fixed;z-index:29;right:16px;bottom:18px;width:62px;height:82px;display:grid;place-items:center;font-size:56px;filter:drop-shadow(0 4px 10px #0009);pointer-events:none;animation:treeGlow 3s ease-in-out infinite alternate}
+.xmas-tree:after{content:"";position:absolute;inset:8px 8px 12px;border-radius:50%;background:#e8c86b22;filter:blur(13px);z-index:-1}
+.xmas-music{font-size:11px;padding:11px 15px;border-color:#d5ae5577;color:#f2dca6}
+.xmas-music.playing{background:#17452f;border-color:#e4bd67;color:#fff}
+@keyframes treeGlow{from{filter:drop-shadow(0 2px 6px #d5ae5530)}to{filter:drop-shadow(0 2px 13px #d5ae5590)}}
 @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}@keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.poster{height:235px}}
 @media(max-width:680px){.top{height:62px;padding:0 15px;gap:12px}.logo{font-size:15px;letter-spacing:1px}.logo-mark{width:32px;height:32px}nav{display:none}.search input{width:145px;font-size:11px;padding:10px 10px 10px 34px}.search input:focus{width:165px}.hero{height:690px;min-height:650px;padding:0 22px 75px}.hero h1{font-size:53px;letter-spacing:-3px}.hero-backdrop{background-position:58% center}.content{padding:23px 17px}.section-head h2{font-size:18px}.section-head p{font-size:10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.poster{height:250px}.card-info strong{font-size:12px}.footer{display:block;margin:25px 18px 100px}.footer span{display:block;margin:5px 0}.bottom-nav{position:fixed;z-index:35;bottom:0;left:0;right:0;height:68px;background:#19090ff2;border-top:1px solid #ffffff18;display:flex;justify-content:space-around;align-items:center;backdrop-filter:blur(16px)}.bottom-nav a{color:#c9b7bd;text-decoration:none;text-align:center;font-size:10px;display:grid;gap:3px}.bottom-nav b{font-size:20px;font-weight:500}.bottom-nav a.active{color:#ff4058}.detail{grid-template-columns:105px 1fr;gap:14px}.detail h2{font-size:22px}.dialog{padding:20px}.watchbox{grid-column:1/-1}}
@@ -28,6 +46,8 @@ nav{display:flex;gap:26px}nav a{font-size:13px;font-weight:650;color:#d9cbd0;tex
 </style>
 </head>
 <body>
+<canvas class="xmas-snow" id="xmasSnow" aria-hidden="true"></canvas>
+<div class="xmas-tree" aria-hidden="true">🎄</div>
 <header class="top">
 <a class="logo" href="#home"><span class="logo-mark">▶</span><span>ANIME <b>RO TV</b></span></a>
 <nav><a class="active" href="#home">Acasă</a><a href="#catalog">Descoperă</a><a href="#genres">Categorii</a><a href="#favorites">Lista mea</a></nav>
@@ -38,7 +58,7 @@ nav{display:flex;gap:26px}nav a{font-size:13px;font-weight:650;color:#d9cbd0;tex
 <div class="eyebrow">BINE AI VENIT ÎN UNIVERSUL ANIME</div><h1 id="heroTitle">POVEȘTI<br>FĂRĂ LIMITE.</h1>
 <div class="hero-meta"><span class="tag">RECOMANDAREA ZILEI</span><span id="heroMeta">Anime · Aventură · Acțiune</span></div>
 <p id="heroDesc">Descoperă lumi extraordinare, eroi memorabili și povești care te țin cu sufletul la gură. Alege următorul anime preferat.</p>
-<div class="actions"><button class="btn primary" id="heroDetails">▶ Descoperă</button><button class="btn ghost" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">＋ Vezi anime-urile</button></div>
+<div class="actions"><button class="btn primary" id="heroDetails">▶ Descoperă</button><button class="btn ghost xmas-music" id="musicToggle" type="button">♫ Pornește muzica</button><button class="btn ghost" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">＋ Vezi anime-urile</button></div>
 </div></section>
 <section class="content" id="genres"><div class="section-head"><div><h2>Explorează anime-urile după gen</h2><p>Alege atmosfera potrivită pentru următoarea aventură.</p></div></div><div class="filters" id="filters"><button class="chip active" data-genre="ALL">Toate</button><button class="chip" data-genre="Action">Acțiune</button><button class="chip" data-genre="Adventure">Aventură</button><button class="chip" data-genre="Fantasy">Fantasy</button><button class="chip" data-genre="Drama">Dramă</button><button class="chip" data-genre="Comedy">Comedie</button><button class="chip" data-genre="Sci-Fi">SF</button><button class="chip" data-genre="Romance">Romantice</button></div></section>
 <section class="content" id="catalog"><div class="section-head"><div><h2>Anime populare</h2><p>Descoperă povești, personaje și postere din întreaga lume anime.</p></div><button class="link-button" id="refresh">Reîncarcă ↻</button></div><div class="grid" id="grid"><div class="loading"><span class="spinner"></span>Se încarcă anime-urile...</div></div><div class="empty" id="empty" hidden>Nu am găsit rezultate. Încearcă altă căutare.</div></section>
@@ -241,6 +261,25 @@ loadAnime();
   }catch(err){$id('traceStatus').textContent='Nu am putut identifica scena. Încearcă o captură originală, clară, fără filtre.'}
  });
  loadJikan();loadGallery('nekos');loadQuote();
+})();
+</script>
+
+
+<script>
+(function(){
+ const canvas=document.getElementById('xmasSnow'),ctx=canvas&&canvas.getContext('2d');
+ if(ctx){
+  let w=0,h=0,flakes=[];
+  function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';flakes=Array.from({length:Math.min(115,Math.floor(innerWidth/5))},()=>({x:Math.random()*w,y:Math.random()*h,r:(1+Math.random()*2.2)*devicePixelRatio,v:(.45+Math.random()*1.25)*devicePixelRatio,s:(Math.random()-.5)*.45*devicePixelRatio,a:.3+Math.random()*.55}));}
+  function draw(){ctx.clearRect(0,0,w,h);for(const f of flakes){ctx.beginPath();ctx.fillStyle='rgba(255,255,255,'+f.a+')';ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.v;f.x+=f.s;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}if(f.x>w+5)f.x=-5;if(f.x< -5)f.x=w+5;}requestAnimationFrame(draw);}
+  resize();addEventListener('resize',resize,{passive:true});draw();
+ }
+ const btn=document.getElementById('musicToggle');if(!btn)return;
+ let audio=null,master=null,loop=null,step=0;
+ const notes=[659.25,783.99,987.77,783.99,698.46,880,1046.5,880,659.25,783.99,880,783.99,587.33,698.46,783.99,698.46];
+ function bell(freq,when,duration){const osc=audio.createOscillator(),gain=audio.createGain();osc.type='sine';osc.frequency.setValueAtTime(freq,when);gain.gain.setValueAtTime(.0001,when);gain.gain.exponentialRampToValueAtTime(.075,when+.025);gain.gain.exponentialRampToValueAtTime(.0001,when+duration);osc.connect(gain);gain.connect(master);osc.start(when);osc.stop(when+duration+.03);}
+ function playStep(){if(!audio||audio.state!=='running')return;const now=audio.currentTime;bell(notes[step%notes.length],now,.72);if(step%4===0)bell(notes[step%notes.length]/2,now,.95);step++;}
+ btn.addEventListener('click',async()=>{if(loop){clearInterval(loop);loop=null;if(master)master.gain.setTargetAtTime(.0001,audio.currentTime,.12);btn.textContent='♫ Pornește muzica';btn.classList.remove('playing');return;}try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx){btn.textContent='Audio indisponibil';return;}audio=audio||new AudioCtx();await audio.resume();master=audio.createGain();master.gain.value=.45;master.connect(audio.destination);step=0;playStep();loop=setInterval(playStep,820);btn.textContent='♫ Oprește muzica';btn.classList.add('playing');}catch(e){btn.textContent='Audio indisponibil';}});
 })();
 </script>
 
