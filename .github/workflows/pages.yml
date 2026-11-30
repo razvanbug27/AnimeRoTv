@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "anime.json"
+      - "video-sources.json"
       - "manifest.webmanifest"
       - "sw.js"
       - "icon.svg"
