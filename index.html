@@ -79,13 +79,11 @@ body{background:radial-gradient(ellipse at 50% 0%,#153b2a 0%,#07130f 62%);backgr
  <div class="holiday-player-copy">
   <span class="holiday-kicker">✨ ATMOSFERĂ DE SĂRBĂTORI</span>
   <h2>❄️Ascultă Colinde❄️</h2>
-  <p>Muzică de Crăciun în direct, fără să părăsești AnimeRoTv.</p>
+  <p>Colinde românești în direct, fără să părăsești AnimeRoTv.</p>
  </div>
  <div class="holiday-audio">
-  <div class="holiday-audio-head"><span class="holiday-disc" aria-hidden="true">♫</span><div><strong id="xmasRadioName">Merry Christmas Station</strong><small id="xmasRadioStatus" aria-live="polite">Apasă Play pentru a asculta radioul live.</small></div></div>
-  <label for="xmasStation" class="holiday-file-label">Alege postul de radio</label>
-  <select id="xmasStation" class="xmas-radio-select"><option value="0">Merry Christmas Station</option><option value="1">Christmas FM</option><option value="2">Radio Colinde România</option><option value="3">Happy Christmas Radio</option><option value="4">Merry Christmas Radio – Classics</option><option value="5">Christmas FM Ungaria</option><option value="6">Radio Christmas UK</option></select>
-  <audio id="xmasRadio" controls playsinline preload="none" src="https://stream.musiquose.fr/proxy/merrychristmas?mp=/stream" aria-label="Radio live de Crăciun"></audio>
+  <div class="holiday-audio-head"><span class="holiday-disc" aria-hidden="true">♫</span><div><strong id="xmasRadioName">Radio Colinde România 🇷🇴</strong><small id="xmasRadioStatus" aria-live="polite">Apasă Play pentru a asculta radioul live.</small></div></div>
+  <audio id="xmasRadio" controls playsinline preload="none" src="https://live.radiocolinde.ro/8140/stream" aria-label="Radio live de Crăciun"></audio>
   <button id="xmasRadioPlay" type="button" class="btn primary">▶ Ascultă live</button>
   <p class="holiday-audio-note">Flux audio direct · fără pagini externe. Disponibilitatea depinde de postul radio.</p>
  </div>
@@ -354,5 +352,5 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
 }
 </script>
 <script>
-(function(){const audio=document.getElementById('xmasRadio'),select=document.getElementById('xmasStation'),button=document.getElementById('xmasRadioPlay'),status=document.getElementById('xmasRadioStatus'),name=document.getElementById('xmasRadioName');if(!audio||!select||!button)return;const stations=[{"name":"Merry Christmas Station","url":"https://stream.musiquose.fr/proxy/merrychristmas?mp=/stream"},{"name":"Christmas FM","url":"https://christmasfm.cdnstream1.com/2547_128.mp3"},{"name":"Radio Colinde România","url":"https://live.radiocolinde.ro/8140/stream"},{"name":"Happy Christmas Radio","url":"https://radio1.streamserver.link/radio/8070/hcr-aac-hq"},{"name":"Merry Christmas Radio – Classics","url":"https://radio1.streamserver.link/radio/8090/mcr-mp3"},{"name":"Christmas FM Ungaria","url":"https://stream1.christmasfm.hu/live.mp3"},{"name":"Radio Christmas UK","url":"https://streaming.radiochristmas.co.uk/RadioChristmas"}];function play(){status.textContent='Se conectează la radio…';audio.play().catch(()=>{status.textContent='Nu s-a putut porni. Încearcă celălalt post sau apasă din nou Play.'})}button.addEventListener('click',()=>{if(!audio.paused){audio.pause();return}play()});select.addEventListener('change',()=>{audio.pause();const s=stations[Number(select.value)];audio.src=s.url;name.textContent=s.name;play()});audio.addEventListener('playing',()=>{status.textContent='🔴 LIVE · Se redă';button.textContent='❚❚ Pauză'});audio.addEventListener('pause',()=>{button.textContent='▶ Ascultă live';status.textContent='Radio în pauză'});audio.addEventListener('waiting',()=>{status.textContent='Se încarcă fluxul radio…'});audio.addEventListener('error',()=>{status.textContent='Flux indisponibil. Încearcă celălalt post.';button.textContent='▶ Ascultă live'});})();
+(function(){const audio=document.getElementById('xmasRadio'),button=document.getElementById('xmasRadioPlay'),status=document.getElementById('xmasRadioStatus');if(!audio||!button||!status)return;button.addEventListener('click',()=>{if(!audio.paused){audio.pause();return}status.textContent='Se conectează la radio…';audio.play().catch(()=>{status.textContent='Radioul nu a pornit. Încearcă din nou.'})});audio.addEventListener('playing',()=>{status.textContent='🔴 LIVE · Colinde românești';button.textContent='❚❚ Pauză'});audio.addEventListener('pause',()=>{button.textContent='▶ Ascultă live';status.textContent='Radio în pauză'});audio.addEventListener('waiting',()=>{status.textContent='Se încarcă fluxul radio…'});audio.addEventListener('error',()=>{status.textContent='Flux momentan indisponibil.';button.textContent='▶ Ascultă live'});})();
 </script></body></html>
