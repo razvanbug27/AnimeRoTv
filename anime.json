@@ -8,14 +8,15 @@
         "titlu": "Episodul 1",
         "surse": [
           {
-            "nume": "Server 1",
-            "embed": ""
+            "nume": "Doodstream",
+            "embed": "https://playmogo.com/d/8txwd3ui5huk"
           },
           {
             "nume": "Server 2",
             "embed": ""
           }
-        ]
+        ],
+        "sezon": 1
       },
       {
         "nr": 2,
