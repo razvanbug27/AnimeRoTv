@@ -19,7 +19,7 @@
 .logo-mark{position:relative;z-index:2;overflow:visible}
 .santa-hat{position:absolute;z-index:9;width:43px;height:36px;object-fit:contain;left:8px;top:-23px;transform:rotate(-13deg);filter:drop-shadow(0 2px 3px #0009);pointer-events:none}
 .logo-title{position:relative;display:inline-block;isolation:isolate;z-index:2}
-.logo-snow-overlay{position:absolute;z-index:3;left:-3px;right:-3px;top:-7px;width:calc(100% + 6px);height:17px;object-fit:cover;opacity:.92;mix-blend-mode:screen;pointer-events:none}
+.logo-snow-overlay{display:none!important}.logo .logo-title{position:relative;display:inline-block;isolation:isolate;z-index:2}.logo .logo-title:before{content:"";position:absolute;z-index:4;pointer-events:none;left:-3px;right:-3px;top:-8px;height:15px;background-image:url("https://toppng.b-cdn.net/uploads/preview/snow-ground-png-11546505265luz76h6qpb.png");background-repeat:no-repeat;background-size:100% 100%;background-position:center bottom;filter:drop-shadow(0 2px 2px #c9efff99)}.logo .logo-title:after{content:none!important}
 .xmas-logo-tree{display:block;width:31px;height:43px;object-fit:contain;align-self:center;margin-left:-3px;filter:drop-shadow(0 2px 4px #0009);z-index:2;pointer-events:none}
 .logo-title b{color:var(--red)}
 .logo-mark:before{content:none!important;display:none!important}
@@ -58,7 +58,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#153b2a 0%,#07130f 62%);backgr
 <canvas class="xmas-snow" id="xmasSnow" aria-hidden="true"></canvas>
 
 <header class="top">
-<a class="logo" href="#home"><span class="logo-mark">▶<img class="santa-hat" src="https://www.nicepng.com/png/detail/310-3106721_santa-hat-transparent-gif-transparent-santa-hat-overlay.png" alt="" aria-hidden="true"></span><span class="logo-title">ANIME <b>RO TV</b><img class="logo-snow-overlay" src="https://overlayshelf.com/assets/png/light-leak-white-snow-bokeh.png" alt="" aria-hidden="true"></span><img class="xmas-logo-tree" src="https://www.clipartmax.com/png/middle/445-4453075_sosna-z-przezroczystym-klipsem-%C5%9Bniegu-christmas-graphics-clip-art-pine-tree-snow.png" alt="" aria-hidden="true"></a>
+<a class="logo" href="#home"><span class="logo-mark">▶<img class="santa-hat" src="https://www.nicepng.com/png/detail/310-3106721_santa-hat-transparent-gif-transparent-santa-hat-overlay.png" alt="" aria-hidden="true"></span><span class="logo-title">ANIME <b>RO TV</b></span><img class="xmas-logo-tree" src="https://www.clipartmax.com/png/middle/445-4453075_sosna-z-przezroczystym-klipsem-%C5%9Bniegu-christmas-graphics-clip-art-pine-tree-snow.png" alt="" aria-hidden="true"></a>
 <nav><a class="active" href="#home">Acasă</a><a href="#catalog">Descoperă</a><a href="#genres">Categorii</a><a href="#favorites">Lista mea</a></nav>
 <div class="search"><input id="search" type="search" placeholder="Caută anime..." aria-label="Caută anime"></div>
 </header>
