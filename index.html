@@ -64,11 +64,14 @@ body{background:radial-gradient(ellipse at 50% 0%,#153b2a 0%,#07130f 62%);backgr
 .atv-stage-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;color:#ddd;font-size:12px}
 .atv-stage-bar .btn{flex-shrink:0;min-height:42px}
 .atv-stage-hint{margin:0;padding:0 10px 10px;color:#bbb;font-size:12px}
-.atv-stage.expanded{position:fixed;inset:0;z-index:1000;border-radius:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:#000}
-.atv-stage.expanded .atv-stage-bar{width:100%;flex-shrink:0;order:-1}
-.atv-stage.expanded .atv-screen{flex:1;width:100%;min-height:0;aspect-ratio:auto;border-radius:0}
-.atv-stage.expanded .atv-stage-hint{width:100%;flex-shrink:0}
-.modal:has(.atv-stage.expanded){backdrop-filter:none}
+.atv-stage.expanded{position:fixed;inset:0;z-index:1000;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;display:block;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:#000}
+.atv-stage.expanded .atv-screen{position:absolute;inset:0;width:100%;height:100%;min-height:0;aspect-ratio:auto;border-radius:0}
+.atv-stage.expanded .atv-screen iframe,.atv-stage.expanded .atv-screen video{display:block;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0}
+.atv-stage.expanded .atv-stage-bar{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));z-index:2;width:auto;margin:0;padding:0;background:transparent}
+.atv-stage.expanded .atv-stage-bar span,.atv-stage.expanded .atv-stage-hint{display:none}
+.atv-stage.expanded .atv-stage-bar .btn{width:44px;height:44px;padding:0;border:1px solid #ffffff50;background:#0009;color:#fff;font-size:22px;border-radius:50%}
+.modal.atv-expanded{backdrop-filter:none;padding:0}
+.modal.atv-expanded .dialog{overflow:visible}
 #atvPlay{grid-column:1/-1;width:100%;font-size:16px;min-height:50px;background:#a31e35;color:white;border:1px solid #f06276}
 @media(min-width:681px){.dialog{width:min(1120px,100%)}}
 @media(max-width:680px){.modal{padding:4px}.dialog{width:100%;padding:12px;max-height:96dvh}.atv-player{padding:6px}.atv-source-line{grid-template-columns:1fr}.atv-source-line label{grid-column:1/-1}}.atv-player .atv-episodes button.active{border-color:#f06276}@media(max-width:420px){.atv-source-line{grid-template-columns:1fr auto}.atv-source-line label{grid-column:1/-1}}.holiday-audio{min-width:0;background:#0a1711;border:1px solid #d5ae5577;border-radius:14px;padding:18px;box-shadow:0 12px 35px #0005}.holiday-audio-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}.holiday-disc{width:46px;height:46px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;background:#a72639;color:#fff;font-size:23px}.holiday-audio-head div{min-width:0}.holiday-audio-head strong{display:block;color:white;overflow-wrap:anywhere;font-size:14px}.holiday-audio-head small{display:block;color:#aabdaf;font-size:11px;margin-top:5px}.holiday-audio audio{display:block;width:100%;margin-bottom:13px}.holiday-file-label{display:block;color:#f0d68e;font-size:12px}.holiday-file-label input{display:block;width:100%;margin-top:7px;color:#ddd;font-size:12px}.holiday-audio-note{font-size:11px!important;margin-top:10px!important;color:#aabdaf!important}.holiday-radio-frame{display:block;width:100%;height:90px;border:0;border-radius:8px;background:#fff}.holiday-audio-note a{color:#f0d68e;text-decoration:underline}.xmas-radio-select{display:block;width:100%;margin:7px 0 14px;padding:10px;border:1px solid #d5ae5555;background:#10291e;color:#fff;border-radius:8px;font:inherit}.holiday-audio audio{display:block;width:100%;margin:10px 0 13px}#xmasRadioPlay{width:100%;cursor:pointer}.atv-official{background:#110e11;border:1px solid #ffffff24;border-radius:14px;padding:14px;max-width:900px;margin:auto}.atv-official-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.atv-official-list button{display:block;text-align:left;background:#25151b;border:1px solid #ffffff25;border-radius:8px;color:#fff;padding:12px;cursor:pointer;font:inherit}.atv-official-list button[aria-pressed=true]{border-color:#f06276;background:#711c30}.atv-official-list small{display:block;color:#ccc;margin-top:5px;font-size:11px}@media(max-width:600px){.atv-official-list{grid-template-columns:1fr}}</style>
@@ -282,8 +285,12 @@ function initATVPlayer(a){
  function refreshSeasons(){seasons=[...new Set([...entries,...catalogEpisodes].map(e=>Number(e.season)||1))];seasonList=[...new Set([1,...seasons])].sort((a,b)=>a-b);seasonSelect.replaceChildren();seasonList.forEach(s=>option(seasonSelect,s,seasons.length?'Sezonul '+s:'Seria selectată'))}
  refreshSeasons();
  const stage=get('atvStage'),expand=get('atvExpand'),hint=get('atvStageHint');
- function setExpanded(on){stage.classList.toggle('expanded',on);expand.setAttribute('aria-pressed',String(on));expand.textContent=on?'✕ Închide ecranul mare':'⛶ Ecran mare'}
- expand.onclick=()=>setExpanded(!stage.classList.contains('expanded'));
+ function setExpanded(on){stage.classList.toggle('expanded',on);stage.closest('.modal')?.classList.toggle('atv-expanded',on);expand.setAttribute('aria-pressed',String(on));expand.setAttribute('aria-label',on?'Închide ecranul mare':'Ecran mare');expand.title=on?'Închide ecranul mare':'Ecran mare';expand.textContent=on?'✕':'⛶ Ecran mare'}
+ function enterExpanded(){setExpanded(true);if(!document.fullscreenElement&&stage.requestFullscreen){try{Promise.resolve(stage.requestFullscreen()).catch(()=>{})}catch(_){}}}
+ function exitExpanded(){if(document.fullscreenElement===stage&&document.exitFullscreen){try{Promise.resolve(document.exitFullscreen()).catch(()=>{})}catch(_){}}setExpanded(false)}
+ let wasNativeFullscreen=false;
+ stage.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement===stage){wasNativeFullscreen=true;setExpanded(true)}else if(wasNativeFullscreen){wasNativeFullscreen=false;setExpanded(false)}});
+ expand.onclick=()=>stage.classList.contains('expanded')?exitExpanded():enterExpanded();
  function setHint(message){hint.textContent=message;hint.hidden=!message}
  function empty(message){setHint('');get('atvCredit').hidden=true;screen.replaceChildren();const wrap=document.createElement('div');wrap.className='atv-empty';const symbol=document.createElement('strong');symbol.textContent='▷';wrap.append(symbol,document.createTextNode(message));screen.append(wrap);preview.hidden=false}
  function stop(){empty('Alege o sursă video disponibilă.')}
@@ -313,7 +320,7 @@ function initATVPlayer(a){
  function selectSeason(s,last=false){season=s;seasonSelect.value=String(s);episodeNumbers=numbers(s);episodeSelect.replaceChildren();episodeNumbers.forEach(n=>option(episodeSelect,n,'Episodul '+n));episodeSelect.disabled=!episodeNumbers.length;if(!episodeNumbers.length)option(episodeSelect,'','Necunoscut');page=0;selectEpisode(last?episodeNumbers.at(-1)||0:episodeNumbers[0]||0)}
  function move(delta){const i=episodeNumbers.indexOf(episode),j=i+delta;if(j>=0&&j<episodeNumbers.length){selectEpisode(episodeNumbers[j]);return}const next=seasonList[seasonList.indexOf(season)+delta];if(next!==undefined)selectSeason(next,delta<0)}
  seasonSelect.onchange=()=>selectSeason(Number(seasonSelect.value));episodeSelect.onchange=()=>selectEpisode(Number(episodeSelect.value));sourceSelect.onchange=()=>{const source=activeSources[Number(sourceSelect.value)];if(source)play(source,'EP. '+episode)};
- get('atvPlay').onclick=()=>{const source=activeSources[Number(sourceSelect.value)];if(source){play(source,'EP. '+episode);setExpanded(true)}};
+ get('atvPlay').onclick=()=>{const source=activeSources[Number(sourceSelect.value)];if(source){play(source,'EP. '+episode);enterExpanded()}};
  get('atvDemo').onclick=()=>play({url:'https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4'},'DEMO',true);
  get('atvPrev').onclick=()=>move(-1);get('atvNext').onclick=()=>move(1);get('atvPagePrev').onclick=()=>{page--;showGrid()};get('atvPageNext').onclick=()=>{page++;showGrid()};
  get('atvTrailer')?.addEventListener('click',()=>{if(atvTrailer(a))play({kind:'youtube',id:a.trailer.id},'TRAILER')});
