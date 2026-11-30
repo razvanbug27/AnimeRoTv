@@ -1,0 +1,48 @@
+[
+  {
+    "id": 101922,
+    "titlu": "Kimetsu no Yaiba",
+    "episoade": [
+      {
+        "nr": 1,
+        "titlu": "Episodul 1",
+        "surse": [
+          {
+            "nume": "Server 1",
+            "embed": ""
+          },
+          {
+            "nume": "Server 2",
+            "embed": ""
+          }
+        ]
+      },
+      {
+        "nr": 2,
+        "titlu": "Episodul 2",
+        "surse": [
+          {
+            "nume": "Server 1",
+            "embed": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 16498,
+    "titlu": "Attack on Titan",
+    "episoade": [
+      {
+        "nr": 1,
+        "titlu": "Episodul 1",
+        "surse": [
+          {
+            "nume": "Server 1",
+            "embed": ""
+          }
+        ]
+      }
+    ]
+  }
+]
