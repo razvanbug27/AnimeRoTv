@@ -226,7 +226,7 @@ function atvValidEmbed(value){
  if(u.port)return null;
  if(u.hostname==='player.mux.com'&&/^\/[A-Za-z0-9_-]+\/?$/.test(u.pathname))return u.href;
  if(u.hostname==='player.vimeo.com'&&/^\/video\/\d+\/?$/.test(u.pathname))return u.href;
- if(u.hostname==='playmogo.com'&&/^\/d\/[A-Za-z0-9_-]+\/?$/.test(u.pathname))return u.href;
+ if(u.hostname==='playmogo.com'&&/^\/e\/[A-Za-z0-9_-]+\/?$/.test(u.pathname))return u.href;
  return null;
 }
 function atvEmbedData(a,catalog){
