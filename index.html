@@ -74,7 +74,8 @@ async function translateRO(text){
  const source=plain(text||'');
  if(!source)return 'Descriere indisponibilă.';
  const key=source.slice(0,1800);
- if(translationCache[key])return translationCache[key];
+ if(translationCache[key]&&translationCache[key].toLowerCase()!==source.toLowerCase())return translationCache[key];
+  if(translationCache[key])delete translationCache[key];
  try{
   const chunks=[];let rest=source;
   while(rest.length){
@@ -84,24 +85,35 @@ async function translateRO(text){
   }
   const translated=[];
   for(const chunk of chunks){
-   let value='';
-   for(let attempt=0;attempt<2&&!value;attempt++){
+    let value='';
     try{
-     const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(chunk)+'&langpair=autodetect|ro';
+     const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ro&dt=t&q='+encodeURIComponent(chunk);
      const response=await fetch(url,{headers:{'Accept':'application/json'}});
      if(!response.ok)throw new Error('HTTP '+response.status);
      const data=await response.json();
-     const candidate=data.responseData?.translatedText;
-     if(data.responseStatus===200&&candidate&&candidate.trim())value=candidate.trim();
-     else throw new Error('Răspuns de traducere invalid');
-    }catch(error){
-     if(attempt===1)throw error;
-     await new Promise(resolve=>setTimeout(resolve,700));
+     const candidate=Array.isArray(data?.[0])?data[0].map(part=>part?.[0]||'').join('').trim():'';
+     if(candidate&&candidate.toLowerCase()!==chunk.toLowerCase())value=candidate;
+    }catch(error){console.warn('Google Translate indisponibil; încerc MyMemory.',error)}
+    if(!value){
+     for(let attempt=0;attempt<2&&!value;attempt++){
+      try{
+       const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(chunk)+'&langpair=autodetect|ro';
+       const response=await fetch(url,{headers:{'Accept':'application/json'}});
+       if(!response.ok)throw new Error('HTTP '+response.status);
+       const data=await response.json();
+       const candidate=data.responseData?.translatedText;
+       if(data.responseStatus===200&&candidate&&candidate.trim()&&candidate.trim().toLowerCase()!==chunk.toLowerCase())value=candidate.trim();
+       else throw new Error('Răspunsul nu conține o traducere în română');
+      }catch(error){
+       if(attempt===1)console.warn('MyMemory indisponibil.',error);
+       else await new Promise(resolve=>setTimeout(resolve,700));
+      }
+     }
     }
+    if(!value)throw new Error('Niciun serviciu nu a returnat traducerea în română.');
+    translated.push(value);
    }
-   translated.push(value);
-  }
-  const result=translated.join(' ').replace(/\\s+/g,' ').trim();
+   const result=translated.join(' ').replace(/\\s+/g,' ').trim();
   if(!result)throw new Error('Traducere goală');
   translationCache[key]=result;
   try{localStorage.setItem('animetvro-translations',JSON.stringify(translationCache));}catch(_){}
