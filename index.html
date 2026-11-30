@@ -87,7 +87,7 @@ async function translateRO(text){
    let value='';
    for(let attempt=0;attempt<2&&!value;attempt++){
     try{
-     const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(chunk)+'&langpair=en|ro';
+     const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(chunk)+'&langpair=autodetect|ro';
      const response=await fetch(url,{headers:{'Accept':'application/json'}});
      if(!response.ok)throw new Error('HTTP '+response.status);
      const data=await response.json();
@@ -215,7 +215,7 @@ loadAnime();
  $id('galleryRefresh').addEventListener('click',()=>loadGallery(activeGallery));
  async function loadQuote(){
   $id('quoteText').textContent='Se caută un citat...';$id('quoteBy').textContent='';
-  try{const d=await safeFetch('https://api.animechan.io/v1/quotes/random');const q=d.data||d.quote||d;if(!q?.content)throw new Error('Citat indisponibil');$id('quoteText').textContent='„'+q.content+'”';$id('quoteBy').textContent='— '+(q.character?.name||q.character||'Personaj')+' · '+(q.anime?.name||q.anime||'Anime')}
+  try{const d=await safeFetch('https://api.animechan.io/v1/quotes/random');const q=d.data||d.quote||d;if(!q?.content)throw new Error('Citat indisponibil');const originalQuote=q.content;$id('quoteText').textContent='Se traduce citatul în română...';$id('quoteBy').textContent='— '+(q.character?.name||q.character||'Personaj')+' · '+(q.anime?.name||q.anime||'Anime');translateRO(originalQuote).then(ro=>$id('quoteText').textContent='„'+ro+'”')}
   catch(e){const original=['Chiar și pașii mici te pot duce spre o aventură uriașă.','Curajul nu înseamnă să nu ai teamă, ci să continui să înveți.','Fiecare poveste începe atunci când alegi să mergi mai departe.'];$id('quoteText').textContent='„'+original[Math.floor(Math.random()*original.length)]+'”';$id('quoteBy').textContent='— Citat original ANIMETVRO'}
  }
  $id('newQuote').addEventListener('click',loadQuote);
