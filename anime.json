@@ -6,7 +6,12 @@
       {
         "nr": 1,
         "titlu": "Episodul 1",
-        "surse": [],
+        "surse": [
+          {
+            "nume": "Vidmoly",
+            "embed": "https://vidmoly.org/embed-5xeebfzcgpmo.html"
+          }
+        ],
         "sezon": 1
       },
       {

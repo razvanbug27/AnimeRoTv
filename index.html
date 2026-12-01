@@ -226,6 +226,7 @@ function atvValidEmbed(value){
  if(u.port)return null;
  if(u.hostname==='player.mux.com'&&/^\/[A-Za-z0-9_-]+\/?$/.test(u.pathname))return u.href;
  if(u.hostname==='player.vimeo.com'&&/^\/video\/\d+\/?$/.test(u.pathname))return u.href;
+ if(u.hostname==='vidmoly.org'&&/^\/embed-[A-Za-z0-9_-]+\.html$/.test(u.pathname))return u.href;
  return null;
 }
 function atvEmbedData(a,catalog){
@@ -319,7 +320,7 @@ function initATVPlayer(a){
  function selectSeason(s,last=false){season=s;seasonSelect.value=String(s);episodeNumbers=numbers(s);episodeSelect.replaceChildren();episodeNumbers.forEach(n=>option(episodeSelect,n,'Episodul '+n));episodeSelect.disabled=!episodeNumbers.length;if(!episodeNumbers.length)option(episodeSelect,'','Necunoscut');page=0;selectEpisode(last?episodeNumbers.at(-1)||0:episodeNumbers[0]||0)}
  function move(delta){const i=episodeNumbers.indexOf(episode),j=i+delta;if(j>=0&&j<episodeNumbers.length){selectEpisode(episodeNumbers[j]);return}const next=seasonList[seasonList.indexOf(season)+delta];if(next!==undefined)selectSeason(next,delta<0)}
  seasonSelect.onchange=()=>selectSeason(Number(seasonSelect.value));episodeSelect.onchange=()=>selectEpisode(Number(episodeSelect.value));sourceSelect.onchange=()=>{const source=activeSources[Number(sourceSelect.value)];if(source)play(source,'EP. '+episode)};
- get('atvPlay').onclick=()=>{const source=activeSources[Number(sourceSelect.value)];if(source){play(source,'EP. '+episode);enterExpanded()}};
+ get('atvPlay').onclick=()=>{const source=activeSources[Number(sourceSelect.value)];if(!source)return;const inline=source.kind==='embed'&&String(source.label).trim().toLowerCase()==='vidmoly';if(inline)exitExpanded();play(source,'EP. '+episode);if(!inline)enterExpanded()};
  get('atvDemo').onclick=()=>play({url:'https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4'},'DEMO',true);
  get('atvPrev').onclick=()=>move(-1);get('atvNext').onclick=()=>move(1);get('atvPagePrev').onclick=()=>{page--;showGrid()};get('atvPageNext').onclick=()=>{page++;showGrid()};
  get('atvTrailer')?.addEventListener('click',()=>{if(atvTrailer(a))play({kind:'youtube',id:a.trailer.id},'TRAILER')});
