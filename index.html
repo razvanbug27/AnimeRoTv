@@ -324,7 +324,8 @@ const queryText=`query ($page:Int,$perPage:Int,$search:String,$genre:String) {
   }
  }
 }`;
-const fallback=[
+const PINNED_ANIME=[{"id":101347,"idMal":37520,"title":{"romaji":"Dororo","english":"Dororo","native":"どろろ"},"description":"În Japonia feudală, tânărul Hyakkimaru pornește într-o călătorie pentru a-și recupera ceea ce i-a fost luat la naștere. Pe drum îl întâlnește pe Dororo, un copil descurcăreț care îi devine tovarăș.","seasonYear":2019,"episodes":24,"genres":["Action","Adventure","Drama","Supernatural"],"status":"FINISHED","format":"TV","synonyms":["Dororo (2019)"],"coverImage":{"large":""},"bannerImage":null}];
+const fallback=[...PINNED_ANIME,
 {id:21,idMal:21,title:{romaji:'One Piece',english:'One Piece'},description:'Monkey D. Luffy pornește într-o călătorie pe mare pentru a găsi comoara legendară One Piece și pentru a deveni Regele Piraților.',seasonYear:1999,episodes:null,averageScore:86,genres:['Action','Adventure','Fantasy'],coverImage:{large:'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21-7V7pYp2Qh3oS.jpg'},bannerImage:null},
 {id:101922,idMal:38000,title:{romaji:'Demon Slayer',english:'Demon Slayer'},description:'Tanjiro pornește într-o călătorie pentru a-și salva sora și pentru a înfrunta demonii.',seasonYear:2019,episodes:26,averageScore:84,genres:['Action','Adventure','Fantasy'],coverImage:{large:''}},
 {id:16498,idMal:16498,title:{romaji:'Attack on Titan',english:'Attack on Titan'},description:'Într-o lume amenințată de titani, omenirea luptă pentru supraviețuire.',seasonYear:2013,episodes:25,averageScore:85,genres:['Action','Drama','Fantasy'],coverImage:{large:''}}
@@ -497,7 +498,13 @@ function render(){const filtered=(search.trim()?uniqueMedia([...homeAnime,...ani
 async function loadAnime(term=''){
  const seq=++requestSerial;$('#grid').innerHTML='<div class="loading"><span class="spinner"></span>Se încarcă anime-urile...</div>';
  try{const variables={page:1,perPage:50};if(term)variables.search=term;const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:queryText,variables})});if(!res.ok)throw new Error('API '+res.status);const data=await res.json();if(seq!==requestSerial)return;if(!Array.isArray(data.data?.Page?.media))throw new Error('Catalog invalid');anime=data.data.Page.media;
- if(!term){homeAnime=anime.length?anime:fallback;anime=homeAnime;setupHero(homeAnime)}
+ if(!term){
+ // Preserve a locally configured title even when it is outside the API's top 50.
+ let pinned=PINNED_ANIME;
+ try{const response=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:'{Media(id:101347,type:ANIME){id idMal title{romaji english native} description(asHtml:false) seasonYear episodes averageScore genres synonyms coverImage{extraLarge large medium} bannerImage format status isAdult}}'})});if(response.ok){const m=(await response.json()).data?.Media;if(m?.id===101347&&m.isAdult===false)pinned=[m]}}catch(_){}
+ if(seq!==requestSerial)return;
+ homeAnime=uniqueMedia([...pinned,...(anime.length?anime:fallback).filter(x=>x.id!==101347)]);anime=homeAnime;setupHero(homeAnime)
+ }
  }catch(e){if(seq!==requestSerial)return;console.warn('Încărcarea anime-urilor a eșuat.',e);if(!homeAnime.length){homeAnime=fallback;setupHero(homeAnime)}anime=homeAnime}
  render();
 }
