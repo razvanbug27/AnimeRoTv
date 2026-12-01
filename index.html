@@ -387,6 +387,7 @@ body{background:#0b0c10}
 const API='https://graphql.anilist.co';
 const queryText=`query ($ids:[Int]) { Page(page:1,perPage:50) { media(id_in:$ids,type:ANIME,isAdult:false) { id idMal title { romaji english native } description(asHtml:false) seasonYear episodes averageScore popularity genres synonyms nextAiringEpisode { episode airingAt } coverImage { extraLarge large medium } bannerImage format status trailer { id site } } } }`;
 const fallback=[
+  {"id":139589,"idMal":49909,"title":{"english":"Kotaro Lives Alone","romaji":"Kotarou wa Hitorigurashi"},"seasonYear":2022,"episodes":10,"genres":["Comedy","Drama","Slice of Life"],"description":"Un băiețel se mută singur într-un bloc și se împrietenește cu vecinii săi.","status":"FINISHED","format":"ONA","synonyms":["Kotaro Lives By Himself"],"coverImage":{"large":""},"bannerImage":null},
   {"id":105228,"idMal":38668,"title":{"english":"Dorohedoro","romaji":"Dorohedoro"},"seasonYear":2020,"episodes":12,"genres":["Action","Adventure","Comedy","Fantasy","Horror","Mystery"],"description":"Caiman și Nikaido caută răspunsuri despre trecutul lui într-o lume dominată de magie.","status":"FINISHED","format":"TV","synonyms":[],"coverImage":{"large":""},"bannerImage":null},
   {"id":125426,"idMal":43692,"title":{"english":"The Way of the Househusband","romaji":"Gokushufudou"},"seasonYear":2021,"episodes":5,"genres":["Comedy","Slice of Life"],"description":"Un fost membru al yakuza se dedică vieții de familie și treburilor casnice.","status":"FINISHED","format":"ONA","synonyms":["Gokushufudou"],"coverImage":{"large":""},"bannerImage":null},
   {
@@ -1135,6 +1136,7 @@ function atvValidEmbed(value){
  const safe=atvSafeURL(value);if(!safe)return null;
  const u=new URL(safe);
  if(u.port)return null;
+ if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt15490038\/1\/(?:[1-9]|10)$/.test(u.pathname))return u.href;
  if(u.hostname==='player.mux.com'&&/^\/[A-Za-z0-9_-]+\/?$/.test(u.pathname))return u.href;
  if(u.hostname==='player.vimeo.com'&&/^\/video\/\d+\/?$/.test(u.pathname))return u.href;
  if(u.hostname==='vidmoly.org'&&/^\/embed-[A-Za-z0-9_-]+\.html$/.test(u.pathname))return u.href;
