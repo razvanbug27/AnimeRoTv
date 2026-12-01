@@ -97,7 +97,19 @@ body{background:radial-gradient(ellipse at 50% 0%,#153b2a 0%,#07130f 62%);backgr
 @media(max-width:680px){.atv-player .atv-source-line{grid-template-columns:1fr}}
 @media(min-width:681px){.dialog{width:min(1120px,100%)}}
 @media(max-width:680px){.modal{padding:4px}.dialog{width:100%;padding:12px;max-height:96dvh}.atv-player{padding:6px}.atv-source-line{grid-template-columns:1fr}.atv-source-line label{grid-column:1/-1}}.atv-player .atv-episodes button.active{border-color:#f06276}@media(max-width:420px){.atv-source-line{grid-template-columns:1fr auto}.atv-source-line label{grid-column:1/-1}}.holiday-audio{min-width:0;background:#0a1711;border:1px solid #d5ae5577;border-radius:14px;padding:18px;box-shadow:0 12px 35px #0005}.holiday-audio-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}.holiday-disc{width:46px;height:46px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;background:#a72639;color:#fff;font-size:23px}.holiday-audio-head div{min-width:0}.holiday-audio-head strong{display:block;color:white;overflow-wrap:anywhere;font-size:14px}.holiday-audio-head small{display:block;color:#aabdaf;font-size:11px;margin-top:5px}.holiday-audio audio{display:block;width:100%;margin-bottom:13px}.holiday-file-label{display:block;color:#f0d68e;font-size:12px}.holiday-file-label input{display:block;width:100%;margin-top:7px;color:#ddd;font-size:12px}.holiday-audio-note{font-size:11px!important;margin-top:10px!important;color:#aabdaf!important}.holiday-radio-frame{display:block;width:100%;height:90px;border:0;border-radius:8px;background:#fff}.holiday-audio-note a{color:#f0d68e;text-decoration:underline}.xmas-radio-select{display:block;width:100%;margin:7px 0 14px;padding:10px;border:1px solid #d5ae5555;background:#10291e;color:#fff;border-radius:8px;font:inherit}.holiday-audio audio{display:block;width:100%;margin:10px 0 13px}#xmasRadioPlay{width:100%;cursor:pointer}.atv-official-list button[aria-pressed=true]{border-color:#f06276;background:#711c30}@media(max-width:600px){}</style>
-<style>body.kids-mode #discover,body.kids-mode #gallery,body.kids-mode #quote,body.kids-mode #trace,body.kids-mode #recentSearches{display:none!important}</style></head>
+<style>body.kids-mode #discover,body.kids-mode #gallery,body.kids-mode #quote,body.kids-mode #trace,body.kids-mode #recentSearches{display:none!important}</style>
+<style id="atvChristmasGarlandStyles">
+.atv-garland{display:none;pointer-events:none;user-select:none;background-image:url('./assets/IMG_8379.gif');background-position:center;background-repeat:repeat-x;background-size:auto 100%}
+html.atv-garland-ready .atv-garland{display:block}
+.atv-garland-header{flex:0 1 clamp(48px,8vw,112px);width:clamp(48px,8vw,112px);min-width:0;height:clamp(22px,3vw,42px);background-size:contain;background-repeat:no-repeat}
+.atv-garland-divider{width:100%;height:clamp(36px,5.5vw,68px);position:relative;overflow:hidden}
+.atv-garland-hero{margin:0}
+.atv-garland-radio{margin:0}
+@media(max-width:700px){.atv-garland-header{flex-basis:clamp(34px,12vw,76px);width:clamp(34px,12vw,76px);height:30px}.atv-garland-divider{height:44px}}
+@media(max-width:340px){html.atv-garland-ready .atv-garland-header{display:none}}
+@media(prefers-reduced-motion:reduce){html.atv-garland-ready .atv-garland{display:none}}
+</style>
+</head>
 <body>
 <div id="atvStartup" class="atv-startup" role="dialog" aria-modal="true" aria-label="Introducere AnimeRoTv de Crăciun" hidden>
   <div class="intro-aurora" aria-hidden="true"></div>
@@ -281,6 +293,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#153b2a 0%,#07130f 62%);backgr
 <header class="top">
 <a class="logo logo-image" href="#home" aria-label="AnimeRoTv – Acasă"><img src="./assets/animerotv-christmas-logo.svg?v=20261130-2" alt="AnimeRoTv – emblemă ATV de Crăciun"></a>
 <nav><a class="active" href="#home">Acasă</a><a href="#catalog" id="navSeries">Seriale anime</a><a href="#catalog" id="navMovies">Filme anime</a><a href="#catalog" id="navReady">Cu surse</a><a href="#favorites">Lista mea</a></nav>
+<span class="atv-garland atv-garland-header" aria-hidden="true"></span>
 <div class="search discovery-search"><input id="search" type="search" placeholder="Caută anime..." aria-label="Caută anime" autocomplete="off" aria-controls="searchSuggestions" aria-expanded="false"><div id="searchSuggestions" class="search-suggestions" hidden></div></div><button id="profileSwitch" class="profile-switch" type="button" aria-label="Schimbă profilul"><span class="profile-avatar" aria-hidden="true">🌙</span><span class="profile-name">Profilul meu</span></button>
 </header>
 <main>
@@ -499,7 +512,9 @@ body{background:#0b0c10}
 <p id="heroDesc">Descoperă lumi extraordinare, eroi memorabili și povești care te țin cu sufletul la gură. Alege următorul anime preferat.</p>
 <div class="actions"><button class="btn primary" id="heroDetails">▶ Descoperă</button><button class="btn ghost" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">＋ Vezi anime-urile</button></div>
 </div><div class="hero-controls" id="heroControls" hidden aria-label="Recomandări anime"><button class="hero-arrow" id="heroPrev" type="button" aria-label="Anime anterior">‹</button><div class="hero-dots" id="heroDots"></div><button class="hero-arrow" id="heroNext" type="button" aria-label="Anime următor">›</button><button class="hero-pause" id="heroPause" type="button" aria-label="Oprește rotația">Ⅱ</button></div></section>
+<div class="atv-garland atv-garland-divider atv-garland-hero" aria-hidden="true"></div>
 <section class="content" id="continueWatching" hidden><div class="section-head"><div><h2>Continuă vizionarea</h2></div></div><div class="watch-row" id="watchRow"></div></section>
+<div class="atv-garland atv-garland-divider atv-garland-radio" aria-hidden="true"></div>
 <section class="holiday-player" id="colinde" aria-label="Radio de Crăciun">
  <div class="holiday-player-copy">
   <span class="holiday-kicker">✨ ATMOSFERĂ DE SĂRBĂTORI</span>
@@ -2050,4 +2065,5 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
  audio.addEventListener('waiting',()=>{if(!audio.paused)status.textContent='Se încarcă fluxul radio…'});
  audio.addEventListener('error',()=>{if(audio.error)fail()});
 })();
-</script></body></html>
+</script><script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const garland=new Image();garland.onload=()=>document.documentElement.classList.add('atv-garland-ready');garland.src='./assets/IMG_8379.gif';})();</script>
+</body></html>

@@ -16,6 +16,7 @@ on:
       - "assets/AnimeRoTv_Christmas_Final_No_Voice.mp4"
       - "assets/AnimeRoTv_Christmas_Final_No_Voice.mov"
       - "assets/animerotv-christmas-logo.svg"
+      - "assets/IMG_8379.gif"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 permissions:
