@@ -1,4 +1,4 @@
-const CACHE='animetvro-shell-v3';
+const CACHE='animetvro-shell-v4';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 const inScope=url=>url.href.startsWith(self.registration.scope);
 self.addEventListener('install',event=>{
