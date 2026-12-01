@@ -848,7 +848,12 @@
         "nr": 1,
         "sezon": 1,
         "titlu": "Filmul complet",
-        "surse": []
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/movie/tt0876563"
+          }
+        ]
       }
     ]
   }
