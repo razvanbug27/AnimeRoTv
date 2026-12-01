@@ -99,17 +99,63 @@ body{background:radial-gradient(ellipse at 50% 0%,#153b2a 0%,#07130f 62%);backgr
 @media(max-width:680px){.modal{padding:4px}.dialog{width:100%;padding:12px;max-height:96dvh}.atv-player{padding:6px}.atv-source-line{grid-template-columns:1fr}.atv-source-line label{grid-column:1/-1}}.atv-player .atv-episodes button.active{border-color:#f06276}@media(max-width:420px){.atv-source-line{grid-template-columns:1fr auto}.atv-source-line label{grid-column:1/-1}}.holiday-audio{min-width:0;background:#0a1711;border:1px solid #d5ae5577;border-radius:14px;padding:18px;box-shadow:0 12px 35px #0005}.holiday-audio-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}.holiday-disc{width:46px;height:46px;flex-shrink:0;display:grid;place-items:center;border-radius:50%;background:#a72639;color:#fff;font-size:23px}.holiday-audio-head div{min-width:0}.holiday-audio-head strong{display:block;color:white;overflow-wrap:anywhere;font-size:14px}.holiday-audio-head small{display:block;color:#aabdaf;font-size:11px;margin-top:5px}.holiday-audio audio{display:block;width:100%;margin-bottom:13px}.holiday-file-label{display:block;color:#f0d68e;font-size:12px}.holiday-file-label input{display:block;width:100%;margin-top:7px;color:#ddd;font-size:12px}.holiday-audio-note{font-size:11px!important;margin-top:10px!important;color:#aabdaf!important}.holiday-radio-frame{display:block;width:100%;height:90px;border:0;border-radius:8px;background:#fff}.holiday-audio-note a{color:#f0d68e;text-decoration:underline}.xmas-radio-select{display:block;width:100%;margin:7px 0 14px;padding:10px;border:1px solid #d5ae5555;background:#10291e;color:#fff;border-radius:8px;font:inherit}.holiday-audio audio{display:block;width:100%;margin:10px 0 13px}#xmasRadioPlay{width:100%;cursor:pointer}.atv-official-list button[aria-pressed=true]{border-color:#f06276;background:#711c30}@media(max-width:600px){}</style>
 <style>body.kids-mode #discover,body.kids-mode #gallery,body.kids-mode #quote,body.kids-mode #trace,body.kids-mode #recentSearches{display:none!important}</style></head>
 <body>
-<div id="atvStartup" class="atv-startup" aria-hidden="true" hidden><div class="atv-startup-brand"><img src="./icon.svg" alt=""><strong>Anime<span>Ro</span>Tv</strong><small>UNIVERSUL TĂU ANIME</small></div></div>
+<div id="atvStartup" class="atv-startup" role="dialog" aria-modal="true" aria-label="Introducere AnimeRoTv de Crăciun" hidden>
+  <div class="intro-aurora" aria-hidden="true"></div>
+  <div class="intro-brand"><img src="./assets/animerotv-christmas-logo.svg?v=20261130-2" alt="AnimeRoTv de Crăciun"><div class="intro-message">Sărbători fericite!</div></div>
+  <div class="intro-snow" aria-hidden="true"></div>
+  <div class="intro-flight" aria-hidden="true">
+   <svg viewBox="0 0 640 180" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="introSleighPaint" x1="0" x2="0" y2="1"><stop stop-color="#ff4949"/><stop offset="1" stop-color="#820e22"/></linearGradient><radialGradient id="introSparkPaint"><stop stop-color="#fff5c3"/><stop offset="1" stop-color="#ffce55" stop-opacity="0"/></radialGradient></defs>
+    <g class="intro-trail" fill="url(#introSparkPaint)"><circle cx="7" cy="80" r="11"/><circle cx="21" cy="105" r="8"/><circle cx="39" cy="86" r="13"/><circle cx="54" cy="118" r="6"/><circle cx="65" cy="98" r="12"/></g>
+    <g transform="translate(52 25)">
+      <path d="M12 86 Q0 63 13 40 L32 40 L39 75Z" fill="#783224"/><ellipse cx="22" cy="50" rx="26" ry="25" fill="#8f4930"/>
+      <path d="M43 69 Q43 39 68 33 Q91 30 100 59 L117 75Z" fill="#d92b39"/><path d="M48 54 Q69 66 94 53" fill="none" stroke="#fff0e4" stroke-width="8"/>
+      <circle cx="76" cy="25" r="18" fill="#edb48c"/><path d="M60 26 Q56 46 79 48 Q97 40 95 26 Q84 40 78 31 Q66 39 60 26Z" fill="#fff5e8"/>
+      <path d="M55 22 Q55 -4 85 1 L100 21 Q77 13 55 22Z" fill="#dd2039"/><path d="M54 23 L95 22" stroke="#fff1e9" stroke-width="7" stroke-linecap="round"/><circle cx="99" cy="19" r="6" fill="#fff1e9"/>
+      <path d="M-3 72 Q19 85 90 83 L117 68 Q139 57 143 71 Q142 94 120 107 Q51 122 13 104Z" fill="url(#introSleighPaint)" stroke="#ffce74" stroke-width="3"/>
+      <path d="M14 109 L13 126 M104 111 L104 127 M-7 125 Q8 136 120 130 Q148 126 148 111" fill="none" stroke="#ffe0a2" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <path d="M154 81 Q200 103 244 66 Q306 99 365 59 Q430 91 493 50" fill="none" stroke="#f7cc87" stroke-width="2.4" opacity=".8"/>
+    <g transform="translate(244 9)"><g class="intro-deer" style="--step:0s"><path fill="#aa683a" d="M2 49 Q-9 37 -23 39 L-16 51 L-2 57 Q15 70 48 59 L60 50 Q70 44 74 28 L83 24 L89 29 L100 27 L105 20 L96 14 L86 13 L79 6 L74 15 Q65 11 60 23 L48 39 Q17 32 2 49Z"/><path fill="#e1ae76" d="M59 27 Q69 36 77 30 L72 43 L59 51 L49 53Z"/><path d="M77 12 L72 -1 L62 -13 M72 -1 L77 -15 M67 -7 L59 -5 M84 12 L88 -3 L99 -13 M88 -3 L85 -15 M94 -9 L102 -5" fill="none" stroke="#f0c992" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><g stroke="#9e5e35" stroke-width="6" fill="none" stroke-linecap="round"><path class="intro-leg a" d="M10 55 L1 73 L-11 84"/><path class="intro-leg b" d="M19 58 L28 75 L18 88"/><path class="intro-leg b" d="M53 54 L66 66 L76 77"/><path class="intro-leg a" d="M47 58 L43 76 L57 87"/></g><path d="M65 36 L74 42" stroke="#d82535" stroke-width="5"/><circle cx="87" cy="18" r="2" fill="#211109"/><circle cx="103" cy="22" r="2.5" fill="#2d1b14"/></g></g><g transform="translate(365 2)"><g class="intro-deer" style="--step:-0.13s"><path fill="#aa683a" d="M2 49 Q-9 37 -23 39 L-16 51 L-2 57 Q15 70 48 59 L60 50 Q70 44 74 28 L83 24 L89 29 L100 27 L105 20 L96 14 L86 13 L79 6 L74 15 Q65 11 60 23 L48 39 Q17 32 2 49Z"/><path fill="#e1ae76" d="M59 27 Q69 36 77 30 L72 43 L59 51 L49 53Z"/><path d="M77 12 L72 -1 L62 -13 M72 -1 L77 -15 M67 -7 L59 -5 M84 12 L88 -3 L99 -13 M88 -3 L85 -15 M94 -9 L102 -5" fill="none" stroke="#f0c992" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><g stroke="#9e5e35" stroke-width="6" fill="none" stroke-linecap="round"><path class="intro-leg a" d="M10 55 L1 73 L-11 84"/><path class="intro-leg b" d="M19 58 L28 75 L18 88"/><path class="intro-leg b" d="M53 54 L66 66 L76 77"/><path class="intro-leg a" d="M47 58 L43 76 L57 87"/></g><path d="M65 36 L74 42" stroke="#d82535" stroke-width="5"/><circle cx="87" cy="18" r="2" fill="#211109"/><circle cx="103" cy="22" r="2.5" fill="#2d1b14"/></g></g><g transform="translate(493 -7)"><g class="intro-deer" style="--step:-0.26s"><path fill="#aa683a" d="M2 49 Q-9 37 -23 39 L-16 51 L-2 57 Q15 70 48 59 L60 50 Q70 44 74 28 L83 24 L89 29 L100 27 L105 20 L96 14 L86 13 L79 6 L74 15 Q65 11 60 23 L48 39 Q17 32 2 49Z"/><path fill="#e1ae76" d="M59 27 Q69 36 77 30 L72 43 L59 51 L49 53Z"/><path d="M77 12 L72 -1 L62 -13 M72 -1 L77 -15 M67 -7 L59 -5 M84 12 L88 -3 L99 -13 M88 -3 L85 -15 M94 -9 L102 -5" fill="none" stroke="#f0c992" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><g stroke="#9e5e35" stroke-width="6" fill="none" stroke-linecap="round"><path class="intro-leg a" d="M10 55 L1 73 L-11 84"/><path class="intro-leg b" d="M19 58 L28 75 L18 88"/><path class="intro-leg b" d="M53 54 L66 66 L76 77"/><path class="intro-leg a" d="M47 58 L43 76 L57 87"/></g><path d="M65 36 L74 42" stroke="#d82535" stroke-width="5"/><circle cx="87" cy="18" r="2" fill="#211109"/><circle cx="103" cy="22" r="3.5" fill="#ff3b4e"/></g></g>
+   </svg>
+  </div>
+  <div class="intro-controls"><button type="button" id="introStart">▶ Intră cu sunet</button><button type="button" id="introSilent">Fără sunet</button><button type="button" id="introSkip">Sari peste intro</button></div>
+  <div class="intro-progress" aria-hidden="true"><span></span></div>
+  <audio id="introAudio" src="./assets/xmas-intro.mp3" preload="auto" playsinline></audio>
+</div>
 <style>
 .atv-startup[hidden]{display:none!important}
-.atv-startup{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;pointer-events:none;background:#050609;animation:atvIntroOut 1.8s ease both}
-.atv-startup-brand{display:grid;justify-items:center;gap:11px;animation:atvIntroBrand 1.8s cubic-bezier(.16,1,.3,1) both;text-align:center;padding:20px}
-.atv-startup-brand img{width:clamp(72px,16vw,120px);height:auto;filter:drop-shadow(0 0 24px #e6294d75)}
-.atv-startup-brand strong{color:#fff;font-size:clamp(32px,8vw,72px);letter-spacing:-.05em;line-height:1;text-shadow:0 0 24px #ef345b55}
-.atv-startup-brand strong span{color:#f04361}
-.atv-startup-brand small{color:#c4c6cf;font-size:11px;letter-spacing:3px}
-@keyframes atvIntroOut{0%,72%{opacity:1}100%{opacity:0;visibility:hidden}}
-@keyframes atvIntroBrand{0%{opacity:0;transform:scale(.85) translateY(8px)}28%,72%{opacity:1;transform:scale(1) translateY(0)}100%{opacity:0;transform:scale(1.035)}}
+.atv-startup{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:#060406;color:white;pointer-events:auto}
+.intro-aurora{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#580c18 0%,#180610 36%,#050406 76%);opacity:.85}
+.intro-brand{position:relative;z-index:1;width:min(92vw,1050px);text-align:center;filter:drop-shadow(0 0 34px #ef183144)}
+.intro-brand img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;mask-image:radial-gradient(ellipse 75% 75% at center,#000 65%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 75% 75% at center,#000 65%,transparent 100%)}
+.intro-message{font-size:clamp(15px,3vw,26px);font-weight:750;letter-spacing:.13em;color:#fff4ea;text-shadow:0 2px 20px #ff2338;margin-top:12px}
+.intro-snow{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.intro-snow i{position:absolute;top:-12px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#fff;opacity:var(--alpha);filter:drop-shadow(0 0 4px #fff);animation:introSnowFall var(--speed) linear var(--delay) infinite}
+.intro-flight{position:absolute;z-index:3;left:0;top:50%;width:clamp(310px,62vw,860px);transform:translateX(-120%) translateY(-50%);pointer-events:none;filter:drop-shadow(0 4px 12px #100008)}
+.intro-flight svg{width:100%;overflow:visible}
+.intro-deer{animation:introDeerBounce .42s ease-in-out var(--step) infinite alternate;transform-box:fill-box;transform-origin:center}
+.intro-leg{transform-box:fill-box;transform-origin:top center;animation:introLeg .36s ease-in-out var(--step) infinite alternate}
+.intro-leg.b{animation-direction:alternate-reverse}
+.intro-trail{animation:introTwinkle .65s ease-in-out infinite alternate}
+.intro-controls{position:absolute;z-index:5;bottom:max(28px,calc(env(safe-area-inset-bottom) + 18px));left:12px;right:12px;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.intro-controls button{border:1px solid #ffffff36;background:#130b12e8;color:#fff;padding:12px 17px;border-radius:30px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+#introStart{background:#d51b35;border-color:#ef4258}
+.atv-startup.playing #introStart,.atv-startup.playing #introSilent{display:none}
+.intro-progress{position:absolute;bottom:0;left:0;right:0;height:3px;background:#ffffff15;z-index:6}
+.intro-progress span{display:block;width:100%;height:100%;background:#ee3247;transform:scaleX(0);transform-origin:left}
+.atv-startup.playing{animation:introExit 12s linear both}
+.atv-startup.playing .intro-brand{animation:introReveal 12s cubic-bezier(.16,1,.3,1) both}
+.atv-startup.playing .intro-flight{animation:introFly 5s cubic-bezier(.42,0,.58,1) 3.3s both}
+.atv-startup.playing .intro-progress span{animation:introProgress 12s linear both}
+@keyframes introExit{0%,91%{opacity:1}100%{opacity:0}}
+@keyframes introReveal{0%{opacity:0;transform:scale(.88)}21%{opacity:1;transform:scale(1)}78%{opacity:1;transform:scale(1.025)}100%{opacity:0;transform:scale(1.09)}}
+@keyframes introFly{0%{transform:translate(-120%,-28%) rotate(-7deg);opacity:0}9%{opacity:1}48%{transform:translate(calc(50vw - 50%),-75%) rotate(-2deg)}90%{opacity:1}100%{transform:translate(calc(100vw + 10%),-120%) rotate(-8deg);opacity:0}}
+@keyframes introDeerBounce{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+@keyframes introLeg{from{transform:rotate(-16deg)}to{transform:rotate(20deg)}}
+@keyframes introTwinkle{from{opacity:.35}to{opacity:1}}
+@keyframes introSnowFall{to{transform:translate(var(--drift),110vh)}}
+@keyframes introProgress{to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.atv-startup{display:none!important;animation:none}}
 #atvMiniBar[hidden],#atvMinimize[hidden]{display:none!important}
 #atvMiniBar{display:none}
@@ -133,7 +179,25 @@ body{background:radial-gradient(ellipse at 50% 0%,#153b2a 0%,#07130f 62%);backgr
 @media(max-height:480px){#modal.open.mini-mode{width:min(245px,44vw);bottom:10px}}
 </style>
 <script>
-(function(){var overlay=document.getElementById('atvStartup');if(!overlay)return;var seen=false;try{seen=sessionStorage.getItem('animetvro-startup-v1')==='1';sessionStorage.setItem('animetvro-startup-v1','1')}catch(_){}if(seen||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))return;overlay.hidden=false;var hide=function(){overlay.hidden=true};overlay.addEventListener('animationend',function(e){if(e.target===overlay)hide()});setTimeout(hide,1900)})();
+(function(){
+ const overlay=document.getElementById('atvStartup'),audio=document.getElementById('introAudio'),start=document.getElementById('introStart'),silent=document.getElementById('introSilent'),skip=document.getElementById('introSkip');
+ if(!overlay||!audio||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let seen=false;try{seen=sessionStorage.getItem('animetvro-christmas-intro-v1')==='1'}catch(_){}
+ if(seen)return;
+ let playing=false,closed=false,timer,attempt=0;
+ const snow=overlay.querySelector('.intro-snow');
+ for(let i=0;i<42;i++){const f=document.createElement('i');f.style.setProperty('--x',((i*37.71)%100)+'%');f.style.setProperty('--size',(2+(i*7%5))+'px');f.style.setProperty('--alpha',(.3+(i%6)*.11).toFixed(2));f.style.setProperty('--speed',(5+i%8)+'s');f.style.setProperty('--delay',(-i*.47)+'s');f.style.setProperty('--drift',(-45+(i%9)*11)+'px');snow.append(f)}
+ overlay.hidden=false;
+ function finish(){if(closed)return;closed=true;attempt++;clearTimeout(timer);audio.pause();audio.currentTime=0;overlay.hidden=true;try{sessionStorage.setItem('animetvro-christmas-intro-v1','1')}catch(_){}document.removeEventListener('keydown',onKey)}
+ function begin(){if(closed||playing)return;playing=true;overlay.classList.add('playing');timer=setTimeout(finish,12000);skip.focus({preventScroll:true})}
+ function withSound(userGesture){if(closed||playing)return;const id=++attempt;audio.muted=false;let p;try{p=audio.play()}catch(_){if(userGesture)begin();return}if(p&&typeof p.then==='function'){p.then(()=>{if(closed||id!==attempt){audio.pause();return}begin()}).catch(()=>{if(closed||id!==attempt)return;if(userGesture)begin();else start.focus({preventScroll:true})})}else begin();if(userGesture)begin()}
+ function onKey(e){if(e.key==='Escape'){e.preventDefault();finish()}}
+ start.addEventListener('click',()=>withSound(true));
+ silent.addEventListener('click',()=>{attempt++;audio.pause();begin()});
+ skip.addEventListener('click',finish);
+ document.addEventListener('keydown',onKey);
+ withSound(false);
+})();
 </script>
 <canvas class="xmas-snow" id="xmasSnow" aria-hidden="true"></canvas>
 

@@ -10,6 +10,8 @@ on:
       - "sw.js"
       - "icon.svg"
       - "assets/avatars/**"
+      - "assets/xmas-intro.mp3"
+      - "assets/animerotv-christmas-logo.svg"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 permissions:
