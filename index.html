@@ -1277,6 +1277,7 @@ async function atvFallbackCount(a){
  }catch(_){return 0}
 }
 const atvEpisodeTitleCache=new Map();
+const ATV_EPISODE_TITLES_RO={"21087":{"1":["Cel mai puternic om","Cyborgul singuratic","Omul de știință obsedat","Ninja modern","Maestrul suprem","Orașul înfricoșător","Discipolul suprem","Regele adâncurilor","Dreptate neclintită","Pericol fără precedent","Stăpânul universului","Cel mai puternic erou"]},"21234":{"1":["Viața îmi trece prin fața ochilor","Palma","Semnul din naștere","Reușită","Evadare","Secerătorul","Scăpat de sub control","Spirala","Încheiere","Bucurie","Viitor","Comoara"]},"21507":{"1":["Autoproclamatul medium Reigen Arataka — și Mob","Îndoielile tinereții — apare clubul de telepatie","Invitație la o întâlnire — vreau doar să fiu popular","Întâlnirea nătărăilor — semeni","OCHIMUSHA — puterile psihice și eu","Neînțelegere — să devenim unul","Extaz — am dobândit pierderea","Fratele mai mare se înclină — intenții distructive","Gheara — divizia a șaptea","Aura malefică — creierul operațiunii","Maestrul — conducătorul","Mob și Reigen"]},"101922":{"1":["Cruzime","Instructorul Sakonji Urokodaki","Sabito și Makomo","Selecția finală","Propriul meu oțel","Spadasinul care însoțește un demon","Muzan Kibutsuji","Mirosul sângelui fermecător","Demonul Temari și demonul săgeților","Împreună pentru totdeauna","Conacul Tsuzumi","Mistrețul își arată colții, Zenitsu doarme","Ceva mai important decât viața","Casa cu blazonul glicinei","Muntele Natagumo","Lasă pe altcineva să meargă primul","Trebuie să stăpânești un singur lucru","O legătură falsă","Zeul focului","O familie de fațadă","Împotriva regulilor organizației","Stăpânul conacului","Reuniunea Hashira","Antrenamentul de recuperare","Succesoarea Kanao Tsuyuri","O nouă misiune"]},"130003":{"1":["Bocchi cea singuratică","Ne vedem mâine","Ajung imediat","Fetele care sar","Peștele care nu poate zbura","Opt priveliști","La tine acasă","Bocchi the Rock","Enoshima Escar","După lăsarea întunericului","Apus duodecimal","Lumina dimineții cade asupra ta"]}};
 const ATV_SEASON_MAL={};
 async function atvRomanianEpisodeTitles(a,season){
  if(a.format==='MOVIE')return new Map();
@@ -1348,17 +1349,20 @@ function initATVPlayer(a,resume=null){
  const localizedTitles=new Map(),requestedTitles=new Set(),loadingTitlePages=new Set();
  function episodeTitle(n,s=season){
   if(a.format==='MOVIE')return 'Filmul complet';
-  return localizedTitles.get(s+':'+n)||catalogEpisodes.find(e=>e.season===s&&e.number===n)?.title||'Episodul '+n;
+  const prefix='Episodul '+n;
+  const name=ATV_EPISODE_TITLES_RO[a.id]?.[s]?.[n-1]||localizedTitles.get(s+':'+n)||catalogEpisodes.find(e=>e.season===s&&e.number===n)?.title;
+  return !name||name===prefix?prefix:prefix+' — '+name;
  }
  async function loadEpisodeTitles(s,p){
   if(a.format==='MOVIE')return;
   const alive=()=>document.getElementById('atvScreen')===screen&&document.getElementById('modal')?.classList.contains('open');
   const list=episodeNumbers.slice(p*pageSize,(p+1)*pageSize);
+  if(list.every(n=>ATV_EPISODE_TITLES_RO[a.id]?.[s]?.[n-1]))return;
   const pageKey=s+':'+p;if(loadingTitlePages.has(pageKey))return;loadingTitlePages.add(pageKey);try{const names=await atvRomanianEpisodeTitles(a,s);
   for(const n of list){
    if(!alive()||season!==s||page!==p)return;
    const key=s+':'+n,original=names.get(n);
-   if(!original||localizedTitles.has(key)||requestedTitles.has(key))continue;
+   if(ATV_EPISODE_TITLES_RO[a.id]?.[s]?.[n-1]||!original||localizedTitles.has(key)||requestedTitles.has(key))continue;
    requestedTitles.add(key);
    const translated=await translateRO(original);
    requestedTitles.delete(key);
