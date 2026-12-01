@@ -333,6 +333,17 @@
             "embed": "https://filesun.sbs/embed/tv/tt9335498/1/26"
           }
         ]
+      },
+      {
+        "nr": 1,
+        "sezon": 2,
+        "titlu": "Episodul 1",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt9335498/2/1"
+          }
+        ]
       }
     ]
   },
