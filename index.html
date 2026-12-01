@@ -918,6 +918,7 @@ function atvValidEmbed(value){
  if(u.hostname==='player.vimeo.com'&&/^\/video\/\d+\/?$/.test(u.pathname))return u.href;
  if(u.hostname==='vidmoly.org'&&/^\/embed-[A-Za-z0-9_-]+\.html$/.test(u.pathname))return u.href;
  if(u.hostname==='filesun.sbs'&&u.pathname==='/embed/movie/tt0876563')return u.href;
+ if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt9335498\/1\/(?:[1-9]|1\d|2[0-6])$/.test(u.pathname))return u.href;
  return null;
 }
 function atvEmbedData(a,catalog){
