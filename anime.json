@@ -3239,25 +3239,5 @@
     ],
     "ageRating": 7,
     "ageRatingType": "editorial"
-  },
-  {
-    "id": 20,
-    "titlu": "Naruto",
-    "format": "TV",
-    "episoade": [
-      {
-        "nr": 1,
-        "sezon": 1,
-        "titlu": "Episodul 1",
-        "surse": [
-          {
-            "nume": "FileSun",
-            "embed": "https://filesun.sbs/embed/tv/tt0409591/1/1"
-          }
-        ]
-      }
-    ],
-    "ageRating": 12,
-    "ageRatingType": "editorial"
   }
 ]
