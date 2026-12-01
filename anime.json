@@ -838,5 +838,18 @@
         "surse": []
       }
     ]
+  },
+  {
+    "id": 2890,
+    "titlu": "Ponyo",
+    "format": "MOVIE",
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Filmul complet",
+        "surse": []
+      }
+    ]
   }
 ]
