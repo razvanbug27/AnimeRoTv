@@ -345,7 +345,9 @@
           }
         ]
       }
-    ]
+    ],
+    "ageRating": 16,
+    "ageRatingType": "editorial"
   },
   {
     "id": 101347,
@@ -500,7 +502,9 @@
         "titlu": "Episodul 24",
         "surse": []
       }
-    ]
+    ],
+    "ageRating": 16,
+    "ageRatingType": "editorial"
   },
   {
     "id": 21459,
@@ -584,7 +588,9 @@
         "titlu": "Episodul 13",
         "surse": []
       }
-    ]
+    ],
+    "ageRating": 12,
+    "ageRatingType": "editorial"
   },
   {
     "id": 21087,
@@ -667,7 +673,9 @@
         "titlu": "Episodul 12",
         "surse": []
       }
-    ]
+    ],
+    "ageRating": 16,
+    "ageRatingType": "editorial"
   },
   {
     "id": 21507,
@@ -745,7 +753,9 @@
         "titlu": "Episodul 12",
         "surse": []
       }
-    ]
+    ],
+    "ageRating": 12,
+    "ageRatingType": "editorial"
   },
   {
     "id": 21234,
@@ -823,7 +833,9 @@
         "titlu": "Episodul 12",
         "surse": []
       }
-    ]
+    ],
+    "ageRating": 16,
+    "ageRatingType": "editorial"
   },
   {
     "id": 130003,
@@ -901,7 +913,9 @@
         "titlu": "Episodul 12",
         "surse": []
       }
-    ]
+    ],
+    "ageRating": 12,
+    "ageRatingType": "editorial"
   },
   {
     "id": 2890,
@@ -919,7 +933,9 @@
           }
         ]
       }
-    ]
+    ],
+    "ageRating": 0,
+    "ageRatingType": "editorial"
   },
   {
     "id": 16498,
@@ -1076,7 +1092,9 @@
         "titlu": "Episodul 25",
         "surse": []
       }
-    ]
+    ],
+    "ageRating": 18,
+    "ageRatingType": "editorial"
   },
   {
     "id": 11061,
@@ -1455,7 +1473,9 @@
         "titlu": "Episodul 62",
         "surse": []
       }
-    ]
+    ],
+    "ageRating": 16,
+    "ageRatingType": "editorial"
   },
   {
     "id": 113415,
@@ -1605,7 +1625,9 @@
         "titlu": "Episodul 24",
         "surse": []
       }
-    ]
+    ],
+    "ageRating": 16,
+    "ageRatingType": "editorial"
   },
   {
     "id": 1535,
@@ -2018,7 +2040,9 @@
           }
         ]
       }
-    ]
+    ],
+    "ageRating": 16,
+    "ageRatingType": "editorial"
   },
   {
     "id": 20954,
@@ -2036,7 +2060,9 @@
           }
         ]
       }
-    ]
+    ],
+    "ageRating": 12,
+    "ageRatingType": "editorial"
   },
   {
     "id": 101348,
@@ -2570,7 +2596,9 @@
           }
         ]
       }
-    ]
+    ],
+    "ageRating": 18,
+    "ageRatingType": "editorial"
   },
   {
     "id": 119675,
@@ -3148,6 +3176,8 @@
           }
         ]
       }
-    ]
+    ],
+    "ageRating": 12,
+    "ageRatingType": "editorial"
   }
 ]
