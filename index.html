@@ -679,28 +679,6 @@ const fallback=[
       "large": ""
     },
     "bannerImage": null
-  },
-  {
-    "id": 127230,
-    "idMal": 44511,
-    "title": {
-      "english": "Chainsaw Man",
-      "romaji": "Chainsaw Man"
-    },
-    "seasonYear": 2022,
-    "episodes": 12,
-    "genres": [
-      "Action",
-      "Supernatural"
-    ],
-    "description": "Denji începe o viață nouă într-o organizație de vânători de demoni.",
-    "status": "FINISHED",
-    "format": "TV",
-    "synonyms": [],
-    "coverImage": {
-      "large": ""
-    },
-    "bannerImage": null
   }
 ];
 const CURATED_IDS=new Set(fallback.map(a=>a.id));
@@ -1018,7 +996,6 @@ function atvValidEmbed(value){
  if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt2560140\/1\/(?:[1-9]|1\d|2[0-5])$/.test(u.pathname))return u.href;
  if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt9458304\/1\/(?:[1-9]|1\d|2[0-4])$/.test(u.pathname))return u.href;
  if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt9335498\/1\/(?:[1-9]|1\d|2[0-6])$/.test(u.pathname))return u.href;
- if(u.hostname==='filesun.sbs'&&u.pathname==='/embed/tv/tt13616990/1/1')return u.href;
  if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt12343534\/1\/(?:[1-9]|1\d|2[0-4])$/.test(u.pathname))return u.href;
  if(u.hostname==='filesun.sbs'&&u.pathname==='/embed/tv/tt9335498/2/1')return u.href;
  return null;
