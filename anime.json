@@ -19,10 +19,11 @@
         "titlu": "Episodul 2",
         "surse": [
           {
-            "nume": "Server 1",
-            "embed": ""
+            "nume": "Vidmoly",
+            "embed": "https://vidmoly.org/embed-nmvyfmuleiva.html"
           }
-        ]
+        ],
+        "sezon": 1
       }
     ]
   },
