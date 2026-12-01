@@ -9,6 +9,7 @@ on:
       - "manifest.webmanifest"
       - "sw.js"
       - "icon.svg"
+      - "assets/avatars/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 permissions:
