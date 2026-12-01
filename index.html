@@ -162,7 +162,10 @@ body.profile-open>header,body.profile-open>main,body.profile-open>footer,body.pr
 .profile-avatar-picker button[aria-pressed=true]{border-color:#ff4058}
 .profile-avatar-picker .profile-avatar{width:100%;max-width:75px;height:auto;aspect-ratio:1;font-size:32px}
 .profile-avatar{position:relative}
-.anime-portrait{position:absolute;inset:0;background-size:500% 100%;background-repeat:no-repeat;display:block}
+.anime-portrait{position:absolute;inset:0;background-size:500% 100%;background-repeat:no-repeat;display:block;background-image:var(--avatar-row);background-position:var(--avatar-col) center}
+.avatar-hd .anime-portrait{background-image:var(--avatar-hd-sheet);background-size:500% 400%;background-position:var(--avatar-col) var(--avatar-row-pos)}
+#profileImportHD{font-size:13px}
+
 .profile-edit-mark{z-index:2}
 .profile-avatar-picker{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 .profile-avatar-picker button{gap:6px;min-width:0;color:#d8c8cf;align-content:start}
@@ -205,7 +208,7 @@ body.profile-open>header,body.profile-open>main,body.profile-open>footer,body.pr
 </main>
 <footer class="footer"><span>© 2026 ANIMETVRO · Creat pentru comunitatea anime din România.</span><span>Descoperă universul anime în limba română. ANIMETVRO nu găzduiește episoade video.</span></footer>
 <nav class="bottom-nav"><a class="active" href="#home"><b>⌂</b>Acasă</a><a href="#catalog"><b>◈</b>Catalog</a><a href="#catalog" onclick="document.querySelector('#search').focus()"><b>⌕</b>Cautare</a><a href="#favorites"><b>♡</b>Lista mea</a><a href="#profiles" id="profileNav"><b>☺</b>Profil</a></nav>
-<div id="profiles" class="profile-overlay" role="dialog" aria-modal="true" aria-labelledby="profileHeading" hidden><div class="profile-panel"><img class="profile-logo" src="./assets/animerotv-christmas-logo.svg?v=20261130-2" alt="AnimeRoTv"><h2 id="profileHeading">Cine vizionează?</h2><p id="profileSub">Alege un profil pentru a intra în universul anime.</p><div id="profileGrid" class="profile-grid"></div><form id="profileForm" class="profile-form" hidden><label for="profileInput">Numele profilului</label><input id="profileInput" maxlength="24" autocomplete="off" required placeholder="Nume profil"><label style="margin-top:20px">Alege avatarul</label><div id="profileAvatars" class="profile-avatar-picker"></div><div class="profile-actions"><button type="submit" class="btn primary">Salvează</button><button type="button" id="profileCancelEdit" class="btn ghost">Anulează</button><button type="button" id="profileDelete" class="btn ghost" hidden>Șterge profilul</button></div><div id="profileConfirm" hidden><p>Ștergi definitiv acest profil și istoricul lui de pe acest dispozitiv?</p><div class="profile-actions"><button type="button" id="profileDeleteYes" class="btn primary">Da, șterge</button><button type="button" id="profileDeleteNo" class="btn ghost">Nu</button></div></div></form><div id="profileActions" class="profile-actions"><button type="button" id="profileManage" class="btn ghost">Gestionează profilurile</button><button type="button" id="profileClose" class="btn ghost" hidden>Înapoi la site</button></div><p id="profileNote" class="profile-note" role="status"></p><p>Fără cont • Datele rămân pe acest dispozitiv.</p></div></div>
+<div id="profiles" class="profile-overlay" role="dialog" aria-modal="true" aria-labelledby="profileHeading" hidden><div class="profile-panel"><img class="profile-logo" src="./assets/animerotv-christmas-logo.svg?v=20261130-2" alt="AnimeRoTv"><h2 id="profileHeading">Cine vizionează?</h2><p id="profileSub">Alege un profil pentru a intra în universul anime.</p><div id="profileGrid" class="profile-grid"></div><form id="profileForm" class="profile-form" hidden><label for="profileInput">Numele profilului</label><input id="profileInput" maxlength="24" autocomplete="off" required placeholder="Nume profil"><label style="margin-top:20px">Alege avatarul</label><div id="profileAvatars" class="profile-avatar-picker"></div><div class="profile-actions"><button type="submit" class="btn primary">Salvează</button><button type="button" id="profileCancelEdit" class="btn ghost">Anulează</button><button type="button" id="profileDelete" class="btn ghost" hidden>Șterge profilul</button></div><div id="profileConfirm" hidden><p>Ștergi definitiv acest profil și istoricul lui de pe acest dispozitiv?</p><div class="profile-actions"><button type="button" id="profileDeleteYes" class="btn primary">Da, șterge</button><button type="button" id="profileDeleteNo" class="btn ghost">Nu</button></div></div></form><div id="profileActions" class="profile-actions"><button type="button" id="profileManage" class="btn ghost">Gestionează profilurile</button><button type="button" id="profileImportHD" class="btn ghost" hidden>Importă avataruri HD</button><input id="profileHDFile" type="file" accept="image/webp,image/png,image/jpeg" hidden><button type="button" id="profileClose" class="btn ghost" hidden>Înapoi la site</button></div><p id="profileNote" class="profile-note" role="status"></p><p>Fără cont • Datele rămân pe acest dispozitiv.</p></div></div>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="dialog"><button class="close" onclick="closeModal()" aria-label="Închide">✕</button><div id="detailBody"></div></div></div>
 <script>
 const API='https://graphql.anilist.co';
@@ -511,14 +514,14 @@ $('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-genre
 $('#refresh').addEventListener('click',()=>loadAnime(search));document.addEventListener('keydown',e=>{if(e.key==='Escape'){const expanded=document.querySelector('#atvStage.expanded');if(expanded){document.getElementById('atvExpand')?.click();return}closeModal()}});
 
 let profileMode='choose',editingProfile=null,chosenAvatar=0,profileRequired=false,profileReturnFocus=null;
-function avatarNode(index){const [emoji,bg,label,row,col]=PROFILE_AVATARS[index]||PROFILE_AVATARS[0];const el=document.createElement('span');el.className='profile-avatar';el.style.setProperty('--avatar-bg',bg);if(Number.isInteger(row)&&Number.isInteger(col)){const art=document.createElement('span');art.className='anime-portrait';art.style.backgroundImage='url(./assets/avatars/row-'+row+'.webp)';art.style.backgroundPosition=(col*25)+'% center';el.append(art)}else el.textContent=emoji;el.setAttribute('aria-hidden','true');return el}
+function avatarNode(index){const [emoji,bg,label,row,col]=PROFILE_AVATARS[index]||PROFILE_AVATARS[0];const el=document.createElement('span');el.className='profile-avatar';el.style.setProperty('--avatar-bg',bg);if(Number.isInteger(row)&&Number.isInteger(col)){const art=document.createElement('span');art.className='anime-portrait';art.style.setProperty('--avatar-row','url(./assets/avatars/row-'+row+'.webp)');art.style.setProperty('--avatar-col',(col*25)+'%');art.style.setProperty('--avatar-row-pos',(row*100/3)+'%');el.append(art)}else el.textContent=emoji;el.setAttribute('aria-hidden','true');return el}
 function updateProfileButton(){const p=profiles.find(x=>x.id===activeProfileId)||profiles[0];const button=$('#profileSwitch');const name=document.createElement('span');name.className='profile-name';name.textContent=p.name;button.replaceChildren(avatarNode(p.avatar),name);button.setAttribute('aria-label','Schimbă profilul: '+p.name)}
 function profileMessage(text=''){$('#profileNote').textContent=text}
 function showProfiles(required=false){if(!$('#profiles').hidden)return;profileRequired=required;profileReturnFocus=document.activeElement;closeModal();$('#profiles').hidden=false;document.body.classList.add('profile-open');profileMode='choose';renderProfiles();requestAnimationFrame(()=>$('#profileGrid button')?.focus())}
 function hideProfiles(){if(profileRequired)return;$('#profiles').hidden=true;document.body.classList.remove('profile-open');if(profileReturnFocus?.isConnected)profileReturnFocus.focus();else $('#profileSwitch').focus()}
 function selectProfile(id){if(!profiles.some(p=>p.id===id))return;closeModal();activeProfileId=id;writeLocal(ACTIVE_KEY,id);loadProfileData();updateProfileButton();render();profileRequired=false;hideProfiles();try{sessionStorage.setItem('animetvro-profile-entered','1')}catch(_){}}
 function renderProfiles(){
- const formMode=profileMode==='form',manage=profileMode==='manage',grid=$('#profileGrid');grid.hidden=formMode;$('#profileForm').hidden=!formMode;$('#profileActions').hidden=formMode;$('#profileManage').textContent=manage?'Gata':'Gestionează profilurile';$('#profileClose').hidden=profileRequired;
+ const formMode=profileMode==='form',manage=profileMode==='manage',grid=$('#profileGrid');grid.hidden=formMode;$('#profileForm').hidden=!formMode;$('#profileActions').hidden=formMode;$('#profileManage').textContent=manage?'Gata':'Gestionează profilurile';$('#profileImportHD').hidden=!manage;$('#profileClose').hidden=profileRequired;
  $('#profileHeading').textContent=formMode?(editingProfile?'Editează profilul':'Adaugă profil'):manage?'Gestionează profilurile':'Cine vizionează?';
  $('#profileSub').textContent=formMode?'Alege un nume și un avatar.':manage?'Selectează profilul pe care vrei să îl editezi.':'Alege un profil pentru a intra în universul anime.';
  profileMessage();if(formMode)return;grid.replaceChildren();
@@ -537,6 +540,31 @@ $('#profileManage').onclick=()=>{profileMode=profileMode==='manage'?'choose':'ma
 $('#profileClose').onclick=hideProfiles;$('#profileSwitch').onclick=()=>showProfiles();
 $('#profileNav').onclick=e=>{e.preventDefault();showProfiles()};
 $('#profiles').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(profileMode==='form'||profileMode==='manage'){profileMode='choose';renderProfiles();$('#profileGrid button')?.focus()}else hideProfiles();return}if(e.key!=='Tab')return;const buttons=Array.from($('#profiles').querySelectorAll('button,input')).filter(x=>!x.disabled&&x.getClientRects().length);if(!buttons.length)return;const first=buttons[0],last=buttons[buttons.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
+
+const HD_AVATAR_KEY='animetvro-avatar-sheet-hd-v1';
+let localAvatarHD=false;
+function applyAvatarHD(url){document.body.style.setProperty('--avatar-hd-sheet','url("'+url+'")');document.body.classList.add('avatar-hd')}
+function validAvatarHD(v){return typeof v==='string'&&v.length<2800000&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v)}
+const hdStored=readLocal(HD_AVATAR_KEY,null);
+if(validAvatarHD(hdStored)){localAvatarHD=true;applyAvatarHD(hdStored)}
+const hdSiteUrl='./assets/avatars/avatars-hd.webp';
+const hdSiteImage=new Image();
+hdSiteImage.onload=()=>{if(!localAvatarHD&&hdSiteImage.naturalWidth===2560&&hdSiteImage.naturalHeight===2048)applyAvatarHD(hdSiteUrl)};
+hdSiteImage.src=hdSiteUrl;
+$('#profileImportHD').onclick=()=>$('#profileHDFile').click();
+$('#profileHDFile').addEventListener('change',async e=>{
+ const input=e.target,file=input.files?.[0];input.value='';if(!file)return;
+ if(file.size>2000000){profileMessage('Alege fișierul avatars-hd.webp (maximum 2 MB).');return}
+ try{
+ const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});
+ if(!validAvatarHD(data))throw new Error('format');
+ const img=await new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=data});
+ if(img.naturalWidth!==2560||img.naturalHeight!==2048)throw new Error('dimensiuni');
+ if(!writeLocal(HD_AVATAR_KEY,data)){profileMessage('Spațiu insuficient pentru salvare. Avatarurile HD sunt active până la reîncărcarea paginii.')}else profileMessage('Toate cele 20 de avataruri HD sunt active pe acest dispozitiv.');
+ localAvatarHD=true;applyAvatarHD(data);
+ }catch(_){profileMessage('Fișierul nu este pachetul de avataruri HD compatibil. Alege avatars-hd.webp de 2560 × 2048 px.')}
+});
+
 updateProfileButton();
 let enteredProfile=false;try{enteredProfile=sessionStorage.getItem('animetvro-profile-entered')==='1'}catch(_){}
 if(!enteredProfile)showProfiles(true);
