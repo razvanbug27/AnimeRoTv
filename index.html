@@ -106,12 +106,46 @@ body{background:radial-gradient(ellipse at 50% 0%,#153b2a 0%,#07130f 62%);backgr
 <div class="search"><input id="search" type="search" placeholder="Caută anime..." aria-label="Caută anime"></div>
 </header>
 <main>
+<style>
+/* Homepage: featured carousel and horizontally scrollable anime shelves */
+#home.hero{height:clamp(470px,65vh,680px);min-height:0;max-height:none;padding-bottom:100px}
+#home .hero-backdrop{background-position:center 25%;opacity:.65;transition:opacity .2s}
+#home .hero-content{max-width:min(620px,85vw)}
+#home .hero-content h1{font-size:clamp(38px,6.6vw,80px);letter-spacing:-.04em;overflow-wrap:anywhere}
+#home .hero-content p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hero-controls{position:absolute;left:5vw;right:5vw;bottom:22px;z-index:4;display:flex;align-items:center;justify-content:center;gap:12px}
+.hero-arrow,.hero-pause,.shelf-arrow{display:grid;place-items:center;flex-shrink:0;width:38px;height:38px;border:1px solid #ffffff36;border-radius:50%;background:#0009;color:#fff;cursor:pointer;font-size:19px}
+.hero-dots{display:flex;gap:8px;align-items:center}
+.hero-dot{width:24px;height:24px;border:0;background:transparent;padding:0;display:grid;place-items:center;cursor:pointer}
+.hero-dot::before{content:"";width:8px;height:8px;border-radius:50%;background:#ffffff70}
+.hero-dot[aria-current=true]::before{width:18px;border-radius:6px;background:#ed2028}
+.hero-controls button:focus-visible,.shelf-arrow:focus-visible,.home-shelf .card:focus-visible{outline:2px solid #ff5266;outline-offset:3px}
+#heroControls[hidden],.home-shelf[hidden]{display:none}
+.home-shelf{padding-top:18px;padding-bottom:16px}
+.home-shelf .section-head{margin-bottom:12px}
+.shelf-tools{display:flex;gap:7px}
+.shelf-arrow{width:32px;height:32px;font-size:17px}
+.shelf-row{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;padding:4px 2px 12px;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent}
+.shelf-row .card{flex:0 0 clamp(126px,15vw,220px);scroll-snap-align:start}
+.shelf-row .poster{height:auto;aspect-ratio:2/3}
+.shelf-row .card:hover{transform:none}
+.shelf-row .card-info strong{font-size:13px}
+#continueWatching{padding-top:20px;padding-bottom:14px}
+@media(max-width:680px){#home.hero{height:clamp(420px,65svh,570px);padding:0 20px 82px}#home .hero-content h1{font-size:clamp(35px,10vw,50px)}#home .hero-content p{font-size:13px;margin:12px 0 16px}.hero-controls{bottom:15px;gap:5px}.hero-arrow,.hero-pause{width:32px;height:32px}.hero-dots{gap:2px}.hero-dot{width:20px}.shelf-row{gap:10px}.shelf-row .card{flex-basis:39%}.home-shelf{padding-top:14px;padding-bottom:10px}}
+@media(prefers-reduced-motion:reduce){#home .hero-backdrop{transition:none}.hero-content{animation:none}.shelf-row{scroll-behavior:auto}}
+</style>
 <section class="hero" id="home"><div class="hero-backdrop" id="heroBackdrop"></div><div class="hero-content">
 <div class="eyebrow">BINE AI VENIT ÎN UNIVERSUL ANIME</div><h1 id="heroTitle">POVEȘTI<br>FĂRĂ LIMITE.</h1>
-<div class="hero-meta"><span class="tag">RECOMANDAREA ZILEI</span><span id="heroMeta">Anime · Aventură · Acțiune</span></div>
+<div class="hero-meta"><span class="tag">ÎN PRIM-PLAN</span><span id="heroMeta">Anime · Aventură · Acțiune</span></div>
 <p id="heroDesc">Descoperă lumi extraordinare, eroi memorabili și povești care te țin cu sufletul la gură. Alege următorul anime preferat.</p>
 <div class="actions"><button class="btn primary" id="heroDetails">▶ Descoperă</button><button class="btn ghost" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">＋ Vezi anime-urile</button></div>
-</div></section>
+</div><div class="hero-controls" id="heroControls" hidden aria-label="Recomandări anime"><button class="hero-arrow" id="heroPrev" type="button" aria-label="Anime anterior">‹</button><div class="hero-dots" id="heroDots"></div><button class="hero-arrow" id="heroNext" type="button" aria-label="Anime următor">›</button><button class="hero-pause" id="heroPause" type="button" aria-label="Oprește rotația">Ⅱ</button></div></section>
+<section class="content" id="continueWatching" hidden><div class="section-head"><div><h2>Continuă vizionarea</h2></div></div><div class="watch-row" id="watchRow"></div></section>
+<div id="homeShelves" aria-label="Selecții anime"></div>
+<section class="content" id="genres"><div class="section-head"><div><h2>Explorează anime-urile după gen</h2><p>Alege atmosfera potrivită pentru următoarea aventură.</p></div></div><div class="filters" id="filters"><button class="chip active" data-genre="ALL">Toate</button><button class="chip" data-genre="Action">Acțiune</button><button class="chip" data-genre="Adventure">Aventură</button><button class="chip" data-genre="Fantasy">Fantasy</button><button class="chip" data-genre="Drama">Dramă</button><button class="chip" data-genre="Comedy">Comedie</button><button class="chip" data-genre="Sci-Fi">SF</button><button class="chip" data-genre="Romance">Romantice</button></div></section>
+
+<section class="content" id="catalog"><div class="section-head"><div><h2>Anime populare</h2><p>Descoperă povești, personaje și postere din întreaga lume anime.</p></div><button class="link-button" id="refresh">Reîncarcă ↻</button></div><div class="grid" id="grid"><div class="loading"><span class="spinner"></span>Se încarcă anime-urile...</div></div><div class="empty" id="empty" hidden>Nu am găsit rezultate. Încearcă altă căutare.</div></section>
+<section class="content" id="favorites"><div class="section-head"><div><h2>Lista mea</h2><p>Anime-urile salvate de tine pe acest dispozitiv.</p></div></div><div class="grid" id="favgrid"></div><div class="empty" id="favempty">Nu ai salvat încă niciun anime. Apasă ♡ pe un poster.</div></section>
 <section class="holiday-player" id="colinde" aria-label="Radio de Crăciun">
  <div class="holiday-player-copy">
   <span class="holiday-kicker">✨ ATMOSFERĂ DE SĂRBĂTORI</span>
@@ -125,11 +159,6 @@ body{background:radial-gradient(ellipse at 50% 0%,#153b2a 0%,#07130f 62%);backgr
   <p class="holiday-audio-note">Flux audio direct · fără pagini externe. Disponibilitatea depinde de postul radio.</p>
  </div>
 </section>
-<section class="content" id="genres"><div class="section-head"><div><h2>Explorează anime-urile după gen</h2><p>Alege atmosfera potrivită pentru următoarea aventură.</p></div></div><div class="filters" id="filters"><button class="chip active" data-genre="ALL">Toate</button><button class="chip" data-genre="Action">Acțiune</button><button class="chip" data-genre="Adventure">Aventură</button><button class="chip" data-genre="Fantasy">Fantasy</button><button class="chip" data-genre="Drama">Dramă</button><button class="chip" data-genre="Comedy">Comedie</button><button class="chip" data-genre="Sci-Fi">SF</button><button class="chip" data-genre="Romance">Romantice</button></div></section>
-
-<section class="content" id="continueWatching" hidden><div class="section-head"><div><h2>Continuă vizionarea</h2></div></div><div class="watch-row" id="watchRow"></div></section>
-<section class="content" id="catalog"><div class="section-head"><div><h2>Anime populare</h2><p>Descoperă povești, personaje și postere din întreaga lume anime.</p></div><button class="link-button" id="refresh">Reîncarcă ↻</button></div><div class="grid" id="grid"><div class="loading"><span class="spinner"></span>Se încarcă anime-urile...</div></div><div class="empty" id="empty" hidden>Nu am găsit rezultate. Încearcă altă căutare.</div></section>
-<section class="content" id="favorites"><div class="section-head"><div><h2>Lista mea</h2><p>Anime-urile salvate de tine pe acest dispozitiv.</p></div></div><div class="grid" id="favgrid"></div><div class="empty" id="favempty">Nu ai salvat încă niciun anime. Apasă ♡ pe un poster.</div></section>
 </main>
 <footer class="footer"><span>© 2026 ANIMETVRO · Creat pentru comunitatea anime din România.</span><span>Descoperă universul anime în limba română. ANIMETVRO nu găzduiește episoade video.</span></footer>
 <nav class="bottom-nav"><a class="active" href="#home"><b>⌂</b>Acasă</a><a href="#catalog"><b>◈</b>Catalog</a><a href="#catalog" onclick="document.querySelector('#search').focus()"><b>⌕</b>Cautare</a><a href="#favorites"><b>♡</b>Lista mea</a><a href="#genres"><b>⚙</b>Setări</a></nav>
@@ -150,7 +179,8 @@ const fallback=[
 {id:101922,idMal:38000,title:{romaji:'Demon Slayer',english:'Demon Slayer'},description:'Tanjiro pornește într-o călătorie pentru a-și salva sora și pentru a înfrunta demonii.',seasonYear:2019,episodes:26,averageScore:84,genres:['Action','Adventure','Fantasy'],coverImage:{large:''}},
 {id:16498,idMal:16498,title:{romaji:'Attack on Titan',english:'Attack on Titan'},description:'Într-o lume amenințată de titani, omenirea luptă pentru supraviețuire.',seasonYear:2013,episodes:25,averageScore:85,genres:['Action','Drama','Fantasy'],coverImage:{large:''}}
 ];
-let anime=[],genre='ALL',search='',favorites=JSON.parse(localStorage.getItem('animetvro-favorites')||'[]'),featured=null;
+let anime=[],homeAnime=[],genre='ALL',search='',favorites=JSON.parse(localStorage.getItem('animetvro-favorites')||'[]'),featured=null;
+let heroItems=[],heroIndex=0,heroTimer=null,heroPaused=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches,requestSerial=0;
 const $=s=>document.querySelector(s);
 const WATCH_KEY='animetvro-watch-history-v1';
 let watchHistory=[];
@@ -239,10 +269,37 @@ async function translateRO(text){
 function titleOf(a){return a.title?.english||a.title?.romaji||'Anime'}
 function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function plain(s=''){return s.replace(/<[^>]*>/g,' ').replace(/&#039;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim()}
-function card(a){const t=escapeHTML(titleOf(a)),img=a.coverImage?.extraLarge||a.coverImage?.large||'',saved=favorites.includes(a.id),mark=escapeHTML((a.title?.native||t).slice(0,2));return `<article class="card" onclick="openDetails(${a.id})"><div class="poster"><div class="poster-fallback">${mark}</div>${img?`<img loading="lazy" src="${escapeHTML(img)}" alt="Poster ${t}" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'">`:''}<button class="heart ${saved?'saved':''}" onclick="event.stopPropagation();toggleFavorite(${a.id})" aria-label="Salvează la favorite">${saved?'♥':'♡'}</button><div class="poster-title">${t}</div></div><div class="card-info"><strong>${t}</strong><span>${a.seasonYear||'—'} · ${escapeHTML(genresRO((a.genres||[]).slice(0,2)))}</span></div></article>`}
-function render(){const filtered=anime.filter(a=>(genre==='ALL'||(a.genres||[]).includes(genre))&&titleOf(a).toLowerCase().includes(search.toLowerCase()));$('#grid').innerHTML=filtered.map(card).join('')||'';$('#empty').hidden=filtered.length>0;const fav=anime.filter(a=>favorites.includes(a.id));$('#favgrid').innerHTML=fav.map(card).join('');$('#favempty').hidden=fav.length>0;renderWatchHistory()}
-async function loadAnime(term=''){ $('#grid').innerHTML='<div class="loading"><span class="spinner"></span>Se încarcă anime-urile...</div>';try{const variables={page:1,perPage:24};if(term)variables.search=term;const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:queryText,variables})});if(!res.ok)throw new Error('API '+res.status);const data=await res.json();anime=data.data.Page.media||[];if(!term&&anime.length){featured=anime.find(a=>titleOf(a).toLowerCase().includes('one piece'))||anime[0];setHero(featured)}}catch(e){console.warn('Încărcarea anime-urilor a eșuat.',e);if(!anime.length)anime=fallback;$('#grid').innerHTML='<div class="empty">Nu s-au putut încărca anime-urile momentan. Verifică conexiunea și încearcă din nou.</div>'}render()}
-function setHero(a){if(!a)return;$('#heroTitle').textContent=titleOf(a).toUpperCase();$('#heroMeta').textContent=[a.seasonYear,genresRO((a.genres||[]).slice(0,3)),a.averageScore?'★ '+(a.averageScore/10).toFixed(1):''].filter(Boolean).join(' · ');$('#heroDesc').textContent='Se pregătește descrierea în română...';translateRO(a.description||'Descoperă povestea acestui anime.').then(t=>{if(featured?.id===a.id)$('#heroDesc').textContent=t.slice(0,300)});if(a.bannerImage)$('#heroBackdrop').style.backgroundImage='linear-gradient(90deg,#100609 0%,transparent 80%),url("'+a.bannerImage+'")';$('#heroDetails').onclick=()=>openDetails(a.id)}
+function card(a){const t=escapeHTML(titleOf(a)),img=a.coverImage?.extraLarge||a.coverImage?.large||'',saved=favorites.includes(a.id),mark=escapeHTML((a.title?.native||t).slice(0,2));return `<article class="card" tabindex="0" role="button" aria-label="Detalii ${t}" onclick="openDetails(${a.id})" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();this.click()}"><div class="poster"><div class="poster-fallback">${mark}</div>${img?`<img loading="lazy" src="${escapeHTML(img)}" alt="Poster ${t}" onload="this.previousElementSibling.style.display='none'" onerror="this.style.display='none'">`:''}<button class="heart ${saved?'saved':''}" onclick="event.stopPropagation();toggleFavorite(${a.id})" aria-label="Salvează la favorite">${saved?'♥':'♡'}</button><div class="poster-title">${t}</div></div><div class="card-info"><strong>${t}</strong><span>${a.seasonYear||'—'} · ${escapeHTML(genresRO((a.genres||[]).slice(0,2)))}</span></div></article>`}
+function render(){const filtered=anime.filter(a=>(genre==='ALL'||(a.genres||[]).includes(genre))&&titleOf(a).toLowerCase().includes(search.toLowerCase()));$('#grid').innerHTML=filtered.map(card).join('')||'';$('#empty').hidden=filtered.length>0;const fav=[...new Map([...homeAnime,...anime].map(a=>[a.id,a])).values()].filter(a=>favorites.includes(a.id));$('#favgrid').innerHTML=fav.map(card).join('');$('#favempty').hidden=fav.length>0;renderWatchHistory();renderHomeShelves()}
+async function loadAnime(term=''){
+ const seq=++requestSerial;$('#grid').innerHTML='<div class="loading"><span class="spinner"></span>Se încarcă anime-urile...</div>';
+ try{const variables={page:1,perPage:50};if(term)variables.search=term;const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:queryText,variables})});if(!res.ok)throw new Error('API '+res.status);const data=await res.json();if(seq!==requestSerial)return;if(!Array.isArray(data.data?.Page?.media))throw new Error('Catalog invalid');anime=data.data.Page.media;
+ if(!term){homeAnime=anime.length?anime:fallback;anime=homeAnime;setupHero(homeAnime)}
+ }catch(e){if(seq!==requestSerial)return;console.warn('Încărcarea anime-urilor a eșuat.',e);if(!homeAnime.length){homeAnime=fallback;setupHero(homeAnime)}anime=homeAnime}
+ render();
+}
+function setHero(a){
+ if(!a)return;featured=a;$('#heroTitle').textContent=titleOf(a);$('#heroMeta').textContent=[a.seasonYear,genresRO((a.genres||[]).slice(0,3)),a.averageScore?'★ '+(a.averageScore/10).toFixed(1):''].filter(Boolean).join(' · ');
+ $('#heroDesc').textContent='Se pregătește descrierea în română...';translateRO(a.description||'Descoperă povestea acestui anime.').then(t=>{if(featured?.id===a.id)$('#heroDesc').textContent=t.slice(0,300)});
+ const image=atvSafeURL(a.bannerImage||a.coverImage?.extraLarge||a.coverImage?.large);$('#heroBackdrop').style.backgroundImage=image?'linear-gradient(90deg,#100609 0%,transparent 80%),url('+JSON.stringify(image)+')':'none';$('#heroDetails').onclick=()=>openDetails(a.id);
+ Array.from($('#heroDots').children).forEach((el,i)=>el.setAttribute('aria-current',String(i===heroIndex)));
+}
+function setupHero(items){
+ const unique=[...new Map(items.map(a=>[a.id,a])).values()];const banners=unique.filter(a=>a.bannerImage);heroItems=[...banners,...unique.filter(a=>!a.bannerImage)].slice(0,6);if(!heroItems.length)return;
+ heroIndex=0;const dots=$('#heroDots');dots.replaceChildren();heroItems.forEach((a,i)=>{const dot=document.createElement('button');dot.type='button';dot.className='hero-dot';dot.setAttribute('aria-label',titleOf(a));dot.onclick=()=>{showHero(i);restartHero()};dots.append(dot)});
+ $('#heroControls').hidden=heroItems.length<2;showHero(0);restartHero();
+}
+function showHero(i){if(!heroItems.length)return;heroIndex=(i+heroItems.length)%heroItems.length;setHero(heroItems[heroIndex])}
+function restartHero(){clearInterval(heroTimer);const button=$('#heroPause');button.textContent=heroPaused?'▶':'Ⅱ';button.setAttribute('aria-label',heroPaused?'Pornește rotația':'Oprește rotația');if(!heroPaused&&heroItems.length>1)heroTimer=setInterval(()=>{if(!document.hidden&&!$('#modal').classList.contains('open')&&!$('#home').matches(':focus-within')&&!$('#home').matches(':hover'))showHero(heroIndex+1)},8000)}
+$('#heroPrev').onclick=()=>{showHero(heroIndex-1);restartHero()};$('#heroNext').onclick=()=>{showHero(heroIndex+1);restartHero()};$('#heroPause').onclick=()=>{heroPaused=!heroPaused;restartHero()};
+function renderHomeShelves(){
+ const root=$('#homeShelves');if(!root)return;root.hidden=!!search.trim();if(root.hidden)return;
+ const all=homeAnime.length?homeAnime:fallback;
+ const shelves=[['Populare acum',all.slice(0,15)],['Acțiune și aventură',all.filter(a=>(a.genres||[]).some(g=>g==='Action'||g==='Adventure')).slice(0,15)],['Fantasy și supranatural',all.filter(a=>(a.genres||[]).some(g=>g==='Fantasy'||g==='Supernatural')).slice(0,15)],['Comedie și romantism',all.filter(a=>(a.genres||[]).some(g=>g==='Comedy'||g==='Romance')).slice(0,15)],['Cele mai apreciate',[...all].filter(a=>a.averageScore).sort((a,b)=>b.averageScore-a.averageScore).slice(0,12)]];
+ const positions=Array.from(root.querySelectorAll('.shelf-row')).map(el=>el.scrollLeft);
+ root.innerHTML=shelves.filter(([,items])=>items.length>0).map(([title,items])=>'<section class="content home-shelf"><div class="section-head"><h2>'+escapeHTML(title)+'</h2><div class="shelf-tools"><button type="button" class="shelf-arrow" aria-label="Anterior">‹</button><button type="button" class="shelf-arrow" aria-label="Următor">›</button></div></div><div class="shelf-row">'+items.map(card).join('')+'</div></section>').join('');
+ root.querySelectorAll('.home-shelf').forEach((section,i)=>{const row=section.querySelector('.shelf-row'),buttons=section.querySelectorAll('.shelf-arrow');row.scrollLeft=positions[i]||0;buttons[0].onclick=()=>row.scrollBy({left:-row.clientWidth*.85,behavior:'smooth'});buttons[1].onclick=()=>row.scrollBy({left:row.clientWidth*.85,behavior:'smooth'})});
+}
 function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('animetvro-favorites',JSON.stringify(favorites));render()}
 
 /* Configurare: adăugați numai videoclipuri autorizate. Cheile sunt ID-uri AniList.
@@ -385,12 +442,13 @@ function initATVPlayer(a,resume=null){
 
 }
 
-function openDetails(id,resume=null){const a=anime.find(x=>x.id===id)||resume?.anime||watchHistory.find(x=>x.id===id)?.anime;if(!a)return;const t=titleOf(a),img=a.coverImage?.large||a.coverImage?.extraLarge||'';$('#detailBody').innerHTML=`<div class="detail">${img?`<img src="${escapeHTML(img)}" alt="Poster ${escapeHTML(t)}">`:''}<div><div class="eyebrow">ANIMETVRO · DETALII ANIME</div><h2>${escapeHTML(t)}</h2><div class="detail-meta">${a.seasonYear||'An necunoscut'} · ${escapeHTML(genresRO(a.genres||[]))} · ${a.episodes||'?'} episoade ${a.averageScore?' · ★ '+(a.averageScore/10).toFixed(1):''}</div><p id="detailDescription">Se pregătește descrierea în română...</p><button class="btn primary" onclick="toggleFavorite(${a.id});openDetails(${a.id})">${favorites.includes(a.id)?'♥ În lista mea':'♡ Adaugă la lista mea'}</button></div>${renderATVPlayer(a)}</div>`;initATVPlayer(a,resume);$ ('#modal').classList.add('open');document.body.style.overflow='hidden';translateRO(a.description||'Descriere indisponibilă.').then(t=>{const p=$('#detailDescription');if(p&&$('#modal').classList.contains('open'))p.textContent=t.slice(0,1200)})}
+function openDetails(id,resume=null){const a=anime.find(x=>x.id===id)||homeAnime.find(x=>x.id===id)||resume?.anime||watchHistory.find(x=>x.id===id)?.anime;if(!a)return;const t=titleOf(a),img=a.coverImage?.large||a.coverImage?.extraLarge||'';$('#detailBody').innerHTML=`<div class="detail">${img?`<img src="${escapeHTML(img)}" alt="Poster ${escapeHTML(t)}">`:''}<div><div class="eyebrow">ANIMETVRO · DETALII ANIME</div><h2>${escapeHTML(t)}</h2><div class="detail-meta">${a.seasonYear||'An necunoscut'} · ${escapeHTML(genresRO(a.genres||[]))} · ${a.episodes||'?'} episoade ${a.averageScore?' · ★ '+(a.averageScore/10).toFixed(1):''}</div><p id="detailDescription">Se pregătește descrierea în română...</p><button class="btn primary" onclick="toggleFavorite(${a.id});openDetails(${a.id})">${favorites.includes(a.id)?'♥ În lista mea':'♡ Adaugă la lista mea'}</button></div>${renderATVPlayer(a)}</div>`;initATVPlayer(a,resume);$ ('#modal').classList.add('open');document.body.style.overflow='hidden';translateRO(a.description||'Descriere indisponibilă.').then(t=>{const p=$('#detailDescription');if(p&&$('#modal').classList.contains('open'))p.textContent=t.slice(0,1200)})}
 function closeModal(){if(document.querySelector('#atvStage.expanded'))document.getElementById('atvExpand')?.click();$('#modal').classList.remove('open');document.getElementById('atvScreen')?.replaceChildren();document.body.style.overflow=''}
 $('#search').addEventListener('input',e=>{search=e.target.value;render();if(search.length>2)loadAnime(search)});
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-genre]');if(!b)return;genre=b.dataset.genre;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));render()});
 $('#refresh').addEventListener('click',()=>loadAnime(search));document.addEventListener('keydown',e=>{if(e.key==='Escape'){const expanded=document.querySelector('#atvStage.expanded');if(expanded){document.getElementById('atvExpand')?.click();return}closeModal()}});
 renderWatchHistory();
+homeAnime=fallback;setupHero(homeAnime);renderHomeShelves();
 loadAnime();
 </script>
 
