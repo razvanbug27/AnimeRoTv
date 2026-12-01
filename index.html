@@ -387,9 +387,81 @@ body{background:#0b0c10}
 const API='https://graphql.anilist.co';
 const queryText=`query ($ids:[Int]) { Page(page:1,perPage:50) { media(id_in:$ids,type:ANIME,isAdult:false) { id idMal title { romaji english native } description(asHtml:false) seasonYear episodes averageScore popularity genres synonyms nextAiringEpisode { episode airingAt } coverImage { extraLarge large medium } bannerImage format status trailer { id site } } } }`;
 const fallback=[
-  {"id":139589,"idMal":49909,"title":{"english":"Kotaro Lives Alone","romaji":"Kotarou wa Hitorigurashi"},"seasonYear":2022,"episodes":10,"genres":["Comedy","Drama","Slice of Life"],"description":"Un băiețel se mută singur într-un bloc și se împrietenește cu vecinii săi.","status":"FINISHED","format":"ONA","synonyms":["Kotaro Lives By Himself"],"coverImage":{"large":""},"bannerImage":null},
-  {"id":105228,"idMal":38668,"title":{"english":"Dorohedoro","romaji":"Dorohedoro"},"seasonYear":2020,"episodes":12,"genres":["Action","Adventure","Comedy","Fantasy","Horror","Mystery"],"description":"Caiman și Nikaido caută răspunsuri despre trecutul lui într-o lume dominată de magie.","status":"FINISHED","format":"TV","synonyms":[],"coverImage":{"large":""},"bannerImage":null},
-  {"id":125426,"idMal":43692,"title":{"english":"The Way of the Househusband","romaji":"Gokushufudou"},"seasonYear":2021,"episodes":5,"genres":["Comedy","Slice of Life"],"description":"Un fost membru al yakuza se dedică vieții de familie și treburilor casnice.","status":"FINISHED","format":"ONA","synonyms":["Gokushufudou"],"coverImage":{"large":""},"bannerImage":null},
+  {
+    "id": 139589,
+    "idMal": 49909,
+    "title": {
+      "english": "Kotaro Lives Alone",
+      "romaji": "Kotarou wa Hitorigurashi"
+    },
+    "seasonYear": 2022,
+    "episodes": 10,
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Slice of Life"
+    ],
+    "description": "Kotaro, un băiețel independent, se mută într-un bloc și formează legături neașteptate cu vecinii săi.",
+    "status": "FINISHED",
+    "format": "ONA",
+    "synonyms": [
+      "Kotaro Lives By Himself"
+    ],
+    "coverImage": {
+      "large": ""
+    },
+    "bannerImage": null
+  },
+  {
+    "id": 105228,
+    "idMal": 38668,
+    "title": {
+      "english": "Dorohedoro",
+      "romaji": "Dorohedoro"
+    },
+    "seasonYear": 2020,
+    "episodes": 12,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Fantasy",
+      "Horror",
+      "Mystery"
+    ],
+    "description": "Caiman și Nikaido explorează o lume stranie a magiei, încercând să descopere identitatea și trecutul lui Caiman.",
+    "status": "FINISHED",
+    "format": "TV",
+    "synonyms": [],
+    "coverImage": {
+      "large": ""
+    },
+    "bannerImage": null
+  },
+  {
+    "id": 125426,
+    "idMal": 43692,
+    "title": {
+      "english": "The Way of the Househusband",
+      "romaji": "Gokushufudou"
+    },
+    "seasonYear": 2021,
+    "episodes": 5,
+    "genres": [
+      "Comedy",
+      "Slice of Life"
+    ],
+    "description": "Tatsu, fost membru al yakuza, își dedică energia vieții domestice, transformând cumpărăturile și gătitul în aventuri comice.",
+    "status": "FINISHED",
+    "format": "ONA",
+    "synonyms": [
+      "Gokushufudou"
+    ],
+    "coverImage": {
+      "large": ""
+    },
+    "bannerImage": null
+  },
   {
     "id": 101922,
     "idMal": 38000,
@@ -404,7 +476,7 @@ const fallback=[
       "Adventure",
       "Fantasy"
     ],
-    "description": "Tanjiro caută o cale de a-și ajuta sora și devine vânător de demoni.",
+    "description": "Tanjiro Kamado pornește într-o călătorie pentru a găsi un leac pentru sora sa, Nezuko. Pe drum, se alătură vânătorilor de demoni și își descoperă curajul.",
     "status": "FINISHED",
     "format": "TV",
     "synonyms": [
@@ -430,7 +502,7 @@ const fallback=[
       "Drama",
       "Supernatural"
     ],
-    "description": "În Japonia feudală, Hyakkimaru pornește într-o călătorie alături de Dororo.",
+    "description": "Hyakkimaru și tânărul Dororo străbat Japonia feudală, căutând să îndrepte urmările unui pact misterios.",
     "status": "FINISHED",
     "format": "TV",
     "synonyms": [],
@@ -453,7 +525,7 @@ const fallback=[
       "Adventure",
       "Comedy"
     ],
-    "description": "Izuku visează să devină erou și începe pregătirea la o academie specială.",
+    "description": "Într-o lume în care aproape toată lumea are superputeri, Izuku Midoriya visează să devină erou și intră la o academie de prestigiu.",
     "status": "FINISHED",
     "format": "TV",
     "synonyms": [
@@ -478,7 +550,7 @@ const fallback=[
       "Comedy",
       "Supernatural"
     ],
-    "description": "Saitama caută provocări noi în viața sa de erou.",
+    "description": "Saitama este un erou atât de puternic încât nicio provocare nu îl mai surprinde. Își caută un scop și adversari pe măsură.",
     "status": "FINISHED",
     "format": "TV",
     "synonyms": [
@@ -503,7 +575,7 @@ const fallback=[
       "Comedy",
       "Supernatural"
     ],
-    "description": "Un adolescent cu puteri psihice învață să își înțeleagă emoțiile.",
+    "description": "Shigeo, un adolescent cu puteri psihice extraordinare, încearcă să își înțeleagă emoțiile și să ducă o viață normală.",
     "status": "FINISHED",
     "format": "TV",
     "synonyms": [],
@@ -527,7 +599,7 @@ const fallback=[
       "Thriller",
       "Supernatural"
     ],
-    "description": "Satoru primește șansa de a schimba evenimente din trecut.",
+    "description": "Satoru descoperă că poate reveni în trecut și încearcă să prevină o tragedie din copilăria sa.",
     "status": "FINISHED",
     "format": "TV",
     "synonyms": [
@@ -552,7 +624,7 @@ const fallback=[
       "Music",
       "Slice of Life"
     ],
-    "description": "O chitaristă timidă se alătură unei trupe și își face prieteni.",
+    "description": "Hitori Gotoh, o chitaristă timidă, se alătură unei trupe și învață să își depășească anxietatea socială prin muzică.",
     "status": "FINISHED",
     "format": "TV",
     "synonyms": [],
@@ -575,7 +647,7 @@ const fallback=[
       "Adventure",
       "Fantasy"
     ],
-    "description": "Sosuke, un băiețel care locuiește lângă mare, se împrietenește cu Ponyo, o fetiță-pește care visează să devină om.",
+    "description": "Sosuke întâlnește o mică ființă marină care visează să devină om. Prietenia lor schimbă echilibrul dintre mare și uscat.",
     "status": "FINISHED",
     "format": "MOVIE",
     "synonyms": [
@@ -600,7 +672,7 @@ const fallback=[
       "Drama",
       "Fantasy"
     ],
-    "description": "Eren și prietenii săi încearcă să apere omenirea de titani.",
+    "description": "Omenirea trăiește în orașe fortificate, iar Eren și prietenii săi încearcă să descopere misterele lumii din afara zidurilor.",
     "status": "FINISHED",
     "format": "TV",
     "synonyms": [
@@ -625,7 +697,7 @@ const fallback=[
       "Adventure",
       "Fantasy"
     ],
-    "description": "Gon pornește într-o aventură pentru a deveni Hunter și a-și găsi tatăl.",
+    "description": "Gon pleacă în căutarea tatălui său și întâlnește prieteni cu care explorează lumea vânătorilor.",
     "status": "FINISHED",
     "format": "TV",
     "synonyms": [
@@ -649,7 +721,7 @@ const fallback=[
       "Action",
       "Supernatural"
     ],
-    "description": "Yuji Itadori descoperă lumea vrăjitorilor jujutsu și a blestemelor.",
+    "description": "Yuji Itadori descoperă lumea blestemelor și se alătură unei școli de vrăjitori pentru a-i proteja pe cei din jur.",
     "status": "FINISHED",
     "format": "TV",
     "synonyms": [],
@@ -673,7 +745,7 @@ const fallback=[
       "Thriller",
       "Supernatural"
     ],
-    "description": "Un elev descoperă un caiet misterios, iar un detectiv încearcă să dezlege misterul.",
+    "description": "Light Yagami găsește un caiet supranatural și intră într-un duel intelectual cu un detectiv enigmatic.",
     "status": "FINISHED",
     "format": "TV",
     "synonyms": [],
@@ -697,7 +769,7 @@ const fallback=[
       "Romance",
       "Slice of Life"
     ],
-    "description": "Un adolescent încearcă să repare greșelile trecutului și să se apropie de o fostă colegă de școală.",
+    "description": "Shoya încearcă să repare greșelile din copilărie și să refacă legătura cu Shoko, o fostă colegă cu deficiențe de auz.",
     "status": "FINISHED",
     "format": "MOVIE",
     "synonyms": [
@@ -722,7 +794,7 @@ const fallback=[
       "Adventure",
       "Drama"
     ],
-    "description": "Thorfinn pornește într-o călătorie prin lumea vikingilor, în căutarea unui scop și a unui viitor diferit.",
+    "description": "Thorfinn pornește într-o călătorie prin lumea vikingilor, în care își reconsideră idealurile și caută pacea.",
     "status": "FINISHED",
     "format": "TV",
     "synonyms": [],
@@ -744,7 +816,7 @@ const fallback=[
       "Adventure",
       "Supernatural"
     ],
-    "description": "Yoh Asakura participă la un turneu al șamanilor, alături de prietenii săi.",
+    "description": "Yoh Asakura participă la un turneu al șamanilor, alături de prieteni și spirite, visând la o lume mai armonioasă.",
     "status": "FINISHED",
     "format": "TV",
     "synonyms": [],
@@ -767,7 +839,7 @@ const fallback=[
       "Adventure",
       "Fantasy"
     ],
-    "description": "Haru salvează o pisică și descoperă un regat fermecat al pisicilor.",
+    "description": "Haru salvează o pisică și ajunge într-un regat fantastic, unde trebuie să găsească drumul spre casă.",
     "status": "FINISHED",
     "format": "MOVIE",
     "synonyms": [
@@ -793,7 +865,7 @@ const fallback=[
       "Mystery",
       "Slice of Life"
     ],
-    "description": "Anna petrece vara într-un sat de coastă, unde întâlnește o fată misterioasă pe nume Marnie.",
+    "description": "Anna petrece vara într-un sat de coastă și întâlnește o fată misterioasă, Marnie, care o ajută să își înțeleagă trecutul.",
     "status": "FINISHED",
     "format": "MOVIE",
     "synonyms": [
@@ -819,7 +891,7 @@ const fallback=[
       "Romance",
       "Slice of Life"
     ],
-    "description": "Shizuku, o elevă pasionată de lectură, își descoperă aspirațiile artistice și importanța perseverenței.",
+    "description": "Shizuku, o adolescentă pasionată de lectură, își descoperă talentul pentru scris și curajul de a-și urma visurile.",
     "status": "FINISHED",
     "format": "MOVIE",
     "synonyms": [
@@ -832,6 +904,7 @@ const fallback=[
   }
 ];
 const ATV_DESCRIPTIONS_RO={"585":"Shizuku, o adolescentă pasionată de lectură, își descoperă talentul pentru scris și curajul de a-și urma visurile.","597":"Haru salvează o pisică și ajunge într-un regat fantastic, unde trebuie să găsească drumul spre casă.","1535":"Light Yagami găsește un caiet supranatural și intră într-un duel intelectual cu un detectiv enigmatic.","2890":"Sosuke întâlnește o mică ființă marină care visează să devină om. Prietenia lor schimbă echilibrul dintre mare și uscat.","11061":"Gon pleacă în căutarea tatălui său și întâlnește prieteni cu care explorează lumea vânătorilor.","16498":"Omenirea trăiește în orașe fortificate, iar Eren și prietenii săi încearcă să descopere misterele lumii din afara zidurilor.","20555":"Anna petrece vara într-un sat de coastă și întâlnește o fată misterioasă, Marnie, care o ajută să își înțeleagă trecutul.","20954":"Shoya încearcă să repare greșelile din copilărie și să refacă legătura cu Shoko, o fostă colegă cu deficiențe de auz.","21087":"Saitama este un erou atât de puternic încât nicio provocare nu îl mai surprinde. Își caută un scop și adversari pe măsură.","21234":"Satoru descoperă că poate reveni în trecut și încearcă să prevină o tragedie din copilăria sa.","21459":"Într-o lume în care aproape toată lumea are superputeri, Izuku Midoriya visează să devină erou și intră la o academie de prestigiu.","21507":"Shigeo, un adolescent cu puteri psihice extraordinare, încearcă să își înțeleagă emoțiile și să ducă o viață normală.","101347":"Hyakkimaru și tânărul Dororo străbat Japonia feudală, căutând să îndrepte urmările unui pact misterios.","101348":"Thorfinn pornește într-o călătorie prin lumea vikingilor, în care își reconsideră idealurile și caută pacea.","101922":"Tanjiro Kamado pornește într-o călătorie pentru a găsi un leac pentru sora sa, Nezuko. Pe drum, se alătură vânătorilor de demoni și își descoperă curajul.","105228":"Caiman și Nikaido explorează o lume stranie a magiei, încercând să descopere identitatea și trecutul lui Caiman.","113415":"Yuji Itadori descoperă lumea blestemelor și se alătură unei școli de vrăjitori pentru a-i proteja pe cei din jur.","119675":"Yoh Asakura participă la un turneu al șamanilor, alături de prieteni și spirite, visând la o lume mai armonioasă.","125426":"Tatsu, fost membru al yakuza, își dedică energia vieții domestice, transformând cumpărăturile și gătitul în aventuri comice.","130003":"Hitori Gotoh, o chitaristă timidă, se alătură unei trupe și învață să își depășească anxietatea socială prin muzică.","139589":"Kotaro, un băiețel independent, se mută într-un bloc și formează legături neașteptate cu vecinii săi."};
+function atvDescriptionRO(a){return ATV_DESCRIPTIONS_RO[a.id]||fallback.find(x=>x.id===a.id)?.description||'Descriere indisponibilă.';}
 const CURATED_IDS=new Set(fallback.map(a=>a.id));
 const ATV_AGE={"585":7,"20555":12,"597":7,"1535":16,"2890":0,"11061":16,"16498":18,"20954":12,"21087":16,"21234":16,"21459":12,"21507":12,"101347":16,"101348":18,"101922":16,"113415":16,"119675":12,"130003":12};function kidsMode(){return profiles.find(p=>p.id===activeProfileId)?.kids===true}function ageAllowed(id){return !kidsMode()||(Object.hasOwn(ATV_AGE,id)&&ATV_AGE[id]<=7)}function curatedAnime(items){return items.filter(a=>a&&CURATED_IDS.has(a.id)&&ageAllowed(a.id))}
 let anime=[],homeAnime=[],genre='ALL',search='',favorites=[],featured=null;
@@ -1066,7 +1139,7 @@ async function loadAnime(term=''){
 }
 function setHero(a){
  if(!a)return;featured=a;$('#heroTitle').textContent=titleOf(a);$('#heroMeta').textContent=[a.seasonYear,genresRO((a.genres||[]).slice(0,3)),a.averageScore?'★ '+(a.averageScore/10).toFixed(1):''].filter(Boolean).join(' · ');
- $('#heroDesc').textContent='Se pregătește descrierea în română...';translateRO(a.description||'Descoperă povestea acestui anime.').then(t=>{if(featured?.id===a.id)$('#heroDesc').textContent=t.slice(0,300)});
+ $('#heroDesc').textContent=atvDescriptionRO(a);
  const image=atvSafeURL(a.bannerImage||a.coverImage?.extraLarge||a.coverImage?.large);$('#heroBackdrop').style.backgroundImage=image?'url('+JSON.stringify(image)+')':'none';$('#heroDetails').onclick=()=>openDetails(a.id);$('#heroDetails').textContent='▶ Vezi detalii';
  Array.from($('#heroDots').children).forEach((el,i)=>el.setAttribute('aria-current',String(i===heroIndex)));
 }
@@ -1454,11 +1527,11 @@ function openDetails(id,resume=null){
  if(!CURATED_IDS.has(id)||!ageAllowed(id))return;
  const a=allKnownAnime().find(x=>x.id===id)||resume?.anime||watchHistory.find(x=>x.id===id)?.anime;if(!a)return;if(search.trim())rememberSearch(search);if(isMiniPlayer())closeModal();disposeATVPlayback();const t=titleOf(a);
  const status={FINISHED:'Finalizat',RELEASING:'În difuzare',NOT_YET_RELEASED:'În curând',CANCELLED:'Anulat',HIATUS:'Pauză'}[a.status]||'';
- $('#detailBody').innerHTML=`<div class="cinema-detail"><header class="cinema-hero"><div class="cinema-hero-art" id="cinemaHeroArt"></div><div class="cinema-copy"><div class="eyebrow">ANIMERO TV</div><h2>${escapeHTML(t)}</h2><div class="cinema-meta">${a.averageScore?'<span class="score">★ '+(a.averageScore/10).toFixed(1)+'</span>':''}${status?'<span class="status">'+status+'</span>':''}<span>${a.seasonYear||'—'}</span><span>${a.format==='MOVIE'?'Film · '+(a.duration||101)+' min':(a.episodes||'?')+' episoade'}</span><span>${escapeHTML(genresRO(a.genres||[]))}</span></div><p id="detailDescription">Se pregătește descrierea în română...</p><div class="cinema-actions"><button type="button" class="btn primary" id="cinemaHeroPlay" disabled>▶ Redă episodul</button><button type="button" class="btn ghost" id="cinemaFavorite">${favorites.includes(a.id)?'♥ În lista mea':'＋ Adaugă la lista mea'}</button></div></div></header>${renderATVPlayer(a)}</div>`;
+ $('#detailBody').innerHTML=`<div class="cinema-detail"><header class="cinema-hero"><div class="cinema-hero-art" id="cinemaHeroArt"></div><div class="cinema-copy"><div class="eyebrow">ANIMERO TV</div><h2>${escapeHTML(t)}</h2><div class="cinema-meta">${a.averageScore?'<span class="score">★ '+(a.averageScore/10).toFixed(1)+'</span>':''}${status?'<span class="status">'+status+'</span>':''}<span>${a.seasonYear||'—'}</span><span>${a.format==='MOVIE'?'Film · '+(a.duration||101)+' min':(a.episodes||'?')+' episoade'}</span><span>${escapeHTML(genresRO(a.genres||[]))}</span></div><p id="detailDescription">${escapeHTML(atvDescriptionRO(a))}</p><div class="cinema-actions"><button type="button" class="btn primary" id="cinemaHeroPlay" disabled>▶ Redă episodul</button><button type="button" class="btn ghost" id="cinemaFavorite">${favorites.includes(a.id)?'♥ În lista mea':'＋ Adaugă la lista mea'}</button></div></div></header>${renderATVPlayer(a)}</div>`;
  const banner=atvSafeURL(a.bannerImage||a.coverImage?.extraLarge||a.coverImage?.large);if(banner)$('#cinemaHeroArt').style.backgroundImage='url('+JSON.stringify(banner)+')';
  $('#cinemaFavorite').onclick=()=>{toggleFavorite(a.id);$('#cinemaFavorite').textContent=favorites.includes(a.id)?'♥ În lista mea':'＋ Adaugă la lista mea'};
  $('#modal').classList.add('open');document.body.style.overflow='hidden';initATVPlayer(a,resume);
- const description=$('#detailDescription');if(ATV_DESCRIPTIONS_RO[a.id])description.textContent=ATV_DESCRIPTIONS_RO[a.id];else translateRO(a.description||'Descriere indisponibilă.').then(text=>{if(description.isConnected)description.textContent=text.slice(0,1200)});
+
 }
 function closeModal(){disposeATVPlayback();if(document.querySelector('#atvStage.expanded'))document.getElementById('atvExpand')?.click();$('#modal').classList.remove('open','theater-mode','mini-mode','atv-expanded');document.getElementById('atvScreen')?.replaceChildren();document.body.style.overflow=''}
 let searchTimer;$('#search').addEventListener('input',e=>{search=e.target.value;render()});
@@ -1781,7 +1854,7 @@ loadAnime();refreshSourceCounts();
 
 <script>
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
- window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js", {updateViaCache:"none"}).catch(() => {}));
+ window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js", {updateViaCache:"none"}).then(reg=>reg.update()).catch(() => {}));
 }
 </script>
 <script>
