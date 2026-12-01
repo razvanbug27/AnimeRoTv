@@ -13,6 +13,8 @@ on:
       - "assets/xmas-intro.mp3"
       - "assets/xmas-intro.mp4"
       - "assets/xmas-intro.mov"
+      - "assets/AnimeRoTv_Christmas_Final_No_Voice.mp4"
+      - "assets/AnimeRoTv_Christmas_Final_No_Voice.mov"
       - "assets/animerotv-christmas-logo.svg"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -40,7 +42,15 @@ jobs:
       - name: Prepare Christmas intro video
         shell: bash
         run: |
-          if [ -f assets/xmas-intro.mov ]; then
+          if [ -f assets/AnimeRoTv_Christmas_Final_No_Voice.mp4 ]; then
+            cp assets/AnimeRoTv_Christmas_Final_No_Voice.mp4 assets/xmas-intro.mp4
+          elif [ -f assets/AnimeRoTv_Christmas_Final_No_Voice.mov ]; then
+            if ! command -v ffmpeg >/dev/null; then
+              sudo apt-get update
+              sudo apt-get install -y ffmpeg
+            fi
+            ffmpeg -hide_banner -loglevel error -y -i assets/AnimeRoTv_Christmas_Final_No_Voice.mov -map 0:v:0 -map 0:a:0 -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart assets/xmas-intro.mp4
+          elif [ -f assets/xmas-intro.mov ]; then
             if ! command -v ffmpeg >/dev/null; then
               sudo apt-get update
               sudo apt-get install -y ffmpeg
