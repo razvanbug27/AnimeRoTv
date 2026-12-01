@@ -3785,5 +3785,168 @@
         ]
       }
     ]
+  },
+  {
+    "id": 21858,
+    "titlu": "Little Witch Academia",
+    "format": "TV",
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Episodul 1 — Un nou început",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt6352180/1/1",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 2,
+        "sezon": 1,
+        "titlu": "Episodul 2 — Pappiliodya",
+        "surse": []
+      },
+      {
+        "nr": 3,
+        "sezon": 1,
+        "titlu": "Episodul 3 — Nu mă opri acum",
+        "surse": []
+      },
+      {
+        "nr": 4,
+        "sezon": 1,
+        "titlu": "Episodul 4 — Lăsarea nopții",
+        "surse": []
+      },
+      {
+        "nr": 5,
+        "sezon": 1,
+        "titlu": "Episodul 5 — Luna Nova și dragonul alb",
+        "surse": []
+      },
+      {
+        "nr": 6,
+        "sezon": 1,
+        "titlu": "Episodul 6 — Fântâna lui Polaris",
+        "surse": []
+      },
+      {
+        "nr": 7,
+        "sezon": 1,
+        "titlu": "Episodul 7 — Submarinul portocaliu",
+        "surse": []
+      },
+      {
+        "nr": 8,
+        "sezon": 1,
+        "titlu": "Episodul 8 — Sucy adormită",
+        "surse": []
+      },
+      {
+        "nr": 9,
+        "sezon": 1,
+        "titlu": "Episodul 9 — Jurnalul de călătorie al morților vii din Blytonbury",
+        "surse": []
+      },
+      {
+        "nr": 10,
+        "sezon": 1,
+        "titlu": "Episodul 10 — Agitația albinelor",
+        "surse": []
+      },
+      {
+        "nr": 11,
+        "sezon": 1,
+        "titlu": "Episodul 11 — Luna albastră",
+        "surse": []
+      },
+      {
+        "nr": 12,
+        "sezon": 1,
+        "titlu": "Episodul 12 — Cum vă place",
+        "surse": []
+      },
+      {
+        "nr": 13,
+        "sezon": 1,
+        "titlu": "Episodul 13 — Magia sărbătorii Samhain",
+        "surse": []
+      },
+      {
+        "nr": 14,
+        "sezon": 1,
+        "titlu": "Episodul 14 — Magia unei noi ere",
+        "surse": []
+      },
+      {
+        "nr": 15,
+        "sezon": 1,
+        "titlu": "Episodul 15 — Carul de foc",
+        "surse": []
+      },
+      {
+        "nr": 16,
+        "sezon": 1,
+        "titlu": "Episodul 16 — Încercarea din Pohjola",
+        "surse": []
+      },
+      {
+        "nr": 17,
+        "sezon": 1,
+        "titlu": "Episodul 17 — Amanda O'Neill și Sfântul Graal",
+        "surse": []
+      },
+      {
+        "nr": 18,
+        "sezon": 1,
+        "titlu": "Episodul 18 — Bătălia aeriană a navei Stanship",
+        "surse": []
+      },
+      {
+        "nr": 19,
+        "sezon": 1,
+        "titlu": "Episodul 19 — Cavendish",
+        "surse": []
+      },
+      {
+        "nr": 20,
+        "sezon": 1,
+        "titlu": "Episodul 20 — Rațiune și simțire",
+        "surse": []
+      },
+      {
+        "nr": 21,
+        "sezon": 1,
+        "titlu": "Episodul 21 — Wagandea",
+        "surse": []
+      },
+      {
+        "nr": 22,
+        "sezon": 1,
+        "titlu": "Episodul 22 — Chariot și Croix",
+        "surse": []
+      },
+      {
+        "nr": 23,
+        "sezon": 1,
+        "titlu": "Episodul 23 — Ieri",
+        "surse": []
+      },
+      {
+        "nr": 24,
+        "sezon": 1,
+        "titlu": "Episodul 24 — Drumul către Arcturus",
+        "surse": []
+      },
+      {
+        "nr": 25,
+        "sezon": 1,
+        "titlu": "Episodul 25 — Arborele frunzelor",
+        "surse": []
+      }
+    ]
   }
 ]
