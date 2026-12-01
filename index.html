@@ -727,6 +727,28 @@ const fallback=[
       "large": ""
     },
     "bannerImage": null
+  },
+  {
+    "id": 119675,
+    "title": {
+      "english": "SHAMAN KING",
+      "romaji": "Shaman King (2021)"
+    },
+    "seasonYear": 2021,
+    "episodes": 52,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Supernatural"
+    ],
+    "description": "Yoh Asakura participă la un turneu al șamanilor, alături de prietenii săi.",
+    "status": "FINISHED",
+    "format": "TV",
+    "synonyms": [],
+    "coverImage": {
+      "large": ""
+    },
+    "bannerImage": null
   }
 ];
 const CURATED_IDS=new Set(fallback.map(a=>a.id));
@@ -1039,6 +1061,7 @@ function atvValidEmbed(value){
  if(u.hostname==='vidmoly.org'&&/^\/embed-[A-Za-z0-9_-]+\.html$/.test(u.pathname))return u.href;
  if(u.hostname==='vidmoly.me'&&u.pathname==='/embed-1pba6mpaugv5.html')return u.href;
  if(u.hostname==='filesun.sbs'&&u.pathname==='/embed/movie/tt0876563')return u.href;
+ if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt12502782\/1\/(?:[1-9]|[1-4]\d|5[0-2])$/.test(u.pathname))return u.href;
  if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt10233448\/[12]\/(?:[1-9]|1\d|2[0-4])$/.test(u.pathname))return u.href;
  if(u.hostname==='filesun.sbs'&&u.pathname==='/embed/movie/tt5323662')return u.href;
  if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt0877057\/1\/(?:[1-9]|[12]\d|3[0-7])$/.test(u.pathname))return u.href;
