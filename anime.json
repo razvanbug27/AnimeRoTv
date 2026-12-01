@@ -110,22 +110,108 @@
           }
         ],
         "sezon": 1
-      }
-    ]
-  },
-  {
-    "id": 16498,
-    "titlu": "Attack on Titan",
-    "episoade": [
+      },
       {
-        "nr": 1,
-        "titlu": "Episodul 1",
-        "surse": [
-          {
-            "nume": "Server 1",
-            "embed": ""
-          }
-        ]
+        "nr": 10,
+        "sezon": 1,
+        "titlu": "Episodul 10",
+        "surse": []
+      },
+      {
+        "nr": 11,
+        "sezon": 1,
+        "titlu": "Episodul 11",
+        "surse": []
+      },
+      {
+        "nr": 12,
+        "sezon": 1,
+        "titlu": "Episodul 12",
+        "surse": []
+      },
+      {
+        "nr": 13,
+        "sezon": 1,
+        "titlu": "Episodul 13",
+        "surse": []
+      },
+      {
+        "nr": 14,
+        "sezon": 1,
+        "titlu": "Episodul 14",
+        "surse": []
+      },
+      {
+        "nr": 15,
+        "sezon": 1,
+        "titlu": "Episodul 15",
+        "surse": []
+      },
+      {
+        "nr": 16,
+        "sezon": 1,
+        "titlu": "Episodul 16",
+        "surse": []
+      },
+      {
+        "nr": 17,
+        "sezon": 1,
+        "titlu": "Episodul 17",
+        "surse": []
+      },
+      {
+        "nr": 18,
+        "sezon": 1,
+        "titlu": "Episodul 18",
+        "surse": []
+      },
+      {
+        "nr": 19,
+        "sezon": 1,
+        "titlu": "Episodul 19",
+        "surse": []
+      },
+      {
+        "nr": 20,
+        "sezon": 1,
+        "titlu": "Episodul 20",
+        "surse": []
+      },
+      {
+        "nr": 21,
+        "sezon": 1,
+        "titlu": "Episodul 21",
+        "surse": []
+      },
+      {
+        "nr": 22,
+        "sezon": 1,
+        "titlu": "Episodul 22",
+        "surse": []
+      },
+      {
+        "nr": 23,
+        "sezon": 1,
+        "titlu": "Episodul 23",
+        "surse": []
+      },
+      {
+        "nr": 24,
+        "sezon": 1,
+        "titlu": "Episodul 24",
+        "surse": []
+      },
+      {
+        "nr": 25,
+        "sezon": 1,
+        "titlu": "Episodul 25",
+        "surse": []
+      },
+      {
+        "nr": 26,
+        "sezon": 1,
+        "titlu": "Episodul 26",
+        "surse": []
       }
     ]
   },
@@ -275,6 +361,480 @@
         "nr": 24,
         "sezon": 1,
         "titlu": "Episodul 24",
+        "surse": []
+      }
+    ]
+  },
+  {
+    "id": 21459,
+    "titlu": "My Hero Academia",
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Episodul 1",
+        "surse": []
+      },
+      {
+        "nr": 2,
+        "sezon": 1,
+        "titlu": "Episodul 2",
+        "surse": []
+      },
+      {
+        "nr": 3,
+        "sezon": 1,
+        "titlu": "Episodul 3",
+        "surse": []
+      },
+      {
+        "nr": 4,
+        "sezon": 1,
+        "titlu": "Episodul 4",
+        "surse": []
+      },
+      {
+        "nr": 5,
+        "sezon": 1,
+        "titlu": "Episodul 5",
+        "surse": []
+      },
+      {
+        "nr": 6,
+        "sezon": 1,
+        "titlu": "Episodul 6",
+        "surse": []
+      },
+      {
+        "nr": 7,
+        "sezon": 1,
+        "titlu": "Episodul 7",
+        "surse": []
+      },
+      {
+        "nr": 8,
+        "sezon": 1,
+        "titlu": "Episodul 8",
+        "surse": []
+      },
+      {
+        "nr": 9,
+        "sezon": 1,
+        "titlu": "Episodul 9",
+        "surse": []
+      },
+      {
+        "nr": 10,
+        "sezon": 1,
+        "titlu": "Episodul 10",
+        "surse": []
+      },
+      {
+        "nr": 11,
+        "sezon": 1,
+        "titlu": "Episodul 11",
+        "surse": []
+      },
+      {
+        "nr": 12,
+        "sezon": 1,
+        "titlu": "Episodul 12",
+        "surse": []
+      },
+      {
+        "nr": 13,
+        "sezon": 1,
+        "titlu": "Episodul 13",
+        "surse": []
+      }
+    ]
+  },
+  {
+    "id": 21087,
+    "titlu": "One-Punch Man",
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Episodul 1",
+        "surse": []
+      },
+      {
+        "nr": 2,
+        "sezon": 1,
+        "titlu": "Episodul 2",
+        "surse": []
+      },
+      {
+        "nr": 3,
+        "sezon": 1,
+        "titlu": "Episodul 3",
+        "surse": []
+      },
+      {
+        "nr": 4,
+        "sezon": 1,
+        "titlu": "Episodul 4",
+        "surse": []
+      },
+      {
+        "nr": 5,
+        "sezon": 1,
+        "titlu": "Episodul 5",
+        "surse": []
+      },
+      {
+        "nr": 6,
+        "sezon": 1,
+        "titlu": "Episodul 6",
+        "surse": []
+      },
+      {
+        "nr": 7,
+        "sezon": 1,
+        "titlu": "Episodul 7",
+        "surse": []
+      },
+      {
+        "nr": 8,
+        "sezon": 1,
+        "titlu": "Episodul 8",
+        "surse": []
+      },
+      {
+        "nr": 9,
+        "sezon": 1,
+        "titlu": "Episodul 9",
+        "surse": []
+      },
+      {
+        "nr": 10,
+        "sezon": 1,
+        "titlu": "Episodul 10",
+        "surse": []
+      },
+      {
+        "nr": 11,
+        "sezon": 1,
+        "titlu": "Episodul 11",
+        "surse": []
+      },
+      {
+        "nr": 12,
+        "sezon": 1,
+        "titlu": "Episodul 12",
+        "surse": []
+      }
+    ]
+  },
+  {
+    "id": 21507,
+    "titlu": "Mob Psycho 100",
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Episodul 1",
+        "surse": []
+      },
+      {
+        "nr": 2,
+        "sezon": 1,
+        "titlu": "Episodul 2",
+        "surse": []
+      },
+      {
+        "nr": 3,
+        "sezon": 1,
+        "titlu": "Episodul 3",
+        "surse": []
+      },
+      {
+        "nr": 4,
+        "sezon": 1,
+        "titlu": "Episodul 4",
+        "surse": []
+      },
+      {
+        "nr": 5,
+        "sezon": 1,
+        "titlu": "Episodul 5",
+        "surse": []
+      },
+      {
+        "nr": 6,
+        "sezon": 1,
+        "titlu": "Episodul 6",
+        "surse": []
+      },
+      {
+        "nr": 7,
+        "sezon": 1,
+        "titlu": "Episodul 7",
+        "surse": []
+      },
+      {
+        "nr": 8,
+        "sezon": 1,
+        "titlu": "Episodul 8",
+        "surse": []
+      },
+      {
+        "nr": 9,
+        "sezon": 1,
+        "titlu": "Episodul 9",
+        "surse": []
+      },
+      {
+        "nr": 10,
+        "sezon": 1,
+        "titlu": "Episodul 10",
+        "surse": []
+      },
+      {
+        "nr": 11,
+        "sezon": 1,
+        "titlu": "Episodul 11",
+        "surse": []
+      },
+      {
+        "nr": 12,
+        "sezon": 1,
+        "titlu": "Episodul 12",
+        "surse": []
+      }
+    ]
+  },
+  {
+    "id": 21234,
+    "titlu": "ERASED",
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Episodul 1",
+        "surse": []
+      },
+      {
+        "nr": 2,
+        "sezon": 1,
+        "titlu": "Episodul 2",
+        "surse": []
+      },
+      {
+        "nr": 3,
+        "sezon": 1,
+        "titlu": "Episodul 3",
+        "surse": []
+      },
+      {
+        "nr": 4,
+        "sezon": 1,
+        "titlu": "Episodul 4",
+        "surse": []
+      },
+      {
+        "nr": 5,
+        "sezon": 1,
+        "titlu": "Episodul 5",
+        "surse": []
+      },
+      {
+        "nr": 6,
+        "sezon": 1,
+        "titlu": "Episodul 6",
+        "surse": []
+      },
+      {
+        "nr": 7,
+        "sezon": 1,
+        "titlu": "Episodul 7",
+        "surse": []
+      },
+      {
+        "nr": 8,
+        "sezon": 1,
+        "titlu": "Episodul 8",
+        "surse": []
+      },
+      {
+        "nr": 9,
+        "sezon": 1,
+        "titlu": "Episodul 9",
+        "surse": []
+      },
+      {
+        "nr": 10,
+        "sezon": 1,
+        "titlu": "Episodul 10",
+        "surse": []
+      },
+      {
+        "nr": 11,
+        "sezon": 1,
+        "titlu": "Episodul 11",
+        "surse": []
+      },
+      {
+        "nr": 12,
+        "sezon": 1,
+        "titlu": "Episodul 12",
+        "surse": []
+      }
+    ]
+  },
+  {
+    "id": 140960,
+    "titlu": "SPY x FAMILY",
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Episodul 1",
+        "surse": []
+      },
+      {
+        "nr": 2,
+        "sezon": 1,
+        "titlu": "Episodul 2",
+        "surse": []
+      },
+      {
+        "nr": 3,
+        "sezon": 1,
+        "titlu": "Episodul 3",
+        "surse": []
+      },
+      {
+        "nr": 4,
+        "sezon": 1,
+        "titlu": "Episodul 4",
+        "surse": []
+      },
+      {
+        "nr": 5,
+        "sezon": 1,
+        "titlu": "Episodul 5",
+        "surse": []
+      },
+      {
+        "nr": 6,
+        "sezon": 1,
+        "titlu": "Episodul 6",
+        "surse": []
+      },
+      {
+        "nr": 7,
+        "sezon": 1,
+        "titlu": "Episodul 7",
+        "surse": []
+      },
+      {
+        "nr": 8,
+        "sezon": 1,
+        "titlu": "Episodul 8",
+        "surse": []
+      },
+      {
+        "nr": 9,
+        "sezon": 1,
+        "titlu": "Episodul 9",
+        "surse": []
+      },
+      {
+        "nr": 10,
+        "sezon": 1,
+        "titlu": "Episodul 10",
+        "surse": []
+      },
+      {
+        "nr": 11,
+        "sezon": 1,
+        "titlu": "Episodul 11",
+        "surse": []
+      },
+      {
+        "nr": 12,
+        "sezon": 1,
+        "titlu": "Episodul 12",
+        "surse": []
+      }
+    ]
+  },
+  {
+    "id": 130003,
+    "titlu": "Bocchi the Rock!",
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Episodul 1",
+        "surse": []
+      },
+      {
+        "nr": 2,
+        "sezon": 1,
+        "titlu": "Episodul 2",
+        "surse": []
+      },
+      {
+        "nr": 3,
+        "sezon": 1,
+        "titlu": "Episodul 3",
+        "surse": []
+      },
+      {
+        "nr": 4,
+        "sezon": 1,
+        "titlu": "Episodul 4",
+        "surse": []
+      },
+      {
+        "nr": 5,
+        "sezon": 1,
+        "titlu": "Episodul 5",
+        "surse": []
+      },
+      {
+        "nr": 6,
+        "sezon": 1,
+        "titlu": "Episodul 6",
+        "surse": []
+      },
+      {
+        "nr": 7,
+        "sezon": 1,
+        "titlu": "Episodul 7",
+        "surse": []
+      },
+      {
+        "nr": 8,
+        "sezon": 1,
+        "titlu": "Episodul 8",
+        "surse": []
+      },
+      {
+        "nr": 9,
+        "sezon": 1,
+        "titlu": "Episodul 9",
+        "surse": []
+      },
+      {
+        "nr": 10,
+        "sezon": 1,
+        "titlu": "Episodul 10",
+        "surse": []
+      },
+      {
+        "nr": 11,
+        "sezon": 1,
+        "titlu": "Episodul 11",
+        "surse": []
+      },
+      {
+        "nr": 12,
+        "sezon": 1,
+        "titlu": "Episodul 12",
         "surse": []
       }
     ]

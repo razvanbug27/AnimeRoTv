@@ -305,7 +305,7 @@ body.profile-open>header,body.profile-open>main,body.profile-open>footer,body.pr
 <section class="content" id="homeCustomize"><details class="home-custom"><summary>⚙ Personalizează pagina principală</summary><p>Alege categoriile și ordinea lor pentru acest profil.</p><div id="homeShelfOptions"></div><button type="button" class="btn ghost" id="resetHomeShelves">Restabilește ordinea inițială</button></details></section><div id="homeShelves" aria-label="Selecții anime"></div>
 <section class="content" id="genres"><div class="section-head"><div><h2>Explorează anime-urile după gen</h2><p>Alege atmosfera potrivită pentru următoarea aventură.</p></div></div><div class="filters" id="filters"><button class="chip active" data-genre="ALL">Toate</button><button class="chip" data-genre="Action">Acțiune</button><button class="chip" data-genre="Adventure">Aventură</button><button class="chip" data-genre="Fantasy">Fantasy</button><button class="chip" data-genre="Drama">Dramă</button><button class="chip" data-genre="Comedy">Comedie</button><button class="chip" data-genre="Sci-Fi">SF</button><button class="chip" data-genre="Romance">Romantice</button></div></section>
 
-<section class="content" id="catalog"><div class="section-head"><div><h2>Anime populare</h2><p>Descoperă povești, personaje și postere din întreaga lume anime.</p></div><button class="link-button" id="refresh">Reîncarcă ↻</button></div><div id="recentSearches" class="recent-searches" hidden><div class="section-head"><strong>Căutări recente</strong><button type="button" class="link-button" id="clearSearchHistory">Șterge istoricul</button></div><div id="recentSearchItems"></div></div><div class="grid" id="grid"><div class="loading"><span class="spinner"></span>Se încarcă anime-urile...</div></div><div class="empty" id="empty" hidden>Nu am găsit rezultate. Încearcă altă căutare.</div></section>
+<section class="content" id="catalog"><div class="section-head"><div><h2>Catalog anime</h2><p>Selecție de 8 titluri scurte. Doar sezoanele configurate, maximum 26 de episoade.</p></div><button class="link-button" id="refresh">Reîncarcă ↻</button></div><div id="recentSearches" class="recent-searches" hidden><div class="section-head"><strong>Căutări recente</strong><button type="button" class="link-button" id="clearSearchHistory">Șterge istoricul</button></div><div id="recentSearchItems"></div></div><div class="grid" id="grid"><div class="loading"><span class="spinner"></span>Se încarcă anime-urile...</div></div><div class="empty" id="empty" hidden>Nu am găsit rezultate. Încearcă altă căutare.</div></section>
 <section class="content" id="favorites"><div class="section-head"><div><h2>Lista mea</h2><p>Anime-urile salvate de tine pe acest dispozitiv.</p></div></div><div class="library-tools"><button class="chip active" id="libraryAll" type="button">Toate favoritele</button><button class="chip" id="libraryFollowing" type="button">Episoade noi anunțate</button><button class="chip" id="libraryWatched" type="button">Cu episoade vizionate</button></div><div class="library-sort-row"><label for="librarySort">Sortează lista:</label><select id="librarySort"><option value="recent">Adăugate recent</option><option value="title">Titlu A–Z</option><option value="title-desc">Titlu Z–A</option><option value="score">Cele mai apreciate</option><option value="year">Cele mai noi</option><option value="watched">Vizionate recent</option></select></div><div class="grid" id="favgrid"></div><div class="empty" id="favempty">Nu ai salvat încă niciun anime. Apasă ♡ pe un poster.</div></section>
 <section class="content" id="profileStats"><div class="section-head"><div><h2>Statisticile profilului</h2><p>Date locale. Timpul este măsurat numai pentru videoclipurile directe, începând cu această versiune.</p></div></div><div class="stats-grid" id="statsSummary"></div><button type="button" class="link-button" id="resetPlaybackStats">Resetează timpul măsurat</button></section><section class="content" id="serviceStatus"><div class="section-head"><div><h2>Starea serviciilor</h2><p>Verificare la cerere, de pe dispozitivul tău. Nu testează redarea video.</p></div><button type="button" class="link-button" id="checkServices">Verifică ↻</button></div><div id="serviceResults" class="service-results" aria-live="polite">Apasă Verifică pentru a testa conexiunile.</div></section>
 </main>
@@ -315,21 +315,207 @@ body.profile-open>header,body.profile-open>main,body.profile-open>footer,body.pr
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="dialog"><button class="close" onclick="closeModal()" aria-label="Închide">✕</button><div id="detailBody"></div></div></div>
 <script>
 const API='https://graphql.anilist.co';
-const queryText=`query ($page:Int,$perPage:Int,$search:String,$genre:String) {
- Page(page:$page,perPage:$perPage) {
-  media(type:ANIME,sort:POPULARITY_DESC,search:$search,genre:$genre,isAdult:false) {
-   id idMal title { romaji english native } description(asHtml:false) seasonYear episodes averageScore genres
-   synonyms nextAiringEpisode { episode airingAt }
-   coverImage { extraLarge large medium } bannerImage format status trailer { id site }
+const queryText=`query ($ids:[Int]) { Page(page:1,perPage:50) { media(id_in:$ids,type:ANIME,isAdult:false) { id idMal title { romaji english native } description(asHtml:false) seasonYear episodes averageScore genres synonyms nextAiringEpisode { episode airingAt } coverImage { extraLarge large medium } bannerImage format status trailer { id site } } } }`;
+const fallback=[
+  {
+    "id": 101922,
+    "idMal": 38000,
+    "title": {
+      "english": "Demon Slayer: Kimetsu no Yaiba",
+      "romaji": "Kimetsu no Yaiba"
+    },
+    "seasonYear": 2019,
+    "episodes": 26,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "description": "Tanjiro caută o cale de a-și ajuta sora și devine vânător de demoni.",
+    "status": "FINISHED",
+    "format": "TV",
+    "synonyms": [
+      "Kimetsu no Yaiba"
+    ],
+    "coverImage": {
+      "large": ""
+    },
+    "bannerImage": null
+  },
+  {
+    "id": 101347,
+    "idMal": 37520,
+    "title": {
+      "english": "Dororo",
+      "romaji": "Dororo"
+    },
+    "seasonYear": 2019,
+    "episodes": 24,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Drama",
+      "Supernatural"
+    ],
+    "description": "În Japonia feudală, Hyakkimaru pornește într-o călătorie alături de Dororo.",
+    "status": "FINISHED",
+    "format": "TV",
+    "synonyms": [],
+    "coverImage": {
+      "large": ""
+    },
+    "bannerImage": null
+  },
+  {
+    "id": 21459,
+    "idMal": 31964,
+    "title": {
+      "english": "My Hero Academia",
+      "romaji": "Boku no Hero Academia"
+    },
+    "seasonYear": 2016,
+    "episodes": 13,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy"
+    ],
+    "description": "Izuku visează să devină erou și începe pregătirea la o academie specială.",
+    "status": "FINISHED",
+    "format": "TV",
+    "synonyms": [
+      "Boku no Hero Academia"
+    ],
+    "coverImage": {
+      "large": ""
+    },
+    "bannerImage": null
+  },
+  {
+    "id": 21087,
+    "idMal": 30276,
+    "title": {
+      "english": "One-Punch Man",
+      "romaji": "One Punch Man"
+    },
+    "seasonYear": 2015,
+    "episodes": 12,
+    "genres": [
+      "Action",
+      "Comedy",
+      "Supernatural"
+    ],
+    "description": "Saitama caută provocări noi în viața sa de erou.",
+    "status": "FINISHED",
+    "format": "TV",
+    "synonyms": [
+      "One Punch Man"
+    ],
+    "coverImage": {
+      "large": ""
+    },
+    "bannerImage": null
+  },
+  {
+    "id": 21507,
+    "idMal": 32182,
+    "title": {
+      "english": "Mob Psycho 100",
+      "romaji": "Mob Psycho 100"
+    },
+    "seasonYear": 2016,
+    "episodes": 12,
+    "genres": [
+      "Action",
+      "Comedy",
+      "Supernatural"
+    ],
+    "description": "Un adolescent cu puteri psihice învață să își înțeleagă emoțiile.",
+    "status": "FINISHED",
+    "format": "TV",
+    "synonyms": [],
+    "coverImage": {
+      "large": ""
+    },
+    "bannerImage": null
+  },
+  {
+    "id": 21234,
+    "idMal": 31043,
+    "title": {
+      "english": "ERASED",
+      "romaji": "Boku dake ga Inai Machi"
+    },
+    "seasonYear": 2016,
+    "episodes": 12,
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Thriller",
+      "Supernatural"
+    ],
+    "description": "Satoru primește șansa de a schimba evenimente din trecut.",
+    "status": "FINISHED",
+    "format": "TV",
+    "synonyms": [
+      "Boku dake ga Inai Machi"
+    ],
+    "coverImage": {
+      "large": ""
+    },
+    "bannerImage": null
+  },
+  {
+    "id": 140960,
+    "idMal": 50265,
+    "title": {
+      "english": "SPY x FAMILY",
+      "romaji": "SPY×FAMILY"
+    },
+    "seasonYear": 2022,
+    "episodes": 12,
+    "genres": [
+      "Action",
+      "Comedy",
+      "Slice of Life"
+    ],
+    "description": "O familie neobișnuită încearcă să își păstreze secretele și să trăiască împreună.",
+    "status": "FINISHED",
+    "format": "TV",
+    "synonyms": [
+      "SPY×FAMILY"
+    ],
+    "coverImage": {
+      "large": ""
+    },
+    "bannerImage": null
+  },
+  {
+    "id": 130003,
+    "idMal": 47917,
+    "title": {
+      "english": "Bocchi the Rock!",
+      "romaji": "Bocchi the Rock!"
+    },
+    "seasonYear": 2022,
+    "episodes": 12,
+    "genres": [
+      "Comedy",
+      "Music",
+      "Slice of Life"
+    ],
+    "description": "O chitaristă timidă se alătură unei trupe și își face prieteni.",
+    "status": "FINISHED",
+    "format": "TV",
+    "synonyms": [],
+    "coverImage": {
+      "large": ""
+    },
+    "bannerImage": null
   }
- }
-}`;
-const PINNED_ANIME=[{"id":101347,"idMal":37520,"title":{"romaji":"Dororo","english":"Dororo","native":"どろろ"},"description":"În Japonia feudală, tânărul Hyakkimaru pornește într-o călătorie pentru a-și recupera ceea ce i-a fost luat la naștere. Pe drum îl întâlnește pe Dororo, un copil descurcăreț care îi devine tovarăș.","seasonYear":2019,"episodes":24,"genres":["Action","Adventure","Drama","Supernatural"],"status":"FINISHED","format":"TV","synonyms":["Dororo (2019)"],"coverImage":{"large":""},"bannerImage":null}];
-const fallback=[...PINNED_ANIME,
-{id:21,idMal:21,title:{romaji:'One Piece',english:'One Piece'},description:'Monkey D. Luffy pornește într-o călătorie pe mare pentru a găsi comoara legendară One Piece și pentru a deveni Regele Piraților.',seasonYear:1999,episodes:null,averageScore:86,genres:['Action','Adventure','Fantasy'],coverImage:{large:'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21-7V7pYp2Qh3oS.jpg'},bannerImage:null},
-{id:101922,idMal:38000,title:{romaji:'Demon Slayer',english:'Demon Slayer'},description:'Tanjiro pornește într-o călătorie pentru a-și salva sora și pentru a înfrunta demonii.',seasonYear:2019,episodes:26,averageScore:84,genres:['Action','Adventure','Fantasy'],coverImage:{large:''}},
-{id:16498,idMal:16498,title:{romaji:'Attack on Titan',english:'Attack on Titan'},description:'Într-o lume amenințată de titani, omenirea luptă pentru supraviețuire.',seasonYear:2013,episodes:25,averageScore:85,genres:['Action','Drama','Fantasy'],coverImage:{large:''}}
 ];
+const CURATED_IDS=new Set(fallback.map(a=>a.id));
+function curatedAnime(items){return items.filter(a=>a&&CURATED_IDS.has(a.id))}
 let anime=[],homeAnime=[],genre='ALL',search='',favorites=[],featured=null;
 let heroItems=[],heroIndex=0,heroTimer=null,heroPaused=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches,requestSerial=0;
 const $=s=>document.querySelector(s);
@@ -375,8 +561,8 @@ function rememberWatch(a,season,episode,source,position=null,duration=null,frame
  watchHistory=[record,...watchHistory.filter(x=>x.id!==a.id)].slice(0,30);saveWatchHistory();renderWatchHistory();
 }
 function renderWatchHistory(){
- const row=$('#watchRow'),section=$('#continueWatching');if(!row||!section)return;row.replaceChildren();section.hidden=!watchHistory.length;
- for(const record of watchHistory){
+ const row=$('#watchRow'),section=$('#continueWatching');if(!row||!section)return;row.replaceChildren();const visibleHistory=watchHistory.filter(r=>CURATED_IDS.has(r.id));section.hidden=!visibleHistory.length;
+ for(const record of visibleHistory){
   const a=anime.find(x=>x.id===record.id)||record.anime;const title=titleOf(a);
   const item=document.createElement('article');item.className='watch-item';
   const open=document.createElement('button');open.className='watch-open';open.type='button';open.setAttribute('aria-label','Continuă '+title+', sezonul '+record.season+', episodul '+record.episode);open.onclick=()=>openDetails(record.id,record);
@@ -456,7 +642,7 @@ function searchNormalize(v){return String(v??'').normalize('NFD').replace(/[\u03
 function searchDistance(a,b){if(Math.abs(a.length-b.length)>2)return 3;let row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let next=[i];for(let j=1;j<=b.length;j++)next[j]=Math.min(next[j-1]+1,row[j]+1,row[j-1]+(a[i-1]===b[j-1]?0:1));row=next}return row[b.length]}
 function matchesAnime(a,term){const q=searchNormalize(term);if(!q)return true;const variants=[a.title?.english,a.title?.romaji,a.title?.native,...(Array.isArray(a.synonyms)?a.synonyms:[])].filter(Boolean).map(searchNormalize);return variants.some(t=>t.includes(q)||q.split(' ').every(w=>t.split(' ').some(x=>x.startsWith(w)||(w.length>=4&&searchDistance(w,x)<=1+(w.length>=7?1:0)))))}
 function uniqueMedia(items){return [...new Map(items.filter(x=>x&&Number.isInteger(x.id)).map(a=>[a.id,a])).values()]}
-function allKnownAnime(){return uniqueMedia([...fallback,...Object.values(favoriteMedia),...homeAnime,...anime])}
+function allKnownAnime(){return curatedAnime(uniqueMedia([...fallback,...Object.values(favoriteMedia),...homeAnime,...anime]))}
 function markKey(id,s,e){return id+':'+s+':'+e}
 function episodeWatched(id,s,e){return episodeMarks[markKey(id,s,e)]===true}
 function markEpisode(id,s,e,on){const key=markKey(id,s,e);if(on)episodeMarks[key]=true;else delete episodeMarks[key];writeLocal(profileKey(MARKS_KEY),episodeMarks);renderProfileStats()}
@@ -494,19 +680,17 @@ function renderProfileStats(){
 function savePlaybackSeconds(seconds,id){if(id!==activeProfileId||!Number.isFinite(seconds)||seconds<=0)return;playSeconds=cleanSeconds(playSeconds+seconds);writeLocal(profileKey(PLAY_STATS_KEY,id),playSeconds);renderProfileStats()}
 $('#resetPlaybackStats').onclick=()=>{if(confirm('Resetezi numai timpul de redare măsurat?')){playSeconds=0;removeLocal(profileKey(PLAY_STATS_KEY));renderProfileStats()}};
 
-function render(){const filtered=(search.trim()?uniqueMedia([...homeAnime,...anime]):anime).filter(a=>(genre==='ALL'||(a.genres||[]).includes(genre))&&matchesAnime(a,search));$('#grid').innerHTML=filtered.map(card).join('')||'';$('#empty').hidden=filtered.length>0;const fav=sortLibrary(allKnownAnime().filter(a=>favorites.includes(a.id)&&libraryFilter(a)),librarySort,favorites,watchHistory);$('#librarySort').value=librarySort;$('#favgrid').innerHTML=fav.map(card).join('');$('#favempty').hidden=fav.length>0;$('#favempty').textContent=favorites.length?'Niciun anime în această categorie.':'Nu ai salvat încă niciun anime. Apasă ♡ pe un poster.';for(const [id,mode] of [['libraryAll','all'],['libraryFollowing','following'],['libraryWatched','watched']])$('#'+id).classList.toggle('active',libraryMode===mode);renderWatchHistory();renderHomeShelves();renderRecentSearches();renderProfileStats()}
+function render(){const filtered=curatedAnime(homeAnime.length?homeAnime:fallback).filter(a=>(genre==='ALL'||(a.genres||[]).includes(genre))&&matchesAnime(a,search));$('#grid').innerHTML=filtered.map(card).join('')||'';$('#empty').hidden=filtered.length>0;const fav=sortLibrary(allKnownAnime().filter(a=>favorites.includes(a.id)&&libraryFilter(a)),librarySort,favorites,watchHistory);$('#librarySort').value=librarySort;$('#favgrid').innerHTML=fav.map(card).join('');$('#favempty').hidden=fav.length>0;$('#favempty').textContent=favorites.length?'Niciun anime în această categorie.':'Nu ai salvat încă niciun anime. Apasă ♡ pe un poster.';for(const [id,mode] of [['libraryAll','all'],['libraryFollowing','following'],['libraryWatched','watched']])$('#'+id).classList.toggle('active',libraryMode===mode);renderWatchHistory();renderHomeShelves();renderRecentSearches();renderProfileStats()}
 async function loadAnime(term=''){
- const seq=++requestSerial;$('#grid').innerHTML='<div class="loading"><span class="spinner"></span>Se încarcă anime-urile...</div>';
- try{const variables={page:1,perPage:50};if(term)variables.search=term;const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:queryText,variables})});if(!res.ok)throw new Error('API '+res.status);const data=await res.json();if(seq!==requestSerial)return;if(!Array.isArray(data.data?.Page?.media))throw new Error('Catalog invalid');anime=data.data.Page.media;
- if(!term){
- // Preserve a locally configured title even when it is outside the API's top 50.
- let pinned=PINNED_ANIME;
- try{const response=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:'{Media(id:101347,type:ANIME){id idMal title{romaji english native} description(asHtml:false) seasonYear episodes averageScore genres synonyms coverImage{extraLarge large medium} bannerImage format status isAdult}}'})});if(response.ok){const m=(await response.json()).data?.Media;if(m?.id===101347&&m.isAdult===false)pinned=[m]}}catch(_){}
- if(seq!==requestSerial)return;
- homeAnime=uniqueMedia([...pinned,...(anime.length?anime:fallback).filter(x=>x.id!==101347)]);anime=homeAnime;setupHero(homeAnime)
- }
- }catch(e){if(seq!==requestSerial)return;console.warn('Încărcarea anime-urilor a eșuat.',e);if(!homeAnime.length){homeAnime=fallback;setupHero(homeAnime)}anime=homeAnime}
- render();
+ const seq=++requestSerial;
+ try{
+  const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:queryText,variables:{ids:[...CURATED_IDS]}})});
+  if(!res.ok)throw Error('API '+res.status);const data=await res.json();if(seq!==requestSerial)return;
+  if(!Array.isArray(data.data?.Page?.media))throw Error('Catalog invalid');
+  const results=new Map(curatedAnime(data.data.Page.media).map(a=>[a.id,a]));
+  homeAnime=fallback.map(a=>{const remote=results.get(a.id);return remote?{...a,...remote,episodes:a.episodes,description:a.description}:a});
+ }catch(e){if(seq!==requestSerial)return;console.warn('Catalog local utilizat.',e);if(!homeAnime.length)homeAnime=fallback}
+ anime=homeAnime;setupHero(homeAnime);render();
 }
 function setHero(a){
  if(!a)return;featured=a;$('#heroTitle').textContent=titleOf(a);$('#heroMeta').textContent=[a.seasonYear,genresRO((a.genres||[]).slice(0,3)),a.averageScore?'★ '+(a.averageScore/10).toFixed(1):''].filter(Boolean).join(' · ');
@@ -807,6 +991,7 @@ function initATVPlayer(a,resume=null){
 }
 
 function openDetails(id,resume=null){
+ if(!CURATED_IDS.has(id))return;
  const a=allKnownAnime().find(x=>x.id===id)||resume?.anime||watchHistory.find(x=>x.id===id)?.anime;if(!a)return;if(search.trim())rememberSearch(search);disposeATVPlayback();const t=titleOf(a);
  const status={FINISHED:'Finalizat',RELEASING:'În difuzare',NOT_YET_RELEASED:'În curând',CANCELLED:'Anulat',HIATUS:'Pauză'}[a.status]||'';
  $('#detailBody').innerHTML=`<div class="cinema-detail"><header class="cinema-hero"><div class="cinema-hero-art" id="cinemaHeroArt"></div><div class="cinema-copy"><div class="eyebrow">ANIMERO TV</div><h2>${escapeHTML(t)}</h2><div class="cinema-meta">${a.averageScore?'<span class="score">★ '+(a.averageScore/10).toFixed(1)+'</span>':''}${status?'<span class="status">'+status+'</span>':''}<span>${a.seasonYear||'—'}</span><span>${a.episodes||'?'} episoade</span><span>${escapeHTML(genresRO(a.genres||[]))}</span></div><p id="detailDescription">Se pregătește descrierea în română...</p><div class="cinema-actions"><button type="button" class="btn primary" id="cinemaHeroPlay" disabled>▶ Redă episodul</button><button type="button" class="btn ghost" id="cinemaFavorite">${favorites.includes(a.id)?'♥ În lista mea':'＋ Adaugă la lista mea'}</button></div></div></header>${renderATVPlayer(a)}</div>`;
@@ -816,8 +1001,8 @@ function openDetails(id,resume=null){
  const description=$('#detailDescription');translateRO(a.description||'Descriere indisponibilă.').then(text=>{if(description.isConnected&&$('#modal').classList.contains('open'))description.textContent=text.slice(0,1200)});
 }
 function closeModal(){disposeATVPlayback();if(document.querySelector('#atvStage.expanded'))document.getElementById('atvExpand')?.click();$('#modal').classList.remove('open','theater-mode');document.getElementById('atvScreen')?.replaceChildren();document.body.style.overflow=''}
-let searchTimer;$('#search').addEventListener('input',e=>{search=e.target.value;clearTimeout(searchTimer);requestSerial++;if(!search.trim())anime=homeAnime;render();if(search.trim().length>=3)searchTimer=setTimeout(()=>loadAnime(search.trim()),350)});
-$('#search').addEventListener('keydown',e=>{if(e.key==='Enter'){rememberSearch(search);clearTimeout(searchTimer);if(search.trim().length>=3)loadAnime(search.trim());$('#catalog').scrollIntoView({block:'start',behavior:'smooth'})}});
+let searchTimer;$('#search').addEventListener('input',e=>{search=e.target.value;render()});
+$('#search').addEventListener('keydown',e=>{if(e.key==='Enter'){rememberSearch(search);$('#catalog').scrollIntoView({block:'start',behavior:'smooth'})}});
 
 function directionalCandidate(origin,items,key){
  const horizontal=key==='ArrowLeft'||key==='ArrowRight',sign=key==='ArrowLeft'||key==='ArrowUp'?-1:1;
@@ -856,7 +1041,7 @@ function updateProfileButton(){const p=profiles.find(x=>x.id===activeProfileId)|
 function profileMessage(text=''){$('#profileNote').textContent=text}
 function showProfiles(required=false){if(!$('#profiles').hidden)return;profileRequired=required;profileReturnFocus=document.activeElement;closeModal();$('#profiles').hidden=false;document.body.classList.add('profile-open');profileMode='choose';renderProfiles();requestAnimationFrame(()=>$('#profileGrid button')?.focus())}
 function hideProfiles(){if(profileRequired)return;$('#profiles').hidden=true;document.body.classList.remove('profile-open');if(profileReturnFocus?.isConnected)profileReturnFocus.focus();else $('#profileSwitch').focus()}
-function selectProfile(id){if(!profiles.some(p=>p.id===id))return;closeModal();activeProfileId=id;writeLocal(ACTIVE_KEY,id);clearTimeout(searchTimer);requestSerial++;search='';$('#search').value='';anime=homeAnime.length?homeAnime:anime;loadProfileData();updateProfileButton();render();profileRequired=false;hideProfiles();try{sessionStorage.setItem('animetvro-profile-entered','1')}catch(_){}}
+function selectProfile(id){if(!profiles.some(p=>p.id===id))return;closeModal();activeProfileId=id;writeLocal(ACTIVE_KEY,id);clearTimeout(searchTimer);search='';$('#search').value='';anime=homeAnime.length?homeAnime:anime;loadProfileData();updateProfileButton();render();profileRequired=false;hideProfiles();try{sessionStorage.setItem('animetvro-profile-entered','1')}catch(_){}}
 function renderProfiles(){
  const formMode=profileMode==='form',manage=profileMode==='manage',grid=$('#profileGrid');grid.hidden=formMode;$('#profileForm').hidden=!formMode;$('#profileActions').hidden=formMode;$('#profileManage').textContent=manage?'Gata':'Gestionează profilurile';$('#profileImportHD').hidden=!manage;$('#profileBackup').hidden=!manage;$('#profileRestore').hidden=!manage;$('#profileClose').hidden=profileRequired;
  $('#profileHeading').textContent=formMode?(editingProfile?'Editează profilul':'Adaugă profil'):manage?'Gestionează profilurile':'Cine vizionează?';
