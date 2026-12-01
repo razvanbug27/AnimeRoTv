@@ -679,27 +679,6 @@ const fallback=[
       "large": ""
     },
     "bannerImage": null
-  },
-  {
-    "id": 186497,
-    "title": {
-      "english": "The Ramparts of Ice",
-      "romaji": "Koori no Jouheki"
-    },
-    "seasonYear": 2026,
-    "episodes": 14,
-    "genres": [
-      "Drama",
-      "Romance"
-    ],
-    "description": "Koyuki încearcă să depășească barierele dintre ea și colegii săi.",
-    "status": "FINISHED",
-    "format": "TV",
-    "synonyms": [],
-    "coverImage": {
-      "large": ""
-    },
-    "bannerImage": null
   }
 ];
 const CURATED_IDS=new Set(fallback.map(a=>a.id));
@@ -1016,7 +995,6 @@ function atvValidEmbed(value){
  if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt2560140\/1\/(?:[1-9]|1\d|2[0-5])$/.test(u.pathname))return u.href;
  if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt9458304\/1\/(?:[1-9]|1\d|2[0-4])$/.test(u.pathname))return u.href;
  if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt9335498\/1\/(?:[1-9]|1\d|2[0-6])$/.test(u.pathname))return u.href;
- if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt39123061\/1\/(?:[1-9]|1[0-4])$/.test(u.pathname))return u.href;
  if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt12343534\/1\/(?:[1-9]|1\d|2[0-4])$/.test(u.pathname))return u.href;
  if(u.hostname==='filesun.sbs'&&u.pathname==='/embed/tv/tt9335498/2/1')return u.href;
  return null;
