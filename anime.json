@@ -3239,5 +3239,22 @@
     ],
     "ageRating": 7,
     "ageRatingType": "editorial"
+  },
+  {
+    "id": 125426,
+    "titlu": "Gokushufudou",
+    "episoade": [
+      {
+        "nr": 1,
+        "titlu": "Episodul 1",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt13357140/1/1"
+          }
+        ],
+        "sezon": 1
+      }
+    ]
   }
 ]
