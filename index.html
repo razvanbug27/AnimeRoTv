@@ -162,7 +162,7 @@ body.profile-open>header,body.profile-open>main,body.profile-open>footer,body.pr
 .profile-avatar-picker button[aria-pressed=true]{border-color:#ff4058}
 .profile-avatar-picker .profile-avatar{width:100%;max-width:75px;height:auto;aspect-ratio:1;font-size:32px}
 .profile-avatar{position:relative}
-.anime-portrait{position:absolute;inset:0;background-size:500% 100%;background-repeat:no-repeat;display:block;background-image:var(--avatar-row);background-position:var(--avatar-col) center}
+.anime-portrait{position:absolute;inset:0;background-size:500% 100%;background-repeat:no-repeat;display:block;background-image:var(--avatar-row-sharp,var(--avatar-row));background-position:var(--avatar-col) center}
 .avatar-hd .anime-portrait{background-image:var(--avatar-hd-sheet);background-size:500% 400%;background-position:var(--avatar-col) var(--avatar-row-pos)}
 #profileImportHD{font-size:13px}
 
@@ -514,7 +514,7 @@ $('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-genre
 $('#refresh').addEventListener('click',()=>loadAnime(search));document.addEventListener('keydown',e=>{if(e.key==='Escape'){const expanded=document.querySelector('#atvStage.expanded');if(expanded){document.getElementById('atvExpand')?.click();return}closeModal()}});
 
 let profileMode='choose',editingProfile=null,chosenAvatar=0,profileRequired=false,profileReturnFocus=null;
-function avatarNode(index){const [emoji,bg,label,row,col]=PROFILE_AVATARS[index]||PROFILE_AVATARS[0];const el=document.createElement('span');el.className='profile-avatar';el.style.setProperty('--avatar-bg',bg);if(Number.isInteger(row)&&Number.isInteger(col)){const art=document.createElement('span');art.className='anime-portrait';art.style.setProperty('--avatar-row','url(./assets/avatars/row-'+row+'.webp)');art.style.setProperty('--avatar-col',(col*25)+'%');art.style.setProperty('--avatar-row-pos',(row*100/3)+'%');el.append(art)}else el.textContent=emoji;el.setAttribute('aria-hidden','true');return el}
+function avatarNode(index){const [emoji,bg,label,row,col]=PROFILE_AVATARS[index]||PROFILE_AVATARS[0];const el=document.createElement('span');el.className='profile-avatar';el.style.setProperty('--avatar-bg',bg);if(Number.isInteger(row)&&Number.isInteger(col)){const art=document.createElement('span');art.className='anime-portrait';art.style.setProperty('--avatar-row','url(./assets/avatars/row-'+row+'.webp)');art.style.setProperty('--avatar-row-sharp','var(--avatar-enhanced-row-'+row+',var(--avatar-row))');art.style.setProperty('--avatar-col',(col*25)+'%');art.style.setProperty('--avatar-row-pos',(row*100/3)+'%');el.append(art)}else el.textContent=emoji;el.setAttribute('aria-hidden','true');return el}
 function updateProfileButton(){const p=profiles.find(x=>x.id===activeProfileId)||profiles[0];const button=$('#profileSwitch');const name=document.createElement('span');name.className='profile-name';name.textContent=p.name;button.replaceChildren(avatarNode(p.avatar),name);button.setAttribute('aria-label','Schimbă profilul: '+p.name)}
 function profileMessage(text=''){$('#profileNote').textContent=text}
 function showProfiles(required=false){if(!$('#profiles').hidden)return;profileRequired=required;profileReturnFocus=document.activeElement;closeModal();$('#profiles').hidden=false;document.body.classList.add('profile-open');profileMode='choose';renderProfiles();requestAnimationFrame(()=>$('#profileGrid button')?.focus())}
@@ -550,7 +550,52 @@ if(validAvatarHD(hdStored)){localAvatarHD=true;applyAvatarHD(hdStored)}
 const hdSiteUrl='./assets/avatars/avatars-hd.webp';
 const hdSiteImage=new Image();
 hdSiteImage.onload=()=>{if(!localAvatarHD&&hdSiteImage.naturalWidth===2560&&hdSiteImage.naturalHeight===2048)applyAvatarHD(hdSiteUrl)};
+hdSiteImage.onerror=enhanceAvatarRows;
 hdSiteImage.src=hdSiteUrl;
+
+// Upscale each portrait separately to avoid interpolation across neighboring faces.
+// Mild unsharp mask restores edge contrast; it cannot recreate missing detail.
+function sharpenAvatarPixels(data,w,h){
+ const original=new Uint8ClampedArray(data),r=2;
+ for(let y=r;y<h-r;y++)for(let x=r;x<w-r;x++){
+  const i=(y*w+x)*4;
+  for(let c=0;c<3;c++){
+   const j=i+c,center=original[j];
+   const blurred=(center*4+2*(original[j-r*4]+original[j+r*4]+original[j-r*w*4]+original[j+r*w*4])+original[j-r*w*4-r*4]+original[j-r*w*4+r*4]+original[j+r*w*4-r*4]+original[j+r*w*4+r*4])/16;
+   const delta=center-blurred;
+   data[j]=Math.max(0,Math.min(255,center+(Math.abs(delta)>2?Math.max(-18,Math.min(18,delta*.7)):0)));
+  }
+ }
+ return data;
+}
+let avatarEnhancementStarted=false;
+function enhanceAvatarRows(){
+ if(avatarEnhancementStarted||document.body.classList.contains('avatar-hd'))return;
+ avatarEnhancementStarted=true;
+ const size=256;
+ for(let row=0;row<4;row++){
+  const image=new Image();
+  image.onload=()=>{
+   if(document.body.classList.contains('avatar-hd')||image.naturalWidth!==image.naturalHeight*5)return;
+   try{
+    const sheet=document.createElement('canvas');sheet.width=size*5;sheet.height=size;const out=sheet.getContext('2d');
+    const tile=document.createElement('canvas');tile.width=tile.height=size;const ctx=tile.getContext('2d',{willReadFrequently:true});if(!out||!ctx)return;
+    const sourceSize=image.naturalHeight;
+    for(let col=0;col<5;col++){
+     ctx.clearRect(0,0,size,size);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+     ctx.drawImage(image,col*sourceSize,0,sourceSize,sourceSize,0,0,size,size);
+     const pixels=ctx.getImageData(0,0,size,size);sharpenAvatarPixels(pixels.data,size,size);ctx.putImageData(pixels,0,0);
+     out.drawImage(tile,col*size,0);
+    }
+    const url=sheet.toDataURL('image/png');document.body.style.setProperty('--avatar-enhanced-row-'+row,'url("'+url+'")');
+   }catch(_){/* Original image is the automatic fallback. */}
+  };
+  image.src='./assets/avatars/row-'+row+'.webp';
+ }
+}
+
+// Start improving the low-resolution fallback without waiting for a missing HD file.
+if(!localAvatarHD)enhanceAvatarRows();
 $('#profileImportHD').onclick=()=>$('#profileHDFile').click();
 $('#profileHDFile').addEventListener('change',async e=>{
  const input=e.target,file=input.files?.[0];input.value='';if(!file)return;
