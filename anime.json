@@ -3866,5 +3866,389 @@
         ]
       }
     ]
+  },
+  {
+    "id": 99088,
+    "titlu": "PLUTO",
+    "format": "ONA",
+    "ageRating": 13,
+    "ageRatingType": "Netflix",
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Episodul 1",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt26737616/1/1",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 2,
+        "sezon": 1,
+        "titlu": "Episodul 2",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt26737616/1/2",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 3,
+        "sezon": 1,
+        "titlu": "Episodul 3",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt26737616/1/3",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 4,
+        "sezon": 1,
+        "titlu": "Episodul 4",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt26737616/1/4",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 5,
+        "sezon": 1,
+        "titlu": "Episodul 5",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt26737616/1/5",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 6,
+        "sezon": 1,
+        "titlu": "Episodul 6",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt26737616/1/6",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 7,
+        "sezon": 1,
+        "titlu": "Episodul 7",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt26737616/1/7",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 8,
+        "sezon": 1,
+        "titlu": "Episodul 8",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt26737616/1/8",
+            "limba": "ro"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 170206,
+    "titlu": "Scott Pilgrim Takes Off",
+    "format": "ONA",
+    "ageRating": 13,
+    "ageRatingType": "Netflix",
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Viața lui Scott Pilgrim",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt16969708/1/1",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 2,
+        "sezon": 1,
+        "titlu": "Liga foștilor parteneri",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt16969708/1/2",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 3,
+        "sezon": 1,
+        "titlu": "Ramona închiriază un film",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt16969708/1/3",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 4,
+        "sezon": 1,
+        "titlu": "În fine",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt16969708/1/4",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 5,
+        "sezon": 1,
+        "titlu": "Lumini, cameră, scântei",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt16969708/1/5",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 6,
+        "sezon": 1,
+        "titlu": "Cine este vinovatul?",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt16969708/1/6",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 7,
+        "sezon": 1,
+        "titlu": "Scott Pilgrim la pătrat",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt16969708/1/7",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 8,
+        "sezon": 1,
+        "titlu": "Scott Pilgrim împotriva lumii",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt16969708/1/8",
+            "limba": "ro"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 108357,
+    "titlu": "Vampire in the Garden",
+    "format": "ONA",
+    "ageRating": 16,
+    "ageRatingType": "Netflix",
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Episodul 1",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt10011314/1/1",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 2,
+        "sezon": 1,
+        "titlu": "Episodul 2",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt10011314/1/2",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 3,
+        "sezon": 1,
+        "titlu": "Episodul 3",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt10011314/1/3",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 4,
+        "sezon": 1,
+        "titlu": "Episodul 4",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt10011314/1/4",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 5,
+        "sezon": 1,
+        "titlu": "Episodul 5",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt10011314/1/5",
+            "limba": "ro"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 158539,
+    "titlu": "Lookism",
+    "format": "ONA",
+    "ageRating": 16,
+    "ageRatingType": "Netflix",
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Schimbarea",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt22297722/1/1",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 2,
+        "sezon": 1,
+        "titlu": "O viață nouă",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt22297722/1/2",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 3,
+        "sezon": 1,
+        "titlu": "Prieteni",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt22297722/1/3",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 4,
+        "sezon": 1,
+        "titlu": "Mama",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt22297722/1/4",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 5,
+        "sezon": 1,
+        "titlu": "Bunătate",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt22297722/1/5",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 6,
+        "sezon": 1,
+        "titlu": "Recomandare",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt22297722/1/6",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 7,
+        "sezon": 1,
+        "titlu": "Exerciții",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt22297722/1/7",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 8,
+        "sezon": 1,
+        "titlu": "Zidul",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt22297722/1/8",
+            "limba": "ro"
+          }
+        ]
+      }
+    ]
   }
 ]
