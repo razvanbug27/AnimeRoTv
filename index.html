@@ -678,6 +678,32 @@ const fallback=[
       "large": ""
     },
     "bannerImage": null
+  },
+  {
+    "id": 20954,
+    "idMal": 28851,
+    "title": {
+      "english": "A Silent Voice",
+      "romaji": "Koe no Katachi"
+    },
+    "seasonYear": 2016,
+    "episodes": 1,
+    "duration": 130,
+    "genres": [
+      "Drama",
+      "Romance",
+      "Slice of Life"
+    ],
+    "description": "Un adolescent încearcă să repare greșelile trecutului și să se apropie de o fostă colegă de școală.",
+    "status": "FINISHED",
+    "format": "MOVIE",
+    "synonyms": [
+      "A Silent Voice"
+    ],
+    "coverImage": {
+      "large": ""
+    },
+    "bannerImage": null
   }
 ];
 const CURATED_IDS=new Set(fallback.map(a=>a.id));
@@ -990,6 +1016,7 @@ function atvValidEmbed(value){
  if(u.hostname==='vidmoly.org'&&/^\/embed-[A-Za-z0-9_-]+\.html$/.test(u.pathname))return u.href;
  if(u.hostname==='vidmoly.me'&&u.pathname==='/embed-1pba6mpaugv5.html')return u.href;
  if(u.hostname==='filesun.sbs'&&u.pathname==='/embed/movie/tt0876563')return u.href;
+ if(u.hostname==='filesun.sbs'&&u.pathname==='/embed/movie/tt5323662')return u.href;
  if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt0877057\/1\/(?:[1-9]|[12]\d|3[0-7])$/.test(u.pathname))return u.href;
  if(u.hostname==='filesun.sbs'&&u.pathname==='/embed/tv/tt4508902/1/1')return u.href;
  if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt2098220\/1\/(?:[1-9]|[1-5]\d|6[0-2])$/.test(u.pathname))return u.href;
