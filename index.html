@@ -219,6 +219,17 @@ body.profile-open>header,body.profile-open>main,body.profile-open>footer,body.pr
 .tv-navigation :focus-visible{outline:3px solid #ff6b80!important;outline-offset:3px!important}
 .tv-navigation .card:focus-visible{border-radius:8px}
 </style>
+<style>
+.home-custom{border:1px solid #ffffff24;background:#ffffff06;border-radius:12px;padding:12px}
+.home-custom summary{cursor:pointer;font-size:14px;font-weight:650}
+.home-custom p{font-size:12px;color:var(--muted);margin:10px 0}
+#homeShelfOptions{display:grid;gap:6px;margin:12px 0}
+.home-shelf-option{display:flex;align-items:center;gap:8px;min-width:0;background:#ffffff06;border-radius:8px;padding:7px}
+.home-shelf-option label{flex:1;display:flex;align-items:center;gap:8px;min-width:0;font-size:13px}
+.home-shelf-option button{min-width:38px;min-height:36px}
+.home-shelf-option button:disabled{opacity:.35}
+#atvIntroSkip[hidden]{display:none!important}
+</style>
 <section class="hero" id="home"><div class="hero-backdrop" id="heroBackdrop"></div><div class="hero-content">
 <div class="eyebrow">BINE AI VENIT ÎN UNIVERSUL ANIME</div><h1 id="heroTitle">POVEȘTI<br>FĂRĂ LIMITE.</h1>
 <div class="hero-meta"><span class="tag">ÎN PRIM-PLAN</span><span id="heroMeta">Anime · Aventură · Acțiune</span></div>
@@ -239,7 +250,7 @@ body.profile-open>header,body.profile-open>main,body.profile-open>footer,body.pr
   <p class="holiday-audio-note">Flux audio direct · fără pagini externe. Disponibilitatea depinde de postul radio.</p>
  </div>
 </section>
-<div id="homeShelves" aria-label="Selecții anime"></div>
+<section class="content" id="homeCustomize"><details class="home-custom"><summary>⚙ Personalizează pagina principală</summary><p>Alege categoriile și ordinea lor pentru acest profil.</p><div id="homeShelfOptions"></div><button type="button" class="btn ghost" id="resetHomeShelves">Restabilește ordinea inițială</button></details></section><div id="homeShelves" aria-label="Selecții anime"></div>
 <section class="content" id="genres"><div class="section-head"><div><h2>Explorează anime-urile după gen</h2><p>Alege atmosfera potrivită pentru următoarea aventură.</p></div></div><div class="filters" id="filters"><button class="chip active" data-genre="ALL">Toate</button><button class="chip" data-genre="Action">Acțiune</button><button class="chip" data-genre="Adventure">Aventură</button><button class="chip" data-genre="Fantasy">Fantasy</button><button class="chip" data-genre="Drama">Dramă</button><button class="chip" data-genre="Comedy">Comedie</button><button class="chip" data-genre="Sci-Fi">SF</button><button class="chip" data-genre="Romance">Romantice</button></div></section>
 
 <section class="content" id="catalog"><div class="section-head"><div><h2>Anime populare</h2><p>Descoperă povești, personaje și postere din întreaga lume anime.</p></div><button class="link-button" id="refresh">Reîncarcă ↻</button></div><div id="recentSearches" class="recent-searches" hidden><div class="section-head"><strong>Căutări recente</strong><button type="button" class="link-button" id="clearSearchHistory">Șterge istoricul</button></div><div id="recentSearchItems"></div></div><div class="grid" id="grid"><div class="loading"><span class="spinner"></span>Se încarcă anime-urile...</div></div><div class="empty" id="empty" hidden>Nu am găsit rezultate. Încearcă altă căutare.</div></section>
@@ -281,8 +292,16 @@ if(!profiles.length){profiles=[{id:'default',name:'Profilul meu',avatar:8}];writ
 let activeProfileId=readLocal(ACTIVE_KEY,'default');if(!profiles.some(p=>p.id===activeProfileId))activeProfileId=profiles[0].id;
 let watchHistory=[],episodeMarks={},favoriteMedia={},libraryMode='all',recentSearches=[],librarySort='recent';
 const SEARCH_HISTORY_KEY='animetvro-search-history-v1',LIBRARY_SORT_KEY='animetvro-library-sort-v1';
+const HOME_LAYOUT_KEY='animetvro-home-layout-v1',PLAYER_SPEED_KEY='animetvro-player-speed-v1';
+const HOME_SHELF_NAMES=['Populare acum','Acțiune și aventură','Fantasy și supranatural','Comedie și romantism','Cele mai apreciate'];
+let homeLayout=[],preferredPlayerSpeed=1;
+function cleanHomeLayout(input){
+ const list=[],seen=new Set();if(Array.isArray(input))for(const r of input){if(!r||!HOME_SHELF_NAMES.includes(r.name)||seen.has(r.name))continue;seen.add(r.name);list.push({name:r.name,visible:r.visible!==false})}
+ for(const name of HOME_SHELF_NAMES)if(!seen.has(name))list.push({name,visible:true});return list;
+}
+function safePlayerSpeed(v){return [0.75,1,1.25,1.5,2].includes(v)?v:1}
 const MARKS_KEY='animetvro-episode-marks-v1',FAV_MEDIA_KEY='animetvro-favorite-media-v1';
-function loadProfileData(){const rs=readLocal(profileKey(SEARCH_HISTORY_KEY),[]);recentSearches=Array.isArray(rs)?rs.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.slice(0,100)).slice(0,12):[];const ls=readLocal(profileKey(LIBRARY_SORT_KEY),'recent');librarySort=['recent','title','title-desc','score','year','watched'].includes(ls)?ls:'recent';episodeMarks=readLocal(profileKey(MARKS_KEY),{})||{};favoriteMedia=readLocal(profileKey(FAV_MEDIA_KEY),{})||{};libraryMode='all';const f=readLocal(profileKey(FAV_KEY),[]);favorites=Array.isArray(f)?[...new Set(f.filter(Number.isInteger))]:[];const w=readLocal(profileKey(WATCH_KEY),[]);watchHistory=Array.isArray(w)?w.filter(x=>x&&Number.isInteger(x.id)&&Number.isInteger(x.season)&&Number.isInteger(x.episode)&&x.anime&&x.anime.id===x.id).slice(0,30):[]}
+function loadProfileData(){homeLayout=cleanHomeLayout(readLocal(profileKey(HOME_LAYOUT_KEY),[]));preferredPlayerSpeed=safePlayerSpeed(readLocal(profileKey(PLAYER_SPEED_KEY),1));const rs=readLocal(profileKey(SEARCH_HISTORY_KEY),[]);recentSearches=Array.isArray(rs)?rs.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.slice(0,100)).slice(0,12):[];const ls=readLocal(profileKey(LIBRARY_SORT_KEY),'recent');librarySort=['recent','title','title-desc','score','year','watched'].includes(ls)?ls:'recent';episodeMarks=readLocal(profileKey(MARKS_KEY),{})||{};favoriteMedia=readLocal(profileKey(FAV_MEDIA_KEY),{})||{};libraryMode='all';const f=readLocal(profileKey(FAV_KEY),[]);favorites=Array.isArray(f)?[...new Set(f.filter(Number.isInteger))]:[];const w=readLocal(profileKey(WATCH_KEY),[]);watchHistory=Array.isArray(w)?w.filter(x=>x&&Number.isInteger(x.id)&&Number.isInteger(x.season)&&Number.isInteger(x.episode)&&x.anime&&x.anime.id===x.id).slice(0,30):[]}
 loadProfileData();
 function saveWatchHistory(){if(!writeLocal(profileKey(WATCH_KEY),watchHistory)){const withoutFrames=watchHistory.map(x=>({...x,frame:null}));writeLocal(profileKey(WATCH_KEY),withoutFrames)}}
 
@@ -429,13 +448,31 @@ function setupHero(items){
 function showHero(i){if(!heroItems.length)return;heroIndex=(i+heroItems.length)%heroItems.length;setHero(heroItems[heroIndex])}
 function restartHero(){clearInterval(heroTimer);const button=$('#heroPause');button.textContent=heroPaused?'▶':'Ⅱ';button.setAttribute('aria-label',heroPaused?'Pornește rotația':'Oprește rotația');if(!heroPaused&&heroItems.length>1)heroTimer=setInterval(()=>{if(!document.hidden&&$('#profiles').hidden&&!$('#modal').classList.contains('open')&&!$('#home').matches(':focus-within')&&!$('#home').matches(':hover'))showHero(heroIndex+1)},8000)}
 $('#heroPrev').onclick=()=>{showHero(heroIndex-1);restartHero()};$('#heroNext').onclick=()=>{showHero(heroIndex+1);restartHero()};$('#heroPause').onclick=()=>{heroPaused=!heroPaused;restartHero()};
+
+function renderHomeSettings(){
+ const root=$('#homeShelfOptions'),section=$('#homeCustomize');if(!root||!section)return;section.hidden=!!search.trim();if(section.hidden)return;
+ root.replaceChildren();
+ for(const [i,r] of homeLayout.entries()){
+  const row=document.createElement('div');row.className='home-shelf-option';
+  const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.checked=r.visible;label.append(check,document.createTextNode(r.name));row.append(label);
+  check.onchange=()=>{r.visible=check.checked;saveHomeLayout();renderHomeShelves()};
+  for(const [delta,caption] of [[-1,'↑'],[1,'↓']]){
+   const btn=document.createElement('button');btn.type='button';btn.className='btn ghost';btn.textContent=caption;btn.disabled=i+delta<0||i+delta>=homeLayout.length;btn.setAttribute('aria-label',(delta<0?'Mută mai sus: ':'Mută mai jos: ')+r.name);
+   btn.onclick=()=>{const j=i+delta;if(j<0||j>=homeLayout.length)return;[homeLayout[i],homeLayout[j]]=[homeLayout[j],homeLayout[i]];saveHomeLayout();renderHomeShelves();root.children[j]?.querySelectorAll('button')[delta<0?0:1]?.focus()};row.append(btn);
+  }
+  root.append(row);
+ }
+}
+function saveHomeLayout(){writeLocal(profileKey(HOME_LAYOUT_KEY),homeLayout)}
+$('#resetHomeShelves').onclick=()=>{homeLayout=cleanHomeLayout([]);saveHomeLayout();renderHomeShelves()};
+
 function renderHomeShelves(){
- const root=$('#homeShelves');if(!root)return;root.hidden=!!search.trim();if(root.hidden)return;
+ const root=$('#homeShelves');if(!root)return;renderHomeSettings();root.hidden=!!search.trim();if(root.hidden)return;
  const all=homeAnime.length?homeAnime:fallback;
  const shelves=[['Populare acum',all.slice(0,15)],['Acțiune și aventură',all.filter(a=>(a.genres||[]).some(g=>g==='Action'||g==='Adventure')).slice(0,15)],['Fantasy și supranatural',all.filter(a=>(a.genres||[]).some(g=>g==='Fantasy'||g==='Supernatural')).slice(0,15)],['Comedie și romantism',all.filter(a=>(a.genres||[]).some(g=>g==='Comedy'||g==='Romance')).slice(0,15)],['Cele mai apreciate',[...all].filter(a=>a.averageScore).sort((a,b)=>b.averageScore-a.averageScore).slice(0,12)]];
- const positions=Array.from(root.querySelectorAll('.shelf-row')).map(el=>el.scrollLeft);
- root.innerHTML=shelves.filter(([,items])=>items.length>0).map(([title,items])=>'<section class="content home-shelf"><div class="section-head"><h2>'+escapeHTML(title)+'</h2><div class="shelf-tools"><button type="button" class="shelf-arrow" aria-label="Anterior">‹</button><button type="button" class="shelf-arrow" aria-label="Următor">›</button></div></div><div class="shelf-row">'+items.map(card).join('')+'</div></section>').join('');
- root.querySelectorAll('.home-shelf').forEach((section,i)=>{const row=section.querySelector('.shelf-row'),buttons=section.querySelectorAll('.shelf-arrow');row.scrollLeft=positions[i]||0;buttons[0].onclick=()=>row.scrollBy({left:-row.clientWidth*.85,behavior:'smooth'});buttons[1].onclick=()=>row.scrollBy({left:row.clientWidth*.85,behavior:'smooth'})});
+ const positions=new Map(Array.from(root.querySelectorAll('.home-shelf')).map(el=>[el.querySelector('h2')?.textContent,el.querySelector('.shelf-row')?.scrollLeft||0]));const ordered=homeLayout.filter(x=>x.visible).map(x=>shelves.find(y=>y[0]===x.name)).filter(Boolean);
+ root.innerHTML=ordered.filter(([,items])=>items.length>0).map(([title,items])=>'<section class="content home-shelf"><div class="section-head"><h2>'+escapeHTML(title)+'</h2><div class="shelf-tools"><button type="button" class="shelf-arrow" aria-label="Anterior">‹</button><button type="button" class="shelf-arrow" aria-label="Următor">›</button></div></div><div class="shelf-row">'+items.map(card).join('')+'</div></section>').join('');
+ root.querySelectorAll('.home-shelf').forEach((section,i)=>{const row=section.querySelector('.shelf-row'),buttons=section.querySelectorAll('.shelf-arrow');row.scrollLeft=positions.get(section.querySelector('h2')?.textContent)||0;buttons[0].onclick=()=>row.scrollBy({left:-row.clientWidth*.85,behavior:'smooth'});buttons[1].onclick=()=>row.scrollBy({left:row.clientWidth*.85,behavior:'smooth'})});
 }
 function toggleFavorite(id){const exists=favorites.includes(id);if(exists){favorites=favorites.filter(x=>x!==id);delete favoriteMedia[id]}else{const a=allKnownAnime().find(x=>x.id===id);favorites=[...favorites,id];if(a)favoriteMedia[id]={id:a.id,idMal:a.idMal,title:a.title,synonyms:a.synonyms,description:a.description,coverImage:a.coverImage,bannerImage:a.bannerImage,genres:a.genres,episodes:a.episodes,seasonYear:a.seasonYear,averageScore:a.averageScore,nextAiringEpisode:a.nextAiringEpisode,trailer:a.trailer}}writeLocal(profileKey(FAV_KEY),favorites);writeLocal(profileKey(FAV_MEDIA_KEY),favoriteMedia);render()}
 
@@ -530,8 +567,12 @@ function loadHlsLibrary(){
  return hlsLibraryPromise;
 }
 function disposeATVPlayback(){const cleanup=atvDisposePlayback;atvDisposePlayback=null;if(cleanup)try{cleanup()}catch(_){}}
+function validIntroRange(value,duration){
+ if(!value||!Number.isFinite(value.start)||!Number.isFinite(value.end)||!Number.isFinite(duration)||duration<=0||value.start<0||value.end<=value.start||value.end>=duration)return null;
+ return {start:value.start,end:value.end};
+}
 function renderATVPlayer(a){
- return '<section class="atv-player" aria-label="Player AnimeRoTv"><div class="atv-player-head"><span>AnimeRoTv — Player video</span><span class="atv-status" id="atvStatus">PREVIZUALIZARE</span></div><div class="atv-selectors"><label>Sezon / serie<select id="atvSeason"></select></label><label>Episod<select id="atvEpisode"></select></label></div><div class="atv-stage" id="atvStage"><div class="atv-screen-wrap"><div class="atv-screen" id="atvScreen"></div><button type="button" class="btn ghost" id="atvPlay" aria-label="Redă episodul" disabled hidden></button></div><div class="atv-stage-bar"><span>Player video</span><button type="button" class="btn ghost" id="atvExpand" aria-pressed="false">⛶ Ecran mare</button></div><div class="atv-stage-hint" id="atvStageHint" hidden></div></div><div class="atv-preview" id="atvPreview" aria-hidden="true">▷ <span class="atv-track"></span> 00:00　◖))　⛶</div><div class="atv-enhanced-controls" id="atvDirectControls" hidden><label>Viteză <select id="atvSpeed"><option value="0.75">0,75×</option><option value="1" selected>Normală</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></label><label>Calitate <select id="atvQuality" disabled><option value="-1">Automată</option></select></label><button class="btn ghost" type="button" id="atvRetry" hidden>↻ Reîncearcă</button><span id="atvStreamInfo" role="status"></span></div><div class="atv-source-line"><label for="atvLanguage">Limba</label><select id="atvLanguage"><option value="all">Toate limbile</option></select><label for="atvSource">Server video</label><select id="atvSource"></select><button type="button" class="btn ghost" id="atvAltServer" hidden>Următorul server</button></div><div class="atv-navigation"><button class="btn ghost" id="atvPrev">← Episod anterior</button><button class="btn ghost" id="atvNext">Episod următor →</button></div><div class="atv-watch-toggle"><button type="button" class="btn ghost" id="atvMarkWatched" aria-pressed="false">Marchează ca vizionat</button><small id="atvWatchedCount"></small></div><b>Selectează episodul</b><div class="atv-episodes" id="atvEpisodes"></div><div class="atv-page-buttons"><button id="atvPagePrev" class="btn ghost">←</button><span id="atvPageLabel"></span><button id="atvPageNext" class="btn ghost">→</button></div>'+(atvTrailer(a)?'<button class="btn ghost" id="atvTrailer">▷ Vezi trailerul</button>':'')+'<p class="atv-player-note" id="atvNote"></p><button class="btn ghost" id="atvDemo" type="button">▷ Testează playerul (film demo)</button><p class="atv-player-note" id="atvCredit" hidden>Big Buck Bunny — © 2008 Blender Foundation, www.bigbuckbunny.org · CC BY 3.0. Film demonstrativ, nu episodul selectat.</p>' + '</section>';
+ return '<section class="atv-player" aria-label="Player AnimeRoTv"><div class="atv-player-head"><span>AnimeRoTv — Player video</span><span class="atv-status" id="atvStatus">PREVIZUALIZARE</span></div><div class="atv-selectors"><label>Sezon / serie<select id="atvSeason"></select></label><label>Episod<select id="atvEpisode"></select></label></div><div class="atv-stage" id="atvStage"><div class="atv-screen-wrap"><div class="atv-screen" id="atvScreen"></div><button type="button" class="btn ghost" id="atvPlay" aria-label="Redă episodul" disabled hidden></button></div><div class="atv-stage-bar"><span>Player video</span><button type="button" class="btn ghost" id="atvExpand" aria-pressed="false">⛶ Ecran mare</button></div><div class="atv-stage-hint" id="atvStageHint" hidden></div></div><div class="atv-preview" id="atvPreview" aria-hidden="true">▷ <span class="atv-track"></span> 00:00　◖))　⛶</div><div class="atv-enhanced-controls" id="atvDirectControls" hidden><label>Viteză <select id="atvSpeed"><option value="0.75">0,75×</option><option value="1" selected>Normală</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></label><label>Calitate <select id="atvQuality" disabled><option value="-1">Automată</option></select></label><button class="btn ghost" type="button" id="atvBack10">−10 sec</button><button class="btn ghost" type="button" id="atvForward10">+10 sec</button><button class="btn ghost" type="button" id="atvIntroSkip" hidden>Sari peste intro »</button><button class="btn ghost" type="button" id="atvRetry" hidden>↻ Reîncearcă</button><span id="atvStreamInfo" role="status"></span></div><div class="atv-source-line"><label for="atvLanguage">Limba</label><select id="atvLanguage"><option value="all">Toate limbile</option></select><label for="atvSource">Server video</label><select id="atvSource"></select><button type="button" class="btn ghost" id="atvAltServer" hidden>Următorul server</button></div><div class="atv-navigation"><button class="btn ghost" id="atvPrev">← Episod anterior</button><button class="btn ghost" id="atvNext">Episod următor →</button></div><div class="atv-watch-toggle"><button type="button" class="btn ghost" id="atvMarkWatched" aria-pressed="false">Marchează ca vizionat</button><small id="atvWatchedCount"></small></div><b>Selectează episodul</b><div class="atv-episodes" id="atvEpisodes"></div><div class="atv-page-buttons"><button id="atvPagePrev" class="btn ghost">←</button><span id="atvPageLabel"></span><button id="atvPageNext" class="btn ghost">→</button></div>'+(atvTrailer(a)?'<button class="btn ghost" id="atvTrailer">▷ Vezi trailerul</button>':'')+'<p class="atv-player-note" id="atvNote"></p><button class="btn ghost" id="atvDemo" type="button">▷ Testează playerul (film demo)</button><p class="atv-player-note" id="atvCredit" hidden>Big Buck Bunny — © 2008 Blender Foundation, www.bigbuckbunny.org · CC BY 3.0. Film demonstrativ, nu episodul selectat.</p>' + '</section>';
 }
 function initATVPlayer(a,resume=null){
  disposeATVPlayback();
@@ -574,12 +615,20 @@ function initATVPlayer(a,resume=null){
   if(!demo){const saved=watchHistory.find(x=>x.id===a.id&&x.season===season&&x.episode===episode&&x.source===e.url);const playingSeason=season,playingEpisode=episode;let lastSave=-Infinity,lastFrameTime=-Infinity;el.addEventListener('loadedmetadata',()=>{if(saved&&saved.position>0&&Number.isFinite(el.duration)&&saved.position<el.duration-1)el.currentTime=saved.position});const recordProgress=()=>{if(playerProfile!==activeProfileId||!screen.isConnected||!screen.contains(el))return;const position=Number.isFinite(el.currentTime)?el.currentTime:0;let frame=null;if(Math.abs(position-lastFrameTime)>=15||el.paused){frame=captureWatchFrame(el);lastFrameTime=position}rememberWatch(a,playingSeason,playingEpisode,e,position,Number.isFinite(el.duration)?el.duration:0,frame);lastSave=el.currentTime};el.addEventListener('playing',recordProgress);el.addEventListener('timeupdate',()=>{if(Math.abs(el.currentTime-lastSave)>=5)recordProgress()});el.addEventListener('pause',recordProgress);el.addEventListener('ended',()=>{recordProgress();if(playerProfile===activeProfileId&&screen.isConnected&&screen.contains(el)){markEpisode(a.id,playingSeason,playingEpisode,true);showGrid();syncWatchedButton()}})}
   screen.append(el);playButton.hidden=true;preview.hidden=true;status.textContent=label;
   const controls=get('atvDirectControls'),speed=get('atvSpeed'),quality=get('atvQuality'),retry=get('atvRetry'),info=get('atvStreamInfo');
-  controls.hidden=false;speed.value='1';quality.replaceChildren();option(quality,-1,'Automată');quality.disabled=true;retry.hidden=true;info.textContent='Se încarcă...';
+  controls.hidden=false;speed.value=String(preferredPlayerSpeed);el.playbackRate=preferredPlayerSpeed;quality.replaceChildren();option(quality,-1,'Automată');quality.disabled=true;retry.hidden=true;info.textContent='Se încarcă...';
   let hls=null,disposed=false;const current=()=>!disposed&&screen.isConnected&&screen.contains(el);
   atvDisposePlayback=()=>{disposed=true;if(hls){hls.destroy();hls=null}el.pause();el.removeAttribute('src');el.load()};
   function failure(message){if(!current())return;info.textContent=message;note.textContent=message;retry.hidden=false}
   function attemptPlay(){if(!current())return;el.play().catch(()=>{if(current())info.textContent='Apasă Play în player pentru a porni.'})}
-  speed.onchange=()=>{if(current())el.playbackRate=Number(speed.value)||1};
+  speed.onchange=()=>{if(current()){preferredPlayerSpeed=safePlayerSpeed(Number(speed.value));el.playbackRate=preferredPlayerSpeed;if(playerProfile===activeProfileId)writeLocal(profileKey(PLAYER_SPEED_KEY),preferredPlayerSpeed)}};
+  const intro=get('atvIntroSkip'),back10=get('atvBack10'),forward10=get('atvForward10');
+  intro.hidden=true;back10.disabled=true;forward10.disabled=true;
+  const seekable=()=>current()&&Number.isFinite(el.duration)&&el.duration>0;
+  function refreshSeek(){if(!current())return;back10.disabled=forward10.disabled=!seekable();const range=demo?null:validIntroRange(e.intro,el.duration);intro.hidden=!(range&&el.currentTime>=range.start&&el.currentTime<range.end)}
+  function seekBy(delta){if(seekable())el.currentTime=Math.max(0,Math.min(el.duration,el.currentTime+delta))}
+  back10.onclick=()=>seekBy(-10);forward10.onclick=()=>seekBy(10);
+  intro.onclick=()=>{const range=validIntroRange(e.intro,el.duration);if(!demo&&seekable()&&range&&el.currentTime>=range.start&&el.currentTime<range.end)el.currentTime=range.end};
+  el.addEventListener('loadedmetadata',refreshSeek);el.addEventListener('durationchange',refreshSeek);el.addEventListener('timeupdate',refreshSeek);el.addEventListener('seeked',refreshSeek);
   quality.onchange=()=>{if(current()&&hls)hls.currentLevel=Number(quality.value)};
   retry.onclick=()=>{if(current())play(e,label,demo)};
   el.addEventListener('waiting',()=>{if(current())info.textContent='Se încarcă video...'});
@@ -698,7 +747,7 @@ function storeProfiles(next){if(!writeLocal(PROFILES_KEY,next)){profileMessage('
 $('#profileForm').addEventListener('submit',e=>{e.preventDefault();const name=$('#profileInput').value.trim().slice(0,24);if(!name){profileMessage('Scrie un nume.');return}if(!editingProfile&&profiles.length>=5){profileMessage('Poți avea maximum cinci profiluri.');return}const id=editingProfile||'p-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);const p={id,name,avatar:chosenAvatar};if(!storeProfiles(editingProfile?profiles.map(x=>x.id===id?p:x):[...profiles,p]))return;updateProfileButton();profileMode='choose';renderProfiles();$('#profileGrid button')?.focus()});
 $('#profileDelete').onclick=()=>{$('#profileConfirm').hidden=false;$('#profileDeleteNo').focus()};
 $('#profileDeleteNo').onclick=()=>{$('#profileConfirm').hidden=true;$('#profileDelete').focus()};
-$('#profileDeleteYes').onclick=()=>{if(!editingProfile||profiles.length<=1)return;const id=editingProfile;const next=profiles.filter(x=>x.id!==id);if(!storeProfiles(next))return;removeLocal(profileKey(FAV_KEY,id));removeLocal(profileKey(WATCH_KEY,id));removeLocal(profileKey(MARKS_KEY,id));removeLocal(profileKey(FAV_MEDIA_KEY,id));removeLocal(profileKey(SEARCH_HISTORY_KEY,id));removeLocal(profileKey(LIBRARY_SORT_KEY,id));if(activeProfileId===id){activeProfileId=profiles[0].id;writeLocal(ACTIVE_KEY,activeProfileId);loadProfileData();render()}updateProfileButton();profileMode='choose';renderProfiles();$('#profileGrid button')?.focus()};
+$('#profileDeleteYes').onclick=()=>{if(!editingProfile||profiles.length<=1)return;const id=editingProfile;const next=profiles.filter(x=>x.id!==id);if(!storeProfiles(next))return;removeLocal(profileKey(FAV_KEY,id));removeLocal(profileKey(WATCH_KEY,id));removeLocal(profileKey(MARKS_KEY,id));removeLocal(profileKey(FAV_MEDIA_KEY,id));removeLocal(profileKey(SEARCH_HISTORY_KEY,id));removeLocal(profileKey(LIBRARY_SORT_KEY,id));removeLocal(profileKey(HOME_LAYOUT_KEY,id));removeLocal(profileKey(PLAYER_SPEED_KEY,id));if(activeProfileId===id){activeProfileId=profiles[0].id;writeLocal(ACTIVE_KEY,activeProfileId);loadProfileData();render()}updateProfileButton();profileMode='choose';renderProfiles();$('#profileGrid button')?.focus()};
 $('#profileCancelEdit').onclick=()=>{profileMode='choose';renderProfiles();$('#profileGrid button')?.focus()};
 $('#profileManage').onclick=()=>{profileMode=profileMode==='manage'?'choose':'manage';renderProfiles();$('#profileGrid button')?.focus()};
 $('#profileClose').onclick=hideProfiles;$('#profileSwitch').onclick=()=>showProfiles();
