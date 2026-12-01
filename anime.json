@@ -74,6 +74,42 @@
           }
         ],
         "sezon": 1
+      },
+      {
+        "nr": 7,
+        "titlu": "Episodul 7",
+        "surse": [
+          {
+            "nume": "Vidmoly",
+            "embed": "https://vidmoly.org/embed-ixmchjmi0ge0.html",
+            "limba": "ro"
+          }
+        ],
+        "sezon": 1
+      },
+      {
+        "nr": 8,
+        "titlu": "Episodul 8",
+        "surse": [
+          {
+            "nume": "Vidmoly",
+            "embed": "https://vidmoly.org/embed-kbp2ayyop5u4.html",
+            "limba": "ro"
+          }
+        ],
+        "sezon": 1
+      },
+      {
+        "nr": 9,
+        "titlu": "Episodul 9",
+        "surse": [
+          {
+            "nume": "Vidmoly",
+            "embed": "https://vidmoly.org/embed-8uzcop7x3npk.html",
+            "limba": "ro"
+          }
+        ],
+        "sezon": 1
       }
     ]
   },
