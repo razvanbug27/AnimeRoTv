@@ -11,6 +11,7 @@ on:
       - "icon.svg"
       - "assets/avatars/**"
       - "assets/xmas-intro.mp3"
+      - "assets/xmas-intro.mp4"
       - "assets/animerotv-christmas-logo.svg"
       - ".github/workflows/pages.yml"
   workflow_dispatch:

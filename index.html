@@ -233,21 +233,47 @@ body{background:radial-gradient(ellipse at 50% 0%,#153b2a 0%,#07130f 62%);backgr
 @media(max-height:480px){#modal.open.mini-mode{width:min(245px,44vw);bottom:10px}}
 </style>
 <script>
-(function(){
+(async function(){
+ const overlay=document.getElementById('atvStartup');
+ const key='animetvro-christmas-intro-v3';
+ if(!overlay||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ try{if(sessionStorage.getItem(key)==='1')return}catch(_){}
+ const fallback=()=>{(function(){
  const overlay=document.getElementById('atvStartup'),audio=document.getElementById('introAudio'),hint=document.getElementById('introSoundHint');
  if(!overlay||!audio||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- let seen=false;try{seen=sessionStorage.getItem('animetvro-christmas-intro-v2')==='1'}catch(_){}
+ let seen=false;try{seen=sessionStorage.getItem('animetvro-christmas-intro-v3')==='1'}catch(_){}
  if(seen)return;
  let closed=false,timer,startedAt=0,soundStarted=false,trying=false;
  const snow=overlay.querySelector('.intro-snow');
  for(let i=0;i<42;i++){const f=document.createElement('i');f.style.setProperty('--x',((i*37.71)%100)+'%');f.style.setProperty('--size',(2+(i*7%5))+'px');f.style.setProperty('--alpha',(.3+(i%6)*.11).toFixed(2));f.style.setProperty('--speed',(5+i%8)+'s');f.style.setProperty('--delay',(-i*.47)+'s');f.style.setProperty('--drift',(-45+(i%9)*11)+'px');snow.append(f)}
- function finish(){if(closed)return;closed=true;clearTimeout(timer);audio.pause();try{audio.currentTime=0}catch(_){}overlay.hidden=true;try{sessionStorage.setItem('animetvro-christmas-intro-v2','1')}catch(_){}overlay.removeEventListener('click',gesture);document.removeEventListener('keydown',onKey)}
+ function finish(){if(closed)return;closed=true;clearTimeout(timer);audio.pause();try{audio.currentTime=0}catch(_){}overlay.hidden=true;try{sessionStorage.setItem('animetvro-christmas-intro-v3','1')}catch(_){}overlay.removeEventListener('click',gesture);document.removeEventListener('keydown',onKey)}
  function trySound(userGesture){if(closed||soundStarted||trying)return;trying=true;audio.muted=false;let p;try{p=audio.play()}catch(_){trying=false;if(hint)hint.hidden=false;return}
  Promise.resolve(p).then(()=>{trying=false;if(closed){audio.pause();return}soundStarted=true;if(hint)hint.hidden=true}).catch(()=>{trying=false;if(!closed&&hint)hint.hidden=false})}
  function gesture(){if(!closed&&!soundStarted&&performance.now()-startedAt<10000)trySound(true)}
  function onKey(e){if(e.key==='Escape'){e.preventDefault();finish()}else if(e.key==='Enter'||e.key===' '){gesture()}}
  overlay.hidden=false;startedAt=performance.now();overlay.classList.add('playing');
  timer=setTimeout(finish,12000);overlay.addEventListener('click',gesture);document.addEventListener('keydown',onKey);trySound(false);
+})();};
+ const url='./assets/xmas-intro.mp4';
+ const controller=new AbortController();
+ const checkTimer=setTimeout(()=>controller.abort(),2000);
+ let exists=false;
+ try{const response=await fetch(url,{method:'HEAD',cache:'no-store',signal:controller.signal});exists=response.ok&&/video\/mp4|application\/octet-stream/i.test(response.headers.get('content-type')||'')}catch(_){}finally{clearTimeout(checkTimer)}
+ if(!exists){fallback();return}
+ const video=document.createElement('video');video.playsInline=true;video.preload='auto';video.src=url;video.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:7';video.setAttribute('aria-label','Introducere AnimeRoTv de Crăciun');
+ const hint=document.getElementById('introSoundHint');hint.style.zIndex='8';
+ overlay.append(video);overlay.hidden=false;
+ let finished=false,watchdog,started=false;
+ function cleanup(){clearTimeout(watchdog);video.pause();video.remove();overlay.hidden=true;overlay.removeEventListener('click',unmute);document.removeEventListener('keydown',onKey);hint.hidden=true}
+ function finish(){if(finished)return;finished=true;cleanup();try{sessionStorage.setItem(key,'1')}catch(_){}}
+ function fail(){if(finished)return;finished=true;cleanup();fallback()}
+ function unmute(){if(finished)return;video.muted=false;video.play().then(()=>{hint.hidden=true}).catch(()=>{video.muted=true;video.play().catch(fail)})}
+ function onKey(e){if(e.key==='Escape'){e.preventDefault();finish()}else if(e.key==='Enter'||e.key===' '){unmute()}}
+ overlay.addEventListener('click',unmute);document.addEventListener('keydown',onKey);
+ video.addEventListener('ended',finish,{once:true});video.addEventListener('error',fail,{once:true});
+ video.addEventListener('playing',()=>{if(started)return;started=true;clearTimeout(watchdog);watchdog=setTimeout(finish,14500)},{once:true});
+ watchdog=setTimeout(fail,4000);
+ try{await video.play()}catch(e){if(finished)return;video.muted=true;hint.hidden=false;try{await video.play()}catch(_){fail()}}
 })();
 </script>
 <canvas class="xmas-snow" id="xmasSnow" aria-hidden="true"></canvas>
