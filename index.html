@@ -727,29 +727,6 @@ const fallback=[
       "large": ""
     },
     "bannerImage": null
-  },
-  {
-    "id": 512,
-    "title": {
-      "english": "Kiki's Delivery Service",
-      "romaji": "Majo no Takkyuubin"
-    },
-    "seasonYear": 1989,
-    "episodes": 1,
-    "duration": 103,
-    "genres": [
-      "Adventure",
-      "Fantasy",
-      "Slice of Life"
-    ],
-    "description": "O tânără vrăjitoare începe o viață independentă într-un oraș de coastă, unde își deschide un serviciu de livrări.",
-    "status": "FINISHED",
-    "format": "MOVIE",
-    "synonyms": [],
-    "coverImage": {
-      "large": ""
-    },
-    "bannerImage": null
   }
 ];
 const CURATED_IDS=new Set(fallback.map(a=>a.id));
@@ -1062,7 +1039,6 @@ function atvValidEmbed(value){
  if(u.hostname==='vidmoly.org'&&/^\/embed-[A-Za-z0-9_-]+\.html$/.test(u.pathname))return u.href;
  if(u.hostname==='vidmoly.me'&&u.pathname==='/embed-1pba6mpaugv5.html')return u.href;
  if(u.hostname==='filesun.sbs'&&u.pathname==='/embed/movie/tt0876563')return u.href;
- if(u.hostname==='filesun.sbs'&&u.pathname==='/embed/movie/tt0097814')return u.href;
  if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt10233448\/[12]\/(?:[1-9]|1\d|2[0-4])$/.test(u.pathname))return u.href;
  if(u.hostname==='filesun.sbs'&&u.pathname==='/embed/movie/tt5323662')return u.href;
  if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt0877057\/1\/(?:[1-9]|[12]\d|3[0-7])$/.test(u.pathname))return u.href;
