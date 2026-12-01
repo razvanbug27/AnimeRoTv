@@ -11,10 +11,10 @@
   "lang": "ro",
   "icons": [
     {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "./animerotv-icon.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
     }
   ]
 }
