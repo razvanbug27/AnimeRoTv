@@ -1606,5 +1606,238 @@
         "surse": []
       }
     ]
+  },
+  {
+    "id": 1535,
+    "titlu": "Death Note",
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Episodul 1",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt0877057/1/1"
+          }
+        ]
+      },
+      {
+        "nr": 2,
+        "sezon": 1,
+        "titlu": "Episodul 2",
+        "surse": []
+      },
+      {
+        "nr": 3,
+        "sezon": 1,
+        "titlu": "Episodul 3",
+        "surse": []
+      },
+      {
+        "nr": 4,
+        "sezon": 1,
+        "titlu": "Episodul 4",
+        "surse": []
+      },
+      {
+        "nr": 5,
+        "sezon": 1,
+        "titlu": "Episodul 5",
+        "surse": []
+      },
+      {
+        "nr": 6,
+        "sezon": 1,
+        "titlu": "Episodul 6",
+        "surse": []
+      },
+      {
+        "nr": 7,
+        "sezon": 1,
+        "titlu": "Episodul 7",
+        "surse": []
+      },
+      {
+        "nr": 8,
+        "sezon": 1,
+        "titlu": "Episodul 8",
+        "surse": []
+      },
+      {
+        "nr": 9,
+        "sezon": 1,
+        "titlu": "Episodul 9",
+        "surse": []
+      },
+      {
+        "nr": 10,
+        "sezon": 1,
+        "titlu": "Episodul 10",
+        "surse": []
+      },
+      {
+        "nr": 11,
+        "sezon": 1,
+        "titlu": "Episodul 11",
+        "surse": []
+      },
+      {
+        "nr": 12,
+        "sezon": 1,
+        "titlu": "Episodul 12",
+        "surse": []
+      },
+      {
+        "nr": 13,
+        "sezon": 1,
+        "titlu": "Episodul 13",
+        "surse": []
+      },
+      {
+        "nr": 14,
+        "sezon": 1,
+        "titlu": "Episodul 14",
+        "surse": []
+      },
+      {
+        "nr": 15,
+        "sezon": 1,
+        "titlu": "Episodul 15",
+        "surse": []
+      },
+      {
+        "nr": 16,
+        "sezon": 1,
+        "titlu": "Episodul 16",
+        "surse": []
+      },
+      {
+        "nr": 17,
+        "sezon": 1,
+        "titlu": "Episodul 17",
+        "surse": []
+      },
+      {
+        "nr": 18,
+        "sezon": 1,
+        "titlu": "Episodul 18",
+        "surse": []
+      },
+      {
+        "nr": 19,
+        "sezon": 1,
+        "titlu": "Episodul 19",
+        "surse": []
+      },
+      {
+        "nr": 20,
+        "sezon": 1,
+        "titlu": "Episodul 20",
+        "surse": []
+      },
+      {
+        "nr": 21,
+        "sezon": 1,
+        "titlu": "Episodul 21",
+        "surse": []
+      },
+      {
+        "nr": 22,
+        "sezon": 1,
+        "titlu": "Episodul 22",
+        "surse": []
+      },
+      {
+        "nr": 23,
+        "sezon": 1,
+        "titlu": "Episodul 23",
+        "surse": []
+      },
+      {
+        "nr": 24,
+        "sezon": 1,
+        "titlu": "Episodul 24",
+        "surse": []
+      },
+      {
+        "nr": 25,
+        "sezon": 1,
+        "titlu": "Episodul 25",
+        "surse": []
+      },
+      {
+        "nr": 26,
+        "sezon": 1,
+        "titlu": "Episodul 26",
+        "surse": []
+      },
+      {
+        "nr": 27,
+        "sezon": 1,
+        "titlu": "Episodul 27",
+        "surse": []
+      },
+      {
+        "nr": 28,
+        "sezon": 1,
+        "titlu": "Episodul 28",
+        "surse": []
+      },
+      {
+        "nr": 29,
+        "sezon": 1,
+        "titlu": "Episodul 29",
+        "surse": []
+      },
+      {
+        "nr": 30,
+        "sezon": 1,
+        "titlu": "Episodul 30",
+        "surse": []
+      },
+      {
+        "nr": 31,
+        "sezon": 1,
+        "titlu": "Episodul 31",
+        "surse": []
+      },
+      {
+        "nr": 32,
+        "sezon": 1,
+        "titlu": "Episodul 32",
+        "surse": []
+      },
+      {
+        "nr": 33,
+        "sezon": 1,
+        "titlu": "Episodul 33",
+        "surse": []
+      },
+      {
+        "nr": 34,
+        "sezon": 1,
+        "titlu": "Episodul 34",
+        "surse": []
+      },
+      {
+        "nr": 35,
+        "sezon": 1,
+        "titlu": "Episodul 35",
+        "surse": []
+      },
+      {
+        "nr": 36,
+        "sezon": 1,
+        "titlu": "Episodul 36",
+        "surse": []
+      },
+      {
+        "nr": 37,
+        "sezon": 1,
+        "titlu": "Episodul 37",
+        "surse": []
+      }
+    ]
   }
 ]
