@@ -1,0 +1,3 @@
+# V38: startup and mini-player
+
+Shared web UI (also used by Android WebView). Splash: 1.8 s, once per session, reduced-motion respected, no sound. Mini-player: direct HTML5 video only, same DOM element retained, pause/restore/stop; return from fullscreen before minimizing. Catalog navigation remains available. Opening another title or switching profiles stops the old video; it does not persist across reloads or outside the app. Existing embeds and sandbox unchanged. Android native fallback unchanged. APK version 1.0.3; duplicate native D-pad enhancement skipped when shared implementation exists. Service worker cache updated. JS syntax checked; real browser/device playback not yet tested.

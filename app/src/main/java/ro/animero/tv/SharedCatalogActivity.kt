@@ -239,7 +239,7 @@ class SharedCatalogActivity : ComponentActivity() {
         // TV-only enhancement. The site itself is not modified and video iframe controls retain their own focus.
         private val TV_NAV = """
             (function(){
-              if(window.__atvTvNav)return;window.__atvTvNav=true;
+              if(window.__atvTvNav||typeof directionalCandidate==='function')return;window.__atvTvNav=true;
               var style=document.createElement('style');
               style.textContent=':focus-visible{outline:3px solid #ff4058!important;outline-offset:3px!important}';
               document.head.appendChild(style);
