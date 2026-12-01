@@ -1,0 +1,3 @@
+# NyanTV feature adaptation
+
+Reference: https://github.com/NyanTV/NyanTV (AGPL-3.0). Reviewed README and Android Kotlin SearchScreen, LibraryScreen, PlayerSettingsScreen. AnimeRoTv independently implements web-compatible search history, library ordering and directional keyboard focus; no upstream code, artwork, extensions or video providers copied. Android launcher Watch Next, native mpv, and account syncing are not included. History and ordering preferences are local to each profile. Imported backups from earlier versions remain compatible, but these new preferences are not included in the existing backup format.
