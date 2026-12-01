@@ -3219,5 +3219,25 @@
     ],
     "ageRating": 12,
     "ageRatingType": "editorial"
+  },
+  {
+    "id": 585,
+    "titlu": "Whisper of the Heart",
+    "format": "MOVIE",
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Filmul complet",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/movie/tt0113824"
+          }
+        ]
+      }
+    ],
+    "ageRating": 7,
+    "ageRatingType": "editorial"
   }
 ]
