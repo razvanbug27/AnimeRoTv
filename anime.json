@@ -3179,5 +3179,25 @@
     ],
     "ageRating": 12,
     "ageRatingType": "editorial"
+  },
+  {
+    "id": 597,
+    "titlu": "The Cat Returns",
+    "format": "MOVIE",
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Filmul complet",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/movie/tt0347618"
+          }
+        ]
+      }
+    ],
+    "ageRating": 7,
+    "ageRatingType": "editorial"
   }
 ]
