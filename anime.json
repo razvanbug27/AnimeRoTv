@@ -3785,5 +3785,86 @@
         ]
       }
     ]
+  },
+  {
+    "id": 101705,
+    "titlu": "The Orbital Children",
+    "format": "ONA",
+    "ageRating": 13,
+    "ageRatingType": "Netflix",
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Episodul 1 — Emisari din alte lumi",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt13351614/1/1",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 2,
+        "sezon": 1,
+        "titlu": "Episodul 2 — Ceață și întunecime",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt13351614/1/2",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 3,
+        "sezon": 1,
+        "titlu": "Episodul 3 — Șapte nebun",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt13351614/1/3",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 4,
+        "sezon": 1,
+        "titlu": "Episodul 4 — Șapte în urmă",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt13351614/1/4",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 5,
+        "sezon": 1,
+        "titlu": "Episodul 5 — Sfârșitul unei povești",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt13351614/1/5",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 6,
+        "sezon": 1,
+        "titlu": "Episodul 6 — Începutul unei povești",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt13351614/1/6",
+            "limba": "ro"
+          }
+        ]
+      }
+    ]
   }
 ]
