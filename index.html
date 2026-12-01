@@ -102,8 +102,13 @@ body{background:radial-gradient(ellipse at 50% 0%,#153b2a 0%,#07130f 62%);backgr
 .atv-garland{display:none;pointer-events:none;user-select:none;background-image:url('./assets/IMG_8379.gif');background-position:center;background-repeat:no-repeat}
 html.atv-garland-ready .atv-garland{display:block}
 .atv-garland-header{flex:0 1 124px;width:124px;min-width:44px;height:48px;background-size:100% auto}
-.atv-garland-divider{width:100%;height:clamp(48px,13vw,96px);position:relative;background-size:100% 100%;overflow:hidden;margin:0}
-html.atv-garland-ready #continueWatching[hidden]+.atv-garland-radio{display:none}
+/* A single narrow strand at each visible section's upper edge, preserving the GIF aspect ratio. */
+.atv-garland-divider{position:absolute;inset:0 0 auto;width:100%;height:clamp(24px,6.8vw,34px);background-size:auto 100%;background-repeat:repeat-x;background-position:center top;overflow:hidden;margin:0;z-index:1}
+html.atv-garland-ready #continueWatching,html.atv-garland-ready #colinde{position:relative}
+html.atv-garland-ready #continueWatching:not([hidden]){padding-top:calc(clamp(24px,6.8vw,34px) + 10px)}
+html.atv-garland-ready #colinde{padding-top:calc(clamp(24px,6.8vw,34px) + 12px)}
+@media(prefers-reduced-motion:reduce){html.atv-garland-ready #continueWatching:not([hidden]){padding-top:20px}html.atv-garland-ready #colinde{padding-top:30px}}
+@media(max-width:680px) and (prefers-reduced-motion:reduce){html.atv-garland-ready #colinde{padding-top:24px}}
 @media(max-width:680px){
 html.atv-garland-ready .top{gap:9px}
 html.atv-garland-ready .top .logo.logo-image{width:clamp(82px,26vw,156px);flex:0 0 clamp(82px,26vw,156px)}
@@ -517,10 +522,9 @@ body{background:#0b0c10}
 <p id="heroDesc">Descoperă lumi extraordinare, eroi memorabili și povești care te țin cu sufletul la gură. Alege următorul anime preferat.</p>
 <div class="actions"><button class="btn primary" id="heroDetails">▶ Descoperă</button><button class="btn ghost" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">＋ Vezi anime-urile</button></div>
 </div><div class="hero-controls" id="heroControls" hidden aria-label="Recomandări anime"><button class="hero-arrow" id="heroPrev" type="button" aria-label="Anime anterior">‹</button><div class="hero-dots" id="heroDots"></div><button class="hero-arrow" id="heroNext" type="button" aria-label="Anime următor">›</button><button class="hero-pause" id="heroPause" type="button" aria-label="Oprește rotația">Ⅱ</button></div></section>
-<div class="atv-garland atv-garland-divider atv-garland-hero" aria-hidden="true"></div>
-<section class="content" id="continueWatching" hidden><div class="section-head"><div><h2>Continuă vizionarea</h2></div></div><div class="watch-row" id="watchRow"></div></section>
-<div class="atv-garland atv-garland-divider atv-garland-radio" aria-hidden="true"></div>
+<section class="content" id="continueWatching" hidden><div class="atv-garland atv-garland-divider atv-garland-hero" aria-hidden="true"></div><div class="section-head"><div><h2>Continuă vizionarea</h2></div></div><div class="watch-row" id="watchRow"></div></section>
 <section class="holiday-player" id="colinde" aria-label="Radio de Crăciun">
+ <div class="atv-garland atv-garland-divider atv-garland-radio" aria-hidden="true"></div>
  <div class="holiday-player-copy">
   <span class="holiday-kicker">✨ ATMOSFERĂ DE SĂRBĂTORI</span>
   <h2>❄️Ascultă Colinde❄️</h2>
