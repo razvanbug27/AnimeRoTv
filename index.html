@@ -165,6 +165,11 @@ body.profile-open>header,body.profile-open>main,body.profile-open>footer,body.pr
 .anime-portrait{position:absolute;inset:0;background-size:500% 100%;background-repeat:no-repeat;display:block;background-image:var(--avatar-row-sharp,var(--avatar-row));background-position:var(--avatar-col) center}
 .avatar-hd .anime-portrait{background-image:var(--avatar-hd-sheet);background-size:500% 400%;background-position:var(--avatar-col) var(--avatar-row-pos)}
 #profileImportHD{font-size:13px}
+.service-results{display:flex;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:13px}
+.service-result{border:1px solid #ffffff22;border-radius:10px;background:#ffffff09;padding:12px;flex:1 1 190px}
+.service-result strong{display:block;color:#fff;margin-bottom:6px}
+.service-result small{display:block;color:var(--muted);line-height:1.5}
+
 
 .profile-edit-mark{z-index:2}
 .profile-avatar-picker{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
@@ -221,10 +226,11 @@ body.profile-open>header,body.profile-open>main,body.profile-open>footer,body.pr
   <p class="holiday-audio-note">Flux audio direct · fără pagini externe. Disponibilitatea depinde de postul radio.</p>
  </div>
 </section>
+<section class="content" id="serviceStatus"><div class="section-head"><div><h2>Starea serviciilor</h2><p>Verificare la cerere, de pe dispozitivul tău. Nu testează redarea video.</p></div><button type="button" class="link-button" id="checkServices">Verifică ↻</button></div><div id="serviceResults" class="service-results" aria-live="polite">Apasă Verifică pentru a testa conexiunile.</div></section>
 </main>
 <footer class="footer"><span>© 2026 ANIMETVRO · Creat pentru comunitatea anime din România.</span><span>Descoperă universul anime în limba română. ANIMETVRO nu găzduiește episoade video.</span></footer>
 <nav class="bottom-nav"><a class="active" href="#home"><b>⌂</b>Acasă</a><a href="#catalog"><b>◈</b>Catalog</a><a href="#catalog" onclick="document.querySelector('#search').focus()"><b>⌕</b>Cautare</a><a href="#favorites"><b>♡</b>Lista mea</a><a href="#profiles" id="profileNav"><b>☺</b>Profil</a></nav>
-<div id="profiles" class="profile-overlay" role="dialog" aria-modal="true" aria-labelledby="profileHeading" hidden><div class="profile-panel"><img class="profile-logo" src="./assets/animerotv-christmas-logo.svg?v=20261130-2" alt="AnimeRoTv"><h2 id="profileHeading">Cine vizionează?</h2><p id="profileSub">Alege un profil pentru a intra în universul anime.</p><div id="profileGrid" class="profile-grid"></div><form id="profileForm" class="profile-form" hidden><label for="profileInput">Numele profilului</label><input id="profileInput" maxlength="24" autocomplete="off" required placeholder="Nume profil"><label style="margin-top:20px">Alege avatarul</label><div id="profileAvatars" class="profile-avatar-picker"></div><div class="profile-actions"><button type="submit" class="btn primary">Salvează</button><button type="button" id="profileCancelEdit" class="btn ghost">Anulează</button><button type="button" id="profileDelete" class="btn ghost" hidden>Șterge profilul</button></div><div id="profileConfirm" hidden><p>Ștergi definitiv acest profil și istoricul lui de pe acest dispozitiv?</p><div class="profile-actions"><button type="button" id="profileDeleteYes" class="btn primary">Da, șterge</button><button type="button" id="profileDeleteNo" class="btn ghost">Nu</button></div></div></form><div id="profileActions" class="profile-actions"><button type="button" id="profileManage" class="btn ghost">Gestionează profilurile</button><button type="button" id="profileImportHD" class="btn ghost" hidden>Importă avataruri HD</button><input id="profileHDFile" type="file" accept="image/webp,image/png,image/jpeg" hidden><button type="button" id="profileClose" class="btn ghost" hidden>Înapoi la site</button></div><p id="profileNote" class="profile-note" role="status"></p><p>Fără cont • Datele rămân pe acest dispozitiv.</p></div></div>
+<div id="profiles" class="profile-overlay" role="dialog" aria-modal="true" aria-labelledby="profileHeading" hidden><div class="profile-panel"><img class="profile-logo" src="./assets/animerotv-christmas-logo.svg?v=20261130-2" alt="AnimeRoTv"><h2 id="profileHeading">Cine vizionează?</h2><p id="profileSub">Alege un profil pentru a intra în universul anime.</p><div id="profileGrid" class="profile-grid"></div><form id="profileForm" class="profile-form" hidden><label for="profileInput">Numele profilului</label><input id="profileInput" maxlength="24" autocomplete="off" required placeholder="Nume profil"><label style="margin-top:20px">Alege avatarul</label><div id="profileAvatars" class="profile-avatar-picker"></div><div class="profile-actions"><button type="submit" class="btn primary">Salvează</button><button type="button" id="profileCancelEdit" class="btn ghost">Anulează</button><button type="button" id="profileDelete" class="btn ghost" hidden>Șterge profilul</button></div><div id="profileConfirm" hidden><p>Ștergi definitiv acest profil și istoricul lui de pe acest dispozitiv?</p><div class="profile-actions"><button type="button" id="profileDeleteYes" class="btn primary">Da, șterge</button><button type="button" id="profileDeleteNo" class="btn ghost">Nu</button></div></div></form><div id="profileActions" class="profile-actions"><button type="button" id="profileManage" class="btn ghost">Gestionează profilurile</button><button type="button" id="profileImportHD" class="btn ghost" hidden>Importă avataruri HD</button><button type="button" id="profileBackup" class="btn ghost" hidden>Exportă profilul</button><button type="button" id="profileRestore" class="btn ghost" hidden>Importă profil</button><input id="profileBackupFile" type="file" accept=".json,application/json" hidden><input id="profileHDFile" type="file" accept="image/webp,image/png,image/jpeg" hidden><button type="button" id="profileClose" class="btn ghost" hidden>Înapoi la site</button></div><p id="profileNote" class="profile-note" role="status"></p><p>Fără cont • Datele rămân pe acest dispozitiv.</p></div></div>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="dialog"><button class="close" onclick="closeModal()" aria-label="Închide">✕</button><div id="detailBody"></div></div></div>
 <script>
 const API='https://graphql.anilist.co';
@@ -575,7 +581,7 @@ function showProfiles(required=false){if(!$('#profiles').hidden)return;profileRe
 function hideProfiles(){if(profileRequired)return;$('#profiles').hidden=true;document.body.classList.remove('profile-open');if(profileReturnFocus?.isConnected)profileReturnFocus.focus();else $('#profileSwitch').focus()}
 function selectProfile(id){if(!profiles.some(p=>p.id===id))return;closeModal();activeProfileId=id;writeLocal(ACTIVE_KEY,id);loadProfileData();updateProfileButton();render();profileRequired=false;hideProfiles();try{sessionStorage.setItem('animetvro-profile-entered','1')}catch(_){}}
 function renderProfiles(){
- const formMode=profileMode==='form',manage=profileMode==='manage',grid=$('#profileGrid');grid.hidden=formMode;$('#profileForm').hidden=!formMode;$('#profileActions').hidden=formMode;$('#profileManage').textContent=manage?'Gata':'Gestionează profilurile';$('#profileImportHD').hidden=!manage;$('#profileClose').hidden=profileRequired;
+ const formMode=profileMode==='form',manage=profileMode==='manage',grid=$('#profileGrid');grid.hidden=formMode;$('#profileForm').hidden=!formMode;$('#profileActions').hidden=formMode;$('#profileManage').textContent=manage?'Gata':'Gestionează profilurile';$('#profileImportHD').hidden=!manage;$('#profileBackup').hidden=!manage;$('#profileRestore').hidden=!manage;$('#profileClose').hidden=profileRequired;
  $('#profileHeading').textContent=formMode?(editingProfile?'Editează profilul':'Adaugă profil'):manage?'Gestionează profilurile':'Cine vizionează?';
  $('#profileSub').textContent=formMode?'Alege un nume și un avatar.':manage?'Selectează profilul pe care vrei să îl editezi.':'Alege un profil pentru a intra în universul anime.';
  profileMessage();if(formMode)return;grid.replaceChildren();
@@ -650,6 +656,60 @@ function enhanceAvatarRows(){
 
 // Start improving the low-resolution fallback without waiting for a missing HD file.
 if(!localAvatarHD)enhanceAvatarRows();
+
+function backupInt(x,min,max){return Number.isInteger(x)&&x>=min&&x<=max}
+function backupString(x,n){return typeof x==='string'?x.slice(0,n):''}
+function backupImage(x){const safe=atvSafeURL(x);if(!safe)return null;try{const u=new URL(safe);return ['s4.anilist.co','s.anilist.co','cdn.anilist.co','cdn.myanimelist.net'].includes(u.hostname)?u.href:null}catch(_){return null}}
+function backupAnime(a,id){
+ if(!a||a.id!==id)return null;
+ const titles={english:backupString(a.title?.english,180),romaji:backupString(a.title?.romaji,180),native:backupString(a.title?.native,180)};
+ if(!Object.values(titles).some(Boolean))titles.english='Anime '+id;
+ return {id,idMal:backupInt(a.idMal,1,10000000)?a.idMal:null,title:titles,description:backupString(a.description,3000),synonyms:Array.isArray(a.synonyms)?a.synonyms.slice(0,20).map(x=>backupString(x,180)):[],genres:Array.isArray(a.genres)?a.genres.slice(0,20).map(x=>backupString(x,40)):[],seasonYear:backupInt(a.seasonYear,1900,2200)?a.seasonYear:null,episodes:backupInt(a.episodes,1,5000)?a.episodes:null,averageScore:backupInt(a.averageScore,0,100)?a.averageScore:null,coverImage:{large:backupImage(a.coverImage?.large),extraLarge:backupImage(a.coverImage?.extraLarge)},bannerImage:backupImage(a.bannerImage),nextAiringEpisode:backupInt(a.nextAiringEpisode?.episode,1,5000)&&backupInt(a.nextAiringEpisode?.airingAt,1,7258118400)?{episode:a.nextAiringEpisode.episode,airingAt:a.nextAiringEpisode.airingAt}:null};
+}
+function cleanProfileBackup(data){
+ if(!data||data.format!=='AnimeRoTv-profile'||data.version!==1||!data.profile||typeof data.profile.name!=='string'||!data.profile.name.trim()||!backupInt(data.profile.avatar,0,PROFILE_AVATARS.length-1))throw Error('format');
+ const name=data.profile.name.trim().slice(0,24),avatar=data.profile.avatar;
+ const f=Array.isArray(data.favorites)?[...new Set(data.favorites.filter(x=>backupInt(x,1,10000000)))].slice(0,1000):[];
+ const fm={};for(const id of f){const a=backupAnime(data.favoriteMedia?.[id],id);if(a)fm[id]=a}
+ const marks={};if(data.episodeMarks&&typeof data.episodeMarks==='object')for(const [k,v] of Object.entries(data.episodeMarks).slice(0,10000)){const n=k.split(':').map(Number);if(v===true&&/^\d+:\d+:\d+$/.test(k)&&backupInt(n[0],1,10000000)&&backupInt(n[1],1,100)&&backupInt(n[2],1,5000))marks[n.join(':')]=true}
+ const history=[];if(Array.isArray(data.watchHistory))for(const r of data.watchHistory.slice(0,30)){if(!r||!backupInt(r.id,1,10000000)||!backupInt(r.season,1,100)||!backupInt(r.episode,1,5000)||history.some(x=>x.id===r.id))continue;const a=backupAnime(r.anime,r.id);if(!a)continue;const source=r.kind==='embed'?atvValidEmbed(r.source):atvSafeURL(r.source);const duration=Number.isFinite(r.duration)?Math.max(0,Math.min(86400,r.duration)):0,position=Number.isFinite(r.position)?Math.max(0,Math.min(duration||86400,r.position)):0;history.push({id:r.id,season:r.season,episode:r.episode,anime:a,kind:r.kind==='embed'?'embed':'direct',source:source||'',position,duration,frame:null,thumb:null})}
+ return {name,avatar,favorites:f,favoriteMedia:fm,episodeMarks:marks,watchHistory:history};
+}
+function exportActiveProfile(){
+ const p=profiles.find(x=>x.id===activeProfileId);if(!p)return;
+ const payload={format:'AnimeRoTv-profile',version:1,profile:{name:p.name,avatar:p.avatar},favorites,favoriteMedia,episodeMarks,watchHistory:watchHistory.map(x=>({...x,frame:null,thumb:null}))};
+ const clean=cleanProfileBackup(payload);
+ const file={format:'AnimeRoTv-profile',version:1,exportedAt:new Date().toISOString(),profile:{name:clean.name,avatar:clean.avatar},favorites:clean.favorites,favoriteMedia:clean.favoriteMedia,episodeMarks:clean.episodeMarks,watchHistory:clean.watchHistory};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='AnimeRoTv-profile-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);profileMessage('Backup pregătit pentru profilul '+p.name+'. Păstrează fișierul în siguranță.');
+}
+$('#profileBackup').onclick=exportActiveProfile;
+$('#profileRestore').onclick=()=>{if(profiles.length>=5){profileMessage('Ai deja cinci profiluri. Importul creează unul nou și nu suprascrie datele.');return}$('#profileBackupFile').click()};
+$('#profileBackupFile').addEventListener('change',async e=>{
+ const input=e.target,file=input.files?.[0];input.value='';if(!file)return;
+ if(file.size>3000000){profileMessage('Fișier prea mare. Alege un backup JSON AnimeRoTv.');return}
+ try{
+ const clean=cleanProfileBackup(JSON.parse(await file.text()));if(profiles.length>=5)throw Error('limit');
+ const id='p-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+ const entries=[[FAV_KEY,clean.favorites],[FAV_MEDIA_KEY,clean.favoriteMedia],[MARKS_KEY,clean.episodeMarks],[WATCH_KEY,clean.watchHistory]];
+ if(!entries.every(([key,value])=>writeLocal(profileKey(key,id),value))){for(const [key] of entries)removeLocal(profileKey(key,id));throw Error('storage')}
+ if(!storeProfiles([...profiles,{id,name:clean.name,avatar:clean.avatar}])){for(const [key] of entries)removeLocal(profileKey(key,id));return}
+ renderProfiles();profileMessage('Profil importat. Alege '+clean.name+' pentru a-l folosi.');
+ }catch(_){profileMessage('Importul nu a reușit. Verifică formatul, spațiul disponibil și limita de cinci profiluri.')}
+});
+async function checkService(label,request,validate){
+ const start=performance.now(),controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8000);
+ try{const response=await request(controller.signal);if(!response.ok)throw Error('HTTP '+response.status);const data=await response.json();if(!validate(data))throw Error('Răspuns invalid');return {label,ok:true,detail:Math.round(performance.now()-start)+' ms'}}catch(_){return {label,ok:false,detail:'Nu a răspuns corect'}}finally{clearTimeout(timeout)}
+}
+$('#checkServices').onclick=async()=>{
+ const button=$('#checkServices'),root=$('#serviceResults');button.disabled=true;root.textContent='Se verifică serviciile...';
+ const result=await Promise.all([
+ checkService('Catalog episoade',signal=>fetch('./anime.json',{cache:'no-store',signal}),Array.isArray),
+ checkService('Catalog video direct',signal=>fetch('./video-sources.json',{cache:'no-store',signal}),d=>d&&typeof d.anime==='object'),
+ checkService('AniList',signal=>fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:'{Media(id:1,type:ANIME){id}}'}),signal}),d=>d?.data?.Media?.id===1)
+ ]);
+ root.replaceChildren();for(const r of result){const el=document.createElement('div');el.className='service-result';const name=document.createElement('strong'),detail=document.createElement('small');name.textContent=(r.ok?'✓ ':'! ')+r.label;detail.textContent=r.detail;el.append(name,detail);root.append(el)}button.disabled=false;
+};
+
 $('#profileImportHD').onclick=()=>$('#profileHDFile').click();
 $('#profileHDFile').addEventListener('change',async e=>{
  const input=e.target,file=input.files?.[0];input.value='';if(!file)return;
