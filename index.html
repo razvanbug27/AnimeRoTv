@@ -1107,7 +1107,7 @@ function initATVPlayer(a,resume=null){
  get('atvMinimize').onclick=()=>minimizeATVPlayer();get('atvMiniRestore').onclick=()=>restoreMiniPlayer();get('atvMiniClose').onclick=()=>closeModal();
  function setHint(message){hint.textContent=message;hint.hidden=!message}
  function isFileSun(e){return e?.kind==='embed'&&atvValidEmbed(e.url)&&new URL(e.url).hostname==='filesun.sbs'}
- function nativeOnly(on){stage.querySelector('.atv-stage-bar').style.display=on?'none':'';autoplayBox.closest('.atv-play-prefs').style.display=on?'none':'';if(on){exitExpanded();$('#modal').classList.remove('theater-mode');theater.setAttribute('aria-pressed','false');theater.textContent='Mod cinema';setHint('')}}
+ function nativeOnly(on){stage.querySelector('.atv-stage-bar').style.display='';autoplayBox.closest('.atv-play-prefs').style.display=on?'none':'';if(on){exitExpanded();$('#modal').classList.remove('theater-mode');theater.setAttribute('aria-pressed','false');theater.textContent='Mod cinema';setHint('')}}
  function empty(message){nativeOnly(false);if(isMiniPlayer())restoreMiniPlayer(false);disposeATVPlayback();get('atvMinimize').hidden=true;get('cinemaOverlay').hidden=true;get('atvDirectControls').hidden=true;setHint('');screen.replaceChildren();playButton.hidden=playButton.disabled;if(!message){preview.hidden=false;return}const wrap=document.createElement('div');wrap.className='atv-empty';const symbol=document.createElement('strong');symbol.textContent='▷';wrap.append(symbol,document.createTextNode(message));screen.append(wrap);preview.hidden=false}
  function stop(){empty('')}
  function play(e,label,demo=false){
