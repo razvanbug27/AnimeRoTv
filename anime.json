@@ -3199,5 +3199,25 @@
     ],
     "ageRating": 7,
     "ageRatingType": "editorial"
+  },
+  {
+    "id": 20555,
+    "titlu": "When Marnie Was There",
+    "format": "MOVIE",
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Filmul complet",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/movie/tt3398268"
+          }
+        ]
+      }
+    ],
+    "ageRating": 12,
+    "ageRatingType": "editorial"
   }
 ]
