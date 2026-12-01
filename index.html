@@ -367,7 +367,7 @@ body{background:#0b0c10}
  <div class="holiday-audio">
   <div class="holiday-audio-head"><span class="holiday-disc" aria-hidden="true">♫</span><div><strong id="xmasRadioName">Radio Colinde România 🇷🇴</strong><small id="xmasRadioStatus" aria-live="polite">Apasă Play pentru a asculta radioul live.</small></div></div>
   <label for="xmasStation" style="display:block;color:inherit;font-size:13px;font-weight:650;margin:10px 0 6px">Alege postul de colinde</label>
-<select id="xmasStation" style="width:100%;padding:10px;border:1px solid #ffffff38;background:#19121a;color:#fff;border-radius:8px;font:inherit;margin-bottom:10px"><option value="0">Radio Colinde România</option><option value="1">Radio Hot Colinde</option><option value="2">Radio Romanian Colinde</option><option value="3">Radio Doza Colinde</option></select>
+<select id="xmasStation" style="width:100%;padding:10px;border:1px solid #ffffff38;background:#19121a;color:#fff;border-radius:8px;font:inherit;margin-bottom:10px"><option value="0">Radio Colinde România</option><option value="1">Radio Hot Colinde</option><option value="2">Radio Romanian Colinde</option></select>
 <audio id="xmasRadio" controls playsinline preload="none" src="https://live.radiocolinde.ro/8140/stream" aria-label="Radio live de Crăciun"></audio>
 <a id="xmasRadioOfficial" href="https://www.radiocolinde.ro/asculta-live/" target="_blank" rel="noopener noreferrer" style="display:block;color:inherit;font-size:12px;margin:6px 0">Pagina postului · alternativă dacă fluxul nu pornește</a>
   <button id="xmasRadioPlay" type="button" class="btn primary">▶ Ascultă live</button>
@@ -1500,8 +1500,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
  const stations=[
  {name:'Radio Colinde România 🇷🇴',url:'https://live.radiocolinde.ro/8140/stream',site:'https://www.radiocolinde.ro/asculta-live/'},
  {name:'Radio Hot Colinde',url:'https://colinde.radiohot.ro:8000/stream',site:'https://www.radiohot.ro/colinde-online/'},
- {name:'Radio Romanian Colinde',url:'https://stream.rcast.net/279430',site:'https://radioromanian.ro/live/colinde/'},
- {name:'Radio Doza Colinde',url:'https://colinde.radiodoza.eu:8146/stream',site:'https://www.rcast.net/dir/1005981/radio-doza-colinde-www-radiodoza-eu'}
+ {name:'Radio Romanian Colinde',url:'https://stream.rcast.net/279430',site:'https://radioromanian.ro/live/colinde/'}
  ];
  let station=stations[0],generation=0,starting=false;
  function idle(){button.textContent='▶ Ascultă live'}
