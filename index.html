@@ -387,6 +387,7 @@ body{background:#0b0c10}
 const API='https://graphql.anilist.co';
 const queryText=`query ($ids:[Int]) { Page(page:1,perPage:50) { media(id_in:$ids,type:ANIME,isAdult:false) { id idMal title { romaji english native } description(asHtml:false) seasonYear episodes averageScore popularity genres synonyms nextAiringEpisode { episode airingAt } coverImage { extraLarge large medium } bannerImage format status trailer { id site } } } }`;
 const fallback=[
+  {"id":125426,"idMal":43692,"title":{"english":"The Way of the Househusband","romaji":"Gokushufudou"},"seasonYear":2021,"episodes":5,"genres":["Comedy","Slice of Life"],"description":"Un fost membru al yakuza se dedică vieții de familie și treburilor casnice.","status":"FINISHED","format":"ONA","synonyms":["Gokushufudou"],"coverImage":{"large":""},"bannerImage":null},
   {
     "id": 101922,
     "idMal": 38000,
@@ -1153,6 +1154,7 @@ function atvValidEmbed(value){
  if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt9335498\/1\/(?:[1-9]|1\d|2[0-6])$/.test(u.pathname))return u.href;
  if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt12343534\/1\/(?:[1-9]|1\d|2[0-4])$/.test(u.pathname))return u.href;
  if(u.hostname==='filesun.sbs'&&u.pathname==='/embed/tv/tt9335498/2/1')return u.href;
+ if(u.hostname==='filesun.sbs'&&u.pathname==='/embed/tv/tt13357140/1/1')return u.href;
  return null;
 }
 function atvEmbedData(a,catalog){
