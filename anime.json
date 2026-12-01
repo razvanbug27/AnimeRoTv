@@ -2019,5 +2019,23 @@
         ]
       }
     ]
+  },
+  {
+    "id": 20954,
+    "titlu": "A Silent Voice",
+    "format": "MOVIE",
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Filmul complet",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/movie/tt5323662"
+          }
+        ]
+      }
+    ]
   }
 ]
