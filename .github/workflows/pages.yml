@@ -12,6 +12,7 @@ on:
       - "assets/avatars/**"
       - "assets/xmas-intro.mp3"
       - "assets/xmas-intro.mp4"
+      - "assets/xmas-intro.mov"
       - "assets/animerotv-christmas-logo.svg"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -36,6 +37,19 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Prepare Christmas intro video
+        shell: bash
+        run: |
+          if [ -f assets/xmas-intro.mov ]; then
+            if ! command -v ffmpeg >/dev/null; then
+              sudo apt-get update
+              sudo apt-get install -y ffmpeg
+            fi
+            ffmpeg -hide_banner -loglevel error -y -i assets/xmas-intro.mov -i assets/xmas-intro.mp3 \
+              -map 0:v:0 -map 1:a:0 -c:v libx264 -preset fast -crf 20 -pix_fmt yuv420p \
+              -c:a aac -b:a 96k -af apad -shortest -movflags +faststart assets/xmas-intro.mp4
+            ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 assets/xmas-intro.mp4
+          fi
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
@@ -50,6 +64,7 @@ jobs:
           for attempt in {1..12}; do
             if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq '.artifacts[] | select(.expired == false) | .name' | grep -Fxq "$ARTIFACT_NAME"; then
               echo "Pages artifact is visible."
+              sleep 12
               exit 0
             fi
             sleep 5
