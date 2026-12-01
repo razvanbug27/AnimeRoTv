@@ -2571,23 +2571,5 @@
         ]
       }
     ]
-  },
-  {
-    "id": 512,
-    "titlu": "Kiki's Delivery Service",
-    "format": "MOVIE",
-    "episoade": [
-      {
-        "nr": 1,
-        "sezon": 1,
-        "titlu": "Filmul complet",
-        "surse": [
-          {
-            "nume": "FileSun",
-            "embed": "https://filesun.sbs/embed/movie/tt0097814"
-          }
-        ]
-      }
-    ]
   }
 ]
