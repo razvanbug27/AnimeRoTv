@@ -186,11 +186,16 @@ const WATCH_KEY='animetvro-watch-history-v1';
 let watchHistory=[];
 try{const saved=JSON.parse(localStorage.getItem(WATCH_KEY)||'[]');if(Array.isArray(saved))watchHistory=saved.filter(x=>x&&Number.isInteger(x.id)&&Number.isInteger(x.season)&&Number.isInteger(x.episode)&&x.anime&&x.anime.id===x.id).slice(0,30)}catch(_){}
 function saveWatchHistory(){try{localStorage.setItem(WATCH_KEY,JSON.stringify(watchHistory))}catch(_){}}
-function rememberWatch(a,season,episode,source,position=null,duration=null){
+function watchFrameURL(value){return typeof value==='string'&&value.length<=90000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(value)?value:null}
+function captureWatchFrame(video){
+ if(video.readyState<2||!video.videoWidth||!video.videoHeight)return null;
+ try{const c=document.createElement('canvas');c.width=Math.min(320,video.videoWidth);c.height=Math.max(1,Math.round(c.width*video.videoHeight/video.videoWidth));const ctx=c.getContext('2d');if(!ctx)return null;ctx.drawImage(video,0,0,c.width,c.height);return watchFrameURL(c.toDataURL('image/jpeg',.65))}catch(_){return null}
+}
+function rememberWatch(a,season,episode,source,position=null,duration=null,frame=null){
  const old=watchHistory.find(x=>x.id===a.id);
  const same=old&&old.season===season&&old.episode===episode&&old.source===source.url;
  const snapshot={id:a.id,idMal:a.idMal,title:a.title,description:a.description,seasonYear:a.seasonYear,episodes:a.episodes,averageScore:a.averageScore,genres:a.genres,coverImage:a.coverImage,bannerImage:a.bannerImage};
- const record={id:a.id,season,episode,source:source.url,kind:source.kind,anime:snapshot,position:position??(same?old.position:0)??0,duration:duration??(same?old.duration:0)??0};
+ const record={id:a.id,season,episode,source:source.url,kind:source.kind,anime:snapshot,position:position??(same?old.position:0)??0,duration:duration??(same?old.duration:0)??0,frame:watchFrameURL(frame)||(same?watchFrameURL(old.frame):null),thumb:atvSafeURL(source.thumb)||(same?atvSafeURL(old.thumb):null)};
  watchHistory=[record,...watchHistory.filter(x=>x.id!==a.id)].slice(0,30);saveWatchHistory();renderWatchHistory();
 }
 function renderWatchHistory(){
@@ -200,7 +205,7 @@ function renderWatchHistory(){
   const item=document.createElement('article');item.className='watch-item';
   const open=document.createElement('button');open.className='watch-open';open.type='button';open.setAttribute('aria-label','Continuă '+title+', sezonul '+record.season+', episodul '+record.episode);open.onclick=()=>openDetails(record.id,record);
   const art=document.createElement('div');art.className='watch-art';
-  const url=atvSafeURL(a.bannerImage||a.coverImage?.extraLarge||a.coverImage?.large);if(url){const img=document.createElement('img');img.src=url;img.alt='';img.loading='lazy';img.onerror=()=>img.remove();art.append(img)}
+  const fallbackImage=atvSafeURL(a.bannerImage||a.coverImage?.extraLarge||a.coverImage?.large);const url=watchFrameURL(record.frame)||atvSafeURL(record.thumb)||fallbackImage;if(url){const img=document.createElement('img');img.src=url;img.alt='';img.loading='lazy';img.onerror=()=>{if(fallbackImage&&img.getAttribute('src')!==fallbackImage)img.src=fallbackImage;else img.remove()};art.append(img)}
   const icon=document.createElement('span');icon.className='watch-icon';icon.textContent='▶';art.append(icon);
   if(record.kind!=='embed'&&Number.isFinite(record.duration)&&record.duration>0){const progress=document.createElement('div');progress.className='watch-progress';const bar=document.createElement('span');bar.style.width=Math.max(0,Math.min(100,100*(Number(record.position)||0)/record.duration))+'%';progress.append(bar);art.append(progress)}
   const name=document.createElement('strong');name.textContent=title;const sub=document.createElement('small');sub.textContent='Sezonul '+record.season+' · Episodul '+record.episode;
@@ -348,7 +353,7 @@ function atvEmbedData(a,catalog){
     if(!url)continue;
     const key=season+':'+ep.nr+':'+url;
     if(seen.has(key))continue;seen.add(key);
-    entries.push({season,number:ep.nr,kind:'embed',url,label:String(source.nume||'Server video').slice(0,100)});
+    entries.push({season,number:ep.nr,kind:'embed',url,label:String(source.nume||'Server video').slice(0,100),thumb:atvSafeURL(source.thumb)||atvSafeURL(ep.thumb)});
    }
   }
  }
@@ -411,8 +416,9 @@ function initATVPlayer(a,resume=null){
   }
   setHint('');const el=document.createElement('video');el.controls=true;el.playsInline=true;el.preload='metadata';
   const sub=atvSafeURL(e.subtitles);if(sub){el.crossOrigin='anonymous';const track=document.createElement('track');track.kind='subtitles';track.srclang='ro';track.label='Română';track.src=sub;el.append(track)}
+  if(e.captureFrames===true)el.crossOrigin='anonymous';
   el.src=e.url;
-  if(!demo){const saved=watchHistory.find(x=>x.id===a.id&&x.season===season&&x.episode===episode&&x.source===e.url);const playingSeason=season,playingEpisode=episode;let lastSave=-Infinity;el.addEventListener('loadedmetadata',()=>{if(saved&&saved.position>0&&Number.isFinite(el.duration)&&saved.position<el.duration-1)el.currentTime=saved.position});const recordProgress=()=>{if(!screen.isConnected||!screen.contains(el))return;rememberWatch(a,playingSeason,playingEpisode,e,Number.isFinite(el.currentTime)?el.currentTime:0,Number.isFinite(el.duration)?el.duration:0);lastSave=el.currentTime};el.addEventListener('playing',recordProgress);el.addEventListener('timeupdate',()=>{if(Math.abs(el.currentTime-lastSave)>=5)recordProgress()});el.addEventListener('pause',recordProgress);el.addEventListener('ended',recordProgress)}
+  if(!demo){const saved=watchHistory.find(x=>x.id===a.id&&x.season===season&&x.episode===episode&&x.source===e.url);const playingSeason=season,playingEpisode=episode;let lastSave=-Infinity,lastFrameTime=-Infinity;el.addEventListener('loadedmetadata',()=>{if(saved&&saved.position>0&&Number.isFinite(el.duration)&&saved.position<el.duration-1)el.currentTime=saved.position});const recordProgress=()=>{if(!screen.isConnected||!screen.contains(el))return;const position=Number.isFinite(el.currentTime)?el.currentTime:0;let frame=null;if(Math.abs(position-lastFrameTime)>=15||el.paused){frame=captureWatchFrame(el);lastFrameTime=position}rememberWatch(a,playingSeason,playingEpisode,e,position,Number.isFinite(el.duration)?el.duration:0,frame);lastSave=el.currentTime};el.addEventListener('playing',recordProgress);el.addEventListener('timeupdate',()=>{if(Math.abs(el.currentTime-lastSave)>=5)recordProgress()});el.addEventListener('pause',recordProgress);el.addEventListener('ended',recordProgress)}
   el.addEventListener('error',()=>{if(screen.contains(el))note.textContent='Sursa video nu a putut fi redată. Încearcă altă sursă.'});
   screen.append(el);playButton.hidden=true;preview.hidden=true;status.textContent=label;
   note.textContent=demo?'Film de test separat de episoadele anime.':'Redare direct în AnimeRoTv.';
