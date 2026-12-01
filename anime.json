@@ -3256,5 +3256,22 @@
         "sezon": 1
       }
     ]
+  },
+  {
+    "id": 105228,
+    "titlu": "Dorohedoro",
+    "episoade": [
+      {
+        "nr": 1,
+        "titlu": "Episodul 1",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt11147852/1/1"
+          }
+        ],
+        "sezon": 1
+      }
+    ]
   }
 ]
