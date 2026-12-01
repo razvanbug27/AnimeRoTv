@@ -24,6 +24,50 @@
           }
         ],
         "sezon": 1
+      },
+      {
+        "nr": 3,
+        "titlu": "Episodul 3",
+        "surse": [
+          {
+            "nume": "Vidmoly",
+            "embed": "https://vidmoly.org/embed-7kv8vwj3srob.html"
+          }
+        ],
+        "sezon": 1
+      },
+      {
+        "nr": 4,
+        "titlu": "Episodul 4",
+        "surse": [
+          {
+            "nume": "Vidmoly",
+            "embed": "https://vidmoly.org/embed-os5x7wuv5iag.html"
+          }
+        ],
+        "sezon": 1
+      },
+      {
+        "nr": 5,
+        "titlu": "Episodul 5",
+        "surse": [
+          {
+            "nume": "Vidmoly",
+            "embed": "https://vidmoly.org/embed-b9vfpk3mrn2a.html"
+          }
+        ],
+        "sezon": 1
+      },
+      {
+        "nr": 6,
+        "titlu": "Episodul 6",
+        "surse": [
+          {
+            "nume": "Vidmoly",
+            "embed": "https://vidmoly.org/embed-klcqlarerzz7.html"
+          }
+        ],
+        "sezon": 1
       }
     ]
   },
