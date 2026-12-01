@@ -594,7 +594,12 @@
         "nr": 1,
         "sezon": 1,
         "titlu": "Episodul 1",
-        "surse": []
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/tt4508902/1/1"
+          }
+        ]
       },
       {
         "nr": 2,
