@@ -1113,12 +1113,20 @@ function initATVPlayer(a,resume=null){
   if(!e)return;nativeOnly(!!isFileSun(e));disposeATVPlayback();screen.replaceChildren();get('atvMinimize').hidden=true;get('cinemaOverlay').hidden=true;get('atvDirectControls').hidden=true;
   if(e.kind==='embed'){
    const url=atvValidEmbed(e.url);if(!url){empty('Sursă video indisponibilă.');return}
-   const frame=document.createElement('iframe');frame.src=url;frame.title='AnimeRoTv Player';frame.allowFullscreen=true;
+   const frame=document.createElement('iframe');frame.title='AnimeRoTv Player';frame.allowFullscreen=true;
    frame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';
    frame.referrerPolicy='strict-origin-when-cross-origin';
    frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');
    frame.style.cssText='display:block;width:100%;height:100%;border:0';
-   screen.append(frame);if(!demo)rememberWatch(a,season,episode,e);playButton.hidden=true;preview.hidden=true;status.textContent=label;note.textContent='Player extern. Redarea depinde de furnizor.';setHint(isFileSun(e)?'':'Dacă apare o verificare de securitate sau o eroare, furnizorul nu a pornit videoclipul. Folosește o sursă video autorizată compatibilă cu iframe.');return;
+   let disposed=false;let timer=null;
+   const current=()=>!disposed&&screen.isConnected&&screen.contains(frame);
+   const report=(message)=>{if(!current())return;note.textContent=message+' ';const retry=document.createElement('button');retry.type='button';retry.className='link-button';retry.textContent='Reîncearcă ↻';retry.onclick=()=>{if(current())play(e,label,demo)};note.append(retry)};
+   frame.addEventListener('load',()=>{clearTimeout(timer);report('Player extern încărcat. Dacă videoclipul nu pornește, reîncearcă sau selectează alt server disponibil.')});
+   frame.addEventListener('error',()=>{clearTimeout(timer);report('Playerul extern nu a putut fi încărcat.')});
+   atvDisposePlayback=()=>{disposed=true;clearTimeout(timer);frame.remove()};
+   frame.src=url;screen.append(frame);report('Se încarcă playerul extern...');
+   timer=setTimeout(()=>report('Încărcarea durează mai mult decât de obicei.'),15000);
+   if(!demo)rememberWatch(a,season,episode,e);playButton.hidden=true;preview.hidden=true;status.textContent=label;setHint('');return;
   }
   setHint('');const el=document.createElement('video');el.controls=true;el.playsInline=true;el.preload='metadata';
   const sub=atvSafeURL(e.subtitles);if(sub){el.crossOrigin='anonymous';const track=document.createElement('track');track.kind='subtitles';track.srclang='ro';track.label='Română';track.src=sub;el.append(track)}
