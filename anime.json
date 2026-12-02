@@ -6837,5 +6837,25 @@
         ]
       }
     ]
+  },
+  {
+    "id": 5114,
+    "titlu": "Fullmetal Alchemist: Brotherhood",
+    "format": "TV",
+    "addedAt": "2026-12-02",
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Episodul 1",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/1?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81",
+            "limba": "ro"
+          }
+        ]
+      }
+    ]
   }
 ]
