@@ -6708,7 +6708,12 @@
         "nr": 1,
         "sezon": 1,
         "titlu": "Episodul 1",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/208730/1/1?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark"
+          }
+        ]
       },
       {
         "nr": 2,

@@ -1556,6 +1556,7 @@ function atvValidEmbed(value){
  const safe=atvSafeURL(value);if(!safe)return null;
  const u=new URL(safe);
  if(u.port)return null;
+ if(u.hostname==='bingeapi.st'&&u.pathname==='/embed/tv/208730/1/1'&&u.search==='?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark'&&!u.hash)return u.href;
  if(u.hostname==='bingeapi.st'&&/^\/embed\/tv\/46260\/1\/(?:[1-9]|[1-4]\d|5[0-2])$/.test(u.pathname)&&u.search==='?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91'&&!u.hash)return u.href;
  if(u.hostname==='bingeapi.st'&&u.pathname==='/embed/tv/1429/3/1'&&u.search==='?sub_lang=rum&sub_os=1&sub_url=https%3A%2F%2Fsubtitrari.regielive.ro%2Fattack-on-titan-54427%2F&sub_label=Romanian&color=ef4444&theme=dark&servers=81,94,80,87,86,85,93,82,84,88,92,91'&&!u.hash)return u.href;
  if(u.hostname==='bingeapi.st'&&/^\/embed\/tv\/1429\/3\/(?:[1-9]|1\d|2[0-2])$/.test(u.pathname)&&u.search==='?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91'&&!u.hash)return u.href;
