@@ -1737,7 +1737,7 @@ function initATVPlayer(a,resume=null){
    frame.referrerPolicy='strict-origin-when-cross-origin';
    frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');
    frame.style.cssText='display:block;width:100%;height:100%;border:0';
-   screen.append(frame);if(!demo)rememberWatch(a,season,episode,e);playButton.hidden=true;preview.hidden=true;status.textContent=label;note.textContent='Player extern. Redarea depinde de furnizor.';setHint(isFileSun(e)?'':'Dacă apare o verificare de securitate sau o eroare, furnizorul nu a pornit videoclipul. Folosește o sursă video autorizată compatibilă cu iframe.');return;
+   screen.append(frame);if(!demo)rememberWatch(a,season,episode,e);playButton.hidden=true;preview.hidden=true;status.textContent=label;note.textContent='Player extern. Redarea depinde de furnizor.';setHint('Dacă redarea eșuează, poți reîncărca playerul. Dacă eroarea persistă, folosește o sursă video autorizată compatibilă. ');const retry=document.createElement('button');retry.type='button';retry.className='btn ghost';retry.textContent='↻ Reîncarcă playerul';retry.onclick=()=>{if(screen.contains(frame))play(e,label,demo)};hint.append(retry);return;
   }
   setHint('');const el=document.createElement('video');el.controls=true;el.playsInline=true;el.preload='metadata';
   const sub=atvSafeURL(e.subtitles);if(sub){el.crossOrigin='anonymous';const track=document.createElement('track');track.kind='subtitles';track.srclang='ro';track.label='Română';track.src=sub;el.append(track)}
