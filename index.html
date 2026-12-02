@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#100609">
 <script>(function(){var p=new URLSearchParams(location.search);if(p.get("mode")==="tv"||(p.get("mode")!=="web"&&/Android TV|Google TV|AFT[A-Z0-9]|SMART-TV|HbbTV|Web0S|BRAVIA/i.test(navigator.userAgent)))document.documentElement.classList.add("atv-tv")})();</script>
-<link rel="stylesheet" href="./tv.css?v=47">
+<link rel="stylesheet" href="./tv.css?v=48">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./animerotv-icon.webp" type="image/webp" sizes="192x192">
 <link rel="apple-touch-icon" href="./animerotv-icon.webp" sizes="192x192">
@@ -1916,9 +1916,13 @@ function initATVPlayer(a,resume=null){
  const autoplayBox=get('atvAutoplay'),shortcutBox=get('atvShortcuts'),theater=get('atvTheater');
  let tvJump=null,tvEnter=null,tvRetry=null,tvReturn=null,tvScroll=0;
  function tvFocus(node,block='nearest'){if(!node||node.disabled||!node.getClientRects().length)return false;node.focus({preventScroll:true});if(!stage.classList.contains('expanded'))node.scrollIntoView({block,inline:'nearest',behavior:'auto'});return true}
- function tvFocusPlayer(){
+ function tvFocusPlayer(external=false){
   const frame=screen.querySelector('iframe');
-  if(frame){frame.tabIndex=0;frame.focus({preventScroll:true});if(document.activeElement!==frame)tvFocus(tvEnter||expand);return}
+  if(frame){
+   // Enter third-party controls only when explicitly selected.
+   if(external){frame.focus({preventScroll:true});return}
+   tvFocus(tvEnter)||tvFocus(expand);return;
+  }
   tvFocus(get('cinemaPause'))||tvFocus(expand);
  }
  function tvGoPlayer(){
@@ -1933,7 +1937,7 @@ function initATVPlayer(a,resume=null){
   tvJump=document.createElement('button');tvJump.id='atvTvJump';tvJump.type='button';tvJump.className='btn primary tv-player-jump';tvJump.textContent='▶ Redă pe tot ecranul';tvJump.disabled=true;tvJump.onclick=tvGoPlayer;
   get('cinemaEpisodePanel').after(tvJump);
   tvEnter=document.createElement('button');tvEnter.id='atvTvEnter';tvEnter.type='button';tvEnter.className='btn ghost tv-player-enter';tvEnter.textContent='▶ Controlează playerul';tvEnter.disabled=true;
-  tvEnter.onclick=()=>{if(stage.classList.contains('expanded'))tvFocusPlayer();else tvGoPlayer()};
+  tvEnter.onclick=()=>{if(stage.classList.contains('expanded'))tvFocusPlayer(true);else tvGoPlayer()};
   tvRetry=document.createElement('button');tvRetry.type='button';tvRetry.className='btn ghost tv-player-retry';tvRetry.textContent='↻';tvRetry.title='Reîncarcă playerul';tvRetry.setAttribute('aria-label','Reîncarcă playerul');tvRetry.onclick=tvGoPlayer;
   const bar=stage.querySelector('.atv-stage-bar');bar.insertBefore(tvEnter,expand);bar.insertBefore(tvRetry,expand);
  }
@@ -1963,7 +1967,7 @@ function initATVPlayer(a,resume=null){
    frame.referrerPolicy='strict-origin-when-cross-origin';
    frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');
    frame.style.cssText='display:block;width:100%;height:100%;border:0';
-   if(ATV_TV_MODE)frame.tabIndex=0;
+   if(ATV_TV_MODE)frame.tabIndex=-1;
    screen.append(frame);if(!demo)rememberWatch(a,season,episode,e);playButton.hidden=true;preview.hidden=true;status.textContent=label;note.textContent='Player extern. Redarea depinde de furnizor.';setHint('Dacă redarea eșuează, poți reîncărca playerul. Dacă eroarea persistă, folosește o sursă video autorizată compatibilă. ');const retry=document.createElement('button');retry.type='button';retry.className='btn ghost';retry.textContent='↻ Reîncarcă playerul';retry.onclick=()=>{if(screen.contains(frame))play(e,label,demo)};hint.append(retry);return;
   }
   setHint('');const el=document.createElement('video');el.controls=true;el.playsInline=true;el.preload='metadata';
@@ -2000,7 +2004,7 @@ function initATVPlayer(a,resume=null){
   next.onclick=()=>{if(current()&&!next.disabled){move(1);if(activeSources.length)get('atvPlay').click();else exitExpanded()}};
   skip.onclick=()=>intro.click();cc.onclick=()=>{if(!current())return;const track=Array.from(el.textTracks).find(t=>t.kind==='subtitles'||t.kind==='captions');if(track)track.mode=track.mode==='showing'?'disabled':'showing';refreshCinema()};
   settings.onclick=()=>{exitExpanded();controls.scrollIntoView({block:'center',behavior:'smooth'});speed.focus()};
-  nativeBtn.onclick=()=>{if(!current())return;el.controls=!el.controls;overlay.hidden=el.controls;nativeBtn.setAttribute('aria-pressed',String(el.controls))};
+  nativeBtn.hidden=ATV_TV_MODE;nativeBtn.onclick=()=>{if(!current()||ATV_TV_MODE)return;el.controls=!el.controls;overlay.hidden=el.controls;nativeBtn.setAttribute('aria-pressed',String(el.controls))};
   const restoreOverlay=()=>{if(current()&&el.controls){el.controls=false;overlay.hidden=false;reveal()}};
   el.addEventListener('dblclick',restoreOverlay);el.addEventListener('pointermove',reveal);el.addEventListener('pointerdown',reveal);overlay.onpointermove=reveal;overlay.onfocusin=reveal;overlay.onfocusout=reveal;
   for(const name of ['loadedmetadata','durationchange','timeupdate','seeked','play','pause','ended'])el.addEventListener(name,refreshCinema);
@@ -2024,7 +2028,7 @@ function initATVPlayer(a,resume=null){
    const label=nextCard.querySelector('p'),buttons=nextCard.querySelectorAll('button');const tick=()=>{label.textContent='Pornește în '+left+' s';};tick();buttons[0].onclick=advance;buttons[1].onclick=()=>{cancelNext();get('cinemaPause')?.focus({preventScroll:true})};stage.querySelector('.atv-screen-wrap').append(nextCard);buttons[1].focus({preventScroll:true});nextTimer=setInterval(()=>{if(!current()){cancelNext();return}if(--left<=0)advance();else tick()},1000);
   });
   const previousCleanup=atvDisposePlayback;atvDisposePlayback=()=>{cancelNext();clearInterval(statsTimer);flushStats();document.removeEventListener('keydown',keys);clearTimeout(hideTimer);overlay.hidden=true;overlay.onpointermove=null;overlay.onfocusin=null;overlay.onfocusout=null;previousCleanup?.()};
-  overlay.hidden=false;el.controls=false;refreshCinema();reveal();
+  overlay.hidden=false;el.controls=false;if(ATV_TV_MODE)el.tabIndex=-1;refreshCinema();reveal();
   quality.onchange=()=>{if(current()&&hls)hls.currentLevel=Number(quality.value)};
   retry.onclick=()=>{if(current())play(e,label,demo)};
   el.addEventListener('waiting',()=>{if(current())info.textContent='Se încarcă video...'});
@@ -2118,6 +2122,31 @@ function directionalCandidate(origin,items,key){
  }
  return winner;
 }
+// Capture vertical navigation in our own fullscreen player before native range/video handling.
+document.addEventListener('keydown',e=>{
+ if(!ATV_TV_MODE||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||!['ArrowUp','ArrowDown'].includes(e.key))return;
+ const stage=document.querySelector('#atvStage.expanded');if(!stage)return;
+ const active=document.activeElement,frame=stage.querySelector('iframe');
+ if(active===frame)return;
+ const bar=stage.querySelector('.atv-stage-bar'),overlay=stage.querySelector('#cinemaOverlay');
+ const visible=node=>node&&!node.disabled&&!node.closest('[hidden]')&&node.getClientRects().length&&getComputedStyle(node).visibility!=='hidden';
+ const nextCard=stage.querySelector('.tv-next-card');
+ if(nextCard&&nextCard.contains(active))return;
+ const down=e.key==='ArrowDown';let target=null;
+ if(frame){
+  const buttons=[...bar.querySelectorAll('button')].filter(visible);
+  target=buttons[Math.max(0,Math.min(buttons.length-1,buttons.indexOf(active)+(down?1:-1)))];
+ }else{
+  const timeline=stage.querySelector('#cinemaTimeline'),pause=stage.querySelector('#cinemaPause'),enter=stage.querySelector('#atvTvEnter');
+  if(active===timeline)target=down?pause:enter;
+  else if(bar.contains(active))target=down?(visible(timeline)?timeline:pause):active;
+  else if(overlay.contains(active))target=down?active:(visible(timeline)?timeline:enter);
+  else target=pause;
+  if(!visible(target))target=visible(pause)?pause:enter;
+ }
+ e.preventDefault();e.stopImmediatePropagation();
+ if(visible(target))target.focus({preventScroll:true});
+},true);
 document.addEventListener('keydown',e=>{
  if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
  const active=document.activeElement;if(active?.matches('input,textarea,video,audio,iframe,[contenteditable=true]')&&!((ATV_TV_MODE&&active?.matches('input[type=checkbox]'))))return;
