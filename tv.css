@@ -91,3 +91,17 @@ html.atv-tv.atv-tv-lite *,html.atv-tv.atv-tv-lite *:before,html.atv-tv.atv-tv-li
 html.atv-tv.atv-tv-lite .xmas-snow,html.atv-tv.atv-tv-lite .atv-garland{display:none!important}
 html.atv-tv.atv-tv-lite .card,html.atv-tv.atv-tv-lite .watch-item,html.atv-tv.atv-tv-lite .atv-episodes button{transform:none!important;filter:none!important;box-shadow:none!important}
 @media(prefers-reduced-motion:reduce){html.atv-tv *,html.atv-tv *:before,html.atv-tv *:after{transition:none!important;animation:none!important}}
+
+html.atv-tv .shelf-row:not(.atv-top-row)>.card{flex-basis:clamp(182px,18.3vw,330px)}
+html.atv-tv .shelf-row .poster{aspect-ratio:16/9}
+html.atv-tv .shelf-row .poster img{object-fit:cover}
+html.atv-tv .shelf-row .card-info strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.atv-tv .shelf-row .card .atv-preview-panel{min-height:100%;padding:8px 10px 6px}
+html.atv-tv .shelf-row .card .atv-preview-panel p{-webkit-line-clamp:2}
+html.atv-tv .shelf-row .card .atv-preview-cta{font-size:clamp(9px,.9vw,13px)}
+html.atv-tv .atv-rank-item{flex-basis:clamp(205px,23vw,370px)}
+html.atv-tv .atv-rank-item .atv-rank-number{font-size:clamp(60px,8vw,130px);padding-bottom:29px}
+html.atv-tv #tvChristmasSaver:before{content:"";position:absolute;inset:-170px 0 0;background-image:radial-gradient(circle,#fff9 1.5px,transparent 2.5px),radial-gradient(circle,#fff6 1px,transparent 2px);background-size:113px 173px,79px 121px;background-position:19px 0,55px 37px;animation:tvSaverSnow 15s linear infinite;pointer-events:none}
+html.atv-tv .tv-saver-content{position:relative}
+html.atv-tv .tv-saver-content img{border-radius:8px}
+@keyframes tvSaverSnow{to{transform:translateY(173px)}}
