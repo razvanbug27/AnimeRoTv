@@ -5,6 +5,9 @@ on:
     paths:
       - "index.html"
       - "anime.json"
+      - "subtitles/approved.json"
+      - "scripts/import_subs_ro.py"
+      - "scripts/test_import_subs_ro.py"
       - "video-sources.json"
       - "manifest.webmanifest"
       - "sw.js"
@@ -61,6 +64,12 @@ jobs:
               -c:a aac -b:a 96k -af apad -shortest -movflags +faststart assets/xmas-intro.mp4
             ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 assets/xmas-intro.mp4
           fi
+      - name: Test subtitle importer
+        run: python3 -m unittest discover -s scripts -p 'test_import_subs_ro.py'
+      - name: Prepare approved Romanian subtitles
+        env:
+          SUBS_API_KEY: ${{ secrets.SUBS_API_KEY }}
+        run: python3 scripts/import_subs_ro.py
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
