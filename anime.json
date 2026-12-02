@@ -841,650 +841,355 @@
         "nr": 1,
         "sezon": 1,
         "titlu": "Episodul 1",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/1/1?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,86,85,87"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 2,
         "sezon": 1,
         "titlu": "Episodul 2",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/1/2?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,86,85,87"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 3,
         "sezon": 1,
         "titlu": "Episodul 3",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/1/3?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,86,85,87"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 4,
         "sezon": 1,
         "titlu": "Episodul 4",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/1/4?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,86,85,87"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 5,
         "sezon": 1,
         "titlu": "Episodul 5",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/1/5?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,86,85,87"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 6,
         "sezon": 1,
         "titlu": "Episodul 6",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/1/6?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,86,85,87"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 7,
         "sezon": 1,
         "titlu": "Episodul 7",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/1/7?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,86,85,87"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 8,
         "sezon": 1,
         "titlu": "Episodul 8",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/1/8?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,86,85,87"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 9,
         "sezon": 1,
         "titlu": "Episodul 9",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/1/9?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,86,85,87"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 10,
         "sezon": 1,
         "titlu": "Episodul 10",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/1/10?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,86,85,87"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 11,
         "sezon": 1,
         "titlu": "Episodul 11",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/1/11?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,86,85,87"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 12,
         "sezon": 1,
         "titlu": "Episodul 12",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/1/12?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,86,85,87"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 13,
         "sezon": 1,
         "titlu": "Episodul 13",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/1/13?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,86,85,87"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 14,
         "sezon": 1,
         "titlu": "Episodul 14",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/1/14?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,86,85,87"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 15,
         "sezon": 1,
         "titlu": "Episodul 15",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/1/15?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,86,85,87"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 16,
         "sezon": 1,
         "titlu": "Episodul 16",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/1/16?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,86,85,87"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 17,
         "sezon": 1,
         "titlu": "Episodul 17",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/1/17?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,86,85,87"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 18,
         "sezon": 1,
         "titlu": "Episodul 18",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/1/18?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,86,85,87"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 19,
         "sezon": 1,
         "titlu": "Episodul 19",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/1/19?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,86,85,87"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 20,
         "sezon": 1,
         "titlu": "Episodul 20",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/1/20?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,86,85,87"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 21,
         "sezon": 1,
         "titlu": "Episodul 21",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/1/21?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,86,85,87"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 22,
         "sezon": 1,
         "titlu": "Episodul 22",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/1/22?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,86,85,87"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 23,
         "sezon": 1,
         "titlu": "Episodul 23",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/1/23?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,86,85,87"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 24,
         "sezon": 1,
         "titlu": "Episodul 24",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/1/24?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,86,85,87"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 25,
         "sezon": 1,
         "titlu": "Episodul 25",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/1/25?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,86,85,87"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 1,
         "sezon": 2,
         "titlu": "Episodul 1",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/2/1?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 2,
         "sezon": 2,
         "titlu": "Episodul 2",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/2/2?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 3,
         "sezon": 2,
         "titlu": "Episodul 3",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/2/3?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 4,
         "sezon": 2,
         "titlu": "Episodul 4",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/2/4?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 5,
         "sezon": 2,
         "titlu": "Episodul 5",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/2/5?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 6,
         "sezon": 2,
         "titlu": "Episodul 6",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/2/6?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 7,
         "sezon": 2,
         "titlu": "Episodul 7",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/2/7?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 8,
         "sezon": 2,
         "titlu": "Episodul 8",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/2/8?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 9,
         "sezon": 2,
         "titlu": "Episodul 9",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/2/9?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 10,
         "sezon": 2,
         "titlu": "Episodul 10",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/2/10?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 11,
         "sezon": 2,
         "titlu": "Episodul 11",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/2/11?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 12,
         "sezon": 2,
         "titlu": "Episodul 12",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/2/12?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 1,
         "sezon": 3,
         "titlu": "Episodul 1",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/3/1?sub_lang=rum&sub_os=1&sub_url=https%3A%2F%2Fsubtitrari.regielive.ro%2Fattack-on-titan-54427%2F&sub_label=Romanian&color=ef4444&theme=dark&servers=81,94,80,87,86,85,93,82,84,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 2,
         "sezon": 3,
         "titlu": "Episodul 2",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/3/2?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 3,
         "sezon": 3,
         "titlu": "Episodul 3",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/3/3?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 4,
         "sezon": 3,
         "titlu": "Episodul 4",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/3/4?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 5,
         "sezon": 3,
         "titlu": "Episodul 5",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/3/5?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 6,
         "sezon": 3,
         "titlu": "Episodul 6",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/3/6?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 7,
         "sezon": 3,
         "titlu": "Episodul 7",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/3/7?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 8,
         "sezon": 3,
         "titlu": "Episodul 8",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/3/8?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 9,
         "sezon": 3,
         "titlu": "Episodul 9",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/3/9?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 10,
         "sezon": 3,
         "titlu": "Episodul 10",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/3/10?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 11,
         "sezon": 3,
         "titlu": "Episodul 11",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/3/11?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 12,
         "sezon": 3,
         "titlu": "Episodul 12",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/3/12?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 13,
         "sezon": 3,
         "titlu": "Episodul 13",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/3/13?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 14,
         "sezon": 3,
         "titlu": "Episodul 14",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/3/14?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 15,
         "sezon": 3,
         "titlu": "Episodul 15",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/3/15?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 16,
         "sezon": 3,
         "titlu": "Episodul 16",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/3/16?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 17,
         "sezon": 3,
         "titlu": "Episodul 17",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/3/17?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 18,
         "sezon": 3,
         "titlu": "Episodul 18",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/3/18?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 19,
         "sezon": 3,
         "titlu": "Episodul 19",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/3/19?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 20,
         "sezon": 3,
         "titlu": "Episodul 20",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/3/20?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 21,
         "sezon": 3,
         "titlu": "Episodul 21",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/3/21?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 22,
         "sezon": 3,
         "titlu": "Episodul 22",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/1429/3/22?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 1,
@@ -5119,573 +4824,313 @@
         "nr": 1,
         "sezon": 1,
         "titlu": "Intră în scenă Naruto Uzumaki!",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/1?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 2,
         "sezon": 1,
         "titlu": "Episodul 2",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/2?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 3,
         "sezon": 1,
         "titlu": "Episodul 3",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/3?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 4,
         "sezon": 1,
         "titlu": "Episodul 4",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/4?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 5,
         "sezon": 1,
         "titlu": "Episodul 5",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/5?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 6,
         "sezon": 1,
         "titlu": "Episodul 6",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/6?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 7,
         "sezon": 1,
         "titlu": "Episodul 7",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/7?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 8,
         "sezon": 1,
         "titlu": "Episodul 8",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/8?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 9,
         "sezon": 1,
         "titlu": "Episodul 9",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/9?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 10,
         "sezon": 1,
         "titlu": "Episodul 10",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/10?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 11,
         "sezon": 1,
         "titlu": "Episodul 11",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/11?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 12,
         "sezon": 1,
         "titlu": "Episodul 12",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/12?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 13,
         "sezon": 1,
         "titlu": "Episodul 13",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/13?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 14,
         "sezon": 1,
         "titlu": "Episodul 14",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/14?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 15,
         "sezon": 1,
         "titlu": "Episodul 15",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/15?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 16,
         "sezon": 1,
         "titlu": "Episodul 16",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/16?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 17,
         "sezon": 1,
         "titlu": "Episodul 17",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/17?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 18,
         "sezon": 1,
         "titlu": "Episodul 18",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/18?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 19,
         "sezon": 1,
         "titlu": "Episodul 19",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/19?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 20,
         "sezon": 1,
         "titlu": "Episodul 20",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/20?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 21,
         "sezon": 1,
         "titlu": "Episodul 21",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/21?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 22,
         "sezon": 1,
         "titlu": "Episodul 22",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/22?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 23,
         "sezon": 1,
         "titlu": "Episodul 23",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/23?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 24,
         "sezon": 1,
         "titlu": "Episodul 24",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/24?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 25,
         "sezon": 1,
         "titlu": "Episodul 25",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/25?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 26,
         "sezon": 1,
         "titlu": "Episodul 26",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/26?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 27,
         "sezon": 1,
         "titlu": "Episodul 27",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/27?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 28,
         "sezon": 1,
         "titlu": "Episodul 28",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/28?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 29,
         "sezon": 1,
         "titlu": "Episodul 29",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/29?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 30,
         "sezon": 1,
         "titlu": "Episodul 30",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/30?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 31,
         "sezon": 1,
         "titlu": "Episodul 31",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/31?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 32,
         "sezon": 1,
         "titlu": "Episodul 32",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/32?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 33,
         "sezon": 1,
         "titlu": "Episodul 33",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/33?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 34,
         "sezon": 1,
         "titlu": "Episodul 34",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/34?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 35,
         "sezon": 1,
         "titlu": "Episodul 35",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/35?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 36,
         "sezon": 1,
         "titlu": "Episodul 36",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/36?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 37,
         "sezon": 1,
         "titlu": "Episodul 37",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/37?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 38,
         "sezon": 1,
         "titlu": "Episodul 38",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/38?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 39,
         "sezon": 1,
         "titlu": "Episodul 39",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/39?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 40,
         "sezon": 1,
         "titlu": "Episodul 40",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/40?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 41,
         "sezon": 1,
         "titlu": "Episodul 41",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/41?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 42,
         "sezon": 1,
         "titlu": "Episodul 42",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/42?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 43,
         "sezon": 1,
         "titlu": "Episodul 43",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/43?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 44,
         "sezon": 1,
         "titlu": "Episodul 44",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/44?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 45,
         "sezon": 1,
         "titlu": "Episodul 45",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/45?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 46,
         "sezon": 1,
         "titlu": "Episodul 46",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/46?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 47,
         "sezon": 1,
         "titlu": "Episodul 47",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/47?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 48,
         "sezon": 1,
         "titlu": "Episodul 48",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/48?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 49,
         "sezon": 1,
         "titlu": "Episodul 49",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/49?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 50,
         "sezon": 1,
         "titlu": "Episodul 50",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/50?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 51,
         "sezon": 1,
         "titlu": "Episodul 51",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/51?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 52,
         "sezon": 1,
         "titlu": "Episodul 52",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/46260/1/52?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 53,
@@ -6708,133 +6153,73 @@
         "nr": 1,
         "sezon": 1,
         "titlu": "Episodul 1",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/208730/1/1?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 2,
         "sezon": 1,
         "titlu": "Episodul 2",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/208730/1/2?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,84,93,88,82,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 3,
         "sezon": 1,
         "titlu": "Episodul 3",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/208730/1/3?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,84,93,88,82,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 4,
         "sezon": 1,
         "titlu": "Episodul 4",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/208730/1/4?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,84,93,88,82,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 5,
         "sezon": 1,
         "titlu": "Episodul 5",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/208730/1/5?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,84,93,88,82,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 6,
         "sezon": 1,
         "titlu": "Episodul 6",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/208730/1/6?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,84,93,88,82,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 7,
         "sezon": 1,
         "titlu": "Episodul 7",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/208730/1/7?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,84,93,88,82,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 8,
         "sezon": 1,
         "titlu": "Episodul 8",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/208730/1/8?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,84,93,88,82,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 9,
         "sezon": 1,
         "titlu": "Episodul 9",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/208730/1/9?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,84,93,88,82,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 10,
         "sezon": 1,
         "titlu": "Episodul 10",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/208730/1/10?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,84,93,88,82,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 11,
         "sezon": 1,
         "titlu": "Episodul 11",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/208730/1/11?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,84,93,88,82,92,91"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 12,
         "sezon": 1,
         "titlu": "Episodul 12",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/208730/1/12?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,84,93,88,82,92,91"
-          }
-        ]
+        "surse": []
       }
     ]
   },
@@ -6848,706 +6233,385 @@
         "nr": 1,
         "sezon": 1,
         "titlu": "Episodul 1",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/1?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81",
-            "limba": "ro"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 2,
         "sezon": 1,
         "titlu": "Episodul 2",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/2?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 3,
         "sezon": 1,
         "titlu": "Episodul 3",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/3?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 4,
         "sezon": 1,
         "titlu": "Episodul 4",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/4?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 5,
         "sezon": 1,
         "titlu": "Episodul 5",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/5?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 6,
         "sezon": 1,
         "titlu": "Episodul 6",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/6?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 7,
         "sezon": 1,
         "titlu": "Episodul 7",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/7?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 8,
         "sezon": 1,
         "titlu": "Episodul 8",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/8?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 9,
         "sezon": 1,
         "titlu": "Episodul 9",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/9?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 10,
         "sezon": 1,
         "titlu": "Episodul 10",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/10?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 11,
         "sezon": 1,
         "titlu": "Episodul 11",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/11?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 12,
         "sezon": 1,
         "titlu": "Episodul 12",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/12?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 13,
         "sezon": 1,
         "titlu": "Episodul 13",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/13?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 14,
         "sezon": 1,
         "titlu": "Episodul 14",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/14?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 15,
         "sezon": 1,
         "titlu": "Episodul 15",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/15?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 16,
         "sezon": 1,
         "titlu": "Episodul 16",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/16?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 17,
         "sezon": 1,
         "titlu": "Episodul 17",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/17?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 18,
         "sezon": 1,
         "titlu": "Episodul 18",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/18?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 19,
         "sezon": 1,
         "titlu": "Episodul 19",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/19?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 20,
         "sezon": 1,
         "titlu": "Episodul 20",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/20?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 21,
         "sezon": 1,
         "titlu": "Episodul 21",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/21?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 22,
         "sezon": 1,
         "titlu": "Episodul 22",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/22?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 23,
         "sezon": 1,
         "titlu": "Episodul 23",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/23?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 24,
         "sezon": 1,
         "titlu": "Episodul 24",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/24?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 25,
         "sezon": 1,
         "titlu": "Episodul 25",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/25?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 26,
         "sezon": 1,
         "titlu": "Episodul 26",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/26?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 27,
         "sezon": 1,
         "titlu": "Episodul 27",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/27?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 28,
         "sezon": 1,
         "titlu": "Episodul 28",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/28?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 29,
         "sezon": 1,
         "titlu": "Episodul 29",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/29?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 30,
         "sezon": 1,
         "titlu": "Episodul 30",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/30?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 31,
         "sezon": 1,
         "titlu": "Episodul 31",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/31?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 32,
         "sezon": 1,
         "titlu": "Episodul 32",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/32?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 33,
         "sezon": 1,
         "titlu": "Episodul 33",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/33?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 34,
         "sezon": 1,
         "titlu": "Episodul 34",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/34?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 35,
         "sezon": 1,
         "titlu": "Episodul 35",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/35?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 36,
         "sezon": 1,
         "titlu": "Episodul 36",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/36?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 37,
         "sezon": 1,
         "titlu": "Episodul 37",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/37?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 38,
         "sezon": 1,
         "titlu": "Episodul 38",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/38?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 39,
         "sezon": 1,
         "titlu": "Episodul 39",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/39?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 40,
         "sezon": 1,
         "titlu": "Episodul 40",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/40?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 41,
         "sezon": 1,
         "titlu": "Episodul 41",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/41?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 42,
         "sezon": 1,
         "titlu": "Episodul 42",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/42?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 43,
         "sezon": 1,
         "titlu": "Episodul 43",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/43?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 44,
         "sezon": 1,
         "titlu": "Episodul 44",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/44?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 45,
         "sezon": 1,
         "titlu": "Episodul 45",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/45?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 46,
         "sezon": 1,
         "titlu": "Episodul 46",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/46?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 47,
         "sezon": 1,
         "titlu": "Episodul 47",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/47?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 48,
         "sezon": 1,
         "titlu": "Episodul 48",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/48?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 49,
         "sezon": 1,
         "titlu": "Episodul 49",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/49?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 50,
         "sezon": 1,
         "titlu": "Episodul 50",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/50?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 51,
         "sezon": 1,
         "titlu": "Episodul 51",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/51?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 52,
         "sezon": 1,
         "titlu": "Episodul 52",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/52?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 53,
         "sezon": 1,
         "titlu": "Episodul 53",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/53?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 54,
         "sezon": 1,
         "titlu": "Episodul 54",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/54?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 55,
         "sezon": 1,
         "titlu": "Episodul 55",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/55?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 56,
         "sezon": 1,
         "titlu": "Episodul 56",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/56?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 57,
         "sezon": 1,
         "titlu": "Episodul 57",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/57?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 58,
         "sezon": 1,
         "titlu": "Episodul 58",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/58?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 59,
         "sezon": 1,
         "titlu": "Episodul 59",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/59?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 60,
         "sezon": 1,
         "titlu": "Episodul 60",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/60?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 61,
         "sezon": 1,
         "titlu": "Episodul 61",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/61?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 62,
         "sezon": 1,
         "titlu": "Episodul 62",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/62?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 63,
         "sezon": 1,
         "titlu": "Episodul 63",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/63?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       },
       {
         "nr": 64,
         "sezon": 1,
         "titlu": "Episodul 64",
-        "surse": [
-          {
-            "nume": "BingeAPI",
-            "embed": "https://bingeapi.st/embed/tv/tt1355642/1/64?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=94,87,80,84,88,85,86,91,93,82,92,81"
-          }
-        ]
+        "surse": []
       }
     ]
   }
