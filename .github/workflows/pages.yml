@@ -3,21 +3,16 @@ on:
   push:
     branches: [main]
     paths:
-      - "index.html"
-      - "anime.json"
-      - "video-sources.json"
-      - "manifest.webmanifest"
-      - "sw.js"
-      - "icon.svg"
-      - "assets/avatars/**"
-      - "assets/xmas-intro.mp3"
-      - "assets/xmas-intro.mp4"
-      - "assets/xmas-intro.mov"
-      - "assets/AnimeRoTv_Christmas_Final_No_Voice.mp4"
-      - "assets/AnimeRoTv_Christmas_Final_No_Voice.mov"
-      - "assets/animerotv-christmas-logo.svg"
-      - "assets/IMG_8379.gif"
-      - ".github/workflows/pages.yml"
+      - '*.html'
+      - '*.css'
+      - '*.js'
+      - '*.json'
+      - '*.webmanifest'
+      - '*.webp'
+      - '*.svg'
+      - 'assets/**'
+      - 'subtitles/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
   contents: read
