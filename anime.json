@@ -6837,5 +6837,22 @@
         ]
       }
     ]
-  }
+  },
+{
+  "id": 269,
+  "titlu": "Bleach",
+  "episoade": [
+    {
+      "nr": 1,
+      "sezon": 1,
+      "titlu": "Episodul 1",
+      "surse": [
+        {
+          "nume": "BingeAPI",
+          "embed": "https://bingeapi.st/embed/tv/30984/1/1?welcome=1&sub_lang=rum&color=ef4444&bg=d02f2f"
+        }
+      ]
+    }
+  ]
+}
 ]
