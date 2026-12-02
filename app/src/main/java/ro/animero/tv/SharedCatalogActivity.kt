@@ -144,7 +144,7 @@ class SharedCatalogActivity : ComponentActivity() {
                 text = "Încearcă din nou"
                 setOnClickListener {
                     errorPanel.visibility = View.GONE
-                    browser.loadUrl(site)
+                    browser.loadUrl(if (isTv) site + "index.html?mode=tv" else site)
                     browser.requestFocus()
                 }
             })
@@ -174,7 +174,7 @@ class SharedCatalogActivity : ComponentActivity() {
                 }
             }
         })
-        if (savedInstanceState == null || browser.restoreState(savedInstanceState) == null) browser.loadUrl(site)
+        if (savedInstanceState == null || browser.restoreState(savedInstanceState) == null) browser.loadUrl(if (isTv) site + "index.html?mode=tv" else site)
         browser.requestFocus()
     }
 

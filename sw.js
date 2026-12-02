@@ -1,5 +1,5 @@
-const CACHE='animetvro-shell-v44';
-const SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg','./animerotv-icon.webp','./assets/xmas-intro.mp3','./assets/animerotv-christmas-logo.svg','./assets/IMG_8379.gif','./assets/avatars/row-0.webp','./assets/avatars/row-1.webp','./assets/avatars/row-2.webp','./assets/avatars/row-3.webp'];
+const CACHE='animetvro-shell-v45';
+const SHELL=['./','./index.html','./tv.html','./tv.css','./manifest.webmanifest','./icon.svg','./animerotv-icon.webp','./assets/xmas-intro.mp3','./assets/animerotv-christmas-logo.svg','./assets/IMG_8379.gif','./assets/avatars/row-0.webp','./assets/avatars/row-1.webp','./assets/avatars/row-2.webp','./assets/avatars/row-3.webp'];
 const inScope=url=>url.href.startsWith(self.registration.scope);
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(async cache=>{
@@ -13,10 +13,13 @@ self.addEventListener('fetch',event=>{
  const req=event.request,url=new URL(req.url);
  if(req.method!=='GET'||url.origin!==self.location.origin||!inScope(url))return;
  if(req.headers.has('range')||/\.(mp4|mov|webm|mp3)$/i.test(url.pathname))return;
- if(req.mode==='navigate'||url.pathname===new URL('./index.html',self.registration.scope).pathname){
+ const tvEntry=url.pathname===new URL('./tv.html',self.registration.scope).pathname;
+ const indexEntry=url.pathname===new URL('./index.html',self.registration.scope).pathname||url.pathname===new URL('./',self.registration.scope).pathname;
+ if(tvEntry||indexEntry){
+  const key=tvEntry?'./tv.html':'./index.html';
   event.respondWith((async()=>{
-   try{const response=await fetch(req,{cache:'no-store'});if(response.ok){const cache=await caches.open(CACHE);await cache.put('./index.html',response.clone())}return response}
-   catch(e){return (await caches.match('./index.html',{cacheName:CACHE}))||Response.error()}
+   try{const response=await fetch(req,{cache:'no-store'});if(response.ok){const cache=await caches.open(CACHE);await cache.put(key,response.clone())}return response}
+   catch(e){return (await caches.match(key,{cacheName:CACHE}))||Response.error()}
   })());return;
  }
  event.respondWith((async()=>{try{const response=await fetch(req);if(response.ok){const cache=await caches.open(CACHE);await cache.put(req,response.clone())}return response}catch(e){return (await caches.match(req,{cacheName:CACHE}))||Response.error()}})());

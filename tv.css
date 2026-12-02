@@ -1,0 +1,62 @@
+/* AnimeRoTv TV Edition: only enabled by the TV route/device detection. */
+html.atv-tv{--tv-rail:clamp(155px,17vw,248px);scroll-padding-top:18px;scroll-behavior:auto}
+html.atv-tv body{overflow-x:hidden;background:#0b0c10}
+html.atv-tv body>.top{position:fixed;inset:0 auto 0 0;width:var(--tv-rail);height:100vh;height:100dvh;padding:clamp(12px,2vh,28px) 12px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:clamp(4px,1vh,12px);background:#08090d;border:0;border-right:1px solid #ffffff20;backdrop-filter:none;overflow:visible}
+html.atv-tv .top .logo.logo-image{width:100%;height:clamp(38px,7vh,72px);flex:0 0 auto;min-width:0;margin:0}
+html.atv-tv .top .logo.logo-image img{width:100%;height:100%;object-fit:contain;object-position:center}
+html.atv-tv .top .atv-garland-header{display:none!important}
+html.atv-tv .tv-edition-label{font-size:clamp(9px,1vw,12px);font-weight:800;letter-spacing:2px;color:#ff5266;text-align:center}
+html.atv-tv .top nav{display:flex;flex-direction:column;gap:3px;flex:0 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:5px}
+html.atv-tv .top nav a{display:flex;align-items:center;gap:9px;min-height:clamp(31px,5.9vh,58px);padding:5px 8px;border-radius:8px;color:#c2c4cd;font-size:clamp(12px,1.3vw,19px);font-weight:650;white-space:nowrap;line-height:1.15}
+html.atv-tv .top nav a.active{background:#e50914;color:white}
+html.atv-tv .top nav a:focus-visible{background:#333542;color:white}
+html.atv-tv .top nav a.active:focus-visible{background:#e50914}
+html.atv-tv .tv-nav-icon{display:inline-grid;place-items:center;flex:0 0 22px;font-size:clamp(17px,2vw,27px);line-height:1}
+html.atv-tv .top .search{order:0;flex:0 0 auto;width:100%;min-width:0;margin:0}
+html.atv-tv .top .search input,html.atv-tv .top .search input:focus{width:100%;min-width:0;font-size:clamp(12px,1.25vw,17px);padding:12px 8px 12px 30px}
+html.atv-tv .top .search:before{left:10px;font-size:20px;top:8px}
+html.atv-tv .top .search-suggestions{left:calc(100% + 15px);right:auto;top:0;width:min(42vw,390px);z-index:90}
+html.atv-tv .top .profile-switch{width:100%;max-width:none;flex:0 0 auto;justify-content:flex-start;margin-top:auto;padding:7px;min-height:40px;font-size:clamp(12px,1.2vw,17px)}
+html.atv-tv .top .profile-switch .profile-name{display:block;overflow:hidden;text-overflow:ellipsis}
+html.atv-tv body>main,html.atv-tv body>footer{margin-left:var(--tv-rail);width:calc(100% - var(--tv-rail));min-width:0}
+html.atv-tv body>main{padding-top:0}
+html.atv-tv body>.bottom-nav{display:none!important}
+html.atv-tv #home.hero{height:clamp(340px,66vh,780px);height:clamp(340px,66svh,780px);padding:0 3vw 65px;min-height:0}
+html.atv-tv #home.hero .hero-content{max-width:min(65%,850px)}
+html.atv-tv #home.hero h1{font-size:clamp(36px,5vw,92px);line-height:1;letter-spacing:-.04em}
+html.atv-tv #home .hero-content p{font-size:clamp(13px,1.5vw,23px);line-height:1.5}
+html.atv-tv #home .hero-meta{font-size:clamp(12px,1.3vw,20px)}
+html.atv-tv #home .hero-backdrop{background-position:center 25%}
+html.atv-tv #home .hero-controls{bottom:15px;right:3vw;left:3vw}
+html.atv-tv .content{padding-inline:3vw}
+html.atv-tv .section-head h2{font-size:clamp(20px,2.2vw,38px)}
+html.atv-tv .section-head p{font-size:clamp(12px,1.3vw,20px)}
+html.atv-tv .btn,html.atv-tv .chip,html.atv-tv .discovery-controls select{font-size:clamp(13px,1.3vw,20px);min-height:40px}
+html.atv-tv .shelf-row{gap:16px;padding:8px 7px 12px;scrollbar-width:none;scroll-padding-inline:8px}
+html.atv-tv .shelf-row::-webkit-scrollbar{display:none}
+html.atv-tv .shelf-row>.card{flex:0 0 clamp(126px,15vw,260px)}
+html.atv-tv .atv-rank-item{flex:0 0 clamp(180px,23vw,370px)}
+html.atv-tv .atv-rank-item>.card{flex:1}
+html.atv-tv .atv-rank-number{color:#e50914}
+html.atv-tv .grid{grid-template-columns:repeat(auto-fill,minmax(clamp(125px,14vw,235px),1fr));gap:18px}
+html.atv-tv .card-info strong{font-size:clamp(14px,1.35vw,22px);min-height:auto}
+html.atv-tv .card-info span{font-size:clamp(11px,1vw,16px)}
+html.atv-tv .card .atv-preview-panel{opacity:0;transform:translateY(12px);min-height:63%;bottom:0;padding:12px 10px 11px;background:linear-gradient(0deg,#08090fee 0%,#08090fee 58%,#08090f00 100%)}
+html.atv-tv .card:focus-within .atv-preview-panel{opacity:1;transform:none}
+html.atv-tv .card .atv-preview-panel strong{display:block;font-size:clamp(13px,1.35vw,20px)}
+html.atv-tv .card .atv-preview-panel p{display:-webkit-box;font-size:clamp(11px,1.05vw,16px)}
+html.atv-tv .card .atv-preview-meta{display:block}
+html.atv-tv .card:focus-within .poster-count{opacity:0}
+html.atv-tv :focus-visible{outline:3px solid #fff!important;outline-offset:3px!important}
+html.atv-tv .card:focus-visible{outline-offset:3px!important;border-radius:8px}
+html.atv-tv .card:focus-within .poster{outline:3px solid #ff5266;outline-offset:-3px}
+html.atv-tv .profile-card{width:clamp(105px,12vw,180px)}
+html.atv-tv .profile-card .profile-avatar{width:clamp(100px,11vw,160px);height:clamp(100px,11vw,160px)}
+html.atv-tv .profile-card .profile-label{font-size:clamp(16px,1.5vw,23px);max-width:100%}
+html.atv-tv .profile-panel h2{font-size:clamp(30px,4vw,60px)}
+html.atv-tv #modal:not(.mini-mode) .dialog{width:min(95vw,1600px)}
+html.atv-tv .cinema-meta,html.atv-tv .cinema-copy p{font-size:clamp(14px,1.5vw,22px)}
+html.atv-tv .cinema-detail .atv-episodes button,html.atv-tv .atv-player select{font-size:clamp(14px,1.3vw,20px);min-height:42px}
+html.atv-tv .cinema-transport button{min-width:42px;min-height:42px}
+@media(max-height:560px){html.atv-tv body>.top{padding:9px 10px;gap:3px}html.atv-tv .top nav a{min-height:28px;font-size:12px;padding:3px 6px}html.atv-tv .top .search input{padding-block:7px}html.atv-tv .top .profile-switch{min-height:30px;padding:3px 6px}html.atv-tv .top .logo.logo-image{height:35px}}
+@media(prefers-reduced-motion:reduce){html.atv-tv *{scroll-behavior:auto!important}}

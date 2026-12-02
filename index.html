@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#100609">
+<script>(function(){var p=new URLSearchParams(location.search);if(p.get("mode")==="tv"||(p.get("mode")!=="web"&&/Android TV|Google TV|AFT[A-Z0-9]|SMART-TV|HbbTV|Web0S|BRAVIA/i.test(navigator.userAgent)))document.documentElement.classList.add("atv-tv")})();</script>
+<link rel="stylesheet" href="./tv.css">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./animerotv-icon.webp" type="image/webp" sizes="192x192">
 <link rel="apple-touch-icon" href="./animerotv-icon.webp" sizes="192x192">
@@ -1349,6 +1351,7 @@ let anime=[],homeAnime=[],genre='ALL',search='',favorites=[],featured=null;
 let sourceCounts=null,catalogAvailability='all',catalogOrder='default',catalogFormat='all',catalogYear='all',catalogScore=0;
 let heroItems=[],heroIndex=0,heroTimer=null,heroPaused=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches,requestSerial=0;
 const $=s=>document.querySelector(s);
+const ATV_TV_MODE=document.documentElement.classList.contains('atv-tv');
 const WATCH_KEY='animetvro-watch-history-v1',FAV_KEY='animetvro-favorites',PROFILES_KEY='animetvro-profiles-v1',ACTIVE_KEY='animetvro-active-profile-v1';
 const PROFILE_AVATARS=[['🌙','#42307d','Lună'],['🦊','#b84c29','Vulpe'],['🐱','#126b70','Pisică'],['🌸','#a63068','Sakura'],['🐲','#32653c','Dragon'],['⚡','#9b6b18','Fulger'],['🤖','#315a93','Robot'],['⭐','#704783','Stea'],...[["","#9a1423","Kaneki",0,0],["","#911626","Light",0,1],["","#146b44","Tanjiro",0,2],["","#a88a18","Naruto",0,3],["","#b32a2c","Luffy",0,4],["","#6328a5","Gojo",1,0],["","#8a2028","Itachi",1,1],["","#9e481b","Eren",1,2],["","#245a40","Levi",1,3],["","#1c62a4","Goku",1,4],["","#087c6a","Deku",2,0],["","#1860a5","Todoroki",2,1],["","#623a9a","Killua",2,2],["","#3e8b23","Gon",2,3],["","#a88417","Kurapika",2,4],["","#623693","Sasuke",3,0],["","#18713e","Zoro",3,1],["","#682d9b","Pain",3,2],["","#91192c","Madara",3,3],["","#b85d19","Denji",3,4]]];
 function readLocal(key,fallback){try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch(_){return fallback}}
@@ -1576,6 +1579,34 @@ function selectDiscovery(mode,format='all',order='default'){resetCatalogExtras()
 $('#navSeries').onclick=()=>selectDiscovery('all','TV');
 $('#navMovies').onclick=()=>selectDiscovery('all','MOVIE');
 $('#navReady').onclick=()=>selectDiscovery('configured');
+
+function setupTVLayout(){
+ if(!ATV_TV_MODE)return;
+ const nav=$('.top nav'),searchInput=$('#search');
+ if(!nav||!searchInput)return;
+ nav.setAttribute('aria-label','Meniu principal TV');
+ const links=Array.from(nav.querySelectorAll('a'));
+ const icons=['⌂','▤','▣','▶','♡'];
+ links.forEach((link,i)=>{const label=document.createElement('span');label.className='tv-nav-icon';label.setAttribute('aria-hidden','true');label.textContent=icons[i];link.prepend(label)});
+ function addLink(id,label,icon,href,action,before){
+  const link=document.createElement('a');link.id=id;link.href=href;
+  const span=document.createElement('span');span.className='tv-nav-icon';span.setAttribute('aria-hidden','true');span.textContent=icon;
+  link.append(span,document.createTextNode(label));if(action)link.addEventListener('click',action);
+  nav.insertBefore(link,before||null);return link;
+ }
+ addLink('tvAll','Catalog','▦','#catalog',()=>selectDiscovery('all'),links[1]);
+ addLink('tvHistory','Continuă','◷','#continueWatching',e=>{if($('#continueWatching').hidden){e.preventDefault();$('#favorites').scrollIntoView({block:'start'});$('#libraryAll').focus({preventScroll:true})}},links[4]);
+ addLink('tvSettings','Setări','⚙','#homeCustomize',()=>{$('#homeCustomize details').open=true});
+ nav.addEventListener('click',e=>{const link=e.target.closest('a');if(!link)return;nav.querySelectorAll('a').forEach(x=>{x.classList.toggle('active',x===link);if(x===link)x.setAttribute('aria-current','location');else x.removeAttribute('aria-current')})});
+ nav.querySelector('a.active')?.setAttribute('aria-current','location');
+ const badge=document.createElement('span');badge.className='tv-edition-label';badge.textContent='TV EDITION';$('.top .logo').after(badge);
+ document.body.classList.add('tv-navigation');
+ const detail=$('#modal');let previous=null;
+ if(detail){new MutationObserver(()=>{if(detail.classList.contains('open')&&!detail.classList.contains('mini-mode')){if(!detail.contains(document.activeElement)){previous=document.activeElement;requestAnimationFrame(()=>{if(detail.classList.contains('open')&&!detail.contains(document.activeElement))detail.querySelector('button.close')?.focus({preventScroll:true})})}}else if(previous){if(previous.isConnected&&$('#profiles').hidden)previous.focus({preventScroll:true});previous=null}}).observe(detail,{attributes:true,attributeFilter:['class']})}
+ searchInput.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='ArrowDown'&&$('#searchSuggestions').hidden){e.preventDefault();e.stopPropagation();searchInput.blur();nav.querySelector('a.active')?.focus({preventScroll:true})}});
+}
+
+setupTVLayout();
 $('#search').addEventListener('focus',renderSearchSuggestions);
 $('#search').addEventListener('input',renderSearchSuggestions);
 document.addEventListener('focusin',e=>{if(!e.target.closest?.('.discovery-search')){$('#searchSuggestions').hidden=true;$('#search').setAttribute('aria-expanded','false')}});
@@ -2034,9 +2065,10 @@ document.addEventListener('keydown',e=>{
  if(!nodes.length)return;
  if(!nodes.includes(active)){if(active!==document.body&&active!==document.documentElement)return;e.preventDefault();document.body.classList.add('tv-navigation');nodes[0].focus();return}
  const items=nodes.filter(node=>node!==active&&!active.contains(node)&&!node.contains(active)).map(node=>({node,rect:node.getBoundingClientRect()}));
+ if(ATV_TV_MODE&&scope===document&&e.key==='ArrowLeft'&&!active.closest('.top')&&!active.closest('input,select,iframe')){const row=active.closest('.shelf-row,.watch-row,.grid');const cards=row?Array.from(row.querySelectorAll('.card,.watch-card,[tabindex="0"]')).filter(x=>!x.closest('[hidden]')):[];const first=cards[0];if(first&&(first===active||first.contains(active))&&row.scrollLeft<5){const link=$('.top nav a.active')||$('.top nav a');if(link){e.preventDefault();link.focus({preventScroll:true});return}}}
  const next=directionalCandidate(active.getBoundingClientRect(),items,e.key);if(!next){if(scope!==document)e.preventDefault();return}e.preventDefault();document.body.classList.add('tv-navigation');next.focus({preventScroll:true});next.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});
 });
-document.addEventListener('pointerdown',()=>document.body.classList.remove('tv-navigation'),{passive:true});
+document.addEventListener('pointerdown',()=>{if(!ATV_TV_MODE)document.body.classList.remove('tv-navigation')},{passive:true});
 
 $('#clearSearchHistory').onclick=()=>{recentSearches=[];removeLocal(profileKey(SEARCH_HISTORY_KEY));renderRecentSearches();$('#search').focus()};
 $('#librarySort').onchange=e=>{librarySort=e.target.value;writeLocal(profileKey(LIBRARY_SORT_KEY),librarySort);render()};
