@@ -105,3 +105,14 @@ html.atv-tv #tvChristmasSaver:before{content:"";position:absolute;inset:-170px 0
 html.atv-tv .tv-saver-content{position:relative}
 html.atv-tv .tv-saver-content img{border-radius:8px}
 @keyframes tvSaverSnow{to{transform:translateY(173px)}}
+
+/* Remote navigation: keep the detail dialog vertically scrollable and expose a direct player route. */
+html.atv-tv #modal.open:not(.atv-expanded):not(.mini-mode) .dialog{max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-behavior:auto;scroll-padding-block:16px}
+html.atv-tv #modal:not(.atv-expanded) .cinema-detail,html.atv-tv #modal:not(.atv-expanded) .atv-player{min-width:0}
+html.atv-tv #modal .atv-episodes{scroll-padding-inline:8px}
+html.atv-tv #modal .tv-player-jump{display:block;width:100%;margin:12px 0 20px;min-height:48px;text-align:center;background:#b91b36;color:white;border:1px solid #ff5266}
+html.atv-tv #modal .tv-player-enter{display:block;width:100%;margin-bottom:8px;min-height:46px}
+html.atv-tv #modal.atv-expanded .tv-player-enter,html.atv-tv #modal.mini-mode .tv-player-enter{display:none!important}
+html.atv-tv #modal .atv-player select{max-width:100%}
+html.atv-tv #modal .atv-selectors>*{min-width:0}
+html.atv-tv #modal .tv-player-jump:focus,html.atv-tv #modal .tv-player-enter:focus,html.atv-tv #modal .atv-episodes button:focus{outline:3px solid #ff5266!important;outline-offset:3px!important}
