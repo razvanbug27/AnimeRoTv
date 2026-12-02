@@ -1,0 +1,45 @@
+name: Firebase Hosting
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.html'
+      - '*.css'
+      - '*.js'
+      - '*.json'
+      - '*.webmanifest'
+      - '*.webp'
+      - '*.svg'
+      - 'assets/**'
+      - 'subtitles/**'
+      - 'prep.sh'
+      - '.github/workflows/firebase-hosting.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: firebase-hosting-live
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && vars.FIREBASE_WIF_READY == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install deployment CLI
+        run: npm install -g firebase-tools@15.34.2
+      - name: Prepare site
+        run: bash prep.sh
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/113460753539/locations/global/workloadIdentityPools/animerotv-github/providers/github
+          service_account: github-deploy@anime-ro-tv.iam.gserviceaccount.com
+      - name: Publish only website files
+        run: bash prep.sh deploy
