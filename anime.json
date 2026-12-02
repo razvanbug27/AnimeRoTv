@@ -5107,5 +5107,25 @@
         ]
       }
     ]
+  },
+  {
+    "id": 20,
+    "titlu": "Naruto",
+    "format": "TV",
+    "ageRating": 13,
+    "ageRatingType": "recommended",
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Intră în scenă Naruto Uzumaki!",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/46260/1/1?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
+      }
+    ]
   }
 ]

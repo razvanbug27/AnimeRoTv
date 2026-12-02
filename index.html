@@ -1196,12 +1196,38 @@ const fallback=[
       "large": ""
     },
     "bannerImage": null
+  },
+  {
+    "id": 20,
+    "idMal": 20,
+    "title": {
+      "english": "Naruto",
+      "romaji": "NARUTO"
+    },
+    "seasonYear": 2002,
+    "episodes": 220,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Fantasy"
+    ],
+    "description": "Naruto Uzumaki, un tânăr ninja din satul Konoha, își dorește să câștige respectul celor din jur și să devină Hokage. Împreună cu prietenii săi, învață ce înseamnă curajul, perseverența și munca în echipă.",
+    "status": "FINISHED",
+    "format": "TV",
+    "synonyms": [
+      "Naruto"
+    ],
+    "coverImage": {
+      "large": ""
+    },
+    "bannerImage": null
   }
 ];
 const ATV_DESCRIPTIONS_RO={"585":"Shizuku, o adolescentă pasionată de lectură, își descoperă talentul pentru scris și curajul de a-și urma visurile.","597":"Haru salvează o pisică și ajunge într-un regat fantastic, unde trebuie să găsească drumul spre casă.","1535":"Light Yagami găsește un caiet supranatural și intră într-un duel intelectual cu un detectiv enigmatic.","11061":"Gon pleacă în căutarea tatălui său și întâlnește prieteni cu care explorează lumea vânătorilor.","16498":"Omenirea trăiește în orașe fortificate, iar Eren și prietenii săi încearcă să descopere misterele lumii din afara zidurilor.","20555":"Anna petrece vara într-un sat de coastă și întâlnește o fată misterioasă, Marnie, care o ajută să își înțeleagă trecutul.","20954":"Shoya încearcă să repare greșelile din copilărie și să refacă legătura cu Shoko, o fostă colegă cu deficiențe de auz.","21234":"Satoru descoperă că poate reveni în trecut și încearcă să prevină o tragedie din copilăria sa.","21459":"Într-o lume în care aproape toată lumea are superputeri, Izuku Midoriya visează să devină erou și intră la o academie de prestigiu.","21507":"Shigeo, un adolescent cu puteri psihice extraordinare, încearcă să își înțeleagă emoțiile și să ducă o viață normală.","99088":"Detectivul robot Gesicht investighează o serie de crime misterioase care amenință echilibrul dintre oameni și roboți. Ancheta îl conduce spre secretele unui conflict din trecut.","101347":"Hyakkimaru și tânărul Dororo străbat Japonia feudală, căutând să îndrepte urmările unui pact misterios.","101348":"Thorfinn pornește într-o călătorie prin lumea vikingilor, în care își reconsideră idealurile și caută pacea.","101705":"În anul 2045, cinci copii rămân izolați pe o stație spațială după un accident. Cu ajutorul tehnologiei și al inteligenței artificiale, ei încearcă să colaboreze pentru a supraviețui și a descoperi cauza dezastrului.","101922":"Tanjiro Kamado pornește într-o călătorie pentru a găsi un leac pentru sora sa, Nezuko. Pe drum, se alătură vânătorilor de demoni și își descoperă curajul.","105228":"Caiman și Nikaido explorează o lume stranie a magiei, încercând să descopere identitatea și trecutul lui Caiman.","108357":"Momo și Fine pornesc în căutarea unui refugiu unde oamenii și vampirii ar putea trăi în pace. Prietenia lor le oferă speranță într-o lume dezbinată.","110349":"Makoto Edamura, un tânăr japonez prins într-o serie de întâmplări neprevăzute, îl întâlnește pe enigmaticul Laurent Thierry. Împreună cu o echipă internațională, călătorește prin lume, descoperind secrete, alianțe fragile și adevăruri despre propriul trecut.","113415":"Yuji Itadori descoperă lumea blestemelor și se alătură unei școli de vrăjitori pentru a-i proteja pe cei din jur.","119675":"Yoh Asakura participă la un turneu al șamanilor, alături de prieteni și spirite, visând la o lume mai armonioasă.","125426":"Tatsu, fost membru al yakuza, își dedică energia vieții domestice, transformând cumpărăturile și gătitul în aventuri comice.","130003":"Hitori Gotoh, o chitaristă timidă, se alătură unei trupe și învață să își depășească anxietatea socială prin muzică.","139589":"Kotaro, un băiețel independent, se mută într-un bloc și formează legături neașteptate cu vecinii săi.","142494":"Amanda și Rudger, prietenul ei imaginar, explorează lumi fantastice create de imaginația lor. Când o amenințare misterioasă îi desparte, Rudger pornește într-o aventură pentru a-și regăsi prietena și a proteja lumea imaginară.","158539":"Un licean care se confruntă cu prejudecăți și bullying descoperă o situație supranaturală ce îi permite să ducă o viață dublă. Experiențele sale îl ajută să înțeleagă prietenia și felul în care societatea îi tratează pe oameni.","170206":"În Toronto, întâlnirea dintre Scott și Ramona declanșează o aventură neașteptată. Prietenii lor încearcă să dezlege un mister într-o lume plină de muzică și umor."};
 function atvDescriptionRO(a){return ATV_DESCRIPTIONS_RO[a.id]||fallback.find(x=>x.id===a.id)?.description||'Descriere indisponibilă.';}
 const CURATED_IDS=new Set(fallback.map(a=>a.id));
-const ATV_AGE={"585":7,"597":7,"1535":16,"11061":16,"16498":18,"20555":12,"20954":12,"21234":16,"21459":12,"21507":12,"99088":13,"101347":16,"101348":18,"101705":13,"101922":16,"108357":16,"110349":16,"113415":16,"119675":12,"130003":12,"142494":7,"158539":16,"170206":13};function kidsMode(){return profiles.find(p=>p.id===activeProfileId)?.kids===true}function ageAllowed(id){return !kidsMode()||(Object.hasOwn(ATV_AGE,id)&&ATV_AGE[id]<=13)}function curatedAnime(items){return items.filter(a=>a&&CURATED_IDS.has(a.id)&&ageAllowed(a.id))}
+const ATV_AGE={"20":13,"585":7,"597":7,"1535":16,"11061":16,"16498":18,"20555":12,"20954":12,"21234":16,"21459":12,"21507":12,"99088":13,"101347":16,"101348":18,"101705":13,"101922":16,"108357":16,"110349":16,"113415":16,"119675":12,"130003":12,"142494":7,"158539":16,"170206":13};function kidsMode(){return profiles.find(p=>p.id===activeProfileId)?.kids===true}function ageAllowed(id){return !kidsMode()||(Object.hasOwn(ATV_AGE,id)&&ATV_AGE[id]<=13)}function curatedAnime(items){return items.filter(a=>a&&CURATED_IDS.has(a.id)&&ageAllowed(a.id))}
 let anime=[],homeAnime=[],genre='ALL',search='',favorites=[],featured=null;
 let sourceCounts=null,catalogAvailability='all',catalogOrder='default',catalogFormat='all',catalogYear='all',catalogScore=0;
 let heroItems=[],heroIndex=0,heroTimer=null,heroPaused=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches,requestSerial=0;
@@ -1505,6 +1531,7 @@ function atvValidEmbed(value){
  const safe=atvSafeURL(value);if(!safe)return null;
  const u=new URL(safe);
  if(u.port)return null;
+ if(u.hostname==='bingeapi.st'&&u.pathname==='/embed/tv/46260/1/1'&&u.search==='?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91'&&!u.hash)return u.href;
  if(u.hostname==='bingeapi.st'&&u.pathname==='/embed/tv/1429/3/1'&&u.search==='?sub_lang=rum&sub_os=1&sub_url=https%3A%2F%2Fsubtitrari.regielive.ro%2Fattack-on-titan-54427%2F&sub_label=Romanian&color=ef4444&theme=dark&servers=81,94,80,87,86,85,93,82,84,88,92,91'&&!u.hash)return u.href;
  if(u.hostname==='bingeapi.st'&&/^\/embed\/tv\/1429\/3\/(?:[1-9]|1\d|2[0-2])$/.test(u.pathname)&&u.search==='?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91'&&!u.hash)return u.href;
  if(u.hostname==='bingeapi.st'&&/^\/embed\/tv\/1429\/2\/(?:[1-9]|1[0-2])$/.test(u.pathname)&&u.search==='?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,94,85,87,84,86,81,93,82,88,92,91'&&!u.hash)return u.href;
@@ -1783,7 +1810,7 @@ function initATVPlayer(a,resume=null){
    }).catch(()=>{if(!current())return;if(native){el.src=directURL;attemptPlay()}else failure('Playerul HLS nu a putut fi încărcat.')});
   }else{el.src=directURL;attemptPlay()}
  }
- function numbers(s){const configured=[...entries,...catalogEpisodes].filter(e=>(Number(e.season)||1)===s).map(e=>e.number);const count=s===1?knownCount:0;return [...new Set([...Array.from({length:count},(_,i)=>i+1),...configured])].sort((a,b)=>a-b)}
+ function numbers(s){const configured=[...entries,...catalogEpisodes].filter(e=>(Number(e.season)||1)===s).map(e=>e.number);const count=s===1&&a.id!==20?knownCount:0;return [...new Set([...Array.from({length:count},(_,i)=>i+1),...configured])].sort((a,b)=>a-b)}
  function showGrid(loadTitles=true){
   const oldScroll=grid.scrollLeft;grid.replaceChildren();const n=episodeNumbers.length,pages=Math.max(1,Math.ceil(n/pageSize));page=Math.max(0,Math.min(page,pages-1));
   episodeNumbers.slice(page*pageSize,(page+1)*pageSize).forEach(num=>{
