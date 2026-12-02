@@ -6696,5 +6696,86 @@
         "surse": []
       }
     ]
+  },
+  {
+    "id": 153930,
+    "titlu": "Romantic Killer",
+    "format": "ONA",
+    "ageRating": 13,
+    "ageRatingType": "recommended",
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Episodul 1",
+        "surse": []
+      },
+      {
+        "nr": 2,
+        "sezon": 1,
+        "titlu": "Episodul 2",
+        "surse": []
+      },
+      {
+        "nr": 3,
+        "sezon": 1,
+        "titlu": "Episodul 3",
+        "surse": []
+      },
+      {
+        "nr": 4,
+        "sezon": 1,
+        "titlu": "Episodul 4",
+        "surse": []
+      },
+      {
+        "nr": 5,
+        "sezon": 1,
+        "titlu": "Episodul 5",
+        "surse": []
+      },
+      {
+        "nr": 6,
+        "sezon": 1,
+        "titlu": "Episodul 6",
+        "surse": []
+      },
+      {
+        "nr": 7,
+        "sezon": 1,
+        "titlu": "Episodul 7",
+        "surse": []
+      },
+      {
+        "nr": 8,
+        "sezon": 1,
+        "titlu": "Episodul 8",
+        "surse": []
+      },
+      {
+        "nr": 9,
+        "sezon": 1,
+        "titlu": "Episodul 9",
+        "surse": []
+      },
+      {
+        "nr": 10,
+        "sezon": 1,
+        "titlu": "Episodul 10",
+        "surse": []
+      },
+      {
+        "nr": 11,
+        "sezon": 1,
+        "titlu": "Episodul 11",
+        "surse": []
+      },
+      {
+        "nr": 12,
+        "sezon": 1,
+        "titlu": "Episodul 12",
+        "surse": []
+      }
+    ]
   }
 ]
