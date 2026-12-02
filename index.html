@@ -553,24 +553,12 @@ body{background:#0b0c10}
 @media(prefers-reduced-motion:reduce){#home .hero-backdrop,#home .hero-content,.card .atv-preview-panel,.card .poster,.card .poster img{animation:none!important;transition:none!important}}
 </style>
 
-<style>
-/* v41: independent, short trailer preview within the cinematic banner */
-#heroVideo[hidden],#heroPreview[hidden]{display:none!important}
-#heroVideo{position:absolute;z-index:4;right:5vw;top:50%;transform:translateY(-50%);width:clamp(356px,42vw,650px);border:1px solid #ffffff36;border-radius:12px;background:#0b0c10;box-shadow:0 18px 48px #0009;overflow:hidden}
-#heroVideo .hero-video-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;color:#e3e3e8;font-size:12px}
-#heroVideoClose{border:0;background:#ffffff14;color:#fff;border-radius:5px;min-width:32px;min-height:32px;font-size:18px;cursor:pointer}
-#heroVideoHost{width:100%;aspect-ratio:16/9;min-height:200px;background:#0b0c10}
-#heroVideoHost iframe{width:100%;height:100%;display:block;border:0;min-height:200px}
-#home.hero.has-video .hero-content{max-width:48%}
-#home.hero.has-video h1{font-size:clamp(30px,4.7vw,68px)}
-@media(max-width:900px){#home.hero.has-video{height:auto;min-height:620px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:15px;padding-top:24px;padding-bottom:85px}#heroVideo{position:relative;right:auto;top:auto;transform:none;width:min(100%,560px);align-self:center;flex:none}#home.hero.has-video .hero-content{max-width:100%}#home.hero.has-video h1{font-size:clamp(32px,8vw,52px)}}
-@media(max-width:380px){#heroVideo .hero-video-head{padding:5px 8px}}
-</style>
-<section class="hero" id="home"><div class="hero-backdrop" id="heroBackdrop"></div><div id="heroVideo" hidden aria-label="Previzualizare trailer"><div class="hero-video-head"><span>Trailer · previzualizare</span><button type="button" id="heroVideoClose" aria-label="Închide previzualizarea">×</button></div><div id="heroVideoHost"></div></div><div class="hero-content">
+
+<section class="hero" id="home"><div class="hero-backdrop" id="heroBackdrop"></div><div class="hero-content">
 <div class="hero-kicker"><span>ANIMERO TV · ÎN PRIM-PLAN</span><span id="heroPosition" aria-hidden="true"></span></div><h1 id="heroTitle">POVEȘTI<br>FĂRĂ LIMITE.</h1>
 <div class="hero-meta"><span class="tag">ÎN PRIM-PLAN</span><span id="heroMeta">Anime · Aventură · Acțiune</span></div>
 <p id="heroDesc">Descoperă lumi extraordinare, eroi memorabili și povești care te țin cu sufletul la gură. Alege următorul anime preferat.</p>
-<div class="actions"><button class="btn primary" id="heroDetails">▶ Descoperă</button><button class="btn ghost" id="heroFavorite" type="button" hidden>＋ Lista mea</button><button class="btn ghost" id="heroPreview" type="button" hidden>▷ Trailer</button><button class="btn ghost" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">Vezi catalogul</button></div>
+<div class="actions"><button class="btn primary" id="heroDetails">▶ Descoperă</button><button class="btn ghost" id="heroFavorite" type="button" hidden>＋ Lista mea</button><button class="btn ghost" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">Vezi catalogul</button></div>
 </div><div class="hero-controls" id="heroControls" hidden aria-label="Recomandări anime"><button class="hero-arrow" id="heroPrev" type="button" aria-label="Anime anterior">‹</button><div class="hero-dots" id="heroDots"></div><button class="hero-arrow" id="heroNext" type="button" aria-label="Anime următor">›</button><button class="hero-pause" id="heroPause" type="button" aria-label="Oprește rotația">Ⅱ</button></div></section>
 <section class="content" id="continueWatching" hidden><div class="atv-garland atv-garland-divider atv-garland-hero" aria-hidden="true"></div><div class="section-head"><div><h2>Continuă vizionarea</h2></div></div><div class="watch-row" id="watchRow"></div></section>
 <section class="holiday-player" id="colinde" aria-label="Radio de Crăciun">
@@ -1607,50 +1595,21 @@ async function loadAnime(term=''){
 }
 let heroBackdropAnimation=null,heroTextAnimation=null;
 
-let heroVideoGeneration=0,heroVideoPlayer=null,heroVideoDelay=null,heroVideoTimeout=null,heroVideoEnd=null,heroYTApi=null,heroShownAt=Date.now(),heroAutoTried=false;
-function heroTrailerID(a){const id=a?.trailer?.id;return a&&ageAllowed(a.id)&&!kidsMode()&&String(a.trailer?.site||'').toLowerCase()==='youtube'&&typeof id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(id)?id:null}
-function heroVisible(){const hero=$('#home'),r=hero.getBoundingClientRect();return !document.hidden&&$('#profiles').hidden&&!$('#modal').classList.contains('open')&&r.width>=200&&Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0))>=Math.min(r.height,innerHeight)*.5}
-function heroAutoAllowed(){return !heroPaused&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.connection?.saveData&&heroVisible()}
-function stopHeroVideo(){heroVideoGeneration++;clearTimeout(heroVideoDelay);clearTimeout(heroVideoTimeout);clearTimeout(heroVideoEnd);heroVideoDelay=heroVideoTimeout=heroVideoEnd=null;const player=heroVideoPlayer;heroVideoPlayer=null;try{player?.destroy()}catch(_){}const host=$('#heroVideoHost');host?.replaceChildren();$('#heroVideo').hidden=true;$('#home').classList.remove('has-video');const button=$('#heroPreview');if(button){button.textContent='▷ Trailer';button.setAttribute('aria-pressed','false')}}
-function getHeroYTApi(){if(window.YT?.Player)return Promise.resolve(window.YT);if(heroYTApi)return heroYTApi;heroYTApi=new Promise((resolve,reject)=>{let script=document.getElementById('atvHeroYTScript');const prior=window.onYouTubeIframeAPIReady;let timer;const ready=()=>{clearTimeout(timer);if(window.YT?.Player)resolve(window.YT);else reject(new Error('YouTube API indisponibil'))};window.onYouTubeIframeAPIReady=()=>{try{if(typeof prior==='function')prior()}finally{ready()}};timer=setTimeout(()=>reject(new Error('Trailer indisponibil')),8000);if(!script){script=document.createElement('script');script.id='atvHeroYTScript';script.src='https://www.youtube.com/iframe_api';script.async=true;script.onerror=()=>{clearTimeout(timer);reject(new Error('Trailer indisponibil'))};document.head.append(script)}}).catch(e=>{heroYTApi=null;document.getElementById('atvHeroYTScript')?.remove();throw e});return heroYTApi}
-async function startHeroVideo(manual=false){
- const id=heroTrailerID(featured);if(!id||!heroVisible()||(!manual&&!heroAutoAllowed()))return;
- stopHeroVideo();heroAutoTried=true;const generation=heroVideoGeneration;
- const alive=()=>generation===heroVideoGeneration&&heroTrailerID(featured)===id&&heroVisible();
- try{
-  const YT=await getHeroYTApi();if(!alive()||(!manual&&!heroAutoAllowed()))return;
-  const host=$('#heroVideoHost'),frame=document.createElement('iframe');
-  frame.id='atvHeroTrailerFrame';frame.title='Trailer anime';frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
-  const params=new URLSearchParams({enablejsapi:'1',origin:location.origin,autoplay:'0',playsinline:'1',controls:'1',rel:'0',end:'15'});
-  frame.src='https://www.youtube-nocookie.com/embed/'+id+'?'+params.toString();
-  host.replaceChildren(frame);$('#heroVideo').hidden=false;$('#home').classList.add('has-video');$('#heroPreview').textContent='× Închide trailerul';$('#heroPreview').setAttribute('aria-pressed','true');
-  heroVideoTimeout=setTimeout(()=>{if(generation===heroVideoGeneration)stopHeroVideo()},10000);
-  heroVideoPlayer=new YT.Player(frame,{events:{onReady:e=>{if(!alive()){if(generation===heroVideoGeneration)stopHeroVideo();return}e.target.mute();e.target.playVideo()},onStateChange:e=>{if(generation!==heroVideoGeneration)return;if(e.data===YT.PlayerState.PLAYING){clearTimeout(heroVideoTimeout);if(!heroVideoEnd)heroVideoEnd=setTimeout(()=>{if(generation===heroVideoGeneration)stopHeroVideo()},15000)}else if(e.data===YT.PlayerState.ENDED)stopHeroVideo()},onError:()=>{if(generation===heroVideoGeneration)stopHeroVideo()},onAutoplayBlocked:()=>{if(generation===heroVideoGeneration&&!manual)stopHeroVideo()}}});
- }catch(_){if(generation===heroVideoGeneration)stopHeroVideo()}
-}
-function scheduleHeroVideo(){if(heroAutoTried||heroVideoDelay||!heroTrailerID(featured)||!heroAutoAllowed())return;heroVideoDelay=setTimeout(()=>{heroVideoDelay=null;if(heroAutoAllowed())startHeroVideo(false)},1200)}
-function updateHeroPreview(){stopHeroVideo();heroShownAt=Date.now();heroAutoTried=false;$('#heroPreview').hidden=!heroTrailerID(featured);scheduleHeroVideo()}
-$('#heroPreview').onclick=()=>{if(!$('#heroVideo').hidden){stopHeroVideo();heroAutoTried=true}else{heroAutoTried=true;startHeroVideo(true)}};
-$('#heroVideoClose').onclick=()=>{heroAutoTried=true;stopHeroVideo();$('#heroPreview').focus()};
-function checkHeroPreviewVisibility(){if(!heroVisible()){if(heroVideoDelay||heroVideoPlayer||!$('#heroVideo').hidden)stopHeroVideo()}else scheduleHeroVideo()}
-document.addEventListener('visibilitychange',checkHeroPreviewVisibility);
-if('IntersectionObserver' in window)new IntersectionObserver(checkHeroPreviewVisibility,{threshold:[0,.25,.5,.75,1]}).observe($('#home'));
-
 function syncHeroFavorite(){const b=$('#heroFavorite');if(!b)return;b.hidden=!featured||!ageAllowed(featured.id);if(b.hidden)return;const saved=favorites.includes(featured.id);b.textContent=saved?'♥ În lista mea':'＋ Lista mea';b.setAttribute('aria-pressed',String(saved));b.onclick=()=>toggleFavorite(featured.id)}
 function setHero(a){
  if(!a)return;featured=a;$('#heroTitle').textContent=titleOf(a);$('#heroMeta').textContent=[a.seasonYear,genresRO((a.genres||[]).slice(0,3)),a.averageScore?'★ '+(a.averageScore/10).toFixed(1):''].filter(Boolean).join(' · ');
  $('#heroDesc').textContent=atvDescriptionRO(a);
  const image=atvSafeURL(a.bannerImage||a.coverImage?.extraLarge||a.coverImage?.large);$('#heroBackdrop').style.backgroundImage=image?'url('+JSON.stringify(image)+')':'none';$('#heroDetails').onclick=()=>openDetails(a.id);$('#heroDetails').textContent='▶ Vezi detalii';$('#heroPosition').textContent=String(heroIndex+1).padStart(2,'0')+' / '+String(heroItems.length).padStart(2,'0');syncHeroFavorite();heroBackdropAnimation?.cancel();heroTextAnimation?.cancel();if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!heroPaused){const backdrop=$('#heroBackdrop'),copy=$('#home .hero-content');if(backdrop.animate&&image)heroBackdropAnimation=backdrop.animate([{opacity:.45,transform:'scale(1)'},{opacity:.94,transform:'scale(1.055)'}],{duration:8000,easing:'ease-out',fill:'forwards'});if(copy.animate)heroTextAnimation=copy.animate([{opacity:.3,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],{duration:400,easing:'ease-out'})}
- Array.from($('#heroDots').children).forEach((el,i)=>el.setAttribute('aria-current',String(i===heroIndex)));updateHeroPreview();
+ Array.from($('#heroDots').children).forEach((el,i)=>el.setAttribute('aria-current',String(i===heroIndex)));
 }
 function setupHero(items){items=curatedAnime(items);
- const unique=[...new Map(items.map(a=>[a.id,a])).values()];const banners=unique.filter(a=>a.bannerImage);heroItems=[...banners,...unique.filter(a=>!a.bannerImage)].slice(0,6);if(!heroItems.length){featured=null;updateHeroPreview();return;}
+ const unique=[...new Map(items.map(a=>[a.id,a])).values()];const banners=unique.filter(a=>a.bannerImage);heroItems=[...banners,...unique.filter(a=>!a.bannerImage)].slice(0,6);if(!heroItems.length){featured=null;syncHeroFavorite();$('#heroControls').hidden=true;clearInterval(heroTimer);return;}
  heroIndex=0;const dots=$('#heroDots');dots.replaceChildren();heroItems.forEach((a,i)=>{const dot=document.createElement('button');dot.type='button';dot.className='hero-dot';dot.setAttribute('aria-label',titleOf(a));dot.onclick=()=>{showHero(i);restartHero()};dots.append(dot)});
  $('#heroControls').hidden=heroItems.length<2;showHero(0);restartHero();
 }
 function showHero(i){if(!heroItems.length)return;heroIndex=(i+heroItems.length)%heroItems.length;setHero(heroItems[heroIndex])}
-function restartHero(){clearInterval(heroTimer);const button=$('#heroPause');button.textContent=heroPaused?'▶':'Ⅱ';button.setAttribute('aria-label',heroPaused?'Pornește rotația':'Oprește rotația');if(!heroPaused&&heroItems.length>1)heroTimer=setInterval(()=>{if(heroVisible()&&!$('#home').matches(':focus-within')&&!$('#home').matches(':hover')&&Date.now()-heroShownAt>=(heroTrailerID(featured)?24000:8000))showHero(heroIndex+1)},1000)}
-$('#heroPrev').onclick=()=>{showHero(heroIndex-1);restartHero()};$('#heroNext').onclick=()=>{showHero(heroIndex+1);restartHero()};$('#heroPause').onclick=()=>{heroPaused=!heroPaused;if(heroPaused){heroBackdropAnimation?.cancel();heroTextAnimation?.cancel();stopHeroVideo()}else{heroShownAt=Date.now();scheduleHeroVideo()}restartHero()};
+function restartHero(){clearInterval(heroTimer);const button=$('#heroPause');button.textContent=heroPaused?'▶':'Ⅱ';button.setAttribute('aria-label',heroPaused?'Pornește rotația':'Oprește rotația');if(!heroPaused&&heroItems.length>1)heroTimer=setInterval(()=>{if(!document.hidden&&$('#profiles').hidden&&!$('#modal').classList.contains('open')&&!$('#home').matches(':focus-within')&&!$('#home').matches(':hover'))showHero(heroIndex+1)},8000)}
+$('#heroPrev').onclick=()=>{showHero(heroIndex-1);restartHero()};$('#heroNext').onclick=()=>{showHero(heroIndex+1);restartHero()};$('#heroPause').onclick=()=>{heroPaused=!heroPaused;if(heroPaused){heroBackdropAnimation?.cancel();heroTextAnimation?.cancel()}restartHero()};
 
 function renderHomeSettings(){
  const root=$('#homeShelfOptions'),section=$('#homeCustomize');if(!root||!section)return;section.hidden=!!search.trim();if(section.hidden)return;
@@ -2047,7 +2006,6 @@ function initATVPlayer(a,resume=null){
 
 function openDetails(id,resume=null){
  if(!CURATED_IDS.has(id)||!ageAllowed(id))return;
- stopHeroVideo();
  const a=allKnownAnime().find(x=>x.id===id)||resume?.anime||watchHistory.find(x=>x.id===id)?.anime;if(!a)return;if(search.trim())rememberSearch(search);if(isMiniPlayer())closeModal();disposeATVPlayback();const t=titleOf(a);
  const status={FINISHED:'Finalizat',RELEASING:'În difuzare',NOT_YET_RELEASED:'În curând',CANCELLED:'Anulat',HIATUS:'Pauză'}[a.status]||'';
  $('#detailBody').innerHTML=`<div class="cinema-detail"><header class="cinema-hero"><div class="cinema-hero-art" id="cinemaHeroArt"></div><div class="cinema-copy"><div class="eyebrow">ANIMERO TV</div><h2>${escapeHTML(t)}</h2><div class="cinema-meta">${a.averageScore?'<span class="score">★ '+(a.averageScore/10).toFixed(1)+'</span>':''}${status?'<span class="status">'+status+'</span>':''}<span>${a.seasonYear||'—'}</span><span>${a.format==='MOVIE'?'Film · '+(a.duration||101)+' min':(a.episodes||'?')+' episoade'}</span><span>${escapeHTML(genresRO(a.genres||[]))}</span></div><p id="detailDescription">${escapeHTML(atvDescriptionRO(a))}</p><div class="cinema-actions"><button type="button" class="btn primary" id="cinemaHeroPlay" disabled>▶ Redă episodul</button><button type="button" class="btn ghost" id="cinemaFavorite">${favorites.includes(a.id)?'♥ În lista mea':'＋ Adaugă la lista mea'}</button></div></div></header>${renderATVPlayer(a)}</div>`;
@@ -2095,8 +2053,8 @@ let profileMode='choose',editingProfile=null,chosenAvatar=0,profileRequired=fals
 function avatarNode(index){const [emoji,bg,label,row,col]=PROFILE_AVATARS[index]||PROFILE_AVATARS[0];const el=document.createElement('span');el.className='profile-avatar';el.style.setProperty('--avatar-bg',bg);if(Number.isInteger(row)&&Number.isInteger(col)){const art=document.createElement('span');art.className='anime-portrait';art.style.setProperty('--avatar-row','url(./assets/avatars/row-'+row+'.webp)');art.style.setProperty('--avatar-row-sharp','var(--avatar-enhanced-row-'+row+',var(--avatar-row))');art.style.setProperty('--avatar-col',(col*25)+'%');art.style.setProperty('--avatar-row-pos',(row*100/3)+'%');el.append(art)}else el.textContent=emoji;el.setAttribute('aria-hidden','true');return el}
 function updateProfileButton(){const p=profiles.find(x=>x.id===activeProfileId)||profiles[0];const button=$('#profileSwitch');const name=document.createElement('span');name.className='profile-name';name.textContent=p.name+(p.kids?' · Kids':'');document.body.classList.toggle('kids-mode',kidsMode());button.replaceChildren(avatarNode(p.avatar),name);button.setAttribute('aria-label','Schimbă profilul: '+p.name)}
 function profileMessage(text=''){$('#profileNote').textContent=text}
-function showProfiles(required=false){if(!$('#profiles').hidden)return;stopHeroVideo();profileRequired=required;profileReturnFocus=document.activeElement;closeModal();$('#profiles').hidden=false;document.body.classList.add('profile-open');profileMode='choose';renderProfiles();requestAnimationFrame(()=>$('#profileGrid button')?.focus())}
-function hideProfiles(){if(profileRequired)return;$('#profiles').hidden=true;scheduleHeroVideo();document.body.classList.remove('profile-open');if(profileReturnFocus?.isConnected)profileReturnFocus.focus();else $('#profileSwitch').focus()}
+function showProfiles(required=false){if(!$('#profiles').hidden)return;profileRequired=required;profileReturnFocus=document.activeElement;closeModal();$('#profiles').hidden=false;document.body.classList.add('profile-open');profileMode='choose';renderProfiles();requestAnimationFrame(()=>$('#profileGrid button')?.focus())}
+function hideProfiles(){if(profileRequired)return;$('#profiles').hidden=true;document.body.classList.remove('profile-open');if(profileReturnFocus?.isConnected)profileReturnFocus.focus();else $('#profileSwitch').focus()}
 function selectProfile(id){if(!profiles.some(p=>p.id===id))return;closeModal();activeProfileId=id;writeLocal(ACTIVE_KEY,id);clearTimeout(searchTimer);search='';$('#search').value='';anime=homeAnime.length?homeAnime:anime;loadProfileData();updateProfileButton();setupHero(homeAnime.length?homeAnime:fallback);render();profileRequired=false;hideProfiles();try{sessionStorage.setItem('animetvro-profile-entered','1')}catch(_){}}
 function renderProfiles(){
  const formMode=profileMode==='form',manage=profileMode==='manage',grid=$('#profileGrid');grid.hidden=formMode;$('#profileForm').hidden=!formMode;$('#profileActions').hidden=formMode;$('#profileManage').textContent=manage?'Gata':'Gestionează profilurile';$('#profileImportHD').hidden=!manage;$('#profileBackup').hidden=!manage;$('#profileRestore').hidden=!manage;$('#profileClose').hidden=profileRequired;
