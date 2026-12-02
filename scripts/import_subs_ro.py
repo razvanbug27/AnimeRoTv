@@ -96,6 +96,15 @@ def main():
     if not key:
         print("Subs.ro not configured; preserving existing player fallback.")
         rows = []
+    else:
+        try:
+            quota = json.loads(get("/quota", key, MAX_TEXT))
+            if quota.get("status") != 200 or not isinstance(quota.get("quota"), dict):
+                raise ValueError("Unexpected quota response")
+            print("Subs.ro authentication successful.")
+        except Exception as exc:
+            print("Subs.ro authentication check failed:", type(exc).__name__, file=sys.stderr)
+            rows = []
     for row in rows:
         try:
             if row.get("redistribution_authorized") is not True:
