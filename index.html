@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#100609">
 <script>(function(){var p=new URLSearchParams(location.search);if(p.get("mode")==="tv"||(p.get("mode")!=="web"&&/Android TV|Google TV|AFT[A-Z0-9]|SMART-TV|HbbTV|Web0S|BRAVIA/i.test(navigator.userAgent)))document.documentElement.classList.add("atv-tv")})();</script>
-<link rel="stylesheet" href="./tv.css">
+<link rel="stylesheet" href="./tv.css?v=47">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./animerotv-icon.webp" type="image/webp" sizes="192x192">
 <link rel="apple-touch-icon" href="./animerotv-icon.webp" sizes="192x192">
@@ -1914,37 +1914,44 @@ function initATVPlayer(a,resume=null){
  refreshSeasons();
  const stage=get('atvStage'),expand=get('atvExpand'),hint=get('atvStageHint'),playButton=get('atvPlay');
  const autoplayBox=get('atvAutoplay'),shortcutBox=get('atvShortcuts'),theater=get('atvTheater');
- let tvJump=null,tvEnter=null;
- function tvFocus(node,block='nearest'){if(!node||node.disabled||!node.getClientRects().length)return false;node.focus({preventScroll:true});node.scrollIntoView({block,inline:'nearest',behavior:'auto'});return true}
+ let tvJump=null,tvEnter=null,tvRetry=null,tvReturn=null,tvScroll=0;
+ function tvFocus(node,block='nearest'){if(!node||node.disabled||!node.getClientRects().length)return false;node.focus({preventScroll:true});if(!stage.classList.contains('expanded'))node.scrollIntoView({block,inline:'nearest',behavior:'auto'});return true}
+ function tvFocusPlayer(){
+  const frame=screen.querySelector('iframe');
+  if(frame){frame.tabIndex=0;frame.focus({preventScroll:true});if(document.activeElement!==frame)tvFocus(tvEnter||expand);return}
+  tvFocus(get('cinemaPause'))||tvFocus(expand);
+ }
  function tvGoPlayer(){
   if(!ATV_TV_MODE||playButton.disabled)return;
-  if(!screen.querySelector('iframe,video'))get('atvPlay').click();
-  if(stage.classList.contains('expanded')){tvFocus(expand);return}
-  stage.scrollIntoView({block:'start',inline:'nearest',behavior:'auto'});
-  tvFocus(tvEnter||expand,'start');
+  const source=activeSources[Number(sourceSelect.value)];if(!source)return;
+  if(!stage.classList.contains('expanded')){tvReturn=document.activeElement;tvScroll=stage.closest('.dialog')?.scrollTop||0}
+  play(source,'EP. '+episode);
+  if(!screen.querySelector('iframe,video'))return;
+  enterExpanded();tvFocusPlayer();
  }
  if(ATV_TV_MODE){
-  tvJump=document.createElement('button');tvJump.id='atvTvJump';tvJump.type='button';tvJump.className='btn primary tv-player-jump';tvJump.textContent='▶ Mergi la player';tvJump.disabled=true;tvJump.onclick=tvGoPlayer;
+  tvJump=document.createElement('button');tvJump.id='atvTvJump';tvJump.type='button';tvJump.className='btn primary tv-player-jump';tvJump.textContent='▶ Redă pe tot ecranul';tvJump.disabled=true;tvJump.onclick=tvGoPlayer;
   get('cinemaEpisodePanel').after(tvJump);
   tvEnter=document.createElement('button');tvEnter.id='atvTvEnter';tvEnter.type='button';tvEnter.className='btn ghost tv-player-enter';tvEnter.textContent='▶ Controlează playerul';tvEnter.disabled=true;
-  tvEnter.onclick=()=>{const frame=screen.querySelector('iframe');if(frame){frame.tabIndex=0;frame.focus({preventScroll:true});return}const v=screen.querySelector('video');if(v){tvFocus(get('cinemaPause'))||tvFocus(v);return}if(!playButton.disabled){playButton.click();tvFocus(expand)}};
-  stage.prepend(tvEnter);
+  tvEnter.onclick=()=>{if(stage.classList.contains('expanded'))tvFocusPlayer();else tvGoPlayer()};
+  tvRetry=document.createElement('button');tvRetry.type='button';tvRetry.className='btn ghost tv-player-retry';tvRetry.textContent='↻';tvRetry.title='Reîncarcă playerul';tvRetry.setAttribute('aria-label','Reîncarcă playerul');tvRetry.onclick=tvGoPlayer;
+  const bar=stage.querySelector('.atv-stage-bar');bar.insertBefore(tvEnter,expand);bar.insertBefore(tvRetry,expand);
  }
  autoplayBox.checked=playerPrefs.autoplay;shortcutBox.checked=playerPrefs.shortcuts;
  const savePrefs=()=>{if(playerProfile!==activeProfileId)return;playerPrefs={autoplay:autoplayBox.checked,shortcuts:shortcutBox.checked};writeLocal(profileKey(PLAYER_PREFS_KEY),playerPrefs)};
  autoplayBox.onchange=shortcutBox.onchange=savePrefs;
  theater.onclick=()=>{const on=$('#modal').classList.toggle('theater-mode');theater.setAttribute('aria-pressed',String(on));theater.textContent=on?'Ieși din modul cinema':'Mod cinema';stage.scrollIntoView({block:'start',behavior:'smooth'})};
  function setExpanded(on){stage.classList.toggle('expanded',on);stage.closest('.modal')?.classList.toggle('atv-expanded',on);expand.setAttribute('aria-pressed',String(on));expand.setAttribute('aria-label',on?'Închide ecranul mare':'Ecran mare');expand.title=on?'Închide ecranul mare':'Ecran mare';expand.textContent=on?'✕':'⛶ Ecran mare'}
- function enterExpanded(){setExpanded(true);if(!document.fullscreenElement&&stage.requestFullscreen){try{Promise.resolve(stage.requestFullscreen()).catch(()=>{})}catch(_){}}}
+ function enterExpanded(){setExpanded(true);if(ATV_TV_MODE)return;if(!document.fullscreenElement&&stage.requestFullscreen){try{Promise.resolve(stage.requestFullscreen()).catch(()=>{})}catch(_){}}}
  function exitExpanded(){if(document.fullscreenElement===stage&&document.exitFullscreen){try{Promise.resolve(document.exitFullscreen()).catch(()=>{})}catch(_){}}setExpanded(false)}
  let wasNativeFullscreen=false;
  stage.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement===stage){wasNativeFullscreen=true;setExpanded(true)}else if(wasNativeFullscreen){wasNativeFullscreen=false;setExpanded(false)}});
- expand.onclick=()=>stage.classList.contains('expanded')?exitExpanded():enterExpanded();
+ expand.onclick=()=>{if(!stage.classList.contains('expanded')){if(ATV_TV_MODE){tvGoPlayer();return}enterExpanded();return}exitExpanded();if(ATV_TV_MODE){stop();syncSourceButton();const dlg=stage.closest('.dialog');if(dlg)dlg.scrollTop=tvScroll;const target=tvReturn?.isConnected&&!tvReturn.closest('.atv-stage')?tvReturn:grid.querySelector('button.active');tvFocus(target)||tvFocus(get('cinemaHeroPlay'))||tvFocus(tvJump)}};
  get('atvMinimize').onclick=()=>minimizeATVPlayer();get('atvMiniRestore').onclick=()=>restoreMiniPlayer();get('atvMiniClose').onclick=()=>closeModal();
  function setHint(message){hint.textContent=message;hint.hidden=!message}
  function isBinge(e){return e?.kind==='embed'&&e.label==='BingeAPI'&&!!atvValidEmbed(e.url)}
  function isFileSun(e){return e?.kind==='embed'&&atvValidEmbed(e.url)&&new URL(e.url).hostname==='filesun.sbs'}
- function nativeOnly(on){stage.querySelector('.atv-stage-bar').style.display='';autoplayBox.closest('.atv-play-prefs').style.display=on?'none':'';if(on){exitExpanded();$('#modal').classList.remove('theater-mode');theater.setAttribute('aria-pressed','false');theater.textContent='Mod cinema';setHint('')}}
+ function nativeOnly(on){stage.querySelector('.atv-stage-bar').style.display='';autoplayBox.closest('.atv-play-prefs').style.display=on?'none':'';if(on){if(!ATV_TV_MODE)exitExpanded();$('#modal').classList.remove('theater-mode');theater.setAttribute('aria-pressed','false');theater.textContent='Mod cinema';setHint('')}}
  function empty(message){nativeOnly(false);if(isMiniPlayer())restoreMiniPlayer(false);disposeATVPlayback();get('atvMinimize').hidden=true;get('cinemaOverlay').hidden=true;get('atvDirectControls').hidden=true;setHint('');screen.replaceChildren();playButton.hidden=playButton.disabled;if(!message){preview.hidden=false;return}const wrap=document.createElement('div');wrap.className='atv-empty';const symbol=document.createElement('strong');symbol.textContent='▷';wrap.append(symbol,document.createTextNode(message));screen.append(wrap);preview.hidden=false}
  function stop(){empty('')}
  function play(e,label,demo=false){
@@ -1956,6 +1963,7 @@ function initATVPlayer(a,resume=null){
    frame.referrerPolicy='strict-origin-when-cross-origin';
    frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');
    frame.style.cssText='display:block;width:100%;height:100%;border:0';
+   if(ATV_TV_MODE)frame.tabIndex=0;
    screen.append(frame);if(!demo)rememberWatch(a,season,episode,e);playButton.hidden=true;preview.hidden=true;status.textContent=label;note.textContent='Player extern. Redarea depinde de furnizor.';setHint('Dacă redarea eșuează, poți reîncărca playerul. Dacă eroarea persistă, folosește o sursă video autorizată compatibilă. ');const retry=document.createElement('button');retry.type='button';retry.className='btn ghost';retry.textContent='↻ Reîncarcă playerul';retry.onclick=()=>{if(screen.contains(frame))play(e,label,demo)};hint.append(retry);return;
   }
   setHint('');const el=document.createElement('video');el.controls=true;el.playsInline=true;el.preload='metadata';
@@ -2052,12 +2060,12 @@ function initATVPlayer(a,resume=null){
  }
  function syncWatchedButton(){const btn=get('atvMarkWatched'),on=episodeWatched(a.id,season,episode);btn.disabled=!episodeNumbers.includes(episode);btn.textContent=on?'✓ Vizionat — anulează':'Marchează ca vizionat';btn.setAttribute('aria-pressed',String(on));get('atvWatchedCount').textContent=episodeNumbers.filter(n=>episodeWatched(a.id,season,n)).length+' / '+episodeNumbers.length+' episoade marcate'}
  get('atvMarkWatched').onclick=()=>{if(playerProfile!==activeProfileId||!episodeNumbers.includes(episode))return;markEpisode(a.id,season,episode,!episodeWatched(a.id,season,episode));showGrid();syncWatchedButton()};
- function syncSourceButton(){if(tvJump)tvJump.disabled=playButton.disabled;if(tvEnter)tvEnter.disabled=playButton.disabled;const external=isBinge(activeSources[Number(sourceSelect.value)]);playButton.hidden=playButton.disabled||external;const heroPlay=get('cinemaHeroPlay');heroPlay.disabled=playButton.disabled;heroPlay.textContent=external?'Mergi la player':a.format==='MOVIE'?'▶ Redă filmul':'▶ Redă episodul '+episode}
+ function syncSourceButton(){if(tvJump)tvJump.disabled=playButton.disabled;if(tvEnter)tvEnter.disabled=playButton.disabled;const external=isBinge(activeSources[Number(sourceSelect.value)]);playButton.hidden=playButton.disabled||external;const heroPlay=get('cinemaHeroPlay');heroPlay.disabled=playButton.disabled;heroPlay.textContent=ATV_TV_MODE?(a.format==='MOVIE'?'▶ Redă filmul':'▶ Redă episodul '+episode):(external?'Mergi la player':a.format==='MOVIE'?'▶ Redă filmul':'▶ Redă episodul '+episode)}
  function updateSources(preferred='all'){
   languageSelect.value=preferred;const selected=languageSelect.value||'all';
   activeSources=atvSortSources(episodeSources.filter(e=>selected==='all'||atvLanguage(e.language)===selected));sourceSelect.replaceChildren();
   altServer.hidden=activeSources.length<2;
-  if(activeSources.length){activeSources.forEach((e,i)=>option(sourceSelect,i,atvSourceLabel(e)));sourceSelect.disabled=false;get('atvPlay').disabled=false;status.textContent='EP. '+episode;note.textContent='Alege serverul și apasă Redă.';stop();nativeOnly(!!isFileSun(activeSources[0]));syncSourceButton();if(isBinge(activeSources[0]))play(activeSources[0],'EP. '+episode)}
+  if(activeSources.length){activeSources.forEach((e,i)=>option(sourceSelect,i,atvSourceLabel(e)));sourceSelect.disabled=false;get('atvPlay').disabled=false;status.textContent='EP. '+episode;note.textContent='Alege serverul și apasă Redă.';stop();nativeOnly(!!isFileSun(activeSources[0]));syncSourceButton();if(!ATV_TV_MODE&&isBinge(activeSources[0]))play(activeSources[0],'EP. '+episode)}
   else{if(tvJump)tvJump.disabled=true;if(tvEnter)tvEnter.disabled=true;option(sourceSelect,'','Nicio sursă autorizată');sourceSelect.disabled=true;get('atvPlay').disabled=true;get('cinemaHeroPlay').disabled=true;get('cinemaHeroPlay').textContent='Episod indisponibil';get('atvPlay').textContent='';status.textContent='INDISPONIBIL';empty('Episodul nu are încă o sursă video.');note.textContent='Nu există o sursă video disponibilă pentru această selecție.'}
  }
  function selectEpisode(num){
@@ -2069,9 +2077,9 @@ function initATVPlayer(a,resume=null){
  altServer.onclick=()=>{if(activeSources.length<2)return;sourceSelect.value=String((Number(sourceSelect.value)+1)%activeSources.length);get('atvPlay').click()};
  function selectSeason(s,last=false){season=s;seasonSelect.value=String(s);episodeNumbers=numbers(s);episodeSelect.replaceChildren();episodeNumbers.forEach(n=>option(episodeSelect,n,episodeTitle(n,s)));episodeSelect.disabled=!episodeNumbers.length;if(!episodeNumbers.length)option(episodeSelect,'','Necunoscut');page=0;selectEpisode(last?episodeNumbers.at(-1)||0:episodeNumbers[0]||0)}
  function move(delta){const i=episodeNumbers.indexOf(episode),j=i+delta;if(j>=0&&j<episodeNumbers.length){selectEpisode(episodeNumbers[j]);return}const next=seasonList[seasonList.indexOf(season)+delta];if(next!==undefined)selectSeason(next,delta<0)}
- seasonSelect.onchange=()=>selectSeason(Number(seasonSelect.value));episodeSelect.onchange=()=>selectEpisode(Number(episodeSelect.value));sourceSelect.onchange=()=>{const source=activeSources[Number(sourceSelect.value)];if(!source)return;play(source,'EP. '+episode)};
+ seasonSelect.onchange=()=>selectSeason(Number(seasonSelect.value));episodeSelect.onchange=()=>selectEpisode(Number(episodeSelect.value));sourceSelect.onchange=()=>{const source=activeSources[Number(sourceSelect.value)];if(!source)return;if(ATV_TV_MODE){syncSourceButton();return}play(source,'EP. '+episode)};
  get('cinemaHeroPlay').onclick=()=>{if(ATV_TV_MODE){tvGoPlayer();return}if(!isBinge(activeSources[Number(sourceSelect.value)])||!screen.querySelector('iframe'))get('atvPlay').click();if(!stage.classList.contains('expanded'))stage.scrollIntoView({block:'start',behavior:'smooth'})};
- get('atvPlay').onclick=()=>{const source=activeSources[Number(sourceSelect.value)];if(!source)return;const inline=source.kind==='embed'&&(String(source.label).trim().toLowerCase()==='vidmoly'||isFileSun(source)||isBinge(source));if(inline)exitExpanded();play(source,'EP. '+episode);if(!inline)enterExpanded()};
+ get('atvPlay').onclick=()=>{if(ATV_TV_MODE){tvGoPlayer();return}const source=activeSources[Number(sourceSelect.value)];if(!source)return;const inline=source.kind==='embed'&&(String(source.label).trim().toLowerCase()==='vidmoly'||isFileSun(source)||isBinge(source));if(inline)exitExpanded();play(source,'EP. '+episode);if(!inline)enterExpanded()};
  get('atvPrev').onclick=()=>move(-1);get('atvNext').onclick=()=>move(1);get('atvPagePrev').onclick=()=>{page--;showGrid()};get('atvPageNext').onclick=()=>{page++;showGrid()};
  get('atvTrailer')?.addEventListener('click',()=>{if(atvTrailer(a))play({kind:'youtube',id:a.trailer.id},'TRAILER')});
  selectSeason(season);
@@ -2123,8 +2131,8 @@ document.addEventListener('keydown',e=>{
  if(ATV_TV_MODE&&scope.id==='modal'&&['ArrowDown','ArrowUp'].includes(e.key)){
   const down=e.key==='ArrowDown';let target=null;
   if(down&&active.closest('#atvEpisodes,.atv-page-buttons,#cinemaSeasons'))target=$('#atvTvJump');
-  else if(down&&active.id==='atvTvJump')target=$('#atvTvEnter');
-  else if(!down&&active.id==='atvTvEnter')target=$('#atvTvJump');
+  else if(down&&active.id==='atvTvJump')target=$('#atvSeason');
+  else if(!down&&active.id==='atvSeason')target=$('#atvTvJump');
   else if(!down&&active.id==='atvTvJump')target=$('#atvEpisodes button.active')||$('#atvEpisodes button')||$('#cinemaEpisodesTab');
   if(target&&!target.disabled&&target.getClientRects().length){e.preventDefault();target.focus({preventScroll:true});target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});return}
  }
