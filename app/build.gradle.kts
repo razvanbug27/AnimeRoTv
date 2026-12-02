@@ -17,6 +17,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
+    // Package the existing local Christmas intro for TV playback, without a network request.
+    sourceSets.getByName("main").assets.srcDir(rootProject.file("assets"))
     buildFeatures { compose = true }
     composeOptions { kotlinCompilerExtensionVersion = "1.5.14" }
 }

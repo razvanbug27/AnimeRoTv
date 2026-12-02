@@ -6,6 +6,15 @@ import android.content.res.Configuration
 import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import androidx.media3.common.AudioAttributes
+import androidx.media3.common.C
+import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.ui.PlayerView
 import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
@@ -36,6 +45,12 @@ class SharedCatalogActivity : ComponentActivity() {
     private var fullscreenView: View? = null
     private var fullscreenCallback: WebChromeClient.CustomViewCallback? = null
     private var previousSystemUi = 0
+    private var introPlayer: ExoPlayer? = null
+    private var introView: PlayerView? = null
+    private var introDone = false
+    private val introHandler = Handler(Looper.getMainLooper())
+    private val introTimeout = Runnable { finishTvIntro() }
+    private val tvPage get() = site + "index.html?mode=tv&nativeIntro=1"
 
     private val isTv: Boolean
         get() = (getSystemService(UI_MODE_SERVICE) as UiModeManager).currentModeType ==
@@ -145,7 +160,7 @@ class SharedCatalogActivity : ComponentActivity() {
                 text = "Încearcă din nou"
                 setOnClickListener {
                     errorPanel.visibility = View.GONE
-                    browser.loadUrl(if (isTv) site + "index.html?mode=tv" else site)
+                    browser.loadUrl(if (isTv) tvPage else site)
                     browser.requestFocus()
                 }
             })
@@ -158,6 +173,7 @@ class SharedCatalogActivity : ComponentActivity() {
         setContentView(root)
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
+                if (introPlayer != null) { finishTvIntro(); return }
                 if (fullscreenView != null) {
                     leaveFullscreen()
                     return
@@ -167,7 +183,7 @@ class SharedCatalogActivity : ComponentActivity() {
                     return
                 }
                 browser.evaluateJavascript(
-                    "(function(){var p=document.querySelector('#atvStage.expanded');if(p){document.getElementById('atvExpand')?.click();return true}var m=document.getElementById('modal');if(m&&m.classList.contains('open')&&typeof closeModal==='function'){closeModal();return true}return false})()"
+                    "(function(){if(window.atvDismissScreensaver?.())return true;var p=document.querySelector('#atvStage.expanded');if(p){document.getElementById('atvExpand')?.click();return true}var m=document.getElementById('modal');if(m&&m.classList.contains('open')&&typeof closeModal==='function'){closeModal();return true}return false})()"
                 ) { handled ->
                     if (handled != "true" && !isFinishing) {
                         if (browser.canGoBack()) browser.goBack() else confirmExit()
@@ -175,7 +191,69 @@ class SharedCatalogActivity : ComponentActivity() {
                 }
             }
         })
-        if (savedInstanceState == null || browser.restoreState(savedInstanceState) == null) browser.loadUrl(if (isTv) site + "index.html?mode=tv" else site)
+        introDone = savedInstanceState?.getBoolean("tvIntroDone", false) == true
+        if (isTv) {
+            @Suppress("DEPRECATION")
+            window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_FULLSCREEN or
+                View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+        }
+        if (isTv && !introDone) {
+            startTvIntro()
+        } else {
+            if (savedInstanceState == null || browser.restoreState(savedInstanceState) == null) {
+                browser.loadUrl(if (isTv) tvPage else site)
+            }
+            browser.requestFocus()
+        }
+    }
+
+    private fun startTvIntro() {
+        browser.visibility = View.INVISIBLE
+        try {
+            val p = ExoPlayer.Builder(this).build()
+            introPlayer = p
+            p.setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA)
+                .setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(), true)
+            p.volume = 1f
+            val v = PlayerView(this).apply {
+                player = p
+                useController = false
+                setBackgroundColor(Color.BLACK)
+                isFocusable = true
+                isFocusableInTouchMode = true
+            }
+            introView = v
+            root.addView(v, FrameLayout.LayoutParams(-1, -1))
+            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            v.requestFocus()
+            p.addListener(object : Player.Listener {
+                override fun onPlaybackStateChanged(state: Int) {
+                    if (state == Player.STATE_ENDED) finishTvIntro()
+                }
+                override fun onPlayerError(error: PlaybackException) { finishTvIntro() }
+            })
+            p.setMediaItem(MediaItem.fromUri("asset:///AnimeRoTv_Christmas_Final_No_Voice.mp4"))
+            p.prepare()
+            p.playWhenReady = true
+            introHandler.postDelayed(introTimeout, 60000L)
+        } catch (_: Exception) { finishTvIntro() }
+    }
+
+    private fun releaseTvIntro() {
+        introHandler.removeCallbacks(introTimeout)
+        introView?.let { it.player = null; root.removeView(it) }
+        introView = null
+        introPlayer?.release()
+        introPlayer = null
+        window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+    }
+
+    private fun finishTvIntro() {
+        if (introDone || isFinishing || isDestroyed) return
+        introDone = true
+        releaseTvIntro()
+        browser.visibility = View.VISIBLE
+        browser.loadUrl(tvPage)
         browser.requestFocus()
     }
 
@@ -214,21 +292,26 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
-        browser.saveState(outState)
+        outState.putBoolean("tvIntroDone", introDone)
+        if (introPlayer == null) browser.saveState(outState)
         super.onSaveInstanceState(outState)
     }
 
     override fun onPause() {
         super.onPause()
+        introPlayer?.pause()
+        introHandler.removeCallbacks(introTimeout)
         browser.onPause()
     }
 
     override fun onResume() {
         super.onResume()
         browser.onResume()
+        introPlayer?.let { it.play(); introHandler.removeCallbacks(introTimeout); introHandler.postDelayed(introTimeout, 60000L) }
     }
 
     override fun onDestroy() {
+        if (introPlayer != null || introView != null) releaseTvIntro()
         leaveFullscreen()
         browser.stopLoading()
         root.removeView(browser)
