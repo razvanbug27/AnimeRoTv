@@ -123,7 +123,7 @@ html.atv-garland-ready .top .search input,html.atv-garland-ready .top .search in
 </style>
 </head>
 <body>
-<div id="atvStartup" class="atv-startup" role="dialog" aria-modal="true" aria-label="Introducere AnimeRoTv de Crăciun" hidden>
+<div id="atvStartup" class="atv-startup" tabindex="-1" role="dialog" aria-modal="true" aria-label="Introducere AnimeRoTv de Crăciun" hidden>
   <div class="intro-aurora" aria-hidden="true"></div>
   <div class="intro-brand"><img src="./assets/animerotv-christmas-logo.svg?v=20261130-2" alt="AnimeRoTv de Crăciun"><div class="intro-message">Sărbători fericite!</div></div>
   <div class="intro-snow" aria-hidden="true"></div>
@@ -205,7 +205,9 @@ html.atv-garland-ready .top .search input,html.atv-garland-ready .top .search in
 </div>
 <style>
 .atv-startup[hidden]{display:none!important}
-.atv-startup{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:#060406;color:white;pointer-events:auto}
+.atv-startup{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:#060406;color:white;pointer-events:auto;outline:none}
+body.atv-intro-open{overflow:hidden}
+body.atv-intro-open>header,body.atv-intro-open>main,body.atv-intro-open>footer,body.atv-intro-open>nav{visibility:hidden}
 .intro-aurora{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#580c18 0%,#180610 36%,#050406 76%);opacity:.85}
 .intro-brand{position:relative;z-index:1;width:min(92vw,1050px);text-align:center;filter:drop-shadow(0 0 34px #ef183144)}
 .intro-brand img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;mask-image:radial-gradient(ellipse 75% 75% at center,#000 65%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 75% 75% at center,#000 65%,transparent 100%)}
@@ -257,48 +259,58 @@ html.atv-garland-ready .top .search input,html.atv-garland-ready .top .search in
 @media(max-height:480px){#modal.open.mini-mode{width:min(245px,44vw);bottom:10px}}
 </style>
 <script>
-(async function(){
- const overlay=document.getElementById('atvStartup');
- const key='animetvro-christmas-intro-v5';
- if(!overlay||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- try{if(sessionStorage.getItem(key)==='1')return}catch(_){}
- const fallback=()=>{(function(){
+// Show the Christmas video immediately, then release the profile screen.
+// Play once per full page opening, never on internal navigation.
+window.atvStartupDone=new Promise(resolve=>{
  const overlay=document.getElementById('atvStartup'),audio=document.getElementById('introAudio'),hint=document.getElementById('introSoundHint');
- if(!overlay||!audio||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- let seen=false;try{seen=sessionStorage.getItem('animetvro-christmas-intro-v5')==='1'}catch(_){}
- if(seen)return;
- let closed=false,timer,startedAt=0,soundStarted=false,trying=false;
- const snow=overlay.querySelector('.intro-snow');
- for(let i=0;i<42;i++){const f=document.createElement('i');f.style.setProperty('--x',((i*37.71)%100)+'%');f.style.setProperty('--size',(2+(i*7%5))+'px');f.style.setProperty('--alpha',(.3+(i%6)*.11).toFixed(2));f.style.setProperty('--speed',(5+i%8)+'s');f.style.setProperty('--delay',(-i*.47)+'s');f.style.setProperty('--drift',(-45+(i%9)*11)+'px');snow.append(f)}
- function finish(){if(closed)return;closed=true;clearTimeout(timer);audio.pause();try{audio.currentTime=0}catch(_){}overlay.hidden=true;try{sessionStorage.setItem('animetvro-christmas-intro-v5','1')}catch(_){}overlay.removeEventListener('click',gesture);document.removeEventListener('keydown',onKey)}
- function trySound(userGesture){if(closed||soundStarted||trying)return;trying=true;audio.muted=false;let p;try{p=audio.play()}catch(_){trying=false;if(hint)hint.hidden=false;return}
- Promise.resolve(p).then(()=>{trying=false;if(closed){audio.pause();return}soundStarted=true;if(hint)hint.hidden=true}).catch(()=>{trying=false;if(!closed&&hint)hint.hidden=false})}
- function gesture(){if(!closed&&!soundStarted&&performance.now()-startedAt<10000)trySound(true)}
- function onKey(e){if(e.key==='Escape'){e.preventDefault();finish()}else if(e.key==='Enter'||e.key===' '){gesture()}}
- overlay.hidden=false;startedAt=performance.now();overlay.classList.add('playing');
- timer=setTimeout(finish,12000);overlay.addEventListener('click',gesture);document.addEventListener('keydown',onKey);trySound(false);
-})();};
- const url='./assets/xmas-intro.mp4?v=5';
- const controller=new AbortController();
- const checkTimer=setTimeout(()=>controller.abort(),2000);
- let exists=false;
- try{const response=await fetch(url,{method:'HEAD',cache:'no-store',signal:controller.signal});exists=response.ok&&/video\/mp4|application\/octet-stream/i.test(response.headers.get('content-type')||'')}catch(_){}finally{clearTimeout(checkTimer)}
- if(!exists){fallback();return}
- const video=document.createElement('video');video.playsInline=true;video.setAttribute('playsinline','');video.preload='auto';video.autoplay=true;video.defaultMuted=false;video.muted=false;video.volume=1;video.src=url;video.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:7';video.setAttribute('aria-label','Introducere AnimeRoTv de Crăciun');
- const hint=document.getElementById('introSoundHint');hint.style.zIndex='8';hint.hidden=true;
- overlay.append(video);overlay.hidden=false;
- let finished=false,watchdog,started=false;
- function cleanup(){clearTimeout(watchdog);video.pause();video.remove();overlay.hidden=true;overlay.removeEventListener('click',unmute);document.removeEventListener('keydown',onKey);hint.hidden=true}
- function finish(){if(finished)return;finished=true;cleanup();try{sessionStorage.setItem(key,'1')}catch(_){}}
- function fail(){if(finished)return;finished=true;cleanup();fallback()}
- function unmute(){if(finished)return;video.muted=false;video.play().then(()=>{hint.hidden=true}).catch(()=>{video.muted=true;video.play().catch(fail)})}
- function onKey(e){if(e.key==='Escape'){e.preventDefault();finish()}else if(e.key==='Enter'||e.key===' '){unmute()}}
- overlay.addEventListener('click',unmute);document.addEventListener('keydown',onKey);
- video.addEventListener('ended',finish,{once:true});video.addEventListener('error',fail,{once:true});
- video.addEventListener('playing',()=>{if(started)return;started=true;clearTimeout(watchdog);watchdog=setTimeout(finish,14500)},{once:true});
- watchdog=setTimeout(fail,4000);
- try{await video.play()}catch(e){if(finished)return;video.muted=true;hint.hidden=false;try{await video.play()}catch(_){fail()}}
-})();
+ if(!overlay||matchMedia('(prefers-reduced-motion: reduce)').matches){resolve();return}
+ let finished=false,watchdog,video=null,fallbackMode=false,soundStarted=false,trying=false;
+ function finish(){
+  if(finished)return;finished=true;clearTimeout(watchdog);
+  if(video){video.pause();video.remove();video=null}
+  if(audio){audio.pause();try{audio.currentTime=0}catch(_){}}
+  hint.hidden=true;overlay.hidden=true;overlay.classList.remove('playing');
+  document.body.classList.remove('atv-intro-open');
+  overlay.removeEventListener('click',gesture);document.removeEventListener('keydown',onKey,true);
+  resolve();
+ }
+ function fallbackSound(){
+  if(finished||!audio||soundStarted||trying)return;trying=true;
+  audio.muted=false;let p;try{p=audio.play()}catch(_){trying=false;hint.hidden=false;return}
+  Promise.resolve(p).then(()=>{trying=false;if(finished){audio.pause();return}soundStarted=true;hint.hidden=true}).catch(()=>{trying=false;if(!finished)hint.hidden=false});
+ }
+ function fallback(){
+  if(finished||fallbackMode)return;fallbackMode=true;clearTimeout(watchdog);
+  if(video){video.pause();video.remove();video=null}
+  const snow=overlay.querySelector('.intro-snow');
+  for(let i=0;i<42;i++){const f=document.createElement('i');f.style.setProperty('--x',((i*37.71)%100)+'%');f.style.setProperty('--size',(2+(i*7%5))+'px');f.style.setProperty('--alpha',(.3+(i%6)*.11).toFixed(2));f.style.setProperty('--speed',(5+i%8)+'s');f.style.setProperty('--delay',(-i*.47)+'s');f.style.setProperty('--drift',(-45+(i%9)*11)+'px');snow.append(f)}
+  overlay.classList.add('playing');watchdog=setTimeout(finish,12000);fallbackSound();
+ }
+ function gesture(){
+  if(finished)return;
+  if(fallbackMode){fallbackSound();return}
+  if(!video||!video.muted)return;
+  const v=video;v.muted=false;
+  Promise.resolve(v.play()).then(()=>{if(!finished&&video===v)hint.hidden=true}).catch(()=>{if(!finished&&video===v){v.muted=true;Promise.resolve(v.play()).catch(fallback)}});
+ }
+ function onKey(e){
+  if(finished)return;e.stopImmediatePropagation();
+  if(e.key==='Escape'){e.preventDefault();finish()}
+  else if(e.key==='Enter'||e.key===' '){e.preventDefault();gesture()}
+  else if(e.key==='Tab'||e.key.startsWith('Arrow'))e.preventDefault();
+ }
+ overlay.hidden=false;document.body.classList.add('atv-intro-open');overlay.focus({preventScroll:true});
+ overlay.addEventListener('click',gesture);document.addEventListener('keydown',onKey,true);
+ hint.style.zIndex='8';hint.hidden=true;
+ const v=document.createElement('video');video=v;
+ v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.autoplay=true;v.defaultMuted=false;v.muted=false;v.volume=1;
+ v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:7';v.setAttribute('aria-label','Introducere AnimeRoTv de Crăciun');
+ v.addEventListener('ended',finish,{once:true});v.addEventListener('error',fallback,{once:true});
+ v.addEventListener('playing',()=>{if(finished||video!==v)return;clearTimeout(watchdog);watchdog=setTimeout(finish,Math.min(60000,Math.max(15000,(Number.isFinite(v.duration)?v.duration:25)*1000+3000)))},{once:true});
+ overlay.append(v);v.src='./assets/xmas-intro.mp4?v=5';
+ watchdog=setTimeout(fallback,7000);
+ (async()=>{try{await v.play()}catch(_){if(finished||video!==v)return;v.muted=true;hint.hidden=false;try{await v.play()}catch(_){if(!finished&&video===v)fallback()}}})();
+});
 </script>
 <canvas class="xmas-snow" id="xmasSnow" aria-hidden="true"></canvas>
 
@@ -2233,7 +2245,7 @@ $('#profileHDFile').addEventListener('change',async e=>{
 
 updateProfileButton();
 let enteredProfile=false;try{enteredProfile=sessionStorage.getItem('animetvro-profile-entered')==='1'}catch(_){}
-if(!profiles.length||!enteredProfile)showProfiles(true);
+if(!profiles.length||!enteredProfile)Promise.resolve(window.atvStartupDone).then(()=>showProfiles(true));
 
 renderWatchHistory();
 homeAnime=fallback;setupHero(homeAnime);renderHomeShelves();
