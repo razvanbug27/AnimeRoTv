@@ -46,7 +46,7 @@ def positive(value):
     return value
 
 
-def choose_member(z, season, episode, explicit=None):
+def choose_member(z, season, episode, explicit=None, absolute_episode=None):
     files = [i for i in z.infolist() if not i.is_dir()
              and i.filename.lower().endswith(".srt")
              and i.file_size <= MAX_TEXT]
@@ -58,6 +58,21 @@ def choose_member(z, season, episode, explicit=None):
             re.I,
         )
         matches = [i for i in files if pattern.search(i.filename.replace("\\", "/").split("/")[-1])]
+        if not matches and absolute_episode is not None:
+            number = positive(absolute_episode)
+            # Absolute-numbered anime packs: match a whole episode number, not 10/100.
+            absolute = re.compile(
+                rf"(?i)(?:^|[^a-z0-9])(?:bleach[ ._-]*(?:ep(?:isode)?[ ._-]*)?0*{number}(?![a-z0-9])|(?:ep(?:isode)?[ ._-]*)0*{number}(?=[ ._-]|\s|\[|$))"
+            )
+            bare = re.compile(rf"^0*{number}$")
+            for i in files:
+                stem = i.filename.replace("\\", "/").split("/")[-1][:-4]
+                if re.search(r"(?i)(?:s\d+[ ._-]*e\d+|\d+x\d+)", stem):
+                    continue
+                # Strip leading release-group tags before looking at episode numbering.
+                stem = re.sub(r"^(?:\[[^\]]+\][ ._-]*)+", "", stem)
+                if absolute.search(stem) or bare.fullmatch(stem):
+                    matches.append(i)
     if len(matches) != 1:
         raise ValueError("No unique SRT for episode; specify exact archive member")
     return matches[0]
@@ -91,7 +106,7 @@ def main():
     for old in OUT.glob("*.srt"):
         old.unlink()
     manifest = {}
-    searches, archives = {}, {}
+    details, archives = {}, {}
     rows = approved_rows()
     if not key:
         print("Subs.ro not configured; preserving existing player fallback.")
@@ -113,23 +128,26 @@ def main():
             entry = f"{tmdb}-{season}-{episode}"
             if entry in manifest:
                 continue
-            # Explicitly approve the archive ID; search validates title and Romanian language.
+            # Check the specifically approved archive through the documented details endpoint.
             wanted = positive(row["subtitle_id"])
-            if tmdb not in searches:
-                searches[tmdb] = json.loads(get(
-                    f"/search/tmdbid/{tmdb}?language=ro", key, MAX_TEXT
-                )).get("items", [])
-            if not any(str(i.get("id")) == str(wanted) and i.get("language") == "ro"
-                       and str(i.get("tmdbid")) == str(tmdb) for i in searches[tmdb]):
-                raise ValueError("Approved Romanian archive not found for TMDB ID")
+            if wanted not in details:
+                details[wanted] = json.loads(get(f"/subtitle/{wanted}", key, MAX_TEXT)).get("item", {})
+            item = details[wanted]
+            imdb = str(row.get("imdb", ""))
+            matches_id = str(item.get("tmdbid")) == str(tmdb) or (
+                re.fullmatch(r"tt\d+", imdb) and str(item.get("imdbid")) == imdb
+            )
+            if str(item.get("id")) != str(wanted) or item.get("language") != "ro" or not matches_id:
+                raise ValueError("Approved Romanian archive metadata does not match title")
             if wanted not in archives:
                 archives[wanted] = get(f"/subtitle/{wanted}/download", key, MAX_ARCHIVE)
             with zipfile.ZipFile(io.BytesIO(archives[wanted])) as z:
-                member = choose_member(z, season, episode, row.get("member"))
+                member = choose_member(z, season, episode, row.get("member"), row.get("absolute_episode"))
                 content = to_srt(z.read(member))
             name = entry + ".srt"
             (OUT / name).write_text(content, encoding="utf-8")
             manifest[entry] = "subtitles/generated/" + name
+            print(f"Prepared subtitle {entry} from archive {wanted}.")
         except Exception as exc:
             # Never log headers, API keys, subtitle text or exception URLs.
             print("Skipped approved entry:", type(exc).__name__, file=sys.stderr)

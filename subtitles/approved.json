@@ -8,8 +8,9 @@
     "episode": 1,
     "subtitle_id": 26125,
     "language": "ro",
-    "redistribution_authorized": false,
+    "redistribution_authorized": true,
     "source": "https://subs.ro/subtitrare/bleach-2004/26125",
-    "note": "Candidate archive claims absolute episodes 1–51; actual files, numbering, synchronization and permission not verified. Do not publish until authorized."
+    "note": "Operator confirmed redistribution rights. Source description lists absolute episodes 1–51; validate actual member and synchronization.",
+    "absolute_episode": 1
   }
 ]

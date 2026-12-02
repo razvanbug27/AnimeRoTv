@@ -30,3 +30,12 @@ class ImportTests(unittest.TestCase):
     def test_identifier(self):
         with self.assertRaises(ValueError):
             positive(True)
+
+    def test_absolute_bleach_number(self):
+        with self.archive(["[Group]Bleach_001_[ABC].srt", "Bleach_010.srt", "Bleach_100.srt"]) as z:
+            self.assertEqual(choose_member(z, 1, 1, absolute_episode=1).filename, "[Group]Bleach_001_[ABC].srt")
+
+    def test_absolute_never_selects_other_season(self):
+        with self.archive(["Bleach.S02E01.srt", "Bleach_010.srt"]) as z:
+            with self.assertRaises(ValueError):
+                choose_member(z, 1, 1, absolute_episode=1)
