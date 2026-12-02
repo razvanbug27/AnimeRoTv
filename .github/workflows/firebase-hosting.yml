@@ -43,3 +43,10 @@ jobs:
           service_account: github-deploy@anime-ro-tv.iam.gserviceaccount.com
       - name: Publish only website files
         run: bash prep.sh deploy
+      - name: Verify published website
+        run: |
+          curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/ -o /tmp/animerotv-index.html
+          grep -qi 'AnimeRoTv' /tmp/animerotv-index.html
+          curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/tv.html -o /tmp/animerotv-tv.html
+          curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/tv.css -o /tmp/animerotv-tv.css
+          test -s /tmp/animerotv-tv.html && test -s /tmp/animerotv-tv.css
