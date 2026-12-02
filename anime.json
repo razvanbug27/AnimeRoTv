@@ -7627,5 +7627,24 @@
         "surse": []
       }
     ]
+  },
+  {
+    "id": 30276,
+    "titlu": "One Punch Man",
+    "format": "TV",
+    "addedAt": "2026-12-02",
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Episodul 1",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/63926/1/1?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
+      }
+    ]
   }
 ]
