@@ -1606,7 +1606,7 @@ function atvValidEmbed(value){
  const safe=atvSafeURL(value);if(!safe)return null;
  const u=new URL(safe);
  if(u.port)return null;
- if(u.hostname==='bingeapi.st'&&u.pathname==='/embed/tv/30984/1/1'&&u.search==='?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f'&&!u.hash)return u.href;
+ if(u.hostname==='bingeapi.st'&&u.pathname==='/embed/tv/30984/1/1'&&u.search==='?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,81,85,86,94,87,93,84,82,92,91,88'&&!u.hash)return u.href;
  if(u.hostname==='bingeapi.st'&&/^\/embed\/tv\/208730\/1\/(?:[2-9]|1[0-2])$/.test(u.pathname)&&u.search==='?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,84,93,88,82,92,91'&&!u.hash)return u.href;
  if(u.hostname==='bingeapi.st'&&u.pathname==='/embed/tv/208730/1/1'&&u.search==='?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&theme=dark'&&!u.hash)return u.href;
  if(u.hostname==='bingeapi.st'&&/^\/embed\/tv\/46260\/1\/(?:[1-9]|[1-4]\d|5[0-2])$/.test(u.pathname)&&u.search==='?welcome=1&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,81,94,85,87,86,93,84,82,88,92,91'&&!u.hash)return u.href;
