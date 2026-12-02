@@ -63,7 +63,7 @@ class SharedCatalogActivity : ComponentActivity() {
                 mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
                 javaScriptCanOpenWindowsAutomatically = false
                 setSupportMultipleWindows(true)
-                mediaPlaybackRequiresUserGesture = true
+                mediaPlaybackRequiresUserGesture = !isTv
                 useWideViewPort = true
                 loadWithOverviewMode = true
                 cacheMode = WebSettings.LOAD_DEFAULT
