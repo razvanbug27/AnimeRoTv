@@ -4,6 +4,14 @@ import android.app.UiModeManager
 import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Color
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.RectF
+import android.os.SystemClock
+import android.view.KeyEvent
+import android.view.MotionEvent
+import android.view.InputDevice
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
@@ -45,6 +53,11 @@ class SharedCatalogActivity : ComponentActivity() {
     private var fullscreenView: View? = null
     private var fullscreenCallback: WebChromeClient.CustomViewCallback? = null
     private var previousSystemUi = 0
+    private var cursorLayer: TvCursorView? = null
+    private var cursorActive = false
+    private var cursorX = 0f
+    private var cursorY = 0f
+    private val cursorCommand = "animerotv://cursor"
     private var introPlayer: ExoPlayer? = null
     private var introView: PlayerView? = null
     private var introDone = false
@@ -83,18 +96,29 @@ class SharedCatalogActivity : ComponentActivity() {
                 useWideViewPort = true
                 loadWithOverviewMode = true
                 cacheMode = WebSettings.LOAD_DEFAULT
+                if (isTv) userAgentString = userAgentString + " AnimeRoTvCursor/1"
             }
             webViewClient = object : WebViewClient() {
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                    if (request.url.toString() == cursorCommand) {
+                        if (request.isForMainFrame && isTv && browser.url?.let { isSite(Uri.parse(it)) } == true) {
+                            setCursorActive(true)
+                        }
+                        return true
+                    }
                     return if (request.isForMainFrame) !isSite(request.url)
                     else request.url.scheme !in listOf("https", "about", "blob", "data")
                 }
 
                 @Suppress("DEPRECATION")
-                override fun shouldOverrideUrlLoading(view: WebView, url: String): Boolean =
-                    !isSite(Uri.parse(url))
+                override fun shouldOverrideUrlLoading(view: WebView, url: String): Boolean {
+                    // Legacy callback cannot establish the requesting frame. Use the
+                    // native MENU key on old WebView versions instead of accepting it.
+                    return !isSite(Uri.parse(url))
+                }
 
                 override fun onPageStarted(view: WebView, url: String, favicon: android.graphics.Bitmap?) {
+                    setCursorActive(false)
                     if (isSite(Uri.parse(url))) errorPanel.visibility = View.GONE
                 }
 
@@ -136,6 +160,7 @@ class SharedCatalogActivity : ComponentActivity() {
                         View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
                         View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                     view.requestFocus()
+                    if (cursorActive) cursorLayer?.bringToFront()
                 }
 
                 override fun onHideCustomView() {
@@ -173,6 +198,7 @@ class SharedCatalogActivity : ComponentActivity() {
         setContentView(root)
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
+                if (cursorActive) { setCursorActive(false); return }
                 if (introPlayer != null) { finishTvIntro(); return }
                 if (fullscreenView != null) {
                     leaveFullscreen()
@@ -205,6 +231,123 @@ class SharedCatalogActivity : ComponentActivity() {
             }
             browser.requestFocus()
         }
+    }
+
+    private fun canUseCursor(): Boolean =
+        isTv && ::browser.isInitialized && ::root.isInitialized &&
+            ::errorPanel.isInitialized && errorPanel.visibility != View.VISIBLE &&
+            introPlayer == null && browser.url?.let { isSite(Uri.parse(it)) } == true
+
+    private fun setCursorActive(enabled: Boolean) {
+        if (enabled && !canUseCursor()) return
+        if (!::root.isInitialized) return
+        if (enabled == cursorActive) return
+        cursorActive = enabled
+        if (!enabled) {
+            cursorLayer?.let { root.removeView(it) }
+            cursorLayer = null
+            return
+        }
+        cursorX = root.width / 2f
+        cursorY = root.height / 2f
+        cursorLayer = TvCursorView().also {
+            root.addView(it, FrameLayout.LayoutParams(-1, -1))
+            it.bringToFront()
+        }
+    }
+
+    private inner class TvCursorView : View(this@SharedCatalogActivity) {
+        private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        private val arrow = Path()
+        init {
+            isClickable = false
+            isFocusable = false
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            setLayerType(View.LAYER_TYPE_SOFTWARE, null)
+        }
+        override fun onDraw(canvas: Canvas) {
+            super.onDraw(canvas)
+            val d = resources.displayMetrics.density
+            val size = (width * .023f).coerceIn(24f * d, 42f * d)
+            canvas.save()
+            canvas.translate(cursorX, cursorY)
+            arrow.reset()
+            arrow.moveTo(0f, 0f)
+            arrow.lineTo(size * .20f, size)
+            arrow.lineTo(size * .44f, size * .72f)
+            arrow.lineTo(size * .69f, size * 1.08f)
+            arrow.lineTo(size * .87f, size * .96f)
+            arrow.lineTo(size * .61f, size * .60f)
+            arrow.lineTo(size, size * .53f)
+            arrow.close()
+            paint.color = Color.WHITE
+            paint.style = Paint.Style.FILL
+            paint.setShadowLayer(4f * d, 1f, 2f, Color.BLACK)
+            canvas.drawPath(arrow, paint)
+            paint.clearShadowLayer()
+            paint.color = Color.BLACK
+            paint.style = Paint.Style.STROKE
+            paint.strokeWidth = 2f * d
+            canvas.drawPath(arrow, paint)
+            paint.style = Paint.Style.FILL
+            canvas.restore()
+
+            val hint = "CURSOR  •  Săgeți: mișcare  •  OK: click  •  Back: ieșire"
+            paint.textSize = 14f * d
+            val pad = 12f * d
+            val baseline = 33f * d
+            paint.color = 0xdd101014.toInt()
+            canvas.drawRoundRect(RectF(pad, pad, (paint.measureText(hint) + pad * 3).coerceAtMost(width - pad), baseline + 9f * d), 8f*d, 8f*d, paint)
+            paint.color = Color.WHITE
+            canvas.drawText(hint, pad * 2, baseline, paint)
+        }
+    }
+
+    private fun moveCursor(dx: Int, dy: Int, repeat: Int) {
+        val step = (root.width * .012f).coerceAtLeast(12f) * (1f + repeat.coerceAtMost(12) * .14f)
+        cursorX = (cursorX + dx * step).coerceIn(0f, (root.width - 1).coerceAtLeast(0).toFloat())
+        cursorY = (cursorY + dy * step).coerceIn(0f, (root.height - 1).coerceAtLeast(0).toFloat())
+        cursorLayer?.invalidate()
+    }
+
+    private fun clickCursor() {
+        val target = fullscreenView ?: browser
+        val rootLocation = IntArray(2)
+        val targetLocation = IntArray(2)
+        root.getLocationOnScreen(rootLocation)
+        target.getLocationOnScreen(targetLocation)
+        val x = cursorX + rootLocation[0] - targetLocation[0]
+        val y = cursorY + rootLocation[1] - targetLocation[1]
+        if (x < 0 || y < 0 || x >= target.width || y >= target.height) return
+        val now = SystemClock.uptimeMillis()
+        // Deliver an ordinary local touch to the visible view, including embedded frames.
+        for (action in intArrayOf(MotionEvent.ACTION_DOWN, MotionEvent.ACTION_UP)) {
+            val event = MotionEvent.obtain(now, SystemClock.uptimeMillis(), action, x, y, 0)
+            event.source = InputDevice.SOURCE_TOUCHSCREEN
+            try { target.dispatchTouchEvent(event) } finally { event.recycle() }
+        }
+        cursorLayer?.bringToFront()
+        cursorLayer?.invalidate()
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (isTv && canUseCursor() && event.keyCode == KeyEvent.KEYCODE_MENU) {
+            if (event.action == KeyEvent.ACTION_UP) setCursorActive(!cursorActive)
+            return true
+        }
+        if (!cursorActive) return super.dispatchKeyEvent(event)
+        val down = event.action == KeyEvent.ACTION_DOWN
+        val up = event.action == KeyEvent.ACTION_UP
+        when (event.keyCode) {
+            KeyEvent.KEYCODE_DPAD_LEFT -> if (down) moveCursor(-1, 0, event.repeatCount)
+            KeyEvent.KEYCODE_DPAD_RIGHT -> if (down) moveCursor(1, 0, event.repeatCount)
+            KeyEvent.KEYCODE_DPAD_UP -> if (down) moveCursor(0, -1, event.repeatCount)
+            KeyEvent.KEYCODE_DPAD_DOWN -> if (down) moveCursor(0, 1, event.repeatCount)
+            KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> if (up && !event.isCanceled) clickCursor()
+            KeyEvent.KEYCODE_BACK, KeyEvent.KEYCODE_ESCAPE -> if (up) setCursorActive(false)
+            else -> return super.dispatchKeyEvent(event) // Physical volume and media keys stay native.
+        }
+        return true
     }
 
     private fun startTvIntro() {
@@ -273,6 +416,7 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     private fun showError() {
+        setCursorActive(false)
         errorPanel.visibility = View.VISIBLE
         errorPanel.getChildAt(1).requestFocus()
     }
@@ -280,6 +424,7 @@ class SharedCatalogActivity : ComponentActivity() {
     @Suppress("DEPRECATION")
     private fun leaveFullscreen() {
         val view = fullscreenView ?: return
+        setCursorActive(false)
         root.removeView(view)
         fullscreenView = null
         browser.visibility = View.VISIBLE
@@ -299,6 +444,7 @@ class SharedCatalogActivity : ComponentActivity() {
 
     override fun onPause() {
         super.onPause()
+        setCursorActive(false)
         introPlayer?.pause()
         introHandler.removeCallbacks(introTimeout)
         browser.onPause()
@@ -311,6 +457,7 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
+        setCursorActive(false)
         if (introPlayer != null || introView != null) releaseTvIntro()
         leaveFullscreen()
         browser.stopLoading()

@@ -1994,8 +1994,8 @@ function initATVPlayer(a,resume=null){
  if(ATV_TV_MODE){
   tvJump=document.createElement('button');tvJump.id='atvTvJump';tvJump.type='button';tvJump.className='btn primary tv-player-jump';tvJump.textContent='▶ Redă pe tot ecranul';tvJump.disabled=true;tvJump.onclick=tvGoPlayer;
   get('cinemaEpisodePanel').after(tvJump);
-  tvEnter=document.createElement('button');tvEnter.id='atvTvEnter';tvEnter.type='button';tvEnter.className='btn ghost tv-player-enter';tvEnter.textContent='▶ Controlează playerul';tvEnter.disabled=true;
-  tvEnter.onclick=()=>{if(stage.classList.contains('expanded'))tvFocusPlayer(true);else tvGoPlayer()};
+  tvEnter=document.createElement('button');tvEnter.id='atvTvEnter';tvEnter.type='button';tvEnter.className='btn ghost tv-player-enter';tvEnter.textContent=navigator.userAgent.includes('AnimeRoTvCursor/1')?'⌖ Cursor TV':'▶ Controlează playerul';tvEnter.disabled=true;
+  tvEnter.onclick=()=>{if(!stage.classList.contains('expanded')){tvGoPlayer();return}if(navigator.userAgent.includes('AnimeRoTvCursor/1')){window.location.href='animerotv://cursor';return}tvFocusPlayer(true)};
   tvRetry=document.createElement('button');tvRetry.type='button';tvRetry.className='btn ghost tv-player-retry';tvRetry.textContent='↻';tvRetry.title='Reîncarcă playerul';tvRetry.setAttribute('aria-label','Reîncarcă playerul');tvRetry.onclick=tvGoPlayer;
   const bar=stage.querySelector('.atv-stage-bar');bar.insertBefore(tvEnter,expand);bar.insertBefore(tvRetry,expand);
  }
