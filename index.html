@@ -1552,6 +1552,28 @@ function atvEmbedCatalog(){
  if(!atvEmbedPromise)atvEmbedPromise=fetch('./anime.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>{if(!Array.isArray(data))throw Error('Catalog invalid');return data}).catch(()=>{atvEmbedPromise=null;return []});
  return atvEmbedPromise;
 }
+// Published only for explicitly approved episodes; never expose the Subs.ro API key.
+let atvSubsManifestPromise;
+function atvSubsManifest(){
+ if(!atvSubsManifestPromise){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),3000);
+  atvSubsManifestPromise=fetch('./subtitles/generated/manifest.json',{cache:'no-store',signal:controller.signal})
+   .then(r=>r.ok?r.json():{}).then(d=>d&&typeof d==='object'&&!Array.isArray(d)?d:{})
+   .catch(()=>({})).finally(()=>clearTimeout(timer));
+ }
+ return atvSubsManifestPromise;
+}
+async function atvBingeSubtitleURL(validatedURL){
+ const u=new URL(validatedURL),match=u.pathname.match(/^\/embed\/tv\/(\d+)\/(\d+)\/(\d+)$/);
+ if(u.hostname!=='bingeapi.st'||!match)return validatedURL;
+ const key=match.slice(1).join('-'),manifest=await atvSubsManifest();
+ const path=manifest[key];
+ if(path!=='subtitles/generated/'+key+'.srt')return validatedURL;
+ const sub=new URL('./'+path,document.baseURI);
+ if(sub.protocol!=='https:'||sub.origin!==location.origin)return validatedURL;
+ u.searchParams.set('sub_url',sub.href);u.searchParams.set('sub_label','Română (Subs.ro)');
+ return u.href;
+}
 function atvValidEmbed(value){
  const safe=atvSafeURL(value);if(!safe)return null;
  const u=new URL(safe);
@@ -1759,7 +1781,8 @@ function initATVPlayer(a,resume=null){
   if(!e)return;nativeOnly(!!isFileSun(e));disposeATVPlayback();screen.replaceChildren();get('atvMinimize').hidden=true;get('cinemaOverlay').hidden=true;get('atvDirectControls').hidden=true;
   if(e.kind==='embed'){
    const url=atvValidEmbed(e.url);if(!url){empty('Sursă video indisponibilă.');return}
-   const frame=document.createElement('iframe');frame.src=url;frame.title='AnimeRoTv Player';frame.allowFullscreen=true;
+   const frame=document.createElement('iframe');frame.title='AnimeRoTv Player';frame.allowFullscreen=true;
+   if(new URL(url).hostname==='bingeapi.st'){atvBingeSubtitleURL(url).catch(()=>url).then(resolved=>{if(screen.isConnected&&screen.contains(frame))frame.src=resolved})}else frame.src=url;
    frame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';
    frame.referrerPolicy='strict-origin-when-cross-origin';
    frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');
