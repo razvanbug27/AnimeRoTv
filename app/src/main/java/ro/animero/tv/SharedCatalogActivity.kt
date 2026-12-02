@@ -58,6 +58,12 @@ class SharedCatalogActivity : ComponentActivity() {
     private var cursorX = 0f
     private var cursorY = 0f
     private val cursorCommand = "animerotv://cursor"
+    private val cursorHandler = Handler(Looper.getMainLooper())
+    private var cursorWatchRunning = false
+    private var cursorWatchGeneration = 0
+    private var externalPlayerOpen = false
+    private val cursorIdle = Runnable { cursorLayer?.alpha = 0f }
+    private val cursorWatch = Runnable { checkExternalPlayer() }
     private var introPlayer: ExoPlayer? = null
     private var introView: PlayerView? = null
     private var introDone = false
@@ -118,6 +124,7 @@ class SharedCatalogActivity : ComponentActivity() {
                 }
 
                 override fun onPageStarted(view: WebView, url: String, favicon: android.graphics.Bitmap?) {
+                    externalPlayerOpen = false
                     setCursorActive(false)
                     if (isSite(Uri.parse(url))) errorPanel.visibility = View.GONE
                 }
@@ -160,6 +167,7 @@ class SharedCatalogActivity : ComponentActivity() {
                         View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
                         View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                     view.requestFocus()
+                    if (isTv && canUseCursor()) setCursorActive(true)
                     if (cursorActive) cursorLayer?.bringToFront()
                 }
 
@@ -238,12 +246,57 @@ class SharedCatalogActivity : ComponentActivity() {
             ::errorPanel.isInitialized && errorPanel.visibility != View.VISIBLE &&
             introPlayer == null && browser.url?.let { isSite(Uri.parse(it)) } == true
 
+    // Inspect only the first-party document. No access to third-party frame internals.
+    private fun startCursorWatch() {
+        if (!isTv || cursorWatchRunning) return
+        cursorWatchRunning = true
+        cursorWatchGeneration++
+        cursorHandler.post(cursorWatch)
+    }
+
+    private fun stopCursorWatch() {
+        cursorWatchRunning = false
+        cursorWatchGeneration++
+        cursorHandler.removeCallbacks(cursorWatch)
+        externalPlayerOpen = false
+    }
+
+    private fun checkExternalPlayer() {
+        if (!cursorWatchRunning || isDestroyed || isFinishing) return
+        val generation = cursorWatchGeneration
+        if (!canUseCursor() || fullscreenView != null || browser.visibility != View.VISIBLE) {
+            cursorHandler.postDelayed(cursorWatch, 350L)
+            return
+        }
+        browser.evaluateJavascript(
+            "(function(){return !!document.querySelector('#modal.open #atvStage.expanded #atvScreen iframe')})()"
+        ) { result ->
+            if (!cursorWatchRunning || generation != cursorWatchGeneration || isDestroyed || isFinishing) return@evaluateJavascript
+            val opened = result == "true" && canUseCursor()
+            if (opened != externalPlayerOpen) {
+                externalPlayerOpen = opened
+                if (opened) setCursorActive(true) else setCursorActive(false)
+            }
+            cursorHandler.postDelayed(cursorWatch, 350L)
+        }
+    }
+
+    private fun showCursorTemporarily() {
+        cursorLayer?.alpha = 1f
+        cursorHandler.removeCallbacks(cursorIdle)
+        cursorHandler.postDelayed(cursorIdle, 5000L)
+    }
+
     private fun setCursorActive(enabled: Boolean) {
         if (enabled && !canUseCursor()) return
         if (!::root.isInitialized) return
-        if (enabled == cursorActive) return
+        if (enabled == cursorActive) {
+            if (enabled) showCursorTemporarily()
+            return
+        }
         cursorActive = enabled
         if (!enabled) {
+            cursorHandler.removeCallbacks(cursorIdle)
             cursorLayer?.let { root.removeView(it) }
             cursorLayer = null
             return
@@ -254,6 +307,7 @@ class SharedCatalogActivity : ComponentActivity() {
             root.addView(it, FrameLayout.LayoutParams(-1, -1))
             it.bringToFront()
         }
+        showCursorTemporarily()
     }
 
     private inner class TvCursorView : View(this@SharedCatalogActivity) {
@@ -307,10 +361,17 @@ class SharedCatalogActivity : ComponentActivity() {
         val step = (root.width * .012f).coerceAtLeast(12f) * (1f + repeat.coerceAtMost(12) * .14f)
         cursorX = (cursorX + dx * step).coerceIn(0f, (root.width - 1).coerceAtLeast(0).toFloat())
         cursorY = (cursorY + dy * step).coerceIn(0f, (root.height - 1).coerceAtLeast(0).toFloat())
+        showCursorTemporarily()
         cursorLayer?.invalidate()
     }
 
     private fun clickCursor() {
+        // If the pointer has faded out, the first OK shows it without an accidental click.
+        if (cursorLayer?.alpha == 0f) {
+            showCursorTemporarily()
+            return
+        }
+        showCursorTemporarily()
         val target = fullscreenView ?: browser
         val rootLocation = IntArray(2)
         val targetLocation = IntArray(2)
@@ -335,9 +396,20 @@ class SharedCatalogActivity : ComponentActivity() {
             if (event.action == KeyEvent.ACTION_UP) setCursorActive(!cursorActive)
             return true
         }
-        if (!cursorActive) return super.dispatchKeyEvent(event)
         val down = event.action == KeyEvent.ACTION_DOWN
         val up = event.action == KeyEvent.ACTION_UP
+        val direction = event.keyCode == KeyEvent.KEYCODE_DPAD_UP ||
+            event.keyCode == KeyEvent.KEYCODE_DPAD_DOWN ||
+            event.keyCode == KeyEvent.KEYCODE_DPAD_LEFT ||
+            event.keyCode == KeyEvent.KEYCODE_DPAD_RIGHT
+        // Never forward D-pad navigation to an external fullscreen player, even
+        // after Back has hidden the pointer. A new direction reactivates it.
+        if (!cursorActive && direction && canUseCursor() &&
+            (externalPlayerOpen || fullscreenView != null)) {
+            if (down) setCursorActive(true)
+            if (!cursorActive) return true
+        }
+        if (!cursorActive) return super.dispatchKeyEvent(event)
         when (event.keyCode) {
             KeyEvent.KEYCODE_DPAD_LEFT -> if (down) moveCursor(-1, 0, event.repeatCount)
             KeyEvent.KEYCODE_DPAD_RIGHT -> if (down) moveCursor(1, 0, event.repeatCount)
@@ -444,6 +516,7 @@ class SharedCatalogActivity : ComponentActivity() {
 
     override fun onPause() {
         super.onPause()
+        stopCursorWatch()
         setCursorActive(false)
         introPlayer?.pause()
         introHandler.removeCallbacks(introTimeout)
@@ -453,10 +526,12 @@ class SharedCatalogActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         browser.onResume()
+        startCursorWatch()
         introPlayer?.let { it.play(); introHandler.removeCallbacks(introTimeout); introHandler.postDelayed(introTimeout, 60000L) }
     }
 
     override fun onDestroy() {
+        stopCursorWatch()
         setCursorActive(false)
         if (introPlayer != null || introView != null) releaseTvIntro()
         leaveFullscreen()
