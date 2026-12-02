@@ -1603,7 +1603,7 @@ function atvValidEmbed(value){
  const safe=atvSafeURL(value);if(!safe)return null;
  const u=new URL(safe);
  if(u.port)return null;
- if(u.hostname==='bingeapi.st'&&/^\/embed\/tv\/1429\/1\/(?:[1-9]|1\d|2[0-5])$/.test(u.pathname)&&u.search==='?sub_lang=rum&color=ef4444&servers=81,80,94,87,85,84,93,86,82,88,91,92'&&!u.hash)return u.href;
+ if(u.hostname==='bingeapi.st'&&/^\/embed\/tv\/1429\/1\/(?:[1-9]|1\d|2[0-5])$/.test(u.pathname)&&u.search==='?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=80,81,85,94,86,87,84,93,88,82,92,91'&&!u.hash)return u.href;
  if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt11680468\/1\/(?:[1-9]|1[0-9]|2[0-3])$/.test(u.pathname))return u.href;
  if(u.hostname==='filesun.sbs'&&u.pathname==='/embed/movie/tt16369708')return u.href;
  if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt26737616\/1\/[1-8]$/.test(u.pathname))return u.href;
