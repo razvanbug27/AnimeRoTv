@@ -137,3 +137,34 @@ html.atv-tv #modal .cinema-hero .cinema-actions #cinemaHeroPlay{background:#bd19
 /* TV remote focus. */
 html.atv-tv #atvStage.expanded .atv-stage-bar button:focus,html.atv-tv #atvStage.expanded .cinema-transport button:focus{outline:3px solid #ff5266!important;outline-offset:3px!important;opacity:1}
 html.atv-tv #atvStage.expanded #cinemaTimeline:focus{outline:3px solid #ff5266!important;outline-offset:4px!important}
+
+/* Streaming-style TV catalogue: real sibling buttons, no overlapping favourite hit area. */
+html.atv-tv .tv-catalog-card{display:flex;flex-direction:column;gap:6px;border-radius:10px;cursor:default;background:transparent;min-width:0;transform-origin:center}
+html.atv-tv .tv-catalog-card:hover{transform:none}
+html.atv-tv .tv-catalog-card .tv-card-main{display:block;width:100%;padding:0;border:0;border-radius:9px;background:transparent;color:#fff;text-align:left;font:inherit;cursor:pointer;min-width:0}
+html.atv-tv .tv-catalog-card .poster{display:block;width:100%;height:auto;outline:1px solid #ffffff20;outline-offset:-1px;box-shadow:none;background:#19191e}
+html.atv-tv .tv-catalog-card .poster:after{background:linear-gradient(transparent,#07070bd9)}
+html.atv-tv .tv-catalog-card .card-info{display:block;padding:9px 3px 4px;min-width:0}
+html.atv-tv .tv-catalog-card .card-info strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:0;font-size:clamp(14px,1.35vw,22px)}
+html.atv-tv .tv-catalog-card .card-info span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#aaa;font-size:clamp(11px,1vw,15px);margin-top:3px}
+html.atv-tv .tv-catalog-card .tv-card-play-mark{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(38px,4vw,70px);aspect-ratio:1;border-radius:50%;background:#000b;border:2px solid #fff;color:#fff;font-size:clamp(17px,2vw,32px);opacity:0;pointer-events:none;transition:opacity .15s}
+html.atv-tv .tv-catalog-card .tv-card-main:focus .tv-card-play-mark,html.atv-tv .tv-catalog-card .tv-card-main:hover .tv-card-play-mark{opacity:1}
+html.atv-tv .tv-catalog-card .tv-card-main:focus .poster{outline:3px solid #fff;outline-offset:-3px}
+html.atv-tv .tv-catalog-card:focus-within .poster{outline:1px solid #ffffff30;outline-offset:-1px;box-shadow:none}
+html.atv-tv .tv-catalog-card .tv-card-list{display:flex;align-items:center;justify-content:center;gap:6px;min-height:clamp(34px,4.2vh,49px);width:100%;padding:4px 8px;border:1px solid #ffffff30;border-radius:7px;background:#ffffff0b;color:#ddd;font:inherit;font-size:clamp(11px,1.05vw,16px);font-weight:650;cursor:pointer;white-space:nowrap}
+html.atv-tv .tv-catalog-card .tv-list-symbol{font-size:clamp(18px,1.7vw,25px);line-height:1}
+html.atv-tv .tv-catalog-card .tv-card-list[aria-pressed=true]{color:#fff;background:#ffffff18}
+html.atv-tv .tv-catalog-card .tv-card-list:focus{background:#fff;color:#101014;outline:3px solid #ff5266!important;outline-offset:3px!important}
+html.atv-tv .tv-catalog-card .tv-card-main:focus{outline:3px solid #fff!important;outline-offset:3px!important}
+html.atv-tv .tv-catalog-card:focus-within .poster-count{opacity:1}
+html.atv-tv .tv-catalog-card:hover .poster img{transform:none}
+html.atv-tv .shelf-row .tv-catalog-card:focus-within{transform:none;box-shadow:none}
+html.atv-tv .shelf-row .tv-catalog-card:focus-within .tv-card-main:focus .poster{box-shadow:0 6px 20px #000a}
+html.atv-tv .shelf-row:not(.atv-top-row)>.tv-catalog-card{flex-basis:clamp(185px,21vw,370px)}
+html.atv-tv .atv-rank-item{align-items:flex-start}
+html.atv-tv .atv-rank-item .atv-rank-number{align-self:flex-end;padding-bottom:94px}
+html.atv-tv .home-shelf{padding-top:12px;padding-bottom:15px}
+html.atv-tv .home-shelf .section-head{margin-bottom:6px}
+html.atv-tv #home .hero-content .actions .primary,html.atv-tv #modal .cinema-actions #cinemaHeroPlay{background:#fff;color:#101014;border-color:#fff;font-weight:800}
+html.atv-tv #home .hero-content .actions .primary:focus,html.atv-tv #modal .cinema-actions #cinemaHeroPlay:focus{outline:3px solid #ff5266!important;outline-offset:4px!important}
+html.atv-tv .cinema-actions #cinemaFavorite[aria-pressed=true],html.atv-tv #heroFavorite[aria-pressed=true]{background:#ffffff20}
