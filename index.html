@@ -1488,7 +1488,7 @@ function atvCatalog(){
 function atvSafeURL(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null}catch(_){return null}}
 function atvLanguage(value){const lang=String(value||'').trim().toLowerCase();return ['ro','en','ja','fr','es','de','it','pt'].includes(lang)?lang:'und'}
 const ATV_LANG_NAMES={ro:'Română',en:'Engleză',ja:'Japoneză',fr:'Franceză',es:'Spaniolă',de:'Germană',it:'Italiană',pt:'Portugheză',und:'Nespecificată'};
-function atvSourceLabel(e){return (e.label||e.kind.toUpperCase())+' · '+ATV_LANG_NAMES[atvLanguage(e.language)]}
+function atvSourceLabel(e){const name=e.label==='BingeAPI'?'ATV[Server]':e.label==='FileSun'?'ATV2[Server]':(e.label||e.kind.toUpperCase());return name+' · '+ATV_LANG_NAMES[atvLanguage(e.language)]}
 function atvSortSources(entries){return [...entries].sort((a,b)=>(atvLanguage(b.language)==='ro'?1:0)-(atvLanguage(a.language)==='ro'?1:0))}
 
 function atvEntries(a,catalog={}){
