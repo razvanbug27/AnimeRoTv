@@ -1633,7 +1633,7 @@ function atvValidEmbed(value){
  if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt9335498\/1\/(?:[1-9]|1\d|2[0-6])$/.test(u.pathname))return u.href;
  if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt12343534\/1\/(?:[1-9]|1\d|2[0-4])$/.test(u.pathname))return u.href;
  if(u.hostname==='filesun.sbs'&&u.pathname==='/embed/tv/tt9335498/2/1')return u.href;
- if(u.href==='https://filesun.sbs/embed/tv/85937/2/2')return u.href;
+ if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/85937\/2\/[2-6]$/.test(u.pathname)&&!u.search&&!u.hash)return u.href;
  if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt13357140\/(?:1\/(?:[1-9]|10)|2\/[1-5])$/.test(u.pathname))return u.href;
  if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt11147852\/(?:1\/(?:[1-9]|1[0-2])|2\/(?:[1-9]|1[01]))$/.test(u.pathname))return u.href;
  return null;

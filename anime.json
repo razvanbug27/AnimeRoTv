@@ -355,6 +355,50 @@
             "embed": "https://filesun.sbs/embed/tv/85937/2/2"
           }
         ]
+      },
+      {
+        "nr": 3,
+        "sezon": 2,
+        "titlu": "Episodul 3",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/85937/2/3"
+          }
+        ]
+      },
+      {
+        "nr": 4,
+        "sezon": 2,
+        "titlu": "Episodul 4",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/85937/2/4"
+          }
+        ]
+      },
+      {
+        "nr": 5,
+        "sezon": 2,
+        "titlu": "Episodul 5",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/85937/2/5"
+          }
+        ]
+      },
+      {
+        "nr": 6,
+        "sezon": 2,
+        "titlu": "Episodul 6",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/85937/2/6"
+          }
+        ]
       }
     ],
     "ageRating": 16,
