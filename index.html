@@ -1807,8 +1807,7 @@ function initATVPlayer(a,resume=null){
   if(!e)return;nativeOnly(!!isFileSun(e));disposeATVPlayback();screen.replaceChildren();get('atvMinimize').hidden=true;get('cinemaOverlay').hidden=true;get('atvDirectControls').hidden=true;
   if(e.kind==='embed'){
    const url=atvValidEmbed(e.url);if(!url){empty('Sursă video indisponibilă.');return}
-   const frame=document.createElement('iframe');frame.title='AnimeRoTv Player';frame.allowFullscreen=true;
-   frame.src=url;
+   const frame=document.createElement('iframe');frame.src=url;frame.title='AnimeRoTv Player';frame.allowFullscreen=true;
    frame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';
    frame.referrerPolicy='strict-origin-when-cross-origin';
    frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');
