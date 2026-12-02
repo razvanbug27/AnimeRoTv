@@ -421,6 +421,116 @@
             "embed": "https://filesun.sbs/embed/tv/85937/3/2"
           }
         ]
+      },
+      {
+        "nr": 7,
+        "sezon": 2,
+        "titlu": "Episodul 7",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/85937/2/7"
+          }
+        ]
+      },
+      {
+        "nr": 3,
+        "sezon": 3,
+        "titlu": "Episodul 3",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/85937/3/3"
+          }
+        ]
+      },
+      {
+        "nr": 4,
+        "sezon": 3,
+        "titlu": "Episodul 4",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/85937/3/4"
+          }
+        ]
+      },
+      {
+        "nr": 5,
+        "sezon": 3,
+        "titlu": "Episodul 5",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/85937/3/5"
+          }
+        ]
+      },
+      {
+        "nr": 6,
+        "sezon": 3,
+        "titlu": "Episodul 6",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/85937/3/6"
+          }
+        ]
+      },
+      {
+        "nr": 7,
+        "sezon": 3,
+        "titlu": "Episodul 7",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/85937/3/7"
+          }
+        ]
+      },
+      {
+        "nr": 8,
+        "sezon": 3,
+        "titlu": "Episodul 8",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/85937/3/8"
+          }
+        ]
+      },
+      {
+        "nr": 9,
+        "sezon": 3,
+        "titlu": "Episodul 9",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/85937/3/9"
+          }
+        ]
+      },
+      {
+        "nr": 10,
+        "sezon": 3,
+        "titlu": "Episodul 10",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/85937/3/10"
+          }
+        ]
+      },
+      {
+        "nr": 11,
+        "sezon": 3,
+        "titlu": "Episodul 11",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/tv/85937/3/11"
+          }
+        ]
       }
     ],
     "ageRating": 16,
