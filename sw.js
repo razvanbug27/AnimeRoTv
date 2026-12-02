@@ -1,4 +1,4 @@
-const CACHE='animetvro-shell-v23';
+const CACHE='animetvro-shell-v24';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon.svg','./animerotv-icon.webp','./assets/xmas-intro.mp3','./assets/animerotv-christmas-logo.svg','./assets/IMG_8379.gif','./assets/avatars/row-0.webp','./assets/avatars/row-1.webp','./assets/avatars/row-2.webp','./assets/avatars/row-3.webp'];
 const inScope=url=>url.href.startsWith(self.registration.scope);
 self.addEventListener('install',event=>{
@@ -12,7 +12,7 @@ self.addEventListener('activate',event=>{
 self.addEventListener('fetch',event=>{
  const req=event.request,url=new URL(req.url);
  if(req.method!=='GET'||url.origin!==self.location.origin||!inScope(url))return;
- if(url.pathname.startsWith(new URL('./subtitles/generated/',self.registration.scope).pathname)||url.pathname===new URL('./anime.json',self.registration.scope).pathname){event.respondWith(fetch(req,{cache:'no-store'}));return;}
+ if(url.pathname===new URL('./anime.json',self.registration.scope).pathname){event.respondWith(fetch(req,{cache:'no-store'}));return;}
  if(req.headers.has('range')||/\.(mp4|mov|webm|mp3)$/i.test(url.pathname))return;
  if(req.mode==='navigate'||url.pathname===new URL('./index.html',self.registration.scope).pathname){
   event.respondWith((async()=>{
