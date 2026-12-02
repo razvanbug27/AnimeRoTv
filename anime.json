@@ -948,10 +948,6 @@
         "titlu": "Episodul 1",
         "surse": [
           {
-            "nume": "Viduki",
-            "embed": "https://www.viduki.net/3/tv/tt2560140/1/1?color=e01621"
-          },
-          {
             "nume": "BingeAPI",
             "embed": "https://bingeapi.st/embed/tv/tt2560140/1/1?servers=80,81,94,87,93,82,92,91,88,84,86,85"
           }
