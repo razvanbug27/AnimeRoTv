@@ -1490,181 +1490,331 @@
         "nr": 1,
         "sezon": 4,
         "titlu": "Episodul 1",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/1?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 2,
         "sezon": 4,
         "titlu": "Episodul 2",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/2?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 3,
         "sezon": 4,
         "titlu": "Episodul 3",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/3?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 4,
         "sezon": 4,
         "titlu": "Episodul 4",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/4?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 5,
         "sezon": 4,
         "titlu": "Episodul 5",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/5?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 6,
         "sezon": 4,
         "titlu": "Episodul 6",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/6?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 7,
         "sezon": 4,
         "titlu": "Episodul 7",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/7?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 8,
         "sezon": 4,
         "titlu": "Episodul 8",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/8?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 9,
         "sezon": 4,
         "titlu": "Episodul 9",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/9?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 10,
         "sezon": 4,
         "titlu": "Episodul 10",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/10?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 11,
         "sezon": 4,
         "titlu": "Episodul 11",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/11?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 12,
         "sezon": 4,
         "titlu": "Episodul 12",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/12?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 13,
         "sezon": 4,
         "titlu": "Episodul 13",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/13?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 14,
         "sezon": 4,
         "titlu": "Episodul 14",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/14?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 15,
         "sezon": 4,
         "titlu": "Episodul 15",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/15?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 16,
         "sezon": 4,
         "titlu": "Episodul 16",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/16?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 17,
         "sezon": 4,
         "titlu": "Episodul 17",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/17?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 18,
         "sezon": 4,
         "titlu": "Episodul 18",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/18?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 19,
         "sezon": 4,
         "titlu": "Episodul 19",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/19?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 20,
         "sezon": 4,
         "titlu": "Episodul 20",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/20?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 21,
         "sezon": 4,
         "titlu": "Episodul 21",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/21?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 22,
         "sezon": 4,
         "titlu": "Episodul 22",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/22?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 23,
         "sezon": 4,
         "titlu": "Episodul 23",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/23?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 24,
         "sezon": 4,
         "titlu": "Episodul 24",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/24?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 25,
         "sezon": 4,
         "titlu": "Episodul 25",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/25?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 26,
         "sezon": 4,
         "titlu": "Episodul 26",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/26?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 27,
         "sezon": 4,
         "titlu": "Episodul 27",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/27?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 28,
         "sezon": 4,
         "titlu": "Episodul 28",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/28?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 29,
         "sezon": 4,
         "titlu": "The Final Chapters – Partea 1",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/29?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       },
       {
         "nr": 30,
         "sezon": 4,
         "titlu": "The Final Chapters – Partea 2",
-        "surse": []
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/1429/4/30?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91"
+          }
+        ]
       }
     ],
     "ageRating": 18,
