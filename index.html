@@ -1603,7 +1603,7 @@ function atvValidEmbed(value){
  const safe=atvSafeURL(value);if(!safe)return null;
  const u=new URL(safe);
  if(u.port)return null;
- if(u.href==='https://bingeapi.st/embed/tv/1429/1/1?sub_lang=rum&color=ef4444&servers=81,80,94,87,85,84,93,86,82,88,91,92')return u.href;
+ if(u.hostname==='bingeapi.st'&&/^\/embed\/tv\/1429\/1\/(?:[1-9]|1\d|2[0-5])$/.test(u.pathname)&&u.search==='?sub_lang=rum&color=ef4444&servers=81,80,94,87,85,84,93,86,82,88,91,92'&&!u.hash)return u.href;
  if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt11680468\/1\/(?:[1-9]|1[0-9]|2[0-3])$/.test(u.pathname))return u.href;
  if(u.hostname==='filesun.sbs'&&u.pathname==='/embed/movie/tt16369708')return u.href;
  if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt26737616\/1\/[1-8]$/.test(u.pathname))return u.href;
@@ -1792,7 +1792,7 @@ function initATVPlayer(a,resume=null){
  expand.onclick=()=>stage.classList.contains('expanded')?exitExpanded():enterExpanded();
  get('atvMinimize').onclick=()=>minimizeATVPlayer();get('atvMiniRestore').onclick=()=>restoreMiniPlayer();get('atvMiniClose').onclick=()=>closeModal();
  function setHint(message){hint.textContent=message;hint.hidden=!message}
- function isBinge(e){return e?.kind==='embed'&&e.url==='https://bingeapi.st/embed/tv/1429/1/1?sub_lang=rum&color=ef4444&servers=81,80,94,87,85,84,93,86,82,88,91,92'}
+ function isBinge(e){return e?.kind==='embed'&&e.label==='BingeAPI'&&!!atvValidEmbed(e.url)}
  function isFileSun(e){return e?.kind==='embed'&&atvValidEmbed(e.url)&&new URL(e.url).hostname==='filesun.sbs'}
  function nativeOnly(on){stage.querySelector('.atv-stage-bar').style.display='';autoplayBox.closest('.atv-play-prefs').style.display=on?'none':'';if(on){exitExpanded();$('#modal').classList.remove('theater-mode');theater.setAttribute('aria-pressed','false');theater.textContent='Mod cinema';setHint('')}}
  function empty(message){nativeOnly(false);if(isMiniPlayer())restoreMiniPlayer(false);disposeATVPlayback();get('atvMinimize').hidden=true;get('cinemaOverlay').hidden=true;get('atvDirectControls').hidden=true;setHint('');screen.replaceChildren();playButton.hidden=playButton.disabled;if(!message){preview.hidden=false;return}const wrap=document.createElement('div');wrap.className='atv-empty';const symbol=document.createElement('strong');symbol.textContent='▷';wrap.append(symbol,document.createTextNode(message));screen.append(wrap);preview.hidden=false}
