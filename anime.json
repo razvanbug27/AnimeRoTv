@@ -946,7 +946,12 @@
         "nr": 1,
         "sezon": 1,
         "titlu": "Episodul 1",
-        "surse": []
+        "surse": [
+          {
+            "nume": "Viduki",
+            "embed": "https://www.viduki.net/3/tv/tt2560140/1/1?color=e01621"
+          }
+        ]
       },
       {
         "nr": 2,
