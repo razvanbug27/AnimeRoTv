@@ -10,6 +10,8 @@ on:
       - '*.webmanifest'
       - '*.webp'
       - '*.svg'
+      - 'robots.txt'
+      - 'sitemap.xml'
       - 'assets/**'
       - 'subtitles/**'
       - 'prep.sh'
@@ -50,3 +52,6 @@ jobs:
           curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/tv.html -o /tmp/animerotv-tv.html
           curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/tv.css -o /tmp/animerotv-tv.css
           test -s /tmp/animerotv-tv.html && test -s /tmp/animerotv-tv.css
+          curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/robots.txt | grep -Fx 'Sitemap: https://anime-ro-tv.web.app/sitemap.xml'
+          curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/sitemap.xml | grep -F '<loc>https://anime-ro-tv.web.app/</loc>'
+          grep -F '<link rel="canonical" href="https://anime-ro-tv.web.app/">' /tmp/animerotv-index.html

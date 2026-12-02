@@ -10,6 +10,8 @@ on:
       - '*.webmanifest'
       - '*.webp'
       - '*.svg'
+      - 'robots.txt'
+      - 'sitemap.xml'
       - 'assets/**'
       - 'subtitles/**'
       - '.github/workflows/pages.yml'
