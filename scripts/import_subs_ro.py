@@ -109,7 +109,7 @@ def main():
     details, archives = {}, {}
     rows = approved_rows()
     if not key:
-        print("Subs.ro not configured; preserving existing player fallback.")
+        print("::warning::Subs.ro secret missing; preserving existing player fallback.")
         rows = []
     else:
         try:
@@ -118,9 +118,10 @@ def main():
                 raise ValueError("Unexpected quota response")
             print("Subs.ro authentication successful.")
         except Exception as exc:
-            print("Subs.ro authentication check failed:", type(exc).__name__, file=sys.stderr)
+            print("::warning::Subs.ro authentication check failed:", type(exc).__name__, file=sys.stderr)
             rows = []
     for row in rows:
+        stage = "configuration"
         try:
             if row.get("redistribution_authorized") is not True:
                 continue
@@ -130,6 +131,7 @@ def main():
                 continue
             # Check the specifically approved archive through the documented details endpoint.
             wanted = positive(row["subtitle_id"])
+            stage = "archive metadata"
             if wanted not in details:
                 details[wanted] = json.loads(get(f"/subtitle/{wanted}", key, MAX_TEXT)).get("item", {})
             item = details[wanted]
@@ -139,10 +141,13 @@ def main():
             )
             if str(item.get("id")) != str(wanted) or item.get("language") != "ro" or not matches_id:
                 raise ValueError("Approved Romanian archive metadata does not match title")
+            stage = "archive download"
             if wanted not in archives:
                 archives[wanted] = get(f"/subtitle/{wanted}/download", key, MAX_ARCHIVE)
+            stage = "ZIP and episode selection"
             with zipfile.ZipFile(io.BytesIO(archives[wanted])) as z:
                 member = choose_member(z, season, episode, row.get("member"), row.get("absolute_episode"))
+                stage = "SRT validation"
                 content = to_srt(z.read(member))
             name = entry + ".srt"
             (OUT / name).write_text(content, encoding="utf-8")
@@ -150,7 +155,7 @@ def main():
             print(f"Prepared subtitle {entry} from archive {wanted}.")
         except Exception as exc:
             # Never log headers, API keys, subtitle text or exception URLs.
-            print("Skipped approved entry:", type(exc).__name__, file=sys.stderr)
+            print(f"::warning::Subtitle import failed during {stage}: {type(exc).__name__}", file=sys.stderr)
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(f"Prepared {len(manifest)} approved subtitles.")
 

@@ -1556,10 +1556,10 @@ function atvEmbedCatalog(){
 let atvSubsManifestPromise;
 function atvSubsManifest(){
  if(!atvSubsManifestPromise){
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),3000);
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
   atvSubsManifestPromise=fetch('./subtitles/generated/manifest.json',{cache:'no-store',signal:controller.signal})
-   .then(r=>r.ok?r.json():{}).then(d=>d&&typeof d==='object'&&!Array.isArray(d)?d:{})
-   .catch(()=>({})).finally(()=>clearTimeout(timer));
+   .then(r=>{if(!r.ok)throw Error('Subtitle manifest unavailable');return r.json()}).then(d=>d&&typeof d==='object'&&!Array.isArray(d)?d:{})
+   .catch(()=>({})).finally(()=>{clearTimeout(timer);atvSubsManifestPromise=null});
  }
  return atvSubsManifestPromise;
 }
