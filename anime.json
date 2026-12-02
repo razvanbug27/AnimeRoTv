@@ -676,7 +676,12 @@
         "nr": 2,
         "sezon": 1,
         "titlu": "Episodul 2",
-        "surse": []
+        "surse": [
+          {
+            "nume": "Vidmoly",
+            "embed": "https://vidmoly.me/embed-5vy9xg4j00we.html"
+          }
+        ]
       },
       {
         "nr": 3,
