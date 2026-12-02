@@ -15,5 +15,8 @@ elif [[ -f assets/xmas-intro.mov ]]; then
 fi
 echo "Website files staged in public/"
 if [[ "${1:-}" == deploy ]]; then
-  firebase deploy --only hosting --project anime-ro-tv
+  # Use an explicit config so a mistyped local public directory cannot deploy a placeholder.
+  printf '%s\n' '{"hosting":{"public":"public","ignore":["firebase.json","**/.*","**/node_modules/**"]}}' > firebase-deploy.json
+  test -s public/index.html && test -s public/tv.html && test -s public/tv.css
+  firebase deploy --config firebase-deploy.json --only hosting --project anime-ro-tv
 fi
