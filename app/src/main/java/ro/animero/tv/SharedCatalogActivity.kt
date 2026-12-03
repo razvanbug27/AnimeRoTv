@@ -265,7 +265,7 @@ class SharedCatalogActivity : ComponentActivity() {
         if (!cursorWatchRunning || isDestroyed || isFinishing) return
         val generation = cursorWatchGeneration
         if (!canUseCursor() || fullscreenView != null || browser.visibility != View.VISIBLE) {
-            cursorHandler.postDelayed(cursorWatch, 350L)
+            cursorHandler.postDelayed(cursorWatch, 1000L)
             return
         }
         browser.evaluateJavascript(
@@ -277,7 +277,7 @@ class SharedCatalogActivity : ComponentActivity() {
                 externalPlayerOpen = opened
                 if (opened) setCursorActive(true) else setCursorActive(false)
             }
-            cursorHandler.postDelayed(cursorWatch, 350L)
+            cursorHandler.postDelayed(cursorWatch, if (externalPlayerOpen) 350L else 700L)
         }
     }
 
@@ -317,7 +317,7 @@ class SharedCatalogActivity : ComponentActivity() {
             isClickable = false
             isFocusable = false
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-            setLayerType(View.LAYER_TYPE_SOFTWARE, null)
+            // Keep the pointer on the default hardware-accelerated view layer.
         }
         override fun onDraw(canvas: Canvas) {
             super.onDraw(canvas)
@@ -336,9 +336,7 @@ class SharedCatalogActivity : ComponentActivity() {
             arrow.close()
             paint.color = Color.WHITE
             paint.style = Paint.Style.FILL
-            paint.setShadowLayer(4f * d, 1f, 2f, Color.BLACK)
             canvas.drawPath(arrow, paint)
-            paint.clearShadowLayer()
             paint.color = Color.BLACK
             paint.style = Paint.Style.STROKE
             paint.strokeWidth = 2f * d

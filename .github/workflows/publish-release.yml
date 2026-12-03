@@ -1,4 +1,4 @@
-name: Publish AnimeRoTv 1.0.8 TV Remote Fix
+name: Publish AnimeRoTv 1.0.9 TV Performance
 
 on:
   push:
@@ -34,8 +34,8 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.8
-          name: AnimeRoTv 1.0.8 – TV Remote Fix
+          tag_name: v1.0.9
+          name: AnimeRoTv 1.0.9 – TV Performance
           generate_release_notes: true
           make_latest: true
           files: app/build/outputs/apk/debug/app-debug.apk

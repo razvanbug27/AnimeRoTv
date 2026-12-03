@@ -204,3 +204,17 @@ html.atv-tv.atv-tv-searching #grid{grid-template-columns:repeat(auto-fill,minmax
 html.atv-tv.atv-tv-searching #catalog .tv-catalog-card .poster{aspect-ratio:2/3}
 html.atv-tv.atv-tv-idle .tv-topbar{visibility:hidden}
 @media(max-width:680px){html.atv-tv .tv-topbar{padding-inline:12px;gap:8px}html.atv-tv .tv-topbar .profile-switch .profile-name{display:none}html.atv-tv .tv-search-submit{padding-inline:9px}html.atv-tv .tv-search-controls{gap:5px}}
+
+/* TV performance: static festive branding, no full-screen animation or expensive filters. */
+html.atv-tv .xmas-snow,html.atv-tv .atv-garland,html.atv-tv .intro-snow{display:none!important;background-image:none!important}
+html.atv-tv body>.top,html.atv-tv .tv-topbar,html.atv-tv #modal,html.atv-tv #profiles{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.atv-tv #home .hero-backdrop{animation:none!important;transition:none!important;filter:none!important;will-change:auto!important;transform:none!important}
+html.atv-tv .tv-catalog-card .poster img{transition:none!important;will-change:auto!important}
+html.atv-tv .tv-catalog-card .tv-card-main:focus .poster{box-shadow:none!important}
+html.atv-tv .tv-catalog-card .tv-card-main:focus{outline:3px solid #fff!important}
+html.atv-tv.atv-tv-playing body>main,html.atv-tv.atv-tv-playing body>.top,html.atv-tv.atv-tv-playing .tv-topbar,html.atv-tv.atv-tv-playing body>footer{visibility:hidden}
+html.atv-tv #modal.atv-expanded #atvStage{box-shadow:none!important;backdrop-filter:none!important}
+html.atv-tv #tvChristmasSaver:before{animation:none!important}
+html.atv-tv .tv-saver-content{transition:none!important}
+html.atv-tv .tv-catalog-card .tv-card-list{min-height:38px}
+html.atv-tv .shelf-row:not(.atv-top-row)>.tv-catalog-card{flex-basis:clamp(182px,20vw,345px)}
