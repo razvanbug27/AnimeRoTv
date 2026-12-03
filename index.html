@@ -277,7 +277,7 @@ body.atv-intro-open>header,body.atv-intro-open>main,body.atv-intro-open>footer,b
 // Play once per full page opening, never on internal navigation.
 window.atvStartupDone=new Promise(resolve=>{
  const overlay=document.getElementById('atvStartup'),audio=document.getElementById('introAudio'),hint=document.getElementById('introSoundHint');
- if(!overlay||matchMedia('(prefers-reduced-motion: reduce)').matches||(document.documentElement.classList.contains('atv-tv')&&new URLSearchParams(location.search).get('nativeIntro')==='1')){resolve();return}
+ if(!overlay||new URLSearchParams(location.search).get('demo')==='true'||matchMedia('(prefers-reduced-motion: reduce)').matches||(document.documentElement.classList.contains('atv-tv')&&new URLSearchParams(location.search).get('nativeIntro')==='1')){resolve();return}
  let finished=false,watchdog,video=null,fallbackMode=false,soundStarted=false,trying=false;
  function finish(){
   if(finished)return;finished=true;clearTimeout(watchdog);
@@ -1380,9 +1380,15 @@ const $=s=>document.querySelector(s);
 const ATV_TV_MODE=document.documentElement.classList.contains('atv-tv');
 const WATCH_KEY='animetvro-watch-history-v1',FAV_KEY='animetvro-favorites',PROFILES_KEY='animetvro-profiles-v1',ACTIVE_KEY='animetvro-active-profile-v1';
 const PROFILE_AVATARS=[['🌙','#42307d','Lună'],['🦊','#b84c29','Vulpe'],['🐱','#126b70','Pisică'],['🌸','#a63068','Sakura'],['🐲','#32653c','Dragon'],['⚡','#9b6b18','Fulger'],['🤖','#315a93','Robot'],['⭐','#704783','Stea'],...[["","#9a1423","Kaneki",0,0],["","#911626","Light",0,1],["","#146b44","Tanjiro",0,2],["","#a88a18","Naruto",0,3],["","#b32a2c","Luffy",0,4],["","#6328a5","Gojo",1,0],["","#8a2028","Itachi",1,1],["","#9e481b","Eren",1,2],["","#245a40","Levi",1,3],["","#1c62a4","Goku",1,4],["","#087c6a","Deku",2,0],["","#1860a5","Todoroki",2,1],["","#623a9a","Killua",2,2],["","#3e8b23","Gon",2,3],["","#a88417","Kurapika",2,4],["","#623693","Sasuke",3,0],["","#18713e","Zoro",3,1],["","#682d9b","Pain",3,2],["","#91192c","Madara",3,3],["","#b85d19","Denji",3,4]]];
-function readLocal(key,fallback){try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch(_){return fallback}}
-function writeLocal(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(_){return false}}
-function removeLocal(key){try{localStorage.removeItem(key)}catch(_){}}
+// Recording mode: keep demo profiles and preferences separate from real browser data.
+const ATV_RECORDING_DEMO=new URLSearchParams(location.search).get('demo')==='true';
+const atvDemoStorage=ATV_RECORDING_DEMO?new Map([
+ [PROFILES_KEY,JSON.stringify([{id:'p-oniko-demo',name:'Oniko',avatar:10,kids:false}])],
+ [ACTIVE_KEY,JSON.stringify('p-oniko-demo')]
+]):null;
+function readLocal(key,fallback){try{const v=ATV_RECORDING_DEMO?(atvDemoStorage.get(key)??null):localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch(_){return fallback}}
+function writeLocal(key,value){try{const v=JSON.stringify(value);if(ATV_RECORDING_DEMO)atvDemoStorage.set(key,v);else localStorage.setItem(key,v);return true}catch(_){return false}}
+function removeLocal(key){try{if(ATV_RECORDING_DEMO)atvDemoStorage.delete(key);else localStorage.removeItem(key)}catch(_){}}
 function profileKey(base,id=activeProfileId){return id==='default'?base:base+'::'+id}
 function validProfile(p){return p&&typeof p.id==='string'&&/^(default|p-[a-z0-9-]+)$/.test(p.id)&&typeof p.name==='string'&&p.name.trim()&&p.name.length<=24&&Number.isInteger(p.avatar)&&p.avatar>=0&&p.avatar<PROFILE_AVATARS.length}
 let profiles=readLocal(PROFILES_KEY,[]);profiles=Array.isArray(profiles)?[...new Map(profiles.filter(validProfile).map(p=>[p.id,p])).values()].slice(0,5):[];
@@ -2248,7 +2254,7 @@ function updateProfileButton(){const p=profiles.find(x=>x.id===activeProfileId)|
 function profileMessage(text=''){$('#profileNote').textContent=text}
 function showProfiles(required=false){if(!$('#profiles').hidden)return;profileRequired=required||!profiles.length;profileReturnFocus=document.activeElement;closeModal();$('#profiles').hidden=false;document.body.classList.add('profile-open');profileMode='choose';renderProfiles();requestAnimationFrame(()=>$('#profileGrid button')?.focus())}
 function hideProfiles(){if(profileRequired||!profiles.length)return;$('#profiles').hidden=true;document.body.classList.remove('profile-open');if(profileReturnFocus?.isConnected)profileReturnFocus.focus();else $('#profileSwitch').focus()}
-function selectProfile(id){if(!profiles.some(p=>p.id===id))return;closeModal();activeProfileId=id;writeLocal(ACTIVE_KEY,id);clearTimeout(searchTimer);search='';$('#search').value='';anime=homeAnime.length?homeAnime:anime;loadProfileData();updateProfileButton();setupHero(homeAnime.length?homeAnime:fallback);render();profileRequired=false;hideProfiles();try{sessionStorage.setItem('animetvro-profile-entered','1')}catch(_){}}
+function selectProfile(id){if(!profiles.some(p=>p.id===id))return;closeModal();activeProfileId=id;writeLocal(ACTIVE_KEY,id);clearTimeout(searchTimer);search='';$('#search').value='';anime=homeAnime.length?homeAnime:anime;loadProfileData();updateProfileButton();setupHero(homeAnime.length?homeAnime:fallback);render();profileRequired=false;hideProfiles();if(!ATV_RECORDING_DEMO){try{sessionStorage.setItem('animetvro-profile-entered','1')}catch(_){}}}
 function renderProfiles(){
  const formMode=profileMode==='form',manage=profileMode==='manage',firstVisit=profiles.length===0,grid=$('#profileGrid');grid.hidden=formMode;$('#profileForm').hidden=!formMode;$('#profileActions').hidden=formMode;$('#profileManage').hidden=firstVisit;$('#profileManage').textContent=manage?'Gata':'Gestionează profilurile';$('#profileImportHD').hidden=!manage||firstVisit;$('#profileBackup').hidden=!manage||firstVisit;$('#profileRestore').hidden=!manage&&!firstVisit;$('#profileClose').hidden=profileRequired||firstVisit;$('#profileForm button[type="submit"]').textContent=firstVisit?'Creează profilul':'Salvează';
  $('#profileHeading').textContent=firstVisit?'Bine ai venit pe AnimeRoTv! ❄️':formMode?(editingProfile?'Editează profilul':'Adaugă profil'):manage?'Gestionează profilurile':'Cine vizionează?';
@@ -2394,7 +2400,7 @@ $('#profileHDFile').addEventListener('change',async e=>{
 });
 
 updateProfileButton();
-let enteredProfile=false;try{enteredProfile=sessionStorage.getItem('animetvro-profile-entered')==='1'}catch(_){}
+let enteredProfile=ATV_RECORDING_DEMO;if(!ATV_RECORDING_DEMO){try{enteredProfile=sessionStorage.getItem('animetvro-profile-entered')==='1'}catch(_){}}
 if(!profiles.length||!enteredProfile)Promise.resolve(window.atvStartupDone).then(()=>showProfiles(true));
 
 renderWatchHistory();
