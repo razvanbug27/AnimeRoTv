@@ -1,0 +1,31 @@
+/* AnimeRoTv V54: polish existing design without replacing the seasonal palette. */
+.atv-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.atv-skeleton{min-height:180px;aspect-ratio:2/3;border-radius:12px;background:linear-gradient(110deg,var(--panel,#1b1115) 25%,var(--panel2,#2b1c22) 50%,var(--panel,#1b1115) 75%);background-size:200% 100%;animation:atvShimmer 1.6s ease infinite}
+@keyframes atvShimmer{to{background-position:-200% 0}}
+.atv-new-badge{position:absolute;top:10px;left:10px;z-index:3;pointer-events:none;background:#d11e37;color:white;padding:4px 8px;border-radius:5px;font-weight:850;font-size:10px;letter-spacing:.07em;box-shadow:0 2px 9px #0005}
+.card .poster{border-radius:12px;isolation:isolate}
+.card .poster-count{font-variant-numeric:tabular-nums}
+.card .poster img{width:100%;height:100%;object-fit:cover}
+.card .card-info strong{line-height:1.35}
+.home-shelf .section-head h2,#atvRecentEpisodes h2{letter-spacing:-.025em}
+#home .hero-content h1{text-wrap:balance}
+#home .hero-content .actions{gap:10px}
+#home .hero-content .btn{min-height:44px;border-radius:10px}
+.atv-load-more{text-align:center;padding:20px 0}
+.atv-load-more[hidden],#atvRecentEpisodes[hidden]{display:none}
+.atv-recent-episode{flex:0 0 clamp(156px,22vw,260px);text-align:left;color:inherit;background:var(--panel,#1c1014);border:1px solid var(--line,#ffffff16);border-radius:12px;padding:0 0 10px;overflow:hidden;scroll-snap-align:start}
+.atv-recent-episode strong{display:block;font-size:13px;line-height:1.4;padding:9px 10px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.atv-recent-art{display:block;position:relative;aspect-ratio:16/9;background:var(--panel2,#291b20);overflow:hidden}
+.atv-recent-art img{width:100%;height:100%;object-fit:cover;display:block}
+.atv-recent-art span{position:absolute;bottom:8px;left:8px;background:#000c;color:white;border-radius:5px;padding:4px 7px;font-size:11px;font-weight:750}
+.atv-recent-episode:focus-visible,#atvMoreButton:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#atvRecentEpisodeRow{display:flex;gap:14px;overflow:auto;scroll-snap-type:x proximity;padding:4px 4px 12px}
+#atvEpisodes .episode-art{border-radius:9px;overflow:hidden}
+#atvEpisodes .episode-art img{object-fit:cover}
+@media (hover:hover) and (pointer:fine){html:not(.atv-tv) .card:hover .poster{box-shadow:0 8px 24px #0005}html:not(.atv-tv) .atv-recent-episode:hover{border-color:var(--red,#c9233b)}}
+@media(max-width:680px){html:not(.atv-tv) .bottom-nav{padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line,#ffffff20);background:var(--bg,#100609)}html:not(.atv-tv) .bottom-nav a{min-height:44px;border-radius:9px;gap:3px}html:not(.atv-tv) .bottom-nav a.active{background:var(--panel2,#ffffff12)}html:not(.atv-tv) .bottom-nav b{font-size:21px;line-height:1}html:not(.atv-tv) .top{backdrop-filter:none}html:not(.atv-tv) .card .poster{border-radius:9px}html:not(.atv-tv) #home .hero-content .actions{gap:6px}html:not(.atv-tv) #home .hero-content .btn{padding:9px 12px;font-size:12px}html:not(.atv-tv) #home .hero-content h1{font-size:clamp(29px,8vw,48px)}}
+@supports(content-visibility:auto){html:not(.atv-tv) .home-shelf{content-visibility:auto;contain-intrinsic-size:auto 310px}html:not(.atv-tv) #atvRecentEpisodes{content-visibility:auto;contain-intrinsic-size:auto 225px}}
+html.atv-tv .atv-recent-episode{flex-basis:260px}
+html.atv-tv-lite .atv-recent-episode,html.atv-tv-lite .card,html.atv-tv-lite .card .poster{box-shadow:none!important;transition:none!important}
+html.atv-tv-lite .atv-skeleton{animation:none}
+@media(prefers-reduced-motion:reduce){.atv-skeleton{animation:none}.card,.atv-recent-episode{transition:none!important}}
