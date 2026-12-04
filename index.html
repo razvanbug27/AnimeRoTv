@@ -1371,7 +1371,32 @@ const fallback=[
 ];
 const ATV_DESCRIPTIONS_RO={"585":"Shizuku, o adolescentă pasionată de lectură, își descoperă talentul pentru scris și curajul de a-și urma visurile.","597":"Haru salvează o pisică și ajunge într-un regat fantastic, unde trebuie să găsească drumul spre casă.","1535":"Light Yagami găsește un caiet supranatural și intră într-un duel intelectual cu un detectiv enigmatic.","11061":"Gon pleacă în căutarea tatălui său și întâlnește prieteni cu care explorează lumea vânătorilor.","16498":"Omenirea trăiește în orașe fortificate, iar Eren și prietenii săi încearcă să descopere misterele lumii din afara zidurilor.","20555":"Anna petrece vara într-un sat de coastă și întâlnește o fată misterioasă, Marnie, care o ajută să își înțeleagă trecutul.","20954":"Shoya încearcă să repare greșelile din copilărie și să refacă legătura cu Shoko, o fostă colegă cu deficiențe de auz.","21234":"Satoru descoperă că poate reveni în trecut și încearcă să prevină o tragedie din copilăria sa.","21459":"Într-o lume în care aproape toată lumea are superputeri, Izuku Midoriya visează să devină erou și intră la o academie de prestigiu.","21507":"Shigeo, un adolescent cu puteri psihice extraordinare, încearcă să își înțeleagă emoțiile și să ducă o viață normală.","99088":"Detectivul robot Gesicht investighează o serie de crime misterioase care amenință echilibrul dintre oameni și roboți. Ancheta îl conduce spre secretele unui conflict din trecut.","101347":"Hyakkimaru și tânărul Dororo străbat Japonia feudală, căutând să îndrepte urmările unui pact misterios.","101348":"Thorfinn pornește într-o călătorie prin lumea vikingilor, în care își reconsideră idealurile și caută pacea.","101705":"În anul 2045, cinci copii rămân izolați pe o stație spațială după un accident. Cu ajutorul tehnologiei și al inteligenței artificiale, ei încearcă să colaboreze pentru a supraviețui și a descoperi cauza dezastrului.","101922":"Tanjiro Kamado pornește într-o călătorie pentru a găsi un leac pentru sora sa, Nezuko. Pe drum, se alătură vânătorilor de demoni și își descoperă curajul.","105228":"Caiman și Nikaido explorează o lume stranie a magiei, încercând să descopere identitatea și trecutul lui Caiman.","108357":"Momo și Fine pornesc în căutarea unui refugiu unde oamenii și vampirii ar putea trăi în pace. Prietenia lor le oferă speranță într-o lume dezbinată.","110349":"Makoto Edamura, un tânăr japonez prins într-o serie de întâmplări neprevăzute, îl întâlnește pe enigmaticul Laurent Thierry. Împreună cu o echipă internațională, călătorește prin lume, descoperind secrete, alianțe fragile și adevăruri despre propriul trecut.","113415":"Yuji Itadori descoperă lumea blestemelor și se alătură unei școli de vrăjitori pentru a-i proteja pe cei din jur.","119675":"Yoh Asakura participă la un turneu al șamanilor, alături de prieteni și spirite, visând la o lume mai armonioasă.","125426":"Tatsu, fost membru al yakuza, își dedică energia vieții domestice, transformând cumpărăturile și gătitul în aventuri comice.","130003":"Hitori Gotoh, o chitaristă timidă, se alătură unei trupe și învață să își depășească anxietatea socială prin muzică.","139589":"Kotaro, un băiețel independent, se mută într-un bloc și formează legături neașteptate cu vecinii săi.","142494":"Amanda și Rudger, prietenul ei imaginar, explorează lumi fantastice create de imaginația lor. Când o amenințare misterioasă îi desparte, Rudger pornește într-o aventură pentru a-și regăsi prietena și a proteja lumea imaginară.","158539":"Un licean care se confruntă cu prejudecăți și bullying descoperă o situație supranaturală ce îi permite să ducă o viață dublă. Experiențele sale îl ajută să înțeleagă prietenia și felul în care societatea îi tratează pe oameni.","170206":"În Toronto, întâlnirea dintre Scott și Ramona declanșează o aventură neașteptată. Prietenii lor încearcă să dezlege un mister într-o lume plină de muzică și umor."};
 function atvDescriptionRO(a){return ATV_DESCRIPTIONS_RO[a.id]||fallback.find(x=>x.id===a.id)?.description||'Descriere indisponibilă.';}
-const CURATED_IDS=new Set(fallback.map(a=>a.id));
+const BASE_FALLBACK=[...fallback];
+const BASE_IDS=new Set(BASE_FALLBACK.map(a=>a.id));
+const CURATED_IDS=new Set(BASE_IDS);
+function localCatalogMedia(embed){
+ const result=[...BASE_FALLBACK],seen=new Set(BASE_IDS);
+ for(const item of Array.isArray(embed)?embed:[]){
+  const id=Number(item?.id),name=typeof item?.titlu==='string'?item.titlu.trim().slice(0,200):'';
+  if(!Number.isSafeInteger(id)||id<1||id>2147483647||!name||seen.has(id)||!Array.isArray(item.episoade))continue;
+  const episodes=item.episoade.filter(e=>e&&Number.isInteger(e.nr)&&e.nr>0&&e.nr<=5000&&Number(e.sezon||1)===1);
+  const format=['MOVIE','TV','TV_SHORT','ONA','OVA','SPECIAL','MUSIC'].includes(item.format)?item.format:'TV';
+  result.push({id,title:{romaji:name},format,episodes:format==='MOVIE'?1:Math.max(0,...episodes.map(e=>e.nr)),genres:[],synonyms:[],coverImage:{large:''},bannerImage:null,description:typeof item.descriere==='string'?item.descriere.slice(0,3000):''});
+  seen.add(id);
+ }
+ return result;
+}
+function mergeCatalogMedia(local,remote){
+ if(!remote)return local;
+ const fixed=BASE_IDS.has(local.id);
+ return {...local,...remote,episodes:fixed?local.episodes:Math.max(local.episodes||0,Number(remote.episodes)||0),format:fixed?local.format:(remote.format||local.format),duration:remote.duration||local.duration,description:local.description};
+}
+function syncCatalogMedia(embed){
+ const local=localCatalogMedia(embed),previous=new Map(homeAnime.map(a=>[a.id,a]));
+ CURATED_IDS.clear();for(const a of local)CURATED_IDS.add(a.id);
+ fallback.splice(0,fallback.length,...local);
+ homeAnime=local.map(a=>mergeCatalogMedia(a,previous.get(a.id)));anime=homeAnime;
+}
 const ATV_AGE={"20":13,"585":7,"597":7,"1535":16,"11061":16,"16498":18,"20555":12,"20954":12,"21234":16,"21459":12,"21507":12,"99088":13,"101347":16,"101348":18,"101705":13,"101922":16,"108357":16,"110349":16,"113415":16,"119675":12,"130003":12,"142494":7,"153930":13,"158539":16,"170206":13};function kidsMode(){return profiles.find(p=>p.id===activeProfileId)?.kids===true}function ageAllowed(id){return !kidsMode()||(Object.hasOwn(ATV_AGE,id)&&ATV_AGE[id]<=13)}function curatedAnime(items){return items.filter(a=>a&&CURATED_IDS.has(a.id)&&ageAllowed(a.id))}
 let anime=[],homeAnime=[],genre='ALL',search='',favorites=[],featured=null;
 let sourceCounts=null,catalogAvailability='all',catalogOrder='default',catalogFormat='all',catalogYear='all',catalogScore=0;
@@ -1591,17 +1616,23 @@ function filterDiscovery(items,availability,order,counts,genreFilter,term,format
  if(order==='popular')list.sort((a,b)=>(b.popularity||0)-(a.popularity||0)||title(a,b));
  return list;
 }
-// Catalog insertion order is the default recency order; optional addedAt can supply a real date.
+// Dates are optional; undated catalog additions follow their insertion order.
 let recentSourceIds=[];
 function recentAvailableIds(direct,embed){
- const order=new Map();
- function add(id,date){
-  id=Number(id);if(!Number.isInteger(id)||id<=0)return;
-  const stamp=typeof date==='string'?Date.parse(date):NaN;
-  if(!order.has(id))order.set(id,{id,stamp:Number.isFinite(stamp)?stamp:null,position:order.size});
-  else if(Number.isFinite(stamp)&&order.get(id).stamp===null)order.get(id).stamp=stamp;
+ const order=new Map();let latest=null;
+ function add(id,date,anchor=null){
+  id=Number(id);if(!CURATED_IDS.has(id))return;
+  const parsed=typeof date==='string'?Date.parse(date):NaN;
+  const stamp=Number.isFinite(parsed)?parsed:anchor;
+  if(!order.has(id))order.set(id,{id,stamp,position:order.size});
+  else if(Number.isFinite(parsed)&&(order.get(id).stamp===null||parsed>order.get(id).stamp))order.get(id).stamp=parsed;
  }
- for(const item of embed){if(item&&atvEmbedData({id:item.id},[item]).entries.length)add(item.id,item.addedAt)}
+ for(const item of embed){
+  if(!item||!Array.isArray(item.episoade)||!CURATED_IDS.has(Number(item.id)))continue;
+  const date=typeof item.addedAt==='string'?Date.parse(item.addedAt):NaN;
+  if(Number.isFinite(date))latest=latest===null?date:Math.max(latest,date);
+  add(item.id,item.addedAt,latest);
+ }
  for(const id of Object.keys({...ATV_VIDEO_LIBRARY,...direct})){
   const entries=atvEntries({id:Number(id)},direct);
   if(entries.length)add(id,entries.find(e=>e.addedAt)?.addedAt);
@@ -1610,8 +1641,9 @@ function recentAvailableIds(direct,embed){
 }
 async function refreshSourceCounts(){
  const [direct,embed]=await Promise.all([atvCatalog(),atvEmbedCatalog()]);
- if(!atvCatalogPromise||!atvEmbedPromise){sourceCounts=null;recentSourceIds=[];render();return}
- recentSourceIds=recentAvailableIds(direct,embed);
+ if(atvEmbedPromise)syncCatalogMedia(embed);
+ if(atvEmbedPromise)recentSourceIds=recentAvailableIds(direct,embed);
+ if(!atvCatalogPromise||!atvEmbedPromise){sourceCounts=null;render();return}
  sourceCounts=new Map(fallback.map(a=>[a.id,new Set([...atvEntries(a,direct),...atvEmbedData(a,embed).entries].filter(e=>e.season===1&&e.number<=a.episodes).map(e=>e.number)).size]));
  render();
 }
@@ -1702,13 +1734,21 @@ let tvRenderDeferred=false;
 function render(){if(ATV_TV_MODE&&document.querySelector('#modal.open.atv-expanded')){tvRenderDeferred=true;return}tvRenderDeferred=false;if(ATV_TV_MODE)window.atvTVSearchSync?.();const tvFocusState=tvRememberCardFocus();const items=curatedAnime(homeAnime.length?homeAnime:fallback);syncCatalogExtras(items);const filtered=filterDiscovery(items,catalogAvailability,catalogOrder,sourceCounts,genre,search,catalogFormat).filter(a=>(catalogYear==='all'||String(a.seasonYear)===catalogYear)&&(!catalogScore||(a.averageScore||0)>=catalogScore));$('#catalogResultCount').textContent=sourceCounts===null&&catalogAvailability!=='all'?'Sursele nu au putut fi verificate încă.':filtered.length+' titluri';$('#grid').innerHTML=filtered.map(card).join('')||'';$('#empty').hidden=filtered.length>0;const fav=sortLibrary(allKnownAnime().filter(a=>favorites.includes(a.id)&&libraryFilter(a)),librarySort,favorites,watchHistory);$('#librarySort').value=librarySort;$('#favgrid').innerHTML=fav.map(card).join('');$('#favempty').hidden=fav.length>0;$('#favempty').textContent=favorites.length?'Niciun anime în această categorie.':(ATV_TV_MODE?'Nu ai salvat încă niciun anime. Apasă ＋ Lista mea sub un poster.':'Nu ai salvat încă niciun anime. Apasă ♡ pe un poster.');for(const [id,mode] of [['libraryAll','all'],['libraryFollowing','following'],['libraryWatched','watched']])$('#'+id).classList.toggle('active',libraryMode===mode);renderWatchHistory();renderHomeShelves();renderRecentSearches();renderProfileStats();renderSearchSuggestions();syncHeroFavorite();tvRestoreCardFocus(tvFocusState)}
 async function loadAnime(term=''){
  const seq=++requestSerial;
- try{
-  const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:queryText,variables:{ids:[...CURATED_IDS]}})});
-  if(!res.ok)throw Error('API '+res.status);const data=await res.json();if(seq!==requestSerial)return;
-  if(!Array.isArray(data.data?.Page?.media))throw Error('Catalog invalid');
-  const results=new Map(data.data.Page.media.filter(a=>a&&CURATED_IDS.has(a.id)).map(a=>[a.id,a]));
-  homeAnime=fallback.map(a=>{const remote=results.get(a.id);return remote?{...a,...remote,episodes:a.episodes,format:a.format,duration:remote.duration||a.duration,description:a.description}:a});
- }catch(e){if(seq!==requestSerial)return;console.warn('Catalog local utilizat.',e);if(!homeAnime.length)homeAnime=fallback}
+ const embed=await atvEmbedCatalog();if(seq!==requestSerial)return;
+ if(atvEmbedPromise)syncCatalogMedia(embed);
+ anime=homeAnime;setupHero(homeAnime);render();
+ const ids=[...CURATED_IDS],results=new Map();
+ for(let offset=0;offset<ids.length;offset+=50){
+  try{
+   const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:queryText,variables:{ids:ids.slice(offset,offset+50)}})});
+   if(!res.ok)throw Error('API '+res.status);const data=await res.json();if(seq!==requestSerial)return;
+   if(!Array.isArray(data.data?.Page?.media))throw Error('Catalog invalid');
+   for(const a of data.data.Page.media)if(a&&CURATED_IDS.has(a.id))results.set(a.id,a);
+  }catch(e){if(seq!==requestSerial)return;console.warn('Catalog local utilizat.',e);}
+ }
+ if(seq!==requestSerial)return;
+ const previous=new Map(homeAnime.map(a=>[a.id,a]));
+ homeAnime=fallback.map(a=>mergeCatalogMedia(a,results.get(a.id)||previous.get(a.id)));
  anime=homeAnime;setupHero(homeAnime);render();
 }
 let heroBackdropAnimation=null,heroTextAnimation=null;
