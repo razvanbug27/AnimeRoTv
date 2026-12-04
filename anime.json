@@ -8102,6 +8102,18 @@
             "limba": "ro"
           }
         ]
+      },
+      {
+        "nr": 2,
+        "sezon": 1,
+        "titlu": "Episodul 2",
+        "surse": [
+          {
+            "nume": "Vidmoly",
+            "embed": "https://vidmoly.org/embed-uag1zogo4mci.html",
+            "limba": "ro"
+          }
+        ]
       }
     ]
   }
