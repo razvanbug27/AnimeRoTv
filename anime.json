@@ -8082,5 +8082,27 @@
         ]
       }
     ]
+  },
+  {
+    "id": 877,
+    "titlu": "NANA",
+    "format": "TV",
+    "addedAt": "2026-12-04",
+    "ageRating": 16,
+    "ageRatingType": "editorial",
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Episodul 1",
+        "surse": [
+          {
+            "nume": "Vidmoly",
+            "embed": "https://vidmoly.org/embed-812oeoob328r.html",
+            "limba": "ro"
+          }
+        ]
+      }
+    ]
   }
 ]
