@@ -22,7 +22,7 @@ MANAGE_MESSAGES = 1 << 13
 MENTION_ALL = 1 << 17
 THREAD_SEND = 1 << 38
 CREATE_THREADS = (1 << 35) | (1 << 36)
-READ_ONLY = SEND | REACT | THREAD_SEND | CREATE_THREADS | MENTION_ALL
+READ_ONLY = SEND | REACT | THREAD_SEND | CREATE_THREADS
 
 ROLES = [
     ("ART • Admin", 0xED4245, 0),
@@ -130,7 +130,7 @@ def setup(api, guild):
     perms = 0
     for r in assigned:
         perms |= int(r["permissions"])
-    required = VIEW | SEND | HISTORY | REACT | MANAGE_CHANNELS | MANAGE_ROLES | MANAGE_MESSAGES | MODERATE | CONNECT | SPEAK
+    required = VIEW | SEND | HISTORY | REACT | MANAGE_CHANNELS | MANAGE_ROLES | MANAGE_MESSAGES | MODERATE | CONNECT | SPEAK | THREAD_SEND | CREATE_THREADS
     if not (perms & ADMIN) and perms & required != required:
         raise RuntimeError("Botul nu are toate permisiunile din ghid.")
     print("Server:", info["name"])
@@ -157,8 +157,8 @@ def setup(api, guild):
     bot_overwrite = ow(bot["id"], VIEW | SEND | HISTORY | REACT, kind=1)
     private = [ow(guild, deny=VIEW), bot_overwrite] + [ow(r, VIEW | SEND | HISTORY | REACT) for r in staff_ids]
     read = [ow(guild, VIEW | HISTORY, READ_ONLY), bot_overwrite] + [ow(r, VIEW | SEND | HISTORY | REACT) for r in staff_ids]
-    public = [ow(guild, VIEW | HISTORY | SEND | REACT, MENTION_ALL), bot_overwrite]
-    voice = [ow(guild, VIEW | CONNECT | SPEAK, MENTION_ALL), bot_overwrite]
+    public = [ow(guild, VIEW | HISTORY | SEND | REACT), bot_overwrite]
+    voice = [ow(guild, VIEW | CONNECT | SPEAK), bot_overwrite]
     for category, items in SECTIONS:
         cat_rules = private if category == "🔒・STAFF PRIVAT" else public
         existing = [c for c in channels if c["type"] == 4 and c["name"] == category]
