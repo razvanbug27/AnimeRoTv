@@ -8114,6 +8114,18 @@
             "limba": "ro"
           }
         ]
+      },
+      {
+        "nr": 3,
+        "sezon": 1,
+        "titlu": "Episodul 3",
+        "surse": [
+          {
+            "nume": "Vidmoly",
+            "embed": "https://vidmoly.org/embed-ehkukvbcyib2.html",
+            "limba": "ro"
+          }
+        ]
       }
     ]
   }
