@@ -1,0 +1,32 @@
+name: AnimeRoTv Discord Setup
+on:
+  workflow_dispatch:
+    inputs:
+      guild_id:
+        description: Discord server ID
+        required: true
+        type: string
+      apply:
+        description: Apply changes (unchecked = preview only)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: discord-setup
+  cancel-in-progress: false
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preview
+        if: ${{ !inputs.apply }}
+        run: python3 discord/setup.py
+      - name: Configure Discord
+        if: ${{ inputs.apply }}
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_GUILD_ID: ${{ inputs.guild_id }}
+        run: python3 discord/setup.py --apply
