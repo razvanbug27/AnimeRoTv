@@ -2,8 +2,14 @@ name: Oniko - Discord notifications
 on:
   push:
     branches: [main]
-    paths: ['anime.json']
+    paths: ['anime.json', '.github/oniko-test-request.json']
   workflow_dispatch:
+    inputs:
+      test_kind:
+        description: Test to send
+        type: choice
+        options: [connections, episode]
+        default: connections
 permissions:
   contents: read
 jobs:
@@ -23,6 +29,7 @@ jobs:
           DISCORD_WEBHOOK_EPISODES: ${{ secrets.DISCORD_WEBHOOK_EPISODES }}
           DISCORD_WEBHOOK_ANIME: ${{ secrets.DISCORD_WEBHOOK_ANIME }}
           DISCORD_WEBHOOK_MOVIES: ${{ secrets.DISCORD_WEBHOOK_MOVIES }}
+          TEST_KIND: ${{ inputs.test_kind }}
           EVENT_NAME: ${{ github.event_name }}
           BEFORE_SHA: ${{ github.event.before }}
           AFTER_SHA: ${{ github.sha }}

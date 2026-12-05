@@ -48,8 +48,26 @@ async function send(embed,channel){
   }
 }
 function catalog(sha){if(!/^[a-f0-9]{40}$/.test(sha)||/^0+$/.test(sha))throw new Error('Invalid catalog revision');return JSON.parse(execFileSync('git',['show',sha+':anime.json'],{encoding:'utf8',maxBuffer:20*1024*1024}));}
+async function testEpisode(){
+  const current=catalog(process.env.AFTER_SHA).find(a=>Number(a.id)===877);
+  if(!current)throw new Error('NANA missing from catalog; cannot build test.');
+  const sample={...current,completed:false,episoade:usable(current).filter(e=>Number(e.sezon??1)===1&&Number(e.nr)>=1&&Number(e.nr)<=3)};
+  if(sample.episoade.length!==3)throw new Error('Expected three reference episodes for the NANA test.');
+  const mock={...sample,episoade:[...sample.episoade,{nr:4,sezon:1,titlu:'Episodul 4',surse:[{embed:'https://example.invalid/test-only',limba:'ro'}]}]};
+  const event=compare([sample],[mock])[0];
+  const meta=await metadata(current.id);
+  const kind=classify(event,meta);
+  if(kind!=='episodes'||route(kind)!=='episodes')throw new Error('Unexpected episode test classification.');
+  const embed=makeEmbed(event,meta);
+  embed.title='🧪 TEST — '+embed.title;
+  embed.description='**Simulare de notificare. Episodul 4 nu este lansat prin acest test.**\n'+embed.description;
+  embed.footer.text='Oniko • AnimeRoTv • TEST';
+  await send(embed,'episodes');
+  console.log('Episode simulation sent to episoade-noi; catalog unchanged.');
+}
 async function main(){
   if(process.env.EVENT_NAME==='workflow_dispatch'){
+    if(process.env.TEST_KIND==='episode'){await testEpisode();return;}
     // Validate all three destinations before sending a test to any channel.
     for(const channel of Object.keys(channels))webhookFor(channel);
     for(const [channel,config] of Object.entries(channels)){
@@ -60,7 +78,12 @@ async function main(){
     return;
   }
   if(process.env.RUN_ATTEMPT!=='1'){console.log('Automatic retry skipped to avoid duplicate announcements.');return;}
-  const events=compare(catalog(process.env.BEFORE_SHA),catalog(process.env.AFTER_SHA));
+  const before=process.env.BEFORE_SHA,after=process.env.AFTER_SHA;
+  if(!/^[a-f0-9]{40}$/.test(before)||! /^[a-f0-9]{40}$/.test(after))throw new Error('Invalid revision');
+  const changed=execFileSync('git',['diff','--name-only',before,after],{encoding:'utf8'}).split('\n');
+  if(changed.includes('.github/oniko-test-request.json'))await testEpisode();
+  if(!changed.includes('anime.json'))return;
+  const events=compare(catalog(before),catalog(after));
   if(!events.length){console.log('No new playable entries.');return;}
   const announcements=[];
   for(const event of events){
