@@ -1,7 +1,15 @@
-# Oniko – notificări Discord
+# Oniko – notificări Discord pe trei canale
 
-1. Discord: Setări canal de anunțuri > Integrări > Webhooks > webhook nou, nume Oniko, avatarul mascotei. Copiază URL-ul.
-2. GitHub: Settings > Secrets and variables > Actions > New repository secret. Nume: DISCORD_WEBHOOK_URL. Valoare: URL-ul webhookului. Nu publica URL-ul.
-3. Actions > Oniko - Discord notifications > Run workflow (main): trimite un mesaj de test, nu catalogul existent.
+Creează un webhook separat, cu numele Oniko și avatarul dorit, în fiecare canal. Discord: Editează canalul > Integrări > Webhooks. În GitHub: Settings > Secrets and variables > Actions > New repository secret.
 
-La modificarea anime.json pe main, automatizarea compară episoadele care au surse cu versiunea anterioară. Un film, anime nou sau lot de episoade produce cel mult un mesaj per titlu per push. Nu anunță simple editări ale surselor. Folosește AniList pentru imagine și identificare conservatoare a unei serii complete, dacă numărul și numerotarea episodică corespund unui titlu finalizat cu un singur sezon. Pentru serii cu mai multe sezoane ori metadate ambigue, marchează explicit `"completed": true` la nivelul titlului numai când catalogul este complet. `false` oprește deducția automată. Notificările se trimit la actualizarea GitHub, nu confirmă publicarea Firebase. Reexecutarea unui push este omisă pentru a reduce duplicatele; testul manual trimite întotdeauna un mesaj nou. Dacă Discord refuză o cerere, verifică jurnalul și canalul înainte de a trimite manual. Webhookul nu este un bot conectat permanent și nu are comenzi slash.
+| Canal | Repository secret |
+| --- | --- |
+| episoade-noi | DISCORD_WEBHOOK_EPISODES |
+| anime-noi | DISCORD_WEBHOOK_ANIME |
+| filme-anime | DISCORD_WEBHOOK_MOVIES |
+
+Valoarea fiecărui secret este URL-ul webhookului din canalul respectiv. Nu publica URL-urile. Vechiul secret DISCORD_WEBHOOK_URL nu mai este utilizat.
+
+Actions > Oniko - Discord notifications > Run workflow (main): validează configurarea celor trei secrete și trimite un mesaj de test în fiecare canal. Nu anunță catalogul existent.
+
+La actualizarea anime.json pe main, un film merge în filme-anime, un anime nou sau complet în anime-noi, iar episoadele noi ale unui anime existent în episoade-noi. Un lot de episoade este grupat într-un mesaj per titlu per push. Nu anunță simple editări ale surselor. Folosește AniList pentru imagine și identificare conservatoare a unei serii complete, dacă numărul și numerotarea episodică corespund unui titlu finalizat cu un singur sezon. Pentru serii cu mai multe sezoane ori metadate ambigue, marchează explicit `"completed": true` la nivelul titlului numai când catalogul este complet. `false` oprește deducția automată. Notificările se trimit la actualizarea GitHub, nu confirmă publicarea Firebase. Reexecutarea unui push este omisă pentru a reduce duplicatele; testul manual trimite întotdeauna mesaje noi. Dacă Discord refuză o cerere, verifică jurnalul și canalul înainte de a trimite manual. Webhookurile nu sunt un bot conectat permanent și nu au comenzi slash.

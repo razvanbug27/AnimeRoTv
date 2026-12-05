@@ -20,7 +20,9 @@ jobs:
           node-version: '22'
       - name: Send catalog notifications
         env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_EPISODES: ${{ secrets.DISCORD_WEBHOOK_EPISODES }}
+          DISCORD_WEBHOOK_ANIME: ${{ secrets.DISCORD_WEBHOOK_ANIME }}
+          DISCORD_WEBHOOK_MOVIES: ${{ secrets.DISCORD_WEBHOOK_MOVIES }}
           EVENT_NAME: ${{ github.event_name }}
           BEFORE_SHA: ${{ github.event.before }}
           AFTER_SHA: ${{ github.sha }}

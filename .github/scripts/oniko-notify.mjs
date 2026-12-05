@@ -15,12 +15,29 @@ async function metadata(id){
     return r.ok?(await r.json()).data?.Media:null;
   } catch {return null;}
 }
-async function send(embed){
-  const webhook=process.env.DISCORD_WEBHOOK_URL;
-  if(!webhook)throw new Error('DISCORD_WEBHOOK_URL is not configured.');
-  const url=new URL(webhook);
-  if(url.protocol!=='https:'||!['discord.com','discordapp.com'].includes(url.hostname)||!/^\/api(?:\/v\d+)?\/webhooks\/\d+\/[\w-]+$/.test(url.pathname))throw new Error('Invalid Discord webhook URL.');
+const channels = {
+  episodes: {secret:'DISCORD_WEBHOOK_EPISODES', label:'episoade-noi'},
+  anime: {secret:'DISCORD_WEBHOOK_ANIME', label:'anime-noi'},
+  movies: {secret:'DISCORD_WEBHOOK_MOVIES', label:'filme-anime'}
+};
+function route(kind){
+  if(kind==='movie')return 'movies';
+  if(kind==='new'||kind==='complete')return 'anime';
+  if(kind==='episodes')return 'episodes';
+  throw new Error('Unknown announcement type');
+}
+function webhookFor(channel){
+  const secret=channels[channel].secret;
+  const webhook=process.env[secret];
+  if(!webhook)throw new Error('Missing repository secret: '+secret);
+  let url;
+  try {url=new URL(webhook);}catch{throw new Error('Invalid URL in '+secret);}
+  if(url.protocol!=='https:'||!['discord.com','discordapp.com'].includes(url.hostname)||url.username||url.password||url.port||!/^\/api(?:\/v\d+)?\/webhooks\/\d+\/[\w-]+$/.test(url.pathname))throw new Error('Invalid Discord webhook in '+secret);
   url.searchParams.set('wait','true');
+  return url;
+}
+async function send(embed,channel){
+  const url=webhookFor(channel);
   const body=JSON.stringify({username:'Oniko',allowed_mentions:{parse:[]},embeds:[embed]});
   for(let i=0;i<4;i++){
     let response;
@@ -32,14 +49,29 @@ async function send(embed){
 }
 function catalog(sha){if(!/^[a-f0-9]{40}$/.test(sha)||/^0+$/.test(sha))throw new Error('Invalid catalog revision');return JSON.parse(execFileSync('git',['show',sha+':anime.json'],{encoding:'utf8',maxBuffer:20*1024*1024}));}
 async function main(){
-  if(!process.env.DISCORD_WEBHOOK_URL){console.log('No Discord webhook configured; skipped.');return;}
   if(process.env.EVENT_NAME==='workflow_dispatch'){
-    await send({title:'✅ Oniko este conectat!',description:'Notificările automate AnimeRoTv sunt pregătite. Acesta este un mesaj de test.',color:0xE53935,url:'https://anime-ro-tv.web.app/',footer:{text:'Oniko • AnimeRoTv'}});
+    // Validate all three destinations before sending a test to any channel.
+    for(const channel of Object.keys(channels))webhookFor(channel);
+    for(const [channel,config] of Object.entries(channels)){
+      await send({title:'✅ Oniko este conectat!',description:'Mesaj de test pentru #'+config.label+'. Notificările automate AnimeRoTv sunt pregătite.',color:0xE53935,url:'https://anime-ro-tv.web.app/',footer:{text:'Oniko • AnimeRoTv'}},channel);
+      console.log('Test sent to '+config.label);
+      await sleep(1100);
+    }
     return;
   }
   if(process.env.RUN_ATTEMPT!=='1'){console.log('Automatic retry skipped to avoid duplicate announcements.');return;}
   const events=compare(catalog(process.env.BEFORE_SHA),catalog(process.env.AFTER_SHA));
   if(!events.length){console.log('No new playable entries.');return;}
-  for(const event of events){const meta=await metadata(event.a.id);await send(makeEmbed(event,meta));console.log('Announcement sent for catalog ID '+event.a.id);await sleep(1100);}
+  const announcements=[];
+  for(const event of events){
+    const meta=await metadata(event.a.id);
+    announcements.push({id:event.a.id,channel:route(classify(event,meta)),embed:makeEmbed(event,meta)});
+  }
+  for(const item of announcements)webhookFor(item.channel);
+  for(const item of announcements){
+    await send(item.embed,item.channel);
+    console.log('Announcement sent for catalog ID '+item.id+' to '+channels[item.channel].label);
+    await sleep(1100);
+  }
 }
 main().catch(e=>{console.error(e.message);process.exitCode=1;});
