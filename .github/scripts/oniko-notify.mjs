@@ -7,11 +7,34 @@ function compare(before,after){const old=new Map(before.map(a=>[String(a.id),a])
 
 function classify(e,meta){const {a,p,all,added,completed}=e;const movie=(a.format??meta?.format)==="MOVIE";const exact=meta?.status==="FINISHED"&&Number.isInteger(meta.episodes)&&meta.episodes>0&&all.length===meta.episodes&&all.every(x=>Number(x.sezon??1)===1)&&new Set(all.map(x=>Number(x.nr))).size===meta.episodes&&all.every(x=>Number.isInteger(Number(x.nr))&&Number(x.nr)>=1&&Number(x.nr)<=meta.episodes);const isComplete=a.completed===true||(a.completed!==false&&exact);if(movie)return "movie";if(isComplete&&(!p||completed))return "complete";if(!p)return "new";if(completed)return "complete";if(exact&&usable(p).length<all.length&&a.completed!==false)return "complete";return "episodes";}
 
-function makeEmbed(e,meta){const kind=classify(e,meta),{a,all,added}=e;const names={movie:"🎬 FILM NOU DISPONIBIL",complete:"🍥 ANIME COMPLET DISPONIBIL",new:"✨ ANIME NOU DISPONIBIL",episodes:added.length===1?"🔔 EPISOD NOU DISPONIBIL":"🔔 EPISOADE NOI DISPONIBILE"};const colors={movie:0x9B59B6,complete:0xE53935,new:0xE53935,episodes:0x2ECC71};const eps=added.slice(0,20).map(x=>`S${x.sezon??1} E${x.nr}`).join(", ")+(added.length>20?` și încă ${added.length-20}`:"");const fields=[{name:"Titlu",value:String(a.titlu??`Anime ${a.id}`).slice(0,250)}];if(kind!=="movie")fields.push({name:"Episoade disponibile",value:String(all.length),inline:true});if(kind==="episodes")fields.push({name:"Adăugate acum",value:eps.slice(0,1024)});const ro=(kind==="episodes"?added:all).every(x=>x.surse.some(s=>s.limba==="ro"&&s.embed));if(ro)fields.push({name:"Limba",value:"🇷🇴 Română",inline:true});const embed={title:names[kind],color:colors[kind],url:"https://anime-ro-tv.web.app/",description:"▶️ **Vizionează pe AnimeRoTv**\nhttps://anime-ro-tv.web.app/",fields,footer:{text:"Oniko • AnimeRoTv"},timestamp:new Date().toISOString()};if(typeof meta?.coverImage?.large==="string"&&meta.coverImage.large.startsWith("https://"))embed.thumbnail={url:meta.coverImage.large};return embed;}
+const genreNames={Action:'Acțiune',Adventure:'Aventură',Comedy:'Comedie',Drama:'Dramă',Fantasy:'Fantastic',Horror:'Groază',Mystery:'Mister',Romance:'Romantic','Sci-Fi':'Science-fiction','Slice of Life':'Viața de zi cu zi',Sports:'Sport',Supernatural:'Supranatural',Thriller:'Thriller',Psychological:'Psihologic',Music:'Muzică',Mecha:'Mecha',Ecchi:'Ecchi'};
+function cleanSynopsis(value){
+  if(typeof value!=='string')return '';
+  return value.replace(/<br\s*\/?>/gi,'\n').replace(/<\/p>/gi,'\n').replace(/<[^>]*>/g,'').replace(/&(?:amp|lt|gt|quot|apos|nbsp|#39);/gi,x=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&apos;':"'",'&nbsp;':' ','&#39;':"'"})[x.toLowerCase()]??x).replace(/\s+/g,' ').trim();
+}
+function limitText(value,max){if(value.length<=max)return value;const cut=value.slice(0,max-1);const space=cut.lastIndexOf(' ');return (space>max*0.75?cut.slice(0,space):cut).trimEnd()+'…';}
+async function synopsisFor(a,meta){
+  const local=cleanSynopsis(a.descriere);
+  if(local)return {name:'Descriere',value:limitText(local,850)};
+  const original=limitText(cleanSynopsis(meta?.description),850);
+  if(!original)return {name:'Descriere',value:'Momentan indisponibilă.'};
+  try{
+    const url=new URL('https://translate.googleapis.com/translate_a/single');
+    url.search=new URLSearchParams({client:'gtx',sl:'auto',tl:'ro',dt:'t',q:original}).toString();
+    const res=await fetch(url,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(4500)});
+    if(res.ok){
+      const data=await res.json();
+      const translated=Array.isArray(data?.[0])?data[0].map(part=>typeof part?.[0]==='string'?part[0]:'').join('').trim():'';
+      if(translated&&translated.toLowerCase()!==original.toLowerCase())return {name:'Descriere',value:limitText(cleanSynopsis(translated),850)};
+    }
+  }catch{}
+  return {name:'Descriere (original)',value:original};
+}
+function makeEmbed(e,meta){const kind=classify(e,meta),{a,all,added}=e;const names={movie:"🎬 FILM NOU DISPONIBIL",complete:"🍥 ANIME COMPLET DISPONIBIL",new:"✨ ANIME NOU DISPONIBIL",episodes:added.length===1?"🔔 EPISOD NOU DISPONIBIL":"🔔 EPISOADE NOI DISPONIBILE"};const colors={movie:0x9B59B6,complete:0xE53935,new:0xE53935,episodes:0x2ECC71};const eps=added.slice(0,20).map(x=>`S${x.sezon??1} E${x.nr}`).join(", ")+(added.length>20?` și încă ${added.length-20}`:"");const fields=[{name:"Titlu",value:String(a.titlu??`Anime ${a.id}`).slice(0,250)}];const genres=Array.isArray(a.genuri)&&a.genuri.length?a.genuri:meta?.genres;const genreText=Array.isArray(genres)?genres.filter(g=>typeof g==="string"&&g.trim()).map(g=>genreNames[g]||g).join(" • "):"";fields.push({name:"Genuri",value:limitText(genreText||"Momentan indisponibile.",250)});fields.push(meta?.synopsis||{name:"Descriere",value:"Momentan indisponibilă."});if(kind!=="movie")fields.push({name:"Episoade disponibile",value:String(all.length),inline:true});if(kind==="episodes")fields.push({name:"Adăugate acum",value:eps.slice(0,1024)});const ro=(kind==="episodes"?added:all).every(x=>x.surse.some(s=>s.limba==="ro"&&s.embed));if(ro)fields.push({name:"Limba",value:"🇷🇴 Română",inline:true});const embed={title:names[kind],color:colors[kind],url:"https://anime-ro-tv.web.app/",description:"▶️ **Vizionează pe AnimeRoTv**\nhttps://anime-ro-tv.web.app/",fields,footer:{text:"Oniko • AnimeRoTv"},timestamp:new Date().toISOString()};if(typeof meta?.coverImage?.large==="string"&&meta.coverImage.large.startsWith("https://"))embed.thumbnail={url:meta.coverImage.large};return embed;}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function metadata(id){
   try {
-    const r=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:'query ($id: Int) { Media(id: $id, type: ANIME) { format status episodes coverImage { large } } }',variables:{id:Number(id)}}),signal:AbortSignal.timeout(10000)});
+    const r=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:'query ($id: Int) { Media(id: $id, type: ANIME) { format status episodes genres description(asHtml: false) coverImage { large } } }',variables:{id:Number(id)}}),signal:AbortSignal.timeout(10000)});
     return r.ok?(await r.json()).data?.Media:null;
   } catch {return null;}
 }
@@ -55,7 +78,8 @@ async function testEpisode(){
   if(sample.episoade.length!==3)throw new Error('Expected three reference episodes for the NANA test.');
   const mock={...sample,episoade:[...sample.episoade,{nr:4,sezon:1,titlu:'Episodul 4',surse:[{embed:'https://example.invalid/test-only',limba:'ro'}]}]};
   const event=compare([sample],[mock])[0];
-  const meta=await metadata(current.id);
+  const fetched=await metadata(current.id);
+  const meta={...fetched,synopsis:await synopsisFor(current,fetched)};
   const kind=classify(event,meta);
   if(kind!=='episodes'||route(kind)!=='episodes')throw new Error('Unexpected episode test classification.');
   const embed=makeEmbed(event,meta);
@@ -87,7 +111,8 @@ async function main(){
   if(!events.length){console.log('No new playable entries.');return;}
   const announcements=[];
   for(const event of events){
-    const meta=await metadata(event.a.id);
+    const fetched=await metadata(event.a.id);
+    const meta={...fetched,synopsis:await synopsisFor(event.a,fetched)};
     announcements.push({id:event.a.id,channel:route(classify(event,meta)),embed:makeEmbed(event,meta)});
   }
   for(const item of announcements)webhookFor(item.channel);
