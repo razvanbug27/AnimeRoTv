@@ -1920,6 +1920,7 @@ function atvValidEmbed(value){
  if(u.hostname==='vidmoly.org'&&/^\/embed-[A-Za-z0-9_-]+\.html$/.test(u.pathname))return u.href;
  if(u.hostname==='vidmoly.me'&&u.pathname==='/embed-1pba6mpaugv5.html')return u.href;
  if(u.hostname==='filesun.sbs'&&u.pathname==='/embed/movie/tt0113824')return u.href;
+ if(u.origin==='https://filesun.sbs'&&!u.username&&!u.password&&u.pathname==='/embed/movie/tt0388473'&&!u.search&&!u.hash)return u.href;
  if(u.hostname==='filesun.sbs'&&u.pathname==='/embed/movie/tt3398268')return u.href;
  if(u.hostname==='filesun.sbs'&&u.pathname==='/embed/movie/tt0347618')return u.href;
  if(u.hostname==='filesun.sbs'&&/^\/embed\/tv\/tt12502782\/1\/(?:[1-9]|[1-4]\d|5[0-2])$/.test(u.pathname))return u.href;
