@@ -8149,5 +8149,26 @@
         ]
       }
     ]
+  },
+  {
+    "id": 1689,
+    "titlu": "5 Centimeters per Second",
+    "format": "MOVIE",
+    "addedAt": "2026-12-06",
+    "ageRating": 12,
+    "ageRatingType": "editorial",
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Filmul complet",
+        "surse": [
+          {
+            "nume": "FileSun",
+            "embed": "https://filesun.sbs/embed/movie/tt0983213"
+          }
+        ]
+      }
+    ]
   }
 ]
