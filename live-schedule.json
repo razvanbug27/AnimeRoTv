@@ -1,6 +1,8 @@
 {
   "enabled": true,
   "epoch": "2026-12-07T00:00:00Z",
-  "description": "Canal experimental. În lipsa programelor, redă promo-ul original AnimeRoTV. Adăugați exclusiv episoade cu drepturi de difuzare confirmate, ID AniList din catalog, title, detail, seconds (durată reală), url MP4/WebM direct HTTPS și authorized:true. Filtrul de vârstă al profilului rămâne aplicat.",
-  "programs": []
+  "description": "Grilă experimentală mobilă: programele manuale directe au prioritate. Dacă lipsesc, folosește numai sursele externe deja validate de catalogul site-ului, conform autorizării declarate de administrator. Intervalele sunt orientative; playerul extern nu oferă sincronizare la minut. Profilul Kids păstrează filtrul de vârstă.",
+  "programs": [],
+  "useExistingCatalog": true,
+  "slotMinutes": 25
 }
