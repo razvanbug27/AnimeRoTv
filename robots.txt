@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://anime-ro-tv.web.app/sitemap.xml
+Sitemap: https://anime-ro-tv.web.app/sitemap.txt
