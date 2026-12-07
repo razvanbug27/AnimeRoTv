@@ -1,4 +1,4 @@
-const CACHE='animetvro-shell-v63';
+const CACHE='animetvro-shell-v64';
 const SHELL=['./','./index.html','./tv.html','./tv.css','./premium.css?v=54','./manifest.webmanifest','./icon.svg','./animerotv-icon.webp','./assets/xmas-intro.mp3','./assets/animerotv-christmas-logo.svg','./assets/IMG_8379.gif'];
 const inScope=url=>url.href.startsWith(self.registration.scope);
 self.addEventListener('install',event=>{
