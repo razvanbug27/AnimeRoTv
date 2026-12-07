@@ -8150,6 +8150,17 @@
             "limba": "ro"
           }
         ]
+      },
+      {
+        "nr": 6,
+        "sezon": 1,
+        "titlu": "Episodul 6",
+        "surse": [
+          {
+            "nume": "Vidmoly",
+            "embed": "https://vidmoly.org/embed-82gg0w5n4oth.html"
+          }
+        ]
       }
     ]
   },
