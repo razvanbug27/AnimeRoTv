@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#100609">
 <script>(function(){var p=new URLSearchParams(location.search);if(p.get("mode")==="tv"||(p.get("mode")!=="web"&&/Android TV|Google TV|AFT[A-Z0-9]|SMART-TV|HbbTV|Web0S|BRAVIA/i.test(navigator.userAgent)))document.documentElement.classList.add("atv-tv")})();</script>
-<link rel="stylesheet" href="./tv.css?v=67">
+<link rel="stylesheet" href="./tv.css?v=68">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./animerotv-icon.webp" type="image/webp" sizes="192x192">
 <link rel="apple-touch-icon" href="./animerotv-icon.webp" sizes="192x192">
@@ -1518,7 +1518,9 @@ function rememberWatch(a,season,episode,source,position=null,duration=null,frame
  watchHistory=[record,...watchHistory.filter(x=>x.id!==a.id)].slice(0,30);saveWatchHistory();if(!(ATV_TV_MODE&&$('#modal').classList.contains('open')))renderWatchHistory();else tvHistoryDirty=true;
 }
 function renderWatchHistory(){
- const row=$('#watchRow'),section=$('#continueWatching');if(!row||!section)return;row.replaceChildren();const visibleHistory=watchHistory.filter(r=>CURATED_IDS.has(r.id)&&ageAllowed(r.id));section.hidden=!visibleHistory.length;
+ const row=$('#watchRow'),section=$('#continueWatching');if(!row||!section)return;const visibleHistory=watchHistory.filter(r=>CURATED_IDS.has(r.id)&&ageAllowed(r.id));section.hidden=!visibleHistory.length;
+ if(ATV_TV_MODE){const signature=JSON.stringify([activeProfileId,visibleHistory.map(r=>[r.id,r.season,r.episode,r.position,r.duration,r.thumb,r.source,r.kind])]);if(row.dataset.tvSignature===signature)return;row.dataset.tvSignature=signature}
+ row.replaceChildren();
  for(const record of visibleHistory){
   const a=anime.find(x=>x.id===record.id)||record.anime;const title=titleOf(a);
   const item=document.createElement('article');item.className='watch-item';
@@ -1780,7 +1782,7 @@ function setupTVLayout(){
  if(!ATV_TV_MODE)return;
  const nav=$('.top nav'),searchInput=$('#search');
  if(!nav||!searchInput)return;
- nav.setAttribute('aria-label','Meniu principal TV');
+ nav.setAttribute('aria-label','Meniu principal TV');$('.top .logo').tabIndex=-1;
  const header=$('.top'),topbar=document.createElement('header');topbar.className='tv-topbar';topbar.setAttribute('aria-label','Căutare și profil');
  const searchWrap=searchInput.closest('.discovery-search'),profile=$('#profileSwitch');const clear=document.createElement('button');clear.type='button';clear.id='tvSearchClear';clear.className='tv-search-clear';clear.textContent='×';clear.setAttribute('aria-label','Șterge căutarea');clear.hidden=true;
  const searchButton=document.createElement('button');searchButton.id='tvSearchSubmit';searchButton.type='button';searchButton.className='tv-search-submit';searchButton.textContent='Caută';
@@ -1877,11 +1879,12 @@ function setupHero(items){items=curatedAnime(items);
  $('#heroControls').hidden=heroItems.length<2;showHero(0);restartHero();
 }
 function showHero(i){if(!heroItems.length)return;heroIndex=(i+heroItems.length)%heroItems.length;setHero(heroItems[heroIndex])}
-function restartHero(){clearInterval(heroTimer);const button=$('#heroPause');button.textContent=heroPaused?'▶':'Ⅱ';button.setAttribute('aria-label',heroPaused?'Pornește rotația':'Oprește rotația');if(!heroPaused&&!navigator.connection?.saveData&&heroItems.length>1)heroTimer=setInterval(()=>{if(!document.hidden&&!document.documentElement.classList.contains('atv-tv-lite')&&!document.documentElement.classList.contains('atv-tv-idle')&&$('#profiles').hidden&&!$('#modal').classList.contains('open')&&!$('#home').matches(':focus-within')&&!$('#home').matches(':hover'))showHero(heroIndex+1)},ATV_TV_MODE?20000:8000)}
+function restartHero(){clearInterval(heroTimer);const button=$('#heroPause');button.textContent=heroPaused?'▶':'Ⅱ';button.setAttribute('aria-label',heroPaused?'Pornește rotația':'Oprește rotația');if(!heroPaused&&!navigator.connection?.saveData&&heroItems.length>1&&!(ATV_TV_MODE&&document.documentElement.classList.contains('atv-tv-lite')))heroTimer=setInterval(()=>{if(!document.hidden&&!document.documentElement.classList.contains('atv-tv-lite')&&!document.documentElement.classList.contains('atv-tv-idle')&&$('#profiles').hidden&&!$('#modal').classList.contains('open')&&!$('#home').matches(':focus-within')&&!$('#home').matches(':hover'))showHero(heroIndex+1)},ATV_TV_MODE?20000:8000)}
 $('#heroPrev').onclick=()=>{showHero(heroIndex-1);restartHero()};$('#heroNext').onclick=()=>{showHero(heroIndex+1);restartHero()};$('#heroPause').onclick=()=>{heroPaused=!heroPaused;if(heroPaused){heroBackdropAnimation?.cancel();heroTextAnimation?.cancel()}restartHero()};
 
 function renderHomeSettings(){
  const root=$('#homeShelfOptions'),section=$('#homeCustomize');if(!root||!section)return;section.hidden=!!search.trim();if(section.hidden)return;
+ if(ATV_TV_MODE){const signature=JSON.stringify([activeProfileId,homeLayout]);if(root.dataset.tvSignature===signature)return;root.dataset.tvSignature=signature}
  root.replaceChildren();
  for(const [i,r] of homeLayout.entries()){
   const row=document.createElement('div');row.className='home-shelf-option';
@@ -2342,6 +2345,7 @@ function closeModal(){disposeATVPlayback();if(document.querySelector('#atvStage.
 let searchTimer;$('#search').addEventListener('input',e=>{if(ATV_TV_MODE&&!search.trim()&&e.target.value.trim()){resetCatalogExtras();catalogAvailability='all';catalogFormat='all';catalogOrder='default';genre='ALL';$('#catalogAvailability').value='all';$('#catalogFormat').value='all';$('#catalogOrder').value='default';$('#catalogGenre').value='ALL';document.querySelectorAll('#filters [data-genre]').forEach(x=>x.classList.toggle('active',x.dataset.genre==='ALL'))}search=e.target.value;clearTimeout(searchTimer);if(ATV_TV_MODE)render();else {renderSearchSuggestions();searchTimer=setTimeout(render,100)}});
 $('#search').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(searchTimer);render();rememberSearch(search);$('#catalog').scrollIntoView({block:'start',behavior:'smooth'})}});
 
+let tvLastRepeat=0;
 function directionalCandidate(origin,items,key){
  const horizontal=key==='ArrowLeft'||key==='ArrowRight',sign=key==='ArrowLeft'||key==='ArrowUp'?-1:1;
  const ox=origin.left+origin.width/2,oy=origin.top+origin.height/2;let winner=null,best=Infinity;
@@ -2402,11 +2406,10 @@ document.addEventListener('keydown',e=>{
  const active=document.activeElement;if(active?.matches('input,textarea,video,audio,iframe,[contenteditable=true]')&&!((ATV_TV_MODE&&active?.matches('input[type=checkbox]'))))return;
  if(active?.matches('select')&&!(ATV_TV_MODE&&active.closest('#modal.open')&&['ArrowUp','ArrowDown'].includes(e.key)))return;
  const scope=!$('#profiles').hidden?$('#profiles'):$('#modal').classList.contains('open')&&!isMiniPlayer()?($('#atvStage.expanded')||$('#modal')):document;
- const nodes=Array.from(scope.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),[tabindex="0"]')).filter(node=>!node.closest('[hidden],[inert]')&&node.getClientRects().length&&getComputedStyle(node).visibility!=='hidden'&&node.tabIndex>=0);
- if(!nodes.length)return;
- if(!nodes.includes(active)){if(active!==document.body&&active!==document.documentElement&&!(ATV_TV_MODE&&scope!==document))return;e.preventDefault();document.body.classList.add('tv-navigation');const target=ATV_TV_MODE&&scope!==document?(scope.querySelector('#atvEpisodes button.active')||nodes[0]):nodes[0];target.focus({preventScroll:true});target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});return}
+ if(ATV_TV_MODE&&scope===document){const now=performance.now();if(e.repeat&&now-tvLastRepeat<100){e.preventDefault();return}tvLastRepeat=now}
  if(ATV_TV_MODE&&scope===document){
   const rail=$('.top nav'),railLinks=[...rail.querySelectorAll('a')].filter(n=>n.getClientRects().length);
+  if(active===document.body||active===document.documentElement||active?.matches('.top .logo')){e.preventDefault();(rail.querySelector('a.active')||railLinks[0])?.focus({preventScroll:true});return}
   if(railLinks.includes(active)){
    let target=null;const index=railLinks.indexOf(active);
    if(e.key==='ArrowUp'||e.key==='ArrowDown')target=railLinks[Math.max(0,Math.min(railLinks.length-1,index+(e.key==='ArrowDown'?1:-1)))];
@@ -2414,9 +2417,13 @@ document.addEventListener('keydown',e=>{
     const hash=active.getAttribute('href'),section=hash?.startsWith('#')?document.getElementById(hash.slice(1)):null;
     target=active.id==='tvSearch'?$('#search'):section?.querySelector('.tv-card-main,.watch-open')||section?.querySelector('#heroDetails,.home-custom summary,.chip,button:not(:disabled)')||$('#heroDetails');
    }else if(e.key==='ArrowLeft')target=active;
-   if(target&&target.getClientRects().length){e.preventDefault();target.focus({preventScroll:true});if(!rail.contains(target))target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});return}
+   e.preventDefault();if(target&&target.getClientRects().length){target.focus({preventScroll:true});if(!rail.contains(target))target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'})}return
   }
   const target=tvCardDirectional(active,e.key);if(target){e.preventDefault();target.focus({preventScroll:true});target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});return}}
+ const nodes=Array.from(scope.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),[tabindex="0"]')).filter(node=>!node.closest('[hidden],[inert]')&&node.getClientRects().length&&getComputedStyle(node).visibility!=='hidden'&&node.tabIndex>=0);
+ if(!nodes.length)return;
+ if(!nodes.includes(active)){if(active!==document.body&&active!==document.documentElement&&!(ATV_TV_MODE&&scope!==document))return;e.preventDefault();document.body.classList.add('tv-navigation');const target=ATV_TV_MODE&&scope!==document?(scope.querySelector('#atvEpisodes button.active')||nodes[0]):nodes[0];target.focus({preventScroll:true});target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});return}
+
  const originCard=ATV_TV_MODE?active.closest('.tv-catalog-card'):null;
  const items=nodes.filter(node=>node!==active&&!active.contains(node)&&!node.contains(active)&&!(ATV_TV_MODE&&scope===document&&(node.classList.contains('tv-card-list')||(originCard&&originCard.contains(node))))).map(node=>({node,rect:node.getBoundingClientRect()}));
  if(ATV_TV_MODE&&scope===document&&e.key==='ArrowLeft'&&!active.closest('.top')&&!active.closest('input,select,iframe')){const row=active.closest('.shelf-row,.watch-row,.grid');const cards=row?Array.from(row.querySelectorAll('.card,.watch-card,[tabindex="0"]')).filter(x=>!x.closest('[hidden]')):[];const first=cards[0];if(first&&(first===active||first.contains(active))&&row.scrollLeft<5){const link=$('.top nav a.active')||$('.top nav a');if(link){e.preventDefault();link.focus({preventScroll:true});return}}}
