@@ -1,4 +1,4 @@
-name: Publish AnimeRoTv 2.1.1 Fluid Experience
+name: Publish AnimeRoTv 2.2.0 Project Evolution
 
 on:
   push:
@@ -34,8 +34,8 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.1.1
-          name: AnimeRoTv 2.1.1 – Fluid Experience
+          tag_name: v2.2.0
+          name: AnimeRoTv 2.2.0 – Project Evolution
           generate_release_notes: true
           make_latest: true
           files: app/build/outputs/apk/debug/app-debug.apk

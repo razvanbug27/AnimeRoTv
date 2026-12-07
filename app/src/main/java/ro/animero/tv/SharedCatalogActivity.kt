@@ -101,9 +101,13 @@ class SharedCatalogActivity : ComponentActivity() {
     private var bridgeReady = false
     private var directPlaying = false
     private var pipRequested = false
-    private var settingsDialog: android.app.AlertDialog? = null
-    private var updateRunning = false
-    private var latestVersion: String? = null
+    private var settingsPanel: ComposeView? = null
+    private var ambientPanel: ComposeView? = null
+    private var ambientWakeKey = -1
+    private val settingRevision = mutableStateOf(0)
+    private val focusRevision = mutableStateOf(0)
+    private val focusBookmarks = mutableMapOf<String, TvFocusBookmark>()
+    private val ambientTimer = Runnable { showAmbient(false) }
     private val nativePrefs by lazy { getSharedPreferences("atv_native_settings", MODE_PRIVATE) }
     private val versionName: String get() = packageManager.getPackageInfo(packageName, 0).versionName ?: "2.0.0"
     private val cursorIdle = Runnable { cursorLayer?.alpha = 0f }
@@ -282,6 +286,8 @@ class SharedCatalogActivity : ComponentActivity() {
         setContentView(root)
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
+                if (ambientPanel != null) { hideAmbient(); return }
+                if (settingsPanel != null) { closeNativeSettings(); return }
                 if (nativeVisible) {
                     if (nativeProfiles.value != null) { closeNativeProfiles(); return }
                     if (nativePage.value != "Acasă") { nativePage.value = "Acasă"; nativeQuery.value = ""; return }
@@ -313,7 +319,7 @@ class SharedCatalogActivity : ComponentActivity() {
             window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_FULLSCREEN or
                 View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
         }
-        if (isTv && !introDone && nativePrefs.getBoolean("intro", true)) {
+        if (isTv && !introDone) {
             startTvIntro()
         } else {
             if (savedInstanceState == null || browser.restoreState(savedInstanceState) == null) {
@@ -322,7 +328,6 @@ class SharedCatalogActivity : ComponentActivity() {
             introDone = true
             browser.requestFocus()
         }
-        if (isTv && nativePrefs.getBoolean("updates", true)) checkUpdates(false)
     }
 
     private fun canUseCursor(): Boolean =
@@ -475,13 +480,23 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-        if (nativeVisible && (event.keyCode == KeyEvent.KEYCODE_MENU || event.keyCode == KeyEvent.KEYCODE_SEARCH)) {
+        if (ambientWakeKey == event.keyCode) {
+            if (event.action == KeyEvent.ACTION_UP) ambientWakeKey = -1
+            return true
+        }
+        if (ambientPanel != null && event.action == KeyEvent.ACTION_DOWN) {
+            ambientWakeKey = event.keyCode
+            hideAmbient()
+            return true
+        }
+        if (event.action == KeyEvent.ACTION_DOWN) resetAmbientTimer()
+        if (settingsPanel == null && nativeVisible && (event.keyCode == KeyEvent.KEYCODE_MENU || event.keyCode == KeyEvent.KEYCODE_SEARCH)) {
             if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) {
                 if (event.keyCode == KeyEvent.KEYCODE_MENU) showNativeSettings() else if (nativeProfiles.value == null) startVoiceSearch()
             }
             return true
         }
-        if (nativeVisible) return super.dispatchKeyEvent(event)
+        if (settingsPanel != null || nativeVisible) return super.dispatchKeyEvent(event)
         if (isTv && canUseCursor() && event.keyCode == KeyEvent.KEYCODE_MENU) {
             if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) {
                 if (externalPlayerOpen || fullscreenView != null || cursorActive) setCursorActive(!cursorActive)
@@ -619,6 +634,8 @@ class SharedCatalogActivity : ComponentActivity() {
 
     override fun onPause() {
         super.onPause()
+        root.removeCallbacks(ambientTimer)
+        hideAmbient(false)
         stopNativeScan()
         stopCursorWatch()
         setCursorActive(false)
@@ -634,6 +651,7 @@ class SharedCatalogActivity : ComponentActivity() {
         browser.onResume()
         startCursorWatch()
         startNativeScan()
+        resetAmbientTimer()
         introPlayer?.let { it.play(); introHandler.removeCallbacks(introTimeout); introHandler.postDelayed(introTimeout, 60000L) }
     }
 
@@ -646,7 +664,9 @@ class SharedCatalogActivity : ComponentActivity() {
         setCursorActive(false)
         if (introPlayer != null || introView != null) releaseTvIntro()
         leaveFullscreen()
-        settingsDialog?.dismiss()
+        closeNativeSettings()
+        hideAmbient(false)
+        root.removeCallbacks(ambientTimer)
         closeNativePort()
         if (!browserDead) {
             browser.stopLoading()
@@ -712,44 +732,108 @@ class SharedCatalogActivity : ComponentActivity() {
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
     }
 
+    private fun bookmarkFor(profile: String, page: String): TvFocusBookmark? {
+        val key = profile + "|" + page
+        return focusBookmarks[key] ?: runCatching {
+            val value = nativePrefs.getString("focus|" + key, null) ?: return null
+            val obj = JSONObject(value)
+            TvFocusBookmark(obj.getInt("id"), obj.getString("shelf")).also { focusBookmarks[key] = it }
+        }.getOrNull()
+    }
+
+    private fun resetAmbientTimer() {
+        if (!::root.isInitialized) return
+        root.removeCallbacks(ambientTimer)
+        if (isTv && nativeVisible && nativeProfiles.value == null && settingsPanel == null && ambientPanel == null &&
+            nativePrefs.getBoolean("ambient", true) && !directPlaying && !externalPlayerOpen && fullscreenView == null &&
+            introPlayer == null && hasWindowFocus()) {
+            root.postDelayed(ambientTimer, nativePrefs.getInt("ambientMinutes", 3).coerceIn(1, 10) * 60000L)
+        }
+    }
+
+    private fun showAmbient(manual: Boolean) {
+        if (!isTv || !nativeVisible || nativeProfiles.value != null || settingsPanel != null || ambientPanel != null ||
+            directPlaying || externalPlayerOpen || fullscreenView != null || introPlayer != null || isFinishing || isDestroyed ||
+            !hasWindowFocus() || (!manual && !nativePrefs.getBoolean("ambient", true))) return
+        root.removeCallbacks(ambientTimer)
+        val panel = ComposeView(this)
+        ambientPanel = panel
+        panel.setContent { NativeAmbientScreen(onExit = { hideAmbient() }) }
+        root.addView(panel, FrameLayout.LayoutParams(-1, -1))
+        panel.requestFocus()
+    }
+
+    private fun hideAmbient(restore: Boolean = true) {
+        val panel = ambientPanel ?: return
+        ambientPanel = null
+        root.removeView(panel)
+        panel.disposeComposition()
+        if (restore && nativeVisible) { nativeHome?.requestFocus(); focusRevision.value++; resetAmbientTimer() }
+    }
+
+    private fun closeNativeSettings() {
+        val panel = settingsPanel ?: return
+        settingsPanel = null
+        root.removeView(panel)
+        panel.disposeComposition()
+        if (nativeVisible) { nativeHome?.requestFocus(); focusRevision.value++ }
+        else if (!browserDead && ::browser.isInitialized) browser.requestFocus()
+        resetAmbientTimer()
+    }
+
     private fun showNativeSettings() {
-        if (!isTv || isFinishing || isDestroyed || settingsDialog?.isShowing == true) return
-        val speed = nativePrefs.getInt("cursorSpeed", 2)
-        val idle = nativePrefs.getInt("cursorIdle", 5)
-        val intro = nativePrefs.getBoolean("intro", true)
-        val updates = nativePrefs.getBoolean("updates", true)
-        val rows = arrayOf(
-            "Navigare rapidă", "Caută vocal", "Cursor: " + listOf("Lent", "Normal", "Rapid")[(speed - 1).coerceIn(0, 2)],
-            "Ascundere cursor: " + idle + " sec", "Intro de Crăciun: " + if (intro) "Activat" else "Dezactivat",
-            "Diagnosticare conexiune și memorie", "Curăță cache-ul", "Mini-player în afara aplicației (PiP)",
-            "Verifică actualizările" + (latestVersion?.let { " • " + it } ?: ""),
-            "Verificare automată: " + if (updates) "Activată" else "Dezactivată",
-            "Despre AnimeRoTV " + versionName,
-            "Interfață TV: " + if (nativeEnabled) "Nativă (beta)" else "Clasică"
-        )
-        settingsDialog = android.app.AlertDialog.Builder(this).setTitle("AnimeRoTV • Setări Android TV")
-            .setItems(rows) { _, i ->
-                when (i) {
-                    0 -> showNativeNavigation()
-                    1 -> startVoiceSearch()
-                    2 -> { nativePrefs.edit().putInt("cursorSpeed", speed % 3 + 1).apply(); root.post { showNativeSettings() } }
-                    3 -> { nativePrefs.edit().putInt("cursorIdle", if (idle == 3) 5 else if (idle == 5) 10 else 3).apply(); root.post { showNativeSettings() } }
-                    4 -> { nativePrefs.edit().putBoolean("intro", !intro).apply(); root.post { showNativeSettings() } }
-                    5 -> showDiagnostics()
-                    6 -> confirmCacheClear()
-                    7 -> root.post { enterVideoPip() }
-                    8 -> checkUpdates(true)
-                    9 -> { nativePrefs.edit().putBoolean("updates", !updates).apply(); root.post { showNativeSettings() } }
-                    11 -> {
+        if (!isTv || isFinishing || isDestroyed || settingsPanel != null || introPlayer != null) return
+        hideAmbient(false)
+        root.removeCallbacks(ambientTimer)
+        val panel = ComposeView(this)
+        settingsPanel = panel
+        panel.setContent {
+            val revision = settingRevision.value
+            val speed = nativePrefs.getInt("cursorSpeed", 2)
+            val idle = nativePrefs.getInt("cursorIdle", 5)
+            val ambient = nativePrefs.getBoolean("ambient", true)
+            val minutes = nativePrefs.getInt("ambientMinutes", 3)
+            val fast = nativePrefs.getBoolean("fastScroll", true)
+            val memory = nativePrefs.getBoolean("focusMemory", true)
+            val rows = listOf(
+                TvSetting("General", "Interfață TV", if (nativeEnabled) "Nativă" else "Clasică", "Schimbă interfața aplicației", "ui"),
+                TvSetting("Navigare", "Focus Memory", if (memory) "Activat" else "Dezactivat", "Revino la anime-ul selectat", "memory"),
+                TvSetting("Navigare", "Fast Scroll", if (fast) "Activat" else "Dezactivat", "Salturi rapide prin catalog", "fast"),
+                TvSetting("Navigare", "Viteză cursor", listOf("Lent", "Normal", "Rapid")[(speed - 1).coerceIn(0, 2)], "Pentru playerul extern", "speed"),
+                TvSetting("Navigare", "Ascundere cursor", idle.toString() + " sec", "Timp de inactivitate", "idle"),
+                TvSetting("Anime Ambient", "Screensaver", if (ambient) "Activat" else "Dezactivat", "Doar în meniul nativ", "ambient"),
+                TvSetting("Anime Ambient", "Pornire automată", minutes.toString() + " min", "După inactivitate", "minutes"),
+                TvSetting("Anime Ambient", "Previzualizare", "Deschide", "Ceas și peisaj nocturn", "preview"),
+                TvSetting("Sistem", "Diagnosticare", "Deschide", "Rețea, RAM și WebView", "diagnostics"),
+                TvSetting("Sistem", "Curăță cache-ul", "Deschide", "Păstrează profilurile și istoricul", "cache"),
+                TvSetting("Sistem", "Mini-player PiP", "Deschide", "Doar pentru video direct compatibil", "pip"),
+                TvSetting("Despre", "AnimeRoTV", versionName, "Android TV · Project Evolution", "about")
+            )
+            NativeSettingsScreen(rows, revision, onClose = { closeNativeSettings() }) { action ->
+                when (action) {
+                    "ui" -> {
+                        closeNativeSettings()
                         if (nativeEnabled) switchToClassic()
                         else { nativePrefs.edit().putBoolean("nativeUi", true).apply(); nativePage.value = "Acasă"; root.post { scanNativeHome() } }
                     }
-                    10 -> android.app.AlertDialog.Builder(this).setTitle("AnimeRoTV " + versionName)
-                        .setMessage("Android TV Edition • Playerul și catalogul online rămân sincronizate. MENU deschide setările; în playerul extern MENU controlează cursorul.")
-                        .setPositiveButton("OK", null).show()
+                    "memory" -> nativePrefs.edit().putBoolean("focusMemory", !memory).apply()
+                    "fast" -> nativePrefs.edit().putBoolean("fastScroll", !fast).apply()
+                    "speed" -> nativePrefs.edit().putInt("cursorSpeed", speed % 3 + 1).apply()
+                    "idle" -> nativePrefs.edit().putInt("cursorIdle", if (idle == 3) 5 else if (idle == 5) 10 else 3).apply()
+                    "ambient" -> nativePrefs.edit().putBoolean("ambient", !ambient).apply()
+                    "minutes" -> { val values = listOf(1, 3, 5, 10); nativePrefs.edit().putInt("ambientMinutes", values[(values.indexOf(minutes) + 1) % values.size]).apply() }
+                    "preview" -> { closeNativeSettings(); root.post { if (nativeVisible && nativeProfiles.value == null) showAmbient(true) else notifyNative("Deschide catalogul nativ pentru Ambient.") } }
+                    "diagnostics" -> { closeNativeSettings(); showDiagnostics() }
+                    "cache" -> { closeNativeSettings(); confirmCacheClear() }
+                    "pip" -> { closeNativeSettings(); enterVideoPip() }
+                    "about" -> { closeNativeSettings(); android.app.AlertDialog.Builder(this).setTitle("AnimeRoTV " + versionName).setMessage("Android TV Edition • Project Evolution").setPositiveButton("OK", null).show() }
                 }
-            }.setNegativeButton("Închide", null).create()
-        settingsDialog?.show()
+                settingRevision.value++
+                focusRevision.value++
+            }
+        }
+        root.addView(panel, FrameLayout.LayoutParams(-1, -1))
+        panel.requestFocus()
     }
 
     private fun showNativeNavigation() {
@@ -839,48 +923,6 @@ class SharedCatalogActivity : ComponentActivity() {
         super.onStop()
     }
 
-    private fun checkUpdates(manual: Boolean) {
-        if (updateRunning) { if (manual) notifyNative("Verificarea este în desfășurare."); return }
-        val now = System.currentTimeMillis()
-        if (!manual && now - nativePrefs.getLong("lastUpdateCheck", 0L) < 86400000L) return
-        updateRunning = true
-        Thread {
-            var found: String? = null
-            var failure = false
-            try {
-                val connection = URL("https://api.github.com/repos/razvanbug27/AnimeRoTv/releases/latest").openConnection() as HttpURLConnection
-                try {
-                    connection.connectTimeout = 5000; connection.readTimeout = 5000
-                    connection.setRequestProperty("Accept", "application/vnd.github+json")
-                    if (connection.responseCode == 200) {
-                        val tag = JSONObject(connection.inputStream.bufferedReader().use { it.readText() }).optString("tag_name")
-                        if (Regex("v?[0-9]+[.][0-9]+[.][0-9]+").matches(tag)) found = tag.removePrefix("v") else failure = true
-                    } else failure = true
-                } finally { connection.disconnect() }
-            } catch (_: Exception) { failure = true }
-            runOnUiThread {
-                updateRunning = false
-                if (isFinishing || isDestroyed) return@runOnUiThread
-                if (!failure && found != null) {
-                    nativePrefs.edit().putLong("lastUpdateCheck", now).apply()
-                    val remote = found!!
-                    fun numbers(v: String) = v.split('.').map { it.toIntOrNull() ?: 0 }
-                    val a = numbers(remote); val b = numbers(versionName)
-                    val newer = (0..2).map { (a.getOrNull(it) ?: 0).compareTo(b.getOrNull(it) ?: 0) }.firstOrNull { it != 0 } == 1
-                    latestVersion = if (newer) remote else null
-                    if (newer && manual) android.app.AlertDialog.Builder(this).setTitle("Actualizare disponibilă: " + remote)
-                        .setMessage("Descarcă versiunea oficială din pagina Releases. Instalarea rămâne manuală.")
-                        .setPositiveButton("Deschide Releases") { _, _ ->
-                            try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/razvanbug27/AnimeRoTv/releases/latest"))) }
-                            catch (_: Exception) { notifyNative("Deschide pagina Releases GitHub de pe telefon.") }
-                        }.setNegativeButton("Mai târziu", null).show()
-                    else if (newer && !directPlaying && !externalPlayerOpen) notifyNative("AnimeRoTV " + remote + " este disponibil.")
-                    else if (manual) notifyNative("Ai ultima versiune disponibilă.")
-                } else if (manual) notifyNative("Nu am putut verifica actualizările. Încearcă din nou.")
-            }
-        }.start()
-    }
-
     private fun startNativeScan() {
         if (!isTv || nativeScanRunning) return
         nativeScanRunning = true
@@ -915,11 +957,13 @@ class SharedCatalogActivity : ComponentActivity() {
                     nativeProfiles.value = runCatching { NativeProfilesSnapshot.parse(objectValue) }.getOrNull()
                     nativeLastJson = json
                 }
-                if (nativeProfiles.value != null) showNativeHome()
+                if (nativeProfiles.value != null) { hideAmbient(false); root.removeCallbacks(ambientTimer); showNativeHome() }
                 return@evaluateJavascript
             }
             nativeProfileClassic = false
+            val wasProfiles = nativeProfiles.value != null
             nativeProfiles.value = null
+            if (wasProfiles) { focusRevision.value++; resetAmbientTimer() }
             if (json != nativeLastJson) {
                 val data = runCatching { NativeCatalogSnapshot.parse(objectValue) }.getOrNull()
                 if (data == null || data.items.isEmpty()) { hideNativeHome(); return@evaluateJavascript }
@@ -939,6 +983,7 @@ class SharedCatalogActivity : ComponentActivity() {
         val panel = nativeHome ?: ComposeView(this).also { compose ->
             compose.setContent {
                 val profiles = nativeProfiles.value
+                val revision = settingRevision.value
                 if (profiles != null) NativeProfilesScreen(
                     data = profiles, message = nativeProfileMessage.value,
                     onSelect = { selectNativeProfile(it) },
@@ -947,9 +992,20 @@ class SharedCatalogActivity : ComponentActivity() {
                     onClose = { closeNativeProfiles() }, onClassic = { openClassicProfiles() }
                 ) else NativeTvHome(
                     data = nativeData.value, page = nativePage.value, query = nativeQuery.value,
-                    onPage = { nativePage.value = it; if (it != "Caută") nativeQuery.value = "" },
+                    onPage = { nativePage.value = it; if (it != "Caută") nativeQuery.value = ""; focusRevision.value++ },
                     onQuery = { nativeQuery.value = it },
-                    onOpen = { item, resume -> openNativeTitle(item.id, resume) },
+                    onOpen = { item, resume, shelf ->
+                        if (nativePrefs.getBoolean("focusMemory", true)) {
+                            val key = nativeData.value.profile + "|" + nativePage.value
+                            val bookmark = TvFocusBookmark(item.id, shelf)
+                            focusBookmarks[key] = bookmark
+                            nativePrefs.edit().putString("focus|" + key, JSONObject().put("id", item.id).put("shelf", shelf).toString()).apply()
+                        }
+                        openNativeTitle(item.id, resume)
+                    },
+                    restoreFocus = if (nativePrefs.getBoolean("focusMemory", true)) bookmarkFor(nativeData.value.profile, nativePage.value) else null,
+                    focusRevision = focusRevision.value + revision,
+                    fastScroll = nativePrefs.getBoolean("fastScroll", true),
                     onProfile = { openNativeProfiles() }, onSettings = { showNativeSettings() },
                     onClassic = { switchToClassic() }, onVoice = { startVoiceSearch() }
                 )
@@ -960,12 +1016,17 @@ class SharedCatalogActivity : ComponentActivity() {
         browser.visibility = View.INVISIBLE
         panel.visibility = View.VISIBLE
         panel.bringToFront()
-        panel.requestFocus()
+        settingsPanel?.bringToFront()
+        if (settingsPanel == null) panel.requestFocus()
+        focusRevision.value++
+        resetAmbientTimer()
     }
 
     private fun hideNativeHome() {
         if (!nativeVisible) return
         nativeVisible = false
+        root.removeCallbacks(ambientTimer)
+        hideAmbient(false)
         nativeHome?.visibility = View.GONE
         if (!browserDead && ::browser.isInitialized && fullscreenView == null && introPlayer == null) {
             browser.visibility = View.VISIBLE
@@ -1034,6 +1095,7 @@ class SharedCatalogActivity : ComponentActivity() {
 
     private fun openNativeTitle(id: Int, resume: Boolean) {
         if (id <= 0 || !nativeVisible || !canUsePage()) return
+        closeNativeSettings()
         nativeGeneration++
         nativeScanBusy = false
         hideNativeHome()

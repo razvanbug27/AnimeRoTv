@@ -73,7 +73,8 @@ private val TvMuted = Color(0xFFA9A9B4)
 internal fun NativeTvHome(
     data: NativeCatalogSnapshot, page: String, query: String,
     onPage: (String) -> Unit, onQuery: (String) -> Unit,
-    onOpen: (NativeTitle, Boolean) -> Unit, onProfile: () -> Unit,
+    onOpen: (NativeTitle, Boolean, String) -> Unit, onProfile: () -> Unit,
+    restoreFocus: TvFocusBookmark?, focusRevision: Int, fastScroll: Boolean,
     onSettings: () -> Unit, onClassic: () -> Unit, onVoice: () -> Unit
 ) {
     val continueItems = remember(data) { data.history.mapNotNull { id -> data.items.firstOrNull { it.id == id } } }
@@ -93,6 +94,17 @@ internal fun NativeTvHome(
     LaunchedEffect(pendingFeature) { if (pendingFeature != null) { delay(300); featured = pendingFeature } }
     val hero = data.items.firstOrNull { it.id == featured } ?: data.items.firstOrNull()
     val first = remember { FocusRequester() }
+    val heroFocus = remember { FocusRequester() }
+    val targetFocus = remember { FocusRequester() }
+    val homeShelves = remember(data, continueItems, favorites) {
+        listOf(
+            Triple("Continuă vizionarea", continueItems, true),
+            Triple("Descoperă anime", data.items.take(18), false),
+            Triple("Lista mea", favorites, false),
+            Triple("Filme anime", data.items.filter { it.movie }, false),
+            Triple("Seriale anime", data.items.filter { !it.movie }, false)
+        ).filter { it.second.isNotEmpty() }
+    }
     MaterialTheme(colorScheme = darkColorScheme(primary = TvRed, background = TvBlack, surface = TvPanel)) {
         Row(Modifier.fillMaxSize().background(TvBlack).padding(horizontal = 24.dp, vertical = 16.dp)) {
             Column(Modifier.width(150.dp).fillMaxHeight().padding(end = 14.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
@@ -117,9 +129,31 @@ internal fun NativeTvHome(
                 var currentRow by remember { mutableIntStateOf(-1) }
                 var jumping by remember { mutableStateOf(false) }
                 val headerCount = if (page == "Caută") 3 else 2
+                LaunchedEffect(focusRevision, page, data.profile) {
+                    if (restoreFocus == null) { runCatching { first.requestFocus() }; return@LaunchedEffect }
+                    if (page == "Acasă") {
+                        if (restoreFocus.shelf == "hero") {
+                            featured = restoreFocus.id
+                            listState.scrollToItem(0)
+                            withFrameNanos { }
+                            runCatching { heroFocus.requestFocus() }
+                        } else {
+                            val row = homeShelves.indexOfFirst { it.first == restoreFocus.shelf && it.second.any { a -> a.id == restoreFocus.id } }
+                            if (row >= 0) listState.scrollToItem(row + 1)
+                            else runCatching { first.requestFocus() }
+                        }
+                    } else {
+                        val index = selected.indexOfFirst { it.id == restoreFocus.id }
+                        if (index >= 0) {
+                            listState.scrollToItem(index / 4 + headerCount)
+                            repeat(3) { withFrameNanos { } }
+                            runCatching { targetFocus.requestFocus() }
+                        } else runCatching { first.requestFocus() }
+                    }
+                }
                 LazyColumn(Modifier.weight(1f).fillMaxHeight().onPreviewKeyEvent { event ->
                     val e = event.nativeKeyEvent
-                    if (page == "Acasă" || groups.isEmpty() || e.action != android.view.KeyEvent.ACTION_DOWN) false
+                    if (!fastScroll || page == "Acasă" || groups.isEmpty() || e.action != android.view.KeyEvent.ACTION_DOWN) false
                     else {
                         val direction = when (e.keyCode) {
                             android.view.KeyEvent.KEYCODE_PAGE_DOWN -> 1
@@ -143,14 +177,12 @@ internal fun NativeTvHome(
                 }, state = listState, verticalArrangement = Arrangement.spacedBy(12.dp),
                     contentPadding = PaddingValues(bottom = 20.dp)) {
                     if (page == "Acasă" && hero != null) {
-                        item { NativeHero(hero, { onOpen(hero, false) }) }
-                        if (continueItems.isNotEmpty()) item {
-                            NativeShelf("Continuă vizionarea", continueItems, true, { pendingFeature = it.id }, onOpen)
+                        item(key = "hero") { NativeHero(hero, { onOpen(hero, false, "hero") }, heroFocus) }
+                        items(homeShelves, key = { it.first }) { shelf ->
+                            NativeShelf(shelf.first, shelf.second, shelf.third, { pendingFeature = it.id },
+                                { title, resume -> onOpen(title, resume, shelf.first) },
+                                restoreFocus?.takeIf { it.shelf == shelf.first }?.id, focusRevision)
                         }
-                        item { NativeShelf("Descoperă anime", data.items.take(18), false, { pendingFeature = it.id }, onOpen) }
-                        if (favorites.isNotEmpty()) item { NativeShelf("Lista mea", favorites, false, { pendingFeature = it.id }, onOpen) }
-                        item { NativeShelf("Filme anime", data.items.filter { it.movie }, false, { pendingFeature = it.id }, onOpen) }
-                        item { NativeShelf("Seriale anime", data.items.filter { !it.movie }, false, { pendingFeature = it.id }, onOpen) }
                     } else {
                         item { Text(page, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 29.sp) }
                         if (page == "Caută") item {
@@ -164,7 +196,12 @@ internal fun NativeTvHome(
                         if (selected.isEmpty()) item { Text("Nu sunt titluri în această secțiune.", color = TvMuted) }
                         itemsIndexed(groups, key = { _, group -> group.first().id }) { row, group ->
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                group.forEachIndexed { column, a -> NativeTile(a, page == "Continuă", { currentRow = row }, { onOpen(a, page == "Continuă") }, if (column == 0) Modifier.weight(1f).focusRequester(rowFocus[row]) else Modifier.weight(1f)) }
+                                group.forEachIndexed { column, a ->
+                                    var mod = Modifier.weight(1f)
+                                    if (column == 0) mod = mod.focusRequester(rowFocus[row])
+                                    if (restoreFocus?.id == a.id) mod = mod.focusRequester(targetFocus)
+                                    NativeTile(a, page == "Continuă", { currentRow = row }, { onOpen(a, page == "Continuă", "grid") }, mod)
+                                }
                                 repeat(4 - group.size) { Spacer(Modifier.weight(1f)) }
                             }
                         }
@@ -172,7 +209,6 @@ internal fun NativeTvHome(
                 }
             }
         }
-        LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
     }
 }
 
@@ -190,7 +226,7 @@ private fun NativeRail(label: String, selected: Boolean, onClick: () -> Unit, mo
 }
 
 @Composable
-private fun NativeHero(a: NativeTitle, open: () -> Unit) {
+private fun NativeHero(a: NativeTitle, open: () -> Unit, focus: FocusRequester) {
     Box(Modifier.fillMaxWidth().height(184.dp).clip(RoundedCornerShape(14.dp)).background(TvPanel)) {
         if (a.banner.isNotBlank()) AsyncImage(model = a.banner, contentDescription = null,
             modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
@@ -201,27 +237,41 @@ private fun NativeHero(a: NativeTitle, open: () -> Unit) {
             Text(listOf(a.year.takeIf { it > 0 }?.toString() ?: "", if (a.movie) "Film" else "Serial", a.genres).filter { it.isNotBlank() }.joinToString("  •  "),
                 color = TvMuted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(a.description, color = Color(0xFFDDDDDF), fontSize = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            NativeAction("▶  Deschide anime", open)
+            NativeAction("▶  Deschide anime", open, Modifier.focusRequester(focus))
         }
     }
 }
 
 @Composable
-private fun NativeAction(label: String, onClick: () -> Unit) {
+private fun NativeAction(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     var focused by remember { mutableStateOf(false) }
-    Box(Modifier.clip(RoundedCornerShape(7.dp)).onFocusChanged { focused = it.isFocused }
+    Box(modifier.clip(RoundedCornerShape(7.dp)).onFocusChanged { focused = it.isFocused }
         .background(if (focused) Color.White else TvRed).clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 8.dp)) {
         Text(label, color = if (focused) Color.Black else Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp)
     }
 }
 
 @Composable
-private fun NativeShelf(label: String, titles: List<NativeTitle>, resume: Boolean, onFocus: (NativeTitle) -> Unit, onOpen: (NativeTitle, Boolean) -> Unit) {
+private fun NativeShelf(label: String, titles: List<NativeTitle>, resume: Boolean, onFocus: (NativeTitle) -> Unit,
+    onOpen: (NativeTitle, Boolean) -> Unit, restoreId: Int?, revision: Int) {
     if (titles.isEmpty()) return
+    val state = rememberLazyListState()
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(revision, restoreId) {
+        val index = titles.indexOfFirst { it.id == restoreId }
+        if (index >= 0) {
+            state.scrollToItem(index)
+            repeat(3) { withFrameNanos { } }
+            runCatching { focus.requestFocus() }
+        }
+    }
     Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
         Text(label, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp)
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(3.dp)) {
-            items(titles, key = { it.id }) { a -> NativeTile(a, resume, { onFocus(a) }, { onOpen(a, resume) }, Modifier.width(166.dp)) }
+        LazyRow(state = state, horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(3.dp)) {
+            items(titles, key = { it.id }) { a ->
+                NativeTile(a, resume, { onFocus(a) }, { onOpen(a, resume) },
+                    if (a.id == restoreId) Modifier.width(166.dp).focusRequester(focus) else Modifier.width(166.dp))
+            }
         }
     }
 }
