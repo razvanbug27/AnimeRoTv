@@ -29,6 +29,7 @@ jobs:
           DISCORD_WEBHOOK_EPISODES: ${{ secrets.DISCORD_WEBHOOK_EPISODES }}
           DISCORD_WEBHOOK_ANIME: ${{ secrets.DISCORD_WEBHOOK_ANIME }}
           DISCORD_WEBHOOK_MOVIES: ${{ secrets.DISCORD_WEBHOOK_MOVIES }}
+          DISCORD_ROLE_IDS: ${{ vars.DISCORD_ROLE_IDS }}
           TEST_KIND: ${{ inputs.test_kind }}
           EVENT_NAME: ${{ github.event_name }}
           BEFORE_SHA: ${{ github.event.before }}

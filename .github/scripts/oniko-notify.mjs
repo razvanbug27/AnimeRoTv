@@ -34,7 +34,7 @@ function makeEmbed(e,meta){const kind=classify(e,meta),{a,all,added}=e;const nam
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function metadata(id){
   try {
-    const r=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:'query ($id: Int) { Media(id: $id, type: ANIME) { format status episodes genres description(asHtml: false) coverImage { large } } }',variables:{id:Number(id)}}),signal:AbortSignal.timeout(10000)});
+    const r=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query:'query ($id: Int) { Media(id: $id, type: ANIME) { format status episodes genres tags { name isMediaSpoiler isGeneralSpoiler } description(asHtml: false) coverImage { large } } }',variables:{id:Number(id)}}),signal:AbortSignal.timeout(10000)});
     return r.ok?(await r.json()).data?.Media:null;
   } catch {return null;}
 }
@@ -59,9 +59,39 @@ function webhookFor(channel){
   url.searchParams.set('wait','true');
   return url;
 }
-async function send(embed,channel){
+// Only configured opt-in notification roles may be mentioned. Never parse everyone or user mentions.
+const roleKeys=['episodes','shonen','shojo','isekai','romance','horror','drama','comedy'];
+function configuredRoles(raw=process.env.DISCORD_ROLE_IDS){
+  if(!raw?.trim())return {};
+  let value;
+  try{value=JSON.parse(raw)}catch{throw new Error('DISCORD_ROLE_IDS must be valid JSON');}
+  if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('DISCORD_ROLE_IDS must be a JSON object');
+  const result={};
+  for(const [key,id] of Object.entries(value)){
+    if(!roleKeys.includes(key)||typeof id!=='string'||!/^\d{17,20}$/.test(id))throw new Error('Invalid role configuration for '+key);
+    result[key]=id;
+  }
+  return result;
+}
+function roleMentions(event,meta,kind,config){
+  const keys=new Set();
+  if(kind==='episodes'||event.added.length>0)keys.add('episodes');
+  const normalized=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  const genres=Array.isArray(event.a.genuri)&&event.a.genuri.length?event.a.genuri:meta?.genres||[];
+  const aliases={romance:'romance',romantic:'romance',horror:'horror',groaza:'horror',drama:'drama',comedy:'comedy',comedie:'comedy'};
+  for(const genre of genres){const key=aliases[normalized(genre)];if(key)keys.add(key);}
+  // Shounen and Shoujo are demographics; Isekai is a theme. Do not infer them from genre.
+  const themes={shounen:'shonen',shonen:'shonen',shoujo:'shojo',shojo:'shojo',isekai:'isekai'};
+  for(const tag of Array.isArray(meta?.tags)?meta.tags:[]){
+    if(tag?.isMediaSpoiler||tag?.isGeneralSpoiler)continue;
+    const key=themes[normalized(tag?.name)];
+    if(key)keys.add(key);
+  }
+  return [...new Set([...keys].map(key=>config[key]).filter(Boolean))];
+}
+async function send(embed,channel,roles=[]){
   const url=webhookFor(channel);
-  const body=JSON.stringify({username:'Oniko',allowed_mentions:{parse:[]},embeds:[embed]});
+  const body=JSON.stringify({username:'Oniko',...(roles.length?{content:roles.map(id=>'<@&'+id+'>').join(' ')}:{}),allowed_mentions:{parse:[],roles},embeds:[embed]});
   for(let i=0;i<4;i++){
     let response;
     try{response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body,signal:AbortSignal.timeout(15000),redirect:'error'});}catch{throw new Error('Discord request failed; delivery uncertain. Check the channel before retrying.');}
@@ -109,15 +139,17 @@ async function main(){
   if(!changed.includes('anime.json'))return;
   const events=compare(catalog(before),catalog(after));
   if(!events.length){console.log('No new playable entries.');return;}
+  const config=configuredRoles();
   const announcements=[];
   for(const event of events){
     const fetched=await metadata(event.a.id);
     const meta={...fetched,synopsis:await synopsisFor(event.a,fetched)};
-    announcements.push({id:event.a.id,channel:route(classify(event,meta)),embed:makeEmbed(event,meta)});
+    const kind=classify(event,meta);
+    announcements.push({id:event.a.id,channel:route(kind),embed:makeEmbed(event,meta),roles:roleMentions(event,meta,kind,config)});
   }
   for(const item of announcements)webhookFor(item.channel);
   for(const item of announcements){
-    await send(item.embed,item.channel);
+    await send(item.embed,item.channel,item.roles);
     console.log('Announcement sent for catalog ID '+item.id+' to '+channels[item.channel].label);
     await sleep(1100);
   }
