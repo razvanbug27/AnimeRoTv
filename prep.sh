@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p public
-cp -r index.html tv.html tv.css anime.json video-sources.json manifest.webmanifest sw.js icon.svg animerotv-icon.webp robots.txt sitemap.xml googleb421855ada6b6390.html assets subtitles public/
+cp -r index.html tv.html tv.css anime.json video-sources.json manifest.webmanifest sw.js icon.svg animerotv-icon.webp robots.txt sitemap.xml sitemap.txt googleb421855ada6b6390.html assets subtitles public/
 if [[ -f assets/AnimeRoTv_Christmas_Final_No_Voice.mp4 ]]; then
   cp assets/AnimeRoTv_Christmas_Final_No_Voice.mp4 public/assets/xmas-intro.mp4
 elif [[ -f assets/xmas-intro.mp4 ]]; then
@@ -19,4 +19,5 @@ if [[ "${1:-}" == deploy ]]; then
   printf '%s\n' '{"hosting":{"public":"public","ignore":["firebase.json","**/.*","**/node_modules/**"]}}' > firebase-deploy.json
   test -s public/index.html && test -s public/tv.html && test -s public/tv.css
   firebase deploy --config firebase-deploy.json --only hosting --project anime-ro-tv
+  curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/sitemap.txt | grep -Fx 'https://anime-ro-tv.web.app/'
 fi
