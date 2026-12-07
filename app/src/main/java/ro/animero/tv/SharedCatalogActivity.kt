@@ -1,6 +1,21 @@
 package ro.animero.tv
 
 import android.app.UiModeManager
+import android.app.ActivityManager
+import android.app.PictureInPictureParams
+import android.content.pm.PackageManager
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.os.Build
+import android.speech.RecognizerIntent
+import android.util.Rational
+import android.webkit.RenderProcessGoneDetail
+import android.webkit.WebMessage
+import android.webkit.WebMessagePort
+import android.widget.Toast
+import org.json.JSONObject
+import java.net.HttpURLConnection
+import java.net.URL
 import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Color
@@ -62,6 +77,17 @@ class SharedCatalogActivity : ComponentActivity() {
     private var cursorWatchRunning = false
     private var cursorWatchGeneration = 0
     private var externalPlayerOpen = false
+    private var browserDead = false
+    private var introPreloaded = false
+    private var nativePort: WebMessagePort? = null
+    private var bridgeReady = false
+    private var directPlaying = false
+    private var pipRequested = false
+    private var settingsDialog: android.app.AlertDialog? = null
+    private var updateRunning = false
+    private var latestVersion: String? = null
+    private val nativePrefs by lazy { getSharedPreferences("atv_native_settings", MODE_PRIVATE) }
+    private val versionName: String get() = packageManager.getPackageInfo(packageName, 0).versionName ?: "2.0.0"
     private val cursorIdle = Runnable { cursorLayer?.alpha = 0f }
     private val cursorWatch = Runnable { checkExternalPlayer() }
     private var introPlayer: ExoPlayer? = null
@@ -102,7 +128,7 @@ class SharedCatalogActivity : ComponentActivity() {
                 useWideViewPort = true
                 loadWithOverviewMode = true
                 cacheMode = WebSettings.LOAD_DEFAULT
-                if (isTv) userAgentString = userAgentString + " AnimeRoTvCursor/1"
+                if (isTv) userAgentString = userAgentString + " AnimeRoTvCursor/1 AnimeRoTvNative/2"
             }
             webViewClient = object : WebViewClient() {
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
@@ -125,6 +151,8 @@ class SharedCatalogActivity : ComponentActivity() {
 
                 override fun onPageStarted(view: WebView, url: String, favicon: android.graphics.Bitmap?) {
                     externalPlayerOpen = false
+                    directPlaying = false
+                    closeNativePort()
                     setCursorActive(false)
                     if (isSite(Uri.parse(url))) errorPanel.visibility = View.GONE
                 }
@@ -132,7 +160,28 @@ class SharedCatalogActivity : ComponentActivity() {
                 override fun onPageFinished(view: WebView, url: String) {
                     if (isTv && isSite(Uri.parse(url)) && errorPanel.visibility != View.VISIBLE) {
                         view.evaluateJavascript(TV_NAV, null)
+                        installNativeBridge(view)
                     }
+                }
+
+                override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+                    if (view !== browser) return false
+                    browserDead = true
+                    stopCursorWatch()
+                    closeNativePort()
+                    setCursorActive(false)
+                    fullscreenView?.let { root.removeView(it) }
+                    fullscreenView = null
+                    fullscreenCallback = null
+                    root.removeView(view)
+                    view.destroy()
+                    releaseTvIntro()
+                    val now = SystemClock.elapsedRealtime()
+                    if (lastRendererRecovery == 0L || now - lastRendererRecovery > 60000L) {
+                        lastRendererRecovery = now
+                        recreate()
+                    } else showError()
+                    return true
                 }
 
                 override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
@@ -192,6 +241,7 @@ class SharedCatalogActivity : ComponentActivity() {
             addView(Button(context).apply {
                 text = "Încearcă din nou"
                 setOnClickListener {
+                    if (browserDead) { recreate(); return@setOnClickListener }
                     errorPanel.visibility = View.GONE
                     browser.loadUrl(if (isTv) tvPage else site)
                     browser.requestFocus()
@@ -212,7 +262,7 @@ class SharedCatalogActivity : ComponentActivity() {
                     leaveFullscreen()
                     return
                 }
-                if (errorPanel.visibility == View.VISIBLE) {
+                if (browserDead || errorPanel.visibility == View.VISIBLE) {
                     confirmExit()
                     return
                 }
@@ -231,18 +281,20 @@ class SharedCatalogActivity : ComponentActivity() {
             window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_FULLSCREEN or
                 View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
         }
-        if (isTv && !introDone) {
+        if (isTv && !introDone && nativePrefs.getBoolean("intro", true)) {
             startTvIntro()
         } else {
             if (savedInstanceState == null || browser.restoreState(savedInstanceState) == null) {
                 browser.loadUrl(if (isTv) tvPage else site)
             }
+            introDone = true
             browser.requestFocus()
         }
+        if (isTv && nativePrefs.getBoolean("updates", true)) checkUpdates(false)
     }
 
     private fun canUseCursor(): Boolean =
-        isTv && ::browser.isInitialized && ::root.isInitialized &&
+        isTv && !browserDead && ::browser.isInitialized && ::root.isInitialized &&
             ::errorPanel.isInitialized && errorPanel.visibility != View.VISIBLE &&
             introPlayer == null && browser.url?.let { isSite(Uri.parse(it)) } == true
 
@@ -262,7 +314,7 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     private fun checkExternalPlayer() {
-        if (!cursorWatchRunning || isDestroyed || isFinishing) return
+        if (!cursorWatchRunning || isDestroyed || isFinishing || browserDead) return
         val generation = cursorWatchGeneration
         if (!canUseCursor() || fullscreenView != null || browser.visibility != View.VISIBLE) {
             cursorHandler.postDelayed(cursorWatch, 1000L)
@@ -277,14 +329,14 @@ class SharedCatalogActivity : ComponentActivity() {
                 externalPlayerOpen = opened
                 if (opened) setCursorActive(true) else setCursorActive(false)
             }
-            cursorHandler.postDelayed(cursorWatch, if (externalPlayerOpen) 350L else 700L)
+            cursorHandler.postDelayed(cursorWatch, if (bridgeReady) 4000L else if (externalPlayerOpen) 700L else 1000L)
         }
     }
 
     private fun showCursorTemporarily() {
         cursorLayer?.alpha = 1f
         cursorHandler.removeCallbacks(cursorIdle)
-        cursorHandler.postDelayed(cursorIdle, 5000L)
+        cursorHandler.postDelayed(cursorIdle, nativePrefs.getInt("cursorIdle", 5) * 1000L)
     }
 
     private fun setCursorActive(enabled: Boolean) {
@@ -356,7 +408,8 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     private fun moveCursor(dx: Int, dy: Int, repeat: Int) {
-        val step = (root.width * .012f).coerceAtLeast(12f) * (1f + repeat.coerceAtMost(12) * .14f)
+        val sensitivity = nativePrefs.getInt("cursorSpeed", 2) / 2f
+        val step = (root.width * .011f).coerceAtLeast(10f) * sensitivity * (1f + repeat.coerceAtMost(10) * .10f)
         cursorX = (cursorX + dx * step).coerceIn(0f, (root.width - 1).coerceAtLeast(0).toFloat())
         cursorY = (cursorY + dy * step).coerceIn(0f, (root.height - 1).coerceAtLeast(0).toFloat())
         showCursorTemporarily()
@@ -391,7 +444,14 @@ class SharedCatalogActivity : ComponentActivity() {
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (isTv && canUseCursor() && event.keyCode == KeyEvent.KEYCODE_MENU) {
-            if (event.action == KeyEvent.ACTION_UP) setCursorActive(!cursorActive)
+            if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) {
+                if (externalPlayerOpen || fullscreenView != null || cursorActive) setCursorActive(!cursorActive)
+                else showNativeSettings()
+            }
+            return true
+        }
+        if (isTv && canUseCursor() && event.keyCode == KeyEvent.KEYCODE_SEARCH && !externalPlayerOpen) {
+            if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) startVoiceSearch()
             return true
         }
         val down = event.action == KeyEvent.ACTION_DOWN
@@ -422,6 +482,8 @@ class SharedCatalogActivity : ComponentActivity() {
 
     private fun startTvIntro() {
         browser.visibility = View.INVISIBLE
+        introPreloaded = true
+        browser.loadUrl(tvPage)
         try {
             val p = ExoPlayer.Builder(this).build()
             introPlayer = p
@@ -465,9 +527,11 @@ class SharedCatalogActivity : ComponentActivity() {
         if (introDone || isFinishing || isDestroyed) return
         introDone = true
         releaseTvIntro()
+        if (browserDead) return
         browser.visibility = View.VISIBLE
-        browser.loadUrl(tvPage)
-        browser.requestFocus()
+        if (!introPreloaded) browser.loadUrl(tvPage)
+        if (errorPanel.visibility == View.VISIBLE) errorPanel.getChildAt(1).requestFocus()
+        else browser.requestFocus()
     }
 
     private fun openLocalCatalog() {
@@ -508,7 +572,7 @@ class SharedCatalogActivity : ComponentActivity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putBoolean("tvIntroDone", introDone)
-        if (introPlayer == null) browser.saveState(outState)
+        if (!browserDead && introPlayer == null) browser.saveState(outState)
         super.onSaveInstanceState(outState)
     }
 
@@ -518,11 +582,13 @@ class SharedCatalogActivity : ComponentActivity() {
         setCursorActive(false)
         introPlayer?.pause()
         introHandler.removeCallbacks(introTimeout)
-        browser.onPause()
+        if (!browserDead && !pipRequested && !(Build.VERSION.SDK_INT >= 26 && isInPictureInPictureMode)) browser.onPause()
     }
 
     override fun onResume() {
         super.onResume()
+        if (browserDead) return
+        pipRequested = false
         browser.onResume()
         startCursorWatch()
         introPlayer?.let { it.play(); introHandler.removeCallbacks(introTimeout); introHandler.postDelayed(introTimeout, 60000L) }
@@ -533,13 +599,243 @@ class SharedCatalogActivity : ComponentActivity() {
         setCursorActive(false)
         if (introPlayer != null || introView != null) releaseTvIntro()
         leaveFullscreen()
-        browser.stopLoading()
-        root.removeView(browser)
-        browser.destroy()
+        settingsDialog?.dismiss()
+        closeNativePort()
+        if (!browserDead) {
+            browser.stopLoading()
+            root.removeView(browser)
+            browser.destroy()
+        }
         super.onDestroy()
     }
 
+    // A message port is delivered only to the allowlisted top-level origin, not to embedded players.
+    private fun closeNativePort() {
+        bridgeReady = false
+        nativePort?.let { runCatching { it.close() } }
+        nativePort = null
+    }
+
+    private fun installNativeBridge(view: WebView) {
+        if (browserDead || view !== browser || !canUsePage()) return
+        closeNativePort()
+        view.evaluateJavascript(NATIVE_BRIDGE) {
+            if (!canUsePage() || view !== browser) return@evaluateJavascript
+            runCatching {
+                val ports = view.createWebMessageChannel()
+                val port = ports[0]
+                nativePort = port
+                port.setWebMessageCallback(object : WebMessagePort.WebMessageCallback() {
+                    override fun onMessage(sender: WebMessagePort, message: WebMessage) {
+                        if (nativePort !== sender || !canUsePage()) return
+                        when (message.data) {
+                            "external" -> {
+                                bridgeReady = true
+                                if (!externalPlayerOpen) { externalPlayerOpen = true; if (canUseCursor()) setCursorActive(true) }
+                                directPlaying = false
+                            }
+                            "playing", "idle" -> {
+                                bridgeReady = true
+                                if (externalPlayerOpen) { externalPlayerOpen = false; setCursorActive(false) }
+                                directPlaying = message.data == "playing"
+                            }
+                            "settings" -> if (canUseCursor()) showNativeSettings()
+                        }
+                        if (introPlayer == null && fullscreenView == null) {
+                            if (directPlaying || externalPlayerOpen) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                            else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                        }
+                    }
+                })
+                view.postWebMessage(WebMessage("atv-native-port-v2", arrayOf(ports[1])), Uri.parse("https://razvanbug27.github.io"))
+            }
+        }
+    }
+
+    private fun canUsePage(): Boolean =
+        !browserDead && !isDestroyed && !isFinishing && ::browser.isInitialized &&
+            browser.url?.let { isSite(Uri.parse(it)) } == true
+
+    private fun webAction(script: String) {
+        if (canUsePage()) browser.evaluateJavascript(script, null)
+    }
+
+    private fun notifyNative(message: String) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+    }
+
+    private fun showNativeSettings() {
+        if (!isTv || isFinishing || isDestroyed || settingsDialog?.isShowing == true) return
+        val speed = nativePrefs.getInt("cursorSpeed", 2)
+        val idle = nativePrefs.getInt("cursorIdle", 5)
+        val intro = nativePrefs.getBoolean("intro", true)
+        val updates = nativePrefs.getBoolean("updates", true)
+        val rows = arrayOf(
+            "Navigare rapidă", "Caută vocal", "Cursor: " + listOf("Lent", "Normal", "Rapid")[(speed - 1).coerceIn(0, 2)],
+            "Ascundere cursor: " + idle + " sec", "Intro de Crăciun: " + if (intro) "Activat" else "Dezactivat",
+            "Diagnosticare conexiune și memorie", "Curăță cache-ul", "Mini-player în afara aplicației (PiP)",
+            "Verifică actualizările" + (latestVersion?.let { " • " + it } ?: ""),
+            "Verificare automată: " + if (updates) "Activată" else "Dezactivată",
+            "Despre AnimeRoTV " + versionName
+        )
+        settingsDialog = android.app.AlertDialog.Builder(this).setTitle("AnimeRoTV • Setări Android TV")
+            .setItems(rows) { _, i ->
+                when (i) {
+                    0 -> showNativeNavigation()
+                    1 -> startVoiceSearch()
+                    2 -> { nativePrefs.edit().putInt("cursorSpeed", speed % 3 + 1).apply(); root.post { showNativeSettings() } }
+                    3 -> { nativePrefs.edit().putInt("cursorIdle", if (idle == 3) 5 else if (idle == 5) 10 else 3).apply(); root.post { showNativeSettings() } }
+                    4 -> { nativePrefs.edit().putBoolean("intro", !intro).apply(); root.post { showNativeSettings() } }
+                    5 -> showDiagnostics()
+                    6 -> confirmCacheClear()
+                    7 -> root.post { enterVideoPip() }
+                    8 -> checkUpdates(true)
+                    9 -> { nativePrefs.edit().putBoolean("updates", !updates).apply(); root.post { showNativeSettings() } }
+                    10 -> android.app.AlertDialog.Builder(this).setTitle("AnimeRoTV " + versionName)
+                        .setMessage("Android TV Edition • Playerul și catalogul online rămân sincronizate. MENU deschide setările; în playerul extern MENU controlează cursorul.")
+                        .setPositiveButton("OK", null).show()
+                }
+            }.setNegativeButton("Închide", null).create()
+        settingsDialog?.show()
+    }
+
+    private fun showNativeNavigation() {
+        val labels = arrayOf("Acasă", "Catalog", "Seriale", "Filme", "Continuă vizionarea", "Lista mea")
+        val selectors = arrayOf(".top nav a[href='#home']", "#tvAll", "#navSeries", "#navMovies", "#tvHistory", ".top nav a[href='#favorites']")
+        android.app.AlertDialog.Builder(this).setTitle("AnimeRoTV • Navigare rapidă")
+            .setItems(labels) { _, i ->
+                val selector = JSONObject.quote(selectors[i])
+                webAction("(function(){if(document.querySelector('#modal.open'))return;var a=document.querySelector("+selector+");if(a){a.click();a.focus({preventScroll:true})}})()")
+            }.setNegativeButton("Înapoi", null).show()
+    }
+
+    private fun startVoiceSearch() {
+        if (!canUsePage() || externalPlayerOpen || directPlaying) { notifyNative("Închide playerul pentru a căuta."); return }
+        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "ro-RO")
+            putExtra(RecognizerIntent.EXTRA_PROMPT, "Spune numele anime-ului")
+        }
+        try { startActivityForResult(intent, 204) }
+        catch (_: Exception) { notifyNative("Căutarea vocală nu este disponibilă pe acest TV."); webAction("document.getElementById('search')?.focus()") }
+    }
+
+    @Deprecated("Compatibility with installed Android speech recognizers")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != 204 || resultCode != RESULT_OK) return
+        val query = data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.take(160) ?: return
+        if (query.isBlank()) return
+        webAction("(function(){if(document.querySelector('#modal.open'))return;var s=document.getElementById('search');if(!s)return;s.value="+JSONObject.quote(query)+";s.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('tvSearchSubmit')?.click()})()")
+    }
+
+    private fun showDiagnostics() {
+        val memory = ActivityManager.MemoryInfo()
+        (getSystemService(ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(memory)
+        val network = getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager
+        val caps = network.getNetworkCapabilities(network.activeNetwork)
+        val connection = when {
+            caps == null -> "Deconectat"
+            caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) -> "Internet disponibil"
+            else -> "Conectat, internet neconfirmat"
+        }
+        val engine = if (Build.VERSION.SDK_INT >= 26) WebView.getCurrentWebViewPackage()?.versionName ?: "Necunoscut" else "Sistem"
+        val report = listOf("Android: " + Build.VERSION.RELEASE, "WebView: " + engine, "Rețea: " + connection,
+            "RAM liberă: " + memory.availMem / (1024*1024) + " MB", "Memorie redusă: " + if (memory.lowMemory) "Da" else "Nu",
+            "Comunicare: " + if (bridgeReady) "Evenimente native" else "Verificare de rezervă").joinToString("\n")
+        android.app.AlertDialog.Builder(this).setTitle("Diagnosticare AnimeRoTV").setMessage(report).setPositiveButton("OK", null).show()
+    }
+
+    private fun confirmCacheClear() {
+        android.app.AlertDialog.Builder(this).setTitle("Curăță cache-ul")
+            .setMessage("Șterge fișierele temporare WebView, fără a șterge profilurile, favoritele sau istoricul.")
+            .setPositiveButton("Curăță") { _, _ -> if (!browserDead) { browser.clearCache(true); notifyNative("Cache curățat.") } }
+            .setNegativeButton("Anulează", null).show()
+    }
+
+    private fun enterVideoPip() {
+        if (Build.VERSION.SDK_INT < 26 || !packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)) {
+            notifyNative("Picture-in-Picture nu este disponibil pe acest televizor."); return
+        }
+        if (!canUsePage() || externalPlayerOpen || fullscreenView != null) { notifyNative("PiP necesită un videoclip direct."); return }
+        browser.evaluateJavascript("(function(){var s=document.querySelector('#modal.open #atvStage.expanded'),v=s?.querySelector('video');return !!(v&&!v.paused&&!v.ended)})()") { result ->
+            if (result != "true" || !canUsePage()) { notifyNative("Pornește întâi un videoclip direct în ecran mare."); return@evaluateJavascript }
+            webAction("document.querySelector('#atvStage.expanded')?.classList.add('tv-controls-hidden')")
+            pipRequested = true
+            val entered = runCatching { enterPictureInPictureMode(PictureInPictureParams.Builder().setAspectRatio(Rational(16, 9)).build()) }.getOrDefault(false)
+            if (!entered) { pipRequested = false; notifyNative("Sistemul nu a permis PiP.") }
+        }
+    }
+
+    override fun onPictureInPictureModeChanged(inPictureInPictureMode: Boolean, newConfig: Configuration) {
+        super.onPictureInPictureModeChanged(inPictureInPictureMode, newConfig)
+        pipRequested = inPictureInPictureMode
+        if (!inPictureInPictureMode && !browserDead) browser.onResume()
+    }
+
+    override fun onStop() {
+        if (!browserDead && !(Build.VERSION.SDK_INT >= 26 && isInPictureInPictureMode)) browser.onPause()
+        super.onStop()
+    }
+
+    private fun checkUpdates(manual: Boolean) {
+        if (updateRunning) { if (manual) notifyNative("Verificarea este în desfășurare."); return }
+        val now = System.currentTimeMillis()
+        if (!manual && now - nativePrefs.getLong("lastUpdateCheck", 0L) < 86400000L) return
+        updateRunning = true
+        Thread {
+            var found: String? = null
+            var failure = false
+            try {
+                val connection = URL("https://api.github.com/repos/razvanbug27/AnimeRoTv/releases/latest").openConnection() as HttpURLConnection
+                try {
+                    connection.connectTimeout = 5000; connection.readTimeout = 5000
+                    connection.setRequestProperty("Accept", "application/vnd.github+json")
+                    if (connection.responseCode == 200) {
+                        val tag = JSONObject(connection.inputStream.bufferedReader().use { it.readText() }).optString("tag_name")
+                        if (Regex("v?[0-9]+[.][0-9]+[.][0-9]+").matches(tag)) found = tag.removePrefix("v") else failure = true
+                    } else failure = true
+                } finally { connection.disconnect() }
+            } catch (_: Exception) { failure = true }
+            runOnUiThread {
+                updateRunning = false
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                if (!failure && found != null) {
+                    nativePrefs.edit().putLong("lastUpdateCheck", now).apply()
+                    val remote = found!!
+                    fun numbers(v: String) = v.split('.').map { it.toIntOrNull() ?: 0 }
+                    val a = numbers(remote); val b = numbers(versionName)
+                    val newer = (0..2).map { (a.getOrNull(it) ?: 0).compareTo(b.getOrNull(it) ?: 0) }.firstOrNull { it != 0 } == 1
+                    latestVersion = if (newer) remote else null
+                    if (newer && manual) android.app.AlertDialog.Builder(this).setTitle("Actualizare disponibilă: " + remote)
+                        .setMessage("Descarcă versiunea oficială din pagina Releases. Instalarea rămâne manuală.")
+                        .setPositiveButton("Deschide Releases") { _, _ ->
+                            try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/razvanbug27/AnimeRoTv/releases/latest"))) }
+                            catch (_: Exception) { notifyNative("Deschide pagina Releases GitHub de pe telefon.") }
+                        }.setNegativeButton("Mai târziu", null).show()
+                    else if (newer && !directPlaying && !externalPlayerOpen) notifyNative("AnimeRoTV " + remote + " este disponibil.")
+                    else if (manual) notifyNative("Ai ultima versiune disponibilă.")
+                } else if (manual) notifyNative("Nu am putut verifica actualizările. Încearcă din nou.")
+            }
+        }.start()
+    }
+
     companion object {
+        private var lastRendererRecovery = 0L
+        private val NATIVE_BRIDGE = """
+            (function(){
+              if(window.__atvNativeBridgeV2)return;window.__atvNativeBridgeV2=true;
+              var port=null,last='',queued=false;
+              function send(){queued=false;if(!port)return;var s=document.querySelector('#modal.open #atvStage.expanded'),v=s&&s.querySelector('video');var state=s&&s.querySelector('iframe')?'external':v&&!v.paused&&!v.ended?'playing':'idle';if(state!==last){last=state;port.postMessage(state)}}
+              function queue(){if(!queued){queued=true;requestAnimationFrame(send)}}
+              window.addEventListener('message',function(e){if(e.data!=='atv-native-port-v2'||!e.ports||!e.ports[0])return;if(e.origin&&e.origin!=='null'&&e.origin!==location.origin)return;port=e.ports[0];last='';send()});
+              var modal=document.getElementById('modal');
+              if(modal)new MutationObserver(queue).observe(modal,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+              ['playing','pause','ended','emptied'].forEach(function(n){document.addEventListener(n,queue,true)});
+              var settings=document.querySelector('#homeCustomize details');
+              if(settings&&!document.getElementById('atvNativeSettings')){var button=document.createElement('button');button.id='atvNativeSettings';button.type='button';button.className='btn ghost';button.textContent='⚙ Setări native Android TV';button.onclick=function(){if(port)port.postMessage('settings');else alert('Apasă MENU pe telecomandă pentru setările Android TV.')};settings.appendChild(button)}
+            })();
+        """.trimIndent()
         // TV-only enhancement. The site itself is not modified and video iframe controls retain their own focus.
         private val TV_NAV = """
             (function(){
