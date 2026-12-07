@@ -87,6 +87,10 @@ class SharedCatalogActivity : ComponentActivity() {
     private var nativeGeneration = 0
     private var nativeLastJson = ""
     private val nativeData = mutableStateOf(NativeCatalogSnapshot())
+    private val nativeProfiles = mutableStateOf<NativeProfilesSnapshot?>(null)
+    private var nativeProfileBusy = false
+    private val nativeProfileMessage = mutableStateOf("")
+    private var nativeProfileClassic = false
     private val nativeQuery = mutableStateOf("")
     private val nativePage = mutableStateOf("Acasă")
     private val nativeScan = Runnable { scanNativeHome() }
@@ -166,6 +170,8 @@ class SharedCatalogActivity : ComponentActivity() {
                 override fun onPageStarted(view: WebView, url: String, favicon: android.graphics.Bitmap?) {
                     hideNativeHome()
                     nativeLastJson = ""
+                    nativeProfiles.value = null
+                    nativeProfileClassic = false
                     nativeGeneration++
                     nativeScanBusy = false
                     externalPlayerOpen = false
@@ -277,6 +283,7 @@ class SharedCatalogActivity : ComponentActivity() {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 if (nativeVisible) {
+                    if (nativeProfiles.value != null) { closeNativeProfiles(); return }
                     if (nativePage.value != "Acasă") { nativePage.value = "Acasă"; nativeQuery.value = ""; return }
                     confirmExit()
                     return
@@ -470,7 +477,7 @@ class SharedCatalogActivity : ComponentActivity() {
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (nativeVisible && (event.keyCode == KeyEvent.KEYCODE_MENU || event.keyCode == KeyEvent.KEYCODE_SEARCH)) {
             if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) {
-                if (event.keyCode == KeyEvent.KEYCODE_MENU) showNativeSettings() else startVoiceSearch()
+                if (event.keyCode == KeyEvent.KEYCODE_MENU) showNativeSettings() else if (nativeProfiles.value == null) startVoiceSearch()
             }
             return true
         }
@@ -680,6 +687,7 @@ class SharedCatalogActivity : ComponentActivity() {
                                 directPlaying = message.data == "playing"
                             }
                             "settings" -> if (canUseCursor()) showNativeSettings()
+                            "surface" -> if (nativeScanRunning) root.post { scanNativeHome() }
                         }
                         if (introPlayer == null && fullscreenView == null) {
                             if (directPlaying || externalPlayerOpen) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -889,9 +897,9 @@ class SharedCatalogActivity : ComponentActivity() {
     private fun scanNativeHome() {
         root.removeCallbacks(nativeScan)
         if (!nativeScanRunning || isDestroyed || isFinishing) return
-        root.postDelayed(nativeScan, if (nativeVisible) 12000L else 1200L)
+        root.postDelayed(nativeScan, if (nativeProfiles.value != null) 2500L else if (nativeVisible) 12000L else 800L)
         if (!nativeEnabled || !introDone || introPlayer != null || fullscreenView != null ||
-            pipRequested || browserDead || errorPanel.visibility == View.VISIBLE || !canUsePage() || nativeScanBusy) return
+            pipRequested || browserDead || errorPanel.visibility == View.VISIBLE || !canUsePage() || nativeScanBusy || nativeProfileBusy) return
         nativeScanBusy = true
         val generation = nativeGeneration
         browser.evaluateJavascript(NATIVE_SNAPSHOT) { raw ->
@@ -899,9 +907,21 @@ class SharedCatalogActivity : ComponentActivity() {
             nativeScanBusy = false
             if (!nativeEnabled || !canUsePage() || fullscreenView != null || errorPanel.visibility == View.VISIBLE) return@evaluateJavascript
             val json = runCatching { JSONTokener(raw ?: "null").nextValue() as? String }.getOrNull()
-            if (json == null) { hideNativeHome(); return@evaluateJavascript }
+            if (json == null) { nativeProfiles.value = null; nativeLastJson = ""; hideNativeHome(); return@evaluateJavascript }
+            val objectValue = runCatching { JSONObject(json) }.getOrNull() ?: return@evaluateJavascript
+            if (objectValue.optString("screen") == "profiles") {
+                if (nativeProfileClassic) { hideNativeHome(); return@evaluateJavascript }
+                if (json != nativeLastJson || nativeProfiles.value == null) {
+                    nativeProfiles.value = runCatching { NativeProfilesSnapshot.parse(objectValue) }.getOrNull()
+                    nativeLastJson = json
+                }
+                if (nativeProfiles.value != null) showNativeHome()
+                return@evaluateJavascript
+            }
+            nativeProfileClassic = false
+            nativeProfiles.value = null
             if (json != nativeLastJson) {
-                val data = runCatching { NativeCatalogSnapshot.parse(JSONObject(json)) }.getOrNull()
+                val data = runCatching { NativeCatalogSnapshot.parse(objectValue) }.getOrNull()
                 if (data == null || data.items.isEmpty()) { hideNativeHome(); return@evaluateJavascript }
                 if (nativeData.value.profile != data.profile) { nativePage.value = "Acasă"; nativeQuery.value = "" }
                 nativeData.value = data
@@ -918,7 +938,14 @@ class SharedCatalogActivity : ComponentActivity() {
         nativeVisible = true
         val panel = nativeHome ?: ComposeView(this).also { compose ->
             compose.setContent {
-                NativeTvHome(
+                val profiles = nativeProfiles.value
+                if (profiles != null) NativeProfilesScreen(
+                    data = profiles, message = nativeProfileMessage.value,
+                    onSelect = { selectNativeProfile(it) },
+                    onSave = { id, name, avatar, kids -> saveNativeProfile(id, name, avatar, kids) },
+                    onDelete = { deleteNativeProfile(it) },
+                    onClose = { closeNativeProfiles() }, onClassic = { openClassicProfiles() }
+                ) else NativeTvHome(
                     data = nativeData.value, page = nativePage.value, query = nativeQuery.value,
                     onPage = { nativePage.value = it; if (it != "Caută") nativeQuery.value = "" },
                     onQuery = { nativeQuery.value = it },
@@ -948,6 +975,8 @@ class SharedCatalogActivity : ComponentActivity() {
 
     private fun switchToClassic() {
         nativePrefs.edit().putBoolean("nativeUi", false).apply()
+        nativeProfiles.value = null
+        nativeLastJson = ""
         nativeGeneration++
         nativeScanBusy = false
         hideNativeHome()
@@ -955,10 +984,52 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     private fun openNativeProfiles() {
+        nativeProfileClassic = false
+        profileAction("(function(){if(typeof showProfiles!=='function')return false;showProfiles(false);return !document.getElementById('profiles').hidden})()")
+    }
+
+    private fun profileAction(script: String) {
+        if (!canUsePage() || nativeProfileBusy) return
         nativeGeneration++
         nativeScanBusy = false
+        nativeProfileBusy = true
+        nativeProfileMessage.value = ""
+        browser.evaluateJavascript(script) { result ->
+            nativeProfileBusy = false
+            if (!canUsePage()) return@evaluateJavascript
+            if (result != "true") nativeProfileMessage.value = "Operațiunea nu a putut fi finalizată."
+            nativeLastJson = ""
+            scanNativeHome()
+        }
+    }
+
+    private fun selectNativeProfile(id: String) {
+        val value = JSONObject.quote(id)
+        profileAction("(function(){if(!profiles.some(p=>p.id==="+value+")||document.getElementById('profiles').hidden)return false;selectProfile("+value+");return document.getElementById('profiles').hidden})()")
+    }
+
+    private fun saveNativeProfile(id: String?, name: String, avatar: Int, kids: Boolean) {
+        if (name.isBlank() || avatar < 0) return
+        val pid = id?.let { JSONObject.quote(it) } ?: "null"
+        val nm = JSONObject.quote(name.trim().take(24))
+        profileAction("(function(){if(document.getElementById('profiles').hidden)return false;var id="+pid+";if(id!==null&&!profiles.some(p=>p.id===id)||id===null&&profiles.length>=5||"+avatar+">=PROFILE_AVATARS.length)return false;editProfile(id);document.getElementById('profileInput').value="+nm+";chosenAvatar="+avatar+";document.getElementById('profileKids').checked="+kids+";document.getElementById('profileForm').dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));return !document.getElementById('profileNote').textContent})()")
+    }
+
+    private fun deleteNativeProfile(id: String) {
+        val value = JSONObject.quote(id)
+        profileAction("(function(){if(document.getElementById('profiles').hidden||profiles.length<=1||!profiles.some(p=>p.id==="+value+"))return false;editProfile("+value+");document.getElementById('profileDeleteYes').click();return !profiles.some(p=>p.id==="+value+")})()")
+    }
+
+    private fun closeNativeProfiles() {
+        if (nativeProfiles.value?.required == true) { confirmExit(); return }
+        profileAction("(function(){hideProfiles();return document.getElementById('profiles').hidden})()")
+    }
+
+    private fun openClassicProfiles() {
+        nativeProfileClassic = true
+        nativeProfiles.value = null
+        nativeLastJson = ""
         hideNativeHome()
-        if (canUsePage()) browser.evaluateJavascript("(function(){if(typeof showProfiles==='function')showProfiles(false)})()", null)
     }
 
     private fun openNativeTitle(id: Int, resume: Boolean) {
@@ -977,9 +1048,13 @@ class SharedCatalogActivity : ComponentActivity() {
         private val NATIVE_SNAPSHOT = """
             (function(){
               try{
-                if(typeof allKnownAnime!=='function'||typeof ageAllowed!=='function'||typeof activeProfileId==='undefined'||!activeProfileId||
-                   !document.getElementById('profiles')?.hidden||document.querySelector('#modal.open')||
-                   sessionStorage.getItem('animetvro-profile-entered')!=='1')return null;
+                if(typeof allKnownAnime!=='function'||typeof ageAllowed!=='function'||typeof activeProfileId==='undefined'||typeof PROFILE_AVATARS==='undefined')return null;
+                var panel=document.getElementById('profiles');if(!panel)return null;
+                if(!panel.hidden){
+                  var avatars=PROFILE_AVATARS.map(function(a,i){var spec=typeof atvAvatarSpec==='function'?atvAvatarSpec(i):null;return {index:i,emoji:a[0]||'',color:a[1]||'#401521',label:a[2]||'',url:spec?atvFemaleSafeImage(spec.cache[spec.key]?.url)||'':'',row:Number.isInteger(a[3])?a[3]:-1,col:Number.isInteger(a[4])?a[4]:-1}});
+                  return JSON.stringify({screen:'profiles',required:!!profileRequired||!profiles.length,active:String(activeProfileId||''),profiles:profiles.map(p=>({id:p.id,name:p.name,avatar:p.avatar,kids:!!p.kids})),avatars:avatars});
+                }
+                if(!activeProfileId||document.querySelector('#modal.open')||sessionStorage.getItem('animetvro-profile-entered')!=='1')return null;
                 if(document.documentElement.classList.contains('atv-tv-playing'))return null;
                 var profile=profiles.find(p=>p.id===activeProfileId);if(!profile)return null;
                 var seen=new Set(),items=[];
@@ -1007,9 +1082,11 @@ class SharedCatalogActivity : ComponentActivity() {
               var port=null,last='',queued=false;
               function send(){queued=false;if(!port)return;var s=document.querySelector('#modal.open #atvStage.expanded'),v=s&&s.querySelector('video');var state=s&&s.querySelector('iframe')?'external':v&&!v.paused&&!v.ended?'playing':'idle';if(state!==last){last=state;port.postMessage(state)}}
               function queue(){if(!queued){queued=true;requestAnimationFrame(send)}}
-              window.addEventListener('message',function(e){if(e.data!=='atv-native-port-v2'||!e.ports||!e.ports[0])return;if(e.origin&&e.origin!=='null'&&e.origin!==location.origin)return;port=e.ports[0];last='';send()});
-              var modal=document.getElementById('modal');
-              if(modal)new MutationObserver(queue).observe(modal,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+              window.addEventListener('message',function(e){if(e.data!=='atv-native-port-v2'||!e.ports||!e.ports[0])return;if(e.origin&&e.origin!=='null'&&e.origin!==location.origin)return;port=e.ports[0];last='';send();surface='';surfaceChanged()});
+              var modal=document.getElementById('modal'),profilePanel=document.getElementById('profiles'),surface='';
+              function surfaceChanged(){var next=(modal&&modal.classList.contains('open')?'player':'home')+(profilePanel&&!profilePanel.hidden?':profiles':'');if(next!==surface){surface=next;if(port)port.postMessage('surface')}}
+              if(modal){new MutationObserver(queue).observe(modal,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});new MutationObserver(surfaceChanged).observe(modal,{attributes:true,attributeFilter:['class']})}
+              if(profilePanel)new MutationObserver(surfaceChanged).observe(profilePanel,{attributes:true,attributeFilter:['hidden']});
               ['playing','pause','ended','emptied'].forEach(function(n){document.addEventListener(n,queue,true)});
               var settings=document.querySelector('#homeCustomize details');
               if(settings&&!document.getElementById('atvNativeSettings')){var button=document.createElement('button');button.id='atvNativeSettings';button.type='button';button.className='btn ghost';button.textContent='⚙ Setări native Android TV';button.onclick=function(){if(port)port.postMessage('settings');else alert('Apasă MENU pe telecomandă pentru setările Android TV.')};settings.appendChild(button)}
