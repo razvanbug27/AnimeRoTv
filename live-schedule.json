@@ -1,9 +1,0 @@
-{
-  "enabled": true,
-  "epoch": "2026-12-07T00:00:00Z",
-  "description": "Grilă mobilă cu toate episoadele validate, blocuri de maximum trei episoade consecutive per serial. Duratele verificate pot fi configurate în episodeDurations (cheie ID:sezon:episod, valoare minute); slotMinutes este durata estimativă implicită. Playerul extern nu oferă sincronizare precisă.",
-  "programs": [],
-  "useExistingCatalog": true,
-  "slotMinutes": 25,
-  "episodeDurations": {}
-}
