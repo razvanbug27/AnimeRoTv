@@ -1,4 +1,4 @@
-name: Publish AnimeRoTv 2.0.0 Android TV
+name: Publish AnimeRoTv 2.1.0 Native UI
 
 on:
   push:
@@ -34,8 +34,8 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.0.0
-          name: AnimeRoTv 2.0.0 – Android TV Edition
+          tag_name: v2.1.0
+          name: AnimeRoTv 2.1.0 – Native UI Beta
           generate_release_notes: true
           make_latest: true
           files: app/build/outputs/apk/debug/app-debug.apk

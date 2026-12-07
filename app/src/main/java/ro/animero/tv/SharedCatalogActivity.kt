@@ -1,6 +1,9 @@
 package ro.animero.tv
 
 import android.app.UiModeManager
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.runtime.mutableStateOf
+import org.json.JSONTokener
 import android.app.ActivityManager
 import android.app.PictureInPictureParams
 import android.content.pm.PackageManager
@@ -77,6 +80,17 @@ class SharedCatalogActivity : ComponentActivity() {
     private var cursorWatchRunning = false
     private var cursorWatchGeneration = 0
     private var externalPlayerOpen = false
+    private var nativeHome: ComposeView? = null
+    private var nativeVisible = false
+    private var nativeScanRunning = false
+    private var nativeScanBusy = false
+    private var nativeGeneration = 0
+    private var nativeLastJson = ""
+    private val nativeData = mutableStateOf(NativeCatalogSnapshot())
+    private val nativeQuery = mutableStateOf("")
+    private val nativePage = mutableStateOf("Acasă")
+    private val nativeScan = Runnable { scanNativeHome() }
+    private val nativeEnabled get() = isTv && nativePrefs.getBoolean("nativeUi", true)
     private var browserDead = false
     private var introPreloaded = false
     private var nativePort: WebMessagePort? = null
@@ -150,6 +164,10 @@ class SharedCatalogActivity : ComponentActivity() {
                 }
 
                 override fun onPageStarted(view: WebView, url: String, favicon: android.graphics.Bitmap?) {
+                    hideNativeHome()
+                    nativeLastJson = ""
+                    nativeGeneration++
+                    nativeScanBusy = false
                     externalPlayerOpen = false
                     directPlaying = false
                     closeNativePort()
@@ -167,6 +185,8 @@ class SharedCatalogActivity : ComponentActivity() {
                 override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
                     if (view !== browser) return false
                     browserDead = true
+                    hideNativeHome()
+                    stopNativeScan()
                     stopCursorWatch()
                     closeNativePort()
                     setCursorActive(false)
@@ -256,6 +276,11 @@ class SharedCatalogActivity : ComponentActivity() {
         setContentView(root)
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
+                if (nativeVisible) {
+                    if (nativePage.value != "Acasă") { nativePage.value = "Acasă"; nativeQuery.value = ""; return }
+                    confirmExit()
+                    return
+                }
                 if (cursorActive) { setCursorActive(false); return }
                 if (introPlayer != null) { finishTvIntro(); return }
                 if (fullscreenView != null) {
@@ -294,7 +319,7 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     private fun canUseCursor(): Boolean =
-        isTv && !browserDead && ::browser.isInitialized && ::root.isInitialized &&
+        isTv && !nativeVisible && !browserDead && ::browser.isInitialized && ::root.isInitialized &&
             ::errorPanel.isInitialized && errorPanel.visibility != View.VISIBLE &&
             introPlayer == null && browser.url?.let { isSite(Uri.parse(it)) } == true
 
@@ -443,6 +468,13 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (nativeVisible && (event.keyCode == KeyEvent.KEYCODE_MENU || event.keyCode == KeyEvent.KEYCODE_SEARCH)) {
+            if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) {
+                if (event.keyCode == KeyEvent.KEYCODE_MENU) showNativeSettings() else startVoiceSearch()
+            }
+            return true
+        }
+        if (nativeVisible) return super.dispatchKeyEvent(event)
         if (isTv && canUseCursor() && event.keyCode == KeyEvent.KEYCODE_MENU) {
             if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) {
                 if (externalPlayerOpen || fullscreenView != null || cursorActive) setCursorActive(!cursorActive)
@@ -532,6 +564,7 @@ class SharedCatalogActivity : ComponentActivity() {
         if (!introPreloaded) browser.loadUrl(tvPage)
         if (errorPanel.visibility == View.VISIBLE) errorPanel.getChildAt(1).requestFocus()
         else browser.requestFocus()
+        if (nativeScanRunning) root.post { scanNativeHome() }
     }
 
     private fun openLocalCatalog() {
@@ -550,6 +583,7 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     private fun showError() {
+        hideNativeHome()
         setCursorActive(false)
         errorPanel.visibility = View.VISIBLE
         errorPanel.getChildAt(1).requestFocus()
@@ -578,6 +612,7 @@ class SharedCatalogActivity : ComponentActivity() {
 
     override fun onPause() {
         super.onPause()
+        stopNativeScan()
         stopCursorWatch()
         setCursorActive(false)
         introPlayer?.pause()
@@ -591,10 +626,15 @@ class SharedCatalogActivity : ComponentActivity() {
         pipRequested = false
         browser.onResume()
         startCursorWatch()
+        startNativeScan()
         introPlayer?.let { it.play(); introHandler.removeCallbacks(introTimeout); introHandler.postDelayed(introTimeout, 60000L) }
     }
 
     override fun onDestroy() {
+        stopNativeScan()
+        nativeHome?.disposeComposition()
+        nativeHome?.let { root.removeView(it) }
+        nativeHome = null
         stopCursorWatch()
         setCursorActive(false)
         if (introPlayer != null || introView != null) releaseTvIntro()
@@ -676,7 +716,8 @@ class SharedCatalogActivity : ComponentActivity() {
             "Diagnosticare conexiune și memorie", "Curăță cache-ul", "Mini-player în afara aplicației (PiP)",
             "Verifică actualizările" + (latestVersion?.let { " • " + it } ?: ""),
             "Verificare automată: " + if (updates) "Activată" else "Dezactivată",
-            "Despre AnimeRoTV " + versionName
+            "Despre AnimeRoTV " + versionName,
+            "Interfață TV: " + if (nativeEnabled) "Nativă (beta)" else "Clasică"
         )
         settingsDialog = android.app.AlertDialog.Builder(this).setTitle("AnimeRoTV • Setări Android TV")
             .setItems(rows) { _, i ->
@@ -691,6 +732,10 @@ class SharedCatalogActivity : ComponentActivity() {
                     7 -> root.post { enterVideoPip() }
                     8 -> checkUpdates(true)
                     9 -> { nativePrefs.edit().putBoolean("updates", !updates).apply(); root.post { showNativeSettings() } }
+                    11 -> {
+                        if (nativeEnabled) switchToClassic()
+                        else { nativePrefs.edit().putBoolean("nativeUi", true).apply(); nativePage.value = "Acasă"; root.post { scanNativeHome() } }
+                    }
                     10 -> android.app.AlertDialog.Builder(this).setTitle("AnimeRoTV " + versionName)
                         .setMessage("Android TV Edition • Playerul și catalogul online rămân sincronizate. MENU deschide setările; în playerul extern MENU controlează cursorul.")
                         .setPositiveButton("OK", null).show()
@@ -700,6 +745,13 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     private fun showNativeNavigation() {
+        if (nativeVisible) {
+            val pages = arrayOf("Acasă", "Catalog", "Seriale", "Filme", "Continuă", "Lista mea")
+            android.app.AlertDialog.Builder(this).setTitle("Navigare rapidă").setItems(pages) { _, i ->
+                nativePage.value = pages[i]; nativeQuery.value = ""
+            }.setNegativeButton("Înapoi", null).show()
+            return
+        }
         val labels = arrayOf("Acasă", "Catalog", "Seriale", "Filme", "Continuă vizionarea", "Lista mea")
         val selectors = arrayOf(".top nav a[href='#home']", "#tvAll", "#navSeries", "#navMovies", "#tvHistory", ".top nav a[href='#favorites']")
         android.app.AlertDialog.Builder(this).setTitle("AnimeRoTV • Navigare rapidă")
@@ -717,7 +769,7 @@ class SharedCatalogActivity : ComponentActivity() {
             putExtra(RecognizerIntent.EXTRA_PROMPT, "Spune numele anime-ului")
         }
         try { startActivityForResult(intent, 204) }
-        catch (_: Exception) { notifyNative("Căutarea vocală nu este disponibilă pe acest TV."); webAction("document.getElementById('search')?.focus()") }
+        catch (_: Exception) { notifyNative("Căutarea vocală nu este disponibilă pe acest TV."); if (nativeVisible) nativePage.value = "Caută" else webAction("document.getElementById('search')?.focus()") }
     }
 
     @Deprecated("Compatibility with installed Android speech recognizers")
@@ -726,6 +778,7 @@ class SharedCatalogActivity : ComponentActivity() {
         if (requestCode != 204 || resultCode != RESULT_OK) return
         val query = data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.take(160) ?: return
         if (query.isBlank()) return
+        if (nativeVisible) { nativePage.value = "Caută"; nativeQuery.value = query; return }
         webAction("(function(){if(document.querySelector('#modal.open'))return;var s=document.getElementById('search');if(!s)return;s.value="+JSONObject.quote(query)+";s.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('tvSearchSubmit')?.click()})()")
     }
 
@@ -820,7 +873,133 @@ class SharedCatalogActivity : ComponentActivity() {
         }.start()
     }
 
+    private fun startNativeScan() {
+        if (!isTv || nativeScanRunning) return
+        nativeScanRunning = true
+        root.post(nativeScan)
+    }
+
+    private fun stopNativeScan() {
+        nativeScanRunning = false
+        nativeScanBusy = false
+        nativeGeneration++
+        root.removeCallbacks(nativeScan)
+    }
+
+    private fun scanNativeHome() {
+        root.removeCallbacks(nativeScan)
+        if (!nativeScanRunning || isDestroyed || isFinishing) return
+        root.postDelayed(nativeScan, if (nativeVisible) 12000L else 1200L)
+        if (!nativeEnabled || !introDone || introPlayer != null || fullscreenView != null ||
+            pipRequested || browserDead || errorPanel.visibility == View.VISIBLE || !canUsePage() || nativeScanBusy) return
+        nativeScanBusy = true
+        val generation = nativeGeneration
+        browser.evaluateJavascript(NATIVE_SNAPSHOT) { raw ->
+            if (generation != nativeGeneration || !nativeScanRunning) return@evaluateJavascript
+            nativeScanBusy = false
+            if (!nativeEnabled || !canUsePage() || fullscreenView != null || errorPanel.visibility == View.VISIBLE) return@evaluateJavascript
+            val json = runCatching { JSONTokener(raw ?: "null").nextValue() as? String }.getOrNull()
+            if (json == null) { hideNativeHome(); return@evaluateJavascript }
+            if (json != nativeLastJson) {
+                val data = runCatching { NativeCatalogSnapshot.parse(JSONObject(json)) }.getOrNull()
+                if (data == null || data.items.isEmpty()) { hideNativeHome(); return@evaluateJavascript }
+                if (nativeData.value.profile != data.profile) { nativePage.value = "Acasă"; nativeQuery.value = "" }
+                nativeData.value = data
+                nativeLastJson = json
+            }
+            if (!nativeVisible && nativeData.value.items.isNotEmpty()) showNativeHome()
+        }
+    }
+
+    private fun showNativeHome() {
+        if (nativeVisible || !nativeEnabled || !canUsePage()) return
+        setCursorActive(false)
+        externalPlayerOpen = false
+        nativeVisible = true
+        val panel = nativeHome ?: ComposeView(this).also { compose ->
+            compose.setContent {
+                NativeTvHome(
+                    data = nativeData.value, page = nativePage.value, query = nativeQuery.value,
+                    onPage = { nativePage.value = it; if (it != "Caută") nativeQuery.value = "" },
+                    onQuery = { nativeQuery.value = it },
+                    onOpen = { item, resume -> openNativeTitle(item.id, resume) },
+                    onProfile = { openNativeProfiles() }, onSettings = { showNativeSettings() },
+                    onClassic = { switchToClassic() }, onVoice = { startVoiceSearch() }
+                )
+            }
+            root.addView(compose, FrameLayout.LayoutParams(-1, -1))
+            nativeHome = compose
+        }
+        browser.visibility = View.INVISIBLE
+        panel.visibility = View.VISIBLE
+        panel.bringToFront()
+        panel.requestFocus()
+    }
+
+    private fun hideNativeHome() {
+        if (!nativeVisible) return
+        nativeVisible = false
+        nativeHome?.visibility = View.GONE
+        if (!browserDead && ::browser.isInitialized && fullscreenView == null && introPlayer == null) {
+            browser.visibility = View.VISIBLE
+            browser.requestFocus()
+        }
+    }
+
+    private fun switchToClassic() {
+        nativePrefs.edit().putBoolean("nativeUi", false).apply()
+        nativeGeneration++
+        nativeScanBusy = false
+        hideNativeHome()
+        notifyNative("Interfață clasică. Revii la Native UI din MENU → Interfață TV.")
+    }
+
+    private fun openNativeProfiles() {
+        nativeGeneration++
+        nativeScanBusy = false
+        hideNativeHome()
+        if (canUsePage()) browser.evaluateJavascript("(function(){if(typeof showProfiles==='function')showProfiles(false)})()", null)
+    }
+
+    private fun openNativeTitle(id: Int, resume: Boolean) {
+        if (id <= 0 || !nativeVisible || !canUsePage()) return
+        nativeGeneration++
+        nativeScanBusy = false
+        hideNativeHome()
+        val want = if (resume) "true" else "false"
+        val js = "(function(){if(typeof openDetails!=='function'||typeof ageAllowed!=='function'||!ageAllowed("+id+")||!document.getElementById('profiles')?.hidden)return false;var r="+want+"?watchHistory.find(x=>x.id==="+id+"):null;openDetails("+id+",r||null);return !!document.querySelector('#modal.open')})()"
+        browser.evaluateJavascript(js) { result ->
+            if (result != "true" && !isDestroyed && !isFinishing) notifyNative("Titlul nu este disponibil pentru profilul curent.")
+        }
+    }
+
     companion object {
+        private val NATIVE_SNAPSHOT = """
+            (function(){
+              try{
+                if(typeof allKnownAnime!=='function'||typeof ageAllowed!=='function'||typeof activeProfileId==='undefined'||!activeProfileId||
+                   !document.getElementById('profiles')?.hidden||document.querySelector('#modal.open')||
+                   sessionStorage.getItem('animetvro-profile-entered')!=='1')return null;
+                if(document.documentElement.classList.contains('atv-tv-playing'))return null;
+                var profile=profiles.find(p=>p.id===activeProfileId);if(!profile)return null;
+                var seen=new Set(),items=[];
+                var source=homeAnime.length?homeAnime:fallback;
+                for(var a of source.concat(allKnownAnime())){
+                  if(!a||seen.has(a.id)||!CURATED_IDS.has(a.id)||!ageAllowed(a.id))continue;
+                  seen.add(a.id);
+                  var hist=watchHistory.find(r=>r.id===a.id),available=sourceCounts instanceof Map?sourceCounts.get(a.id)||0:null;
+                  items.push({id:a.id,title:titleOf(a),year:a.seasonYear||0,movie:a.format==='MOVIE',episodes:a.episodes||0,
+                    description:String(atvDescriptionRO(a)||'').slice(0,420),genres:genresRO(a.genres||[]),
+                    poster:atvSafeURL(a.coverImage?.extraLarge||a.coverImage?.large)||'',
+                    banner:atvSafeURL(a.bannerImage)||atvSafeURL(a.coverImage?.extraLarge||a.coverImage?.large)||'',
+                    favorite:favorites.includes(a.id),available:available,age:ATV_AGE[a.id]||0,
+                    season:hist?.season||0,episode:hist?.episode||0,progress:hist&&hist.kind!=='embed'&&hist.duration>0?Math.max(0,Math.min(1,(hist.position||0)/hist.duration)):0});
+                }
+                var history=watchHistory.filter(r=>seen.has(r.id)).map(r=>r.id);
+                return JSON.stringify({profile:String(activeProfileId),name:String(profile.name||'Profil'),kids:!!profile.kids,items:items.slice(0,180),history:history});
+              }catch(e){return null}
+            })();
+        """.trimIndent()
         private var lastRendererRecovery = 0L
         private val NATIVE_BRIDGE = """
             (function(){
