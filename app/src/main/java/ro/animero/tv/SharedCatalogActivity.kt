@@ -91,6 +91,12 @@ class SharedCatalogActivity : ComponentActivity() {
     private var nativeProfileBusy = false
     private val nativeProfileMessage = mutableStateOf("")
     private var nativeProfileClassic = false
+    private val nativeDetail = mutableStateOf<NativeTitle?>(null)
+    private val detailData = mutableStateOf<TvDetailData?>(null)
+    private val detailMessage = mutableStateOf("")
+    private val detailWorking = mutableStateOf(false)
+    private var detailToken = 0
+    private var detailHandoff = false
     private val nativeQuery = mutableStateOf("")
     private val nativePage = mutableStateOf("Acasă")
     private val nativeScan = Runnable { scanNativeHome() }
@@ -175,6 +181,7 @@ class SharedCatalogActivity : ComponentActivity() {
                     hideNativeHome()
                     nativeLastJson = ""
                     nativeProfiles.value = null
+                    clearNativeDetail()
                     nativeProfileClassic = false
                     nativeGeneration++
                     nativeScanBusy = false
@@ -290,6 +297,7 @@ class SharedCatalogActivity : ComponentActivity() {
                 if (settingsPanel != null) { closeNativeSettings(); return }
                 if (nativeVisible) {
                     if (nativeProfiles.value != null) { closeNativeProfiles(); return }
+                    if (nativeDetail.value != null) { closeNativeDetail(); return }
                     if (nativePage.value != "Acasă") { nativePage.value = "Acasă"; nativeQuery.value = ""; return }
                     confirmExit()
                     return
@@ -302,6 +310,10 @@ class SharedCatalogActivity : ComponentActivity() {
                 }
                 if (browserDead || errorPanel.visibility == View.VISIBLE) {
                     confirmExit()
+                    return
+                }
+                if (nativeDetail.value != null && canUsePage()) {
+                    browser.evaluateJavascript("(function(){if(document.querySelector('#modal.open')&&typeof closeModal==='function'){closeModal();return true}return false})()") { scanNativeHome() }
                     return
                 }
                 browser.evaluateJavascript(
@@ -492,7 +504,7 @@ class SharedCatalogActivity : ComponentActivity() {
         if (event.action == KeyEvent.ACTION_DOWN) resetAmbientTimer()
         if (settingsPanel == null && nativeVisible && (event.keyCode == KeyEvent.KEYCODE_MENU || event.keyCode == KeyEvent.KEYCODE_SEARCH)) {
             if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) {
-                if (event.keyCode == KeyEvent.KEYCODE_MENU) showNativeSettings() else if (nativeProfiles.value == null) startVoiceSearch()
+                if (event.keyCode == KeyEvent.KEYCODE_MENU) showNativeSettings() else if (nativeProfiles.value == null && nativeDetail.value == null) startVoiceSearch()
             }
             return true
         }
@@ -634,6 +646,7 @@ class SharedCatalogActivity : ComponentActivity() {
 
     override fun onPause() {
         super.onPause()
+        if (detailWorking.value) { detailToken++; detailWorking.value = false; detailHandoff = false; detailMessage.value = "Reîncearcă operațiunea." }
         root.removeCallbacks(ambientTimer)
         hideAmbient(false)
         stopNativeScan()
@@ -744,7 +757,7 @@ class SharedCatalogActivity : ComponentActivity() {
     private fun resetAmbientTimer() {
         if (!::root.isInitialized) return
         root.removeCallbacks(ambientTimer)
-        if (isTv && nativeVisible && nativeProfiles.value == null && settingsPanel == null && ambientPanel == null &&
+        if (isTv && nativeVisible && nativeProfiles.value == null && nativeDetail.value == null && settingsPanel == null && ambientPanel == null &&
             nativePrefs.getBoolean("ambient", true) && !directPlaying && !externalPlayerOpen && fullscreenView == null &&
             introPlayer == null && hasWindowFocus()) {
             root.postDelayed(ambientTimer, nativePrefs.getInt("ambientMinutes", 3).coerceIn(1, 10) * 60000L)
@@ -752,7 +765,7 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     private fun showAmbient(manual: Boolean) {
-        if (!isTv || !nativeVisible || nativeProfiles.value != null || settingsPanel != null || ambientPanel != null ||
+        if (!isTv || !nativeVisible || nativeProfiles.value != null || nativeDetail.value != null || settingsPanel != null || ambientPanel != null ||
             directPlaying || externalPlayerOpen || fullscreenView != null || introPlayer != null || isFinishing || isDestroyed ||
             !hasWindowFocus() || (!manual && !nativePrefs.getBoolean("ambient", true))) return
         root.removeCallbacks(ambientTimer)
@@ -943,7 +956,7 @@ class SharedCatalogActivity : ComponentActivity() {
         if (!nativeScanRunning || isDestroyed || isFinishing) return
         root.postDelayed(nativeScan, if (nativeProfiles.value != null) 2500L else if (nativeVisible) 12000L else 800L)
         if (!nativeEnabled || !introDone || introPlayer != null || fullscreenView != null ||
-            pipRequested || browserDead || errorPanel.visibility == View.VISIBLE || !canUsePage() || nativeScanBusy || nativeProfileBusy) return
+            pipRequested || browserDead || errorPanel.visibility == View.VISIBLE || !canUsePage() || nativeScanBusy || nativeProfileBusy || detailHandoff) return
         nativeScanBusy = true
         val generation = nativeGeneration
         browser.evaluateJavascript(NATIVE_SNAPSHOT) { raw ->
@@ -951,9 +964,11 @@ class SharedCatalogActivity : ComponentActivity() {
             nativeScanBusy = false
             if (!nativeEnabled || !canUsePage() || fullscreenView != null || errorPanel.visibility == View.VISIBLE) return@evaluateJavascript
             val json = runCatching { JSONTokener(raw ?: "null").nextValue() as? String }.getOrNull()
+            if (detailHandoff) return@evaluateJavascript
             if (json == null) { nativeProfiles.value = null; nativeLastJson = ""; hideNativeHome(); return@evaluateJavascript }
             val objectValue = runCatching { JSONObject(json) }.getOrNull() ?: return@evaluateJavascript
             if (objectValue.optString("screen") == "profiles") {
+                if (nativeDetail.value != null) clearNativeDetail()
                 if (nativeProfileClassic) { hideNativeHome(); return@evaluateJavascript }
                 if (json != nativeLastJson || nativeProfiles.value == null) {
                     nativeProfiles.value = runCatching { NativeProfilesSnapshot.parse(objectValue) }.getOrNull()
@@ -969,7 +984,7 @@ class SharedCatalogActivity : ComponentActivity() {
             if (json != nativeLastJson) {
                 val data = runCatching { NativeCatalogSnapshot.parse(objectValue) }.getOrNull()
                 if (data == null || data.items.isEmpty()) { hideNativeHome(); return@evaluateJavascript }
-                if (nativeData.value.profile != data.profile) { nativePage.value = "Acasă"; nativeQuery.value = "" }
+                if (nativeData.value.profile != data.profile) { clearNativeDetail(); nativePage.value = "Acasă"; nativeQuery.value = "" }
                 nativeData.value = data
                 nativeLastJson = json
             }
@@ -992,6 +1007,12 @@ class SharedCatalogActivity : ComponentActivity() {
                     onSave = { id, name, avatar, kids -> saveNativeProfile(id, name, avatar, kids) },
                     onDelete = { deleteNativeProfile(it) },
                     onClose = { closeNativeProfiles() }, onClassic = { openClassicProfiles() }
+                ) else if (nativeDetail.value != null) NativeDetailsScreen(
+                    title = nativeDetail.value!!, data = detailData.value, message = detailMessage.value,
+                    working = detailWorking.value, focusRevision = focusRevision.value,
+                    onPlay = { season, episode, server -> playNativeSelection(season, episode, server) },
+                    onRetry = { loadNativeDetail() }, onFavorite = { toggleNativeDetailFavorite() },
+                    onBack = { closeNativeDetail() }, onClassic = { val id = nativeDetail.value?.id; clearNativeDetail(); if (id != null) openNativeTitle(id, false) }
                 ) else NativeTvHome(
                     data = nativeData.value, page = nativePage.value, query = nativeQuery.value,
                     onPage = { nativePage.value = it; if (it != "Caută") nativeQuery.value = ""; focusRevision.value++ },
@@ -1003,7 +1024,7 @@ class SharedCatalogActivity : ComponentActivity() {
                             focusBookmarks[key] = bookmark
                             nativePrefs.edit().putString("focus|" + key, JSONObject().put("id", item.id).put("shelf", shelf).toString()).apply()
                         }
-                        openNativeTitle(item.id, resume)
+                        openNativeDetail(item, resume)
                     },
                     restoreFocus = if (nativePrefs.getBoolean("focusMemory", true)) bookmarkFor(nativeData.value.profile, nativePage.value) else null,
                     focusRevision = focusRevision.value + revision,
@@ -1046,6 +1067,7 @@ class SharedCatalogActivity : ComponentActivity() {
     private fun switchToClassic() {
         nativePrefs.edit().putBoolean("nativeUi", false).apply()
         nativeProfiles.value = null
+        clearNativeDetail()
         nativeLastJson = ""
         nativeGeneration++
         nativeScanBusy = false
@@ -1054,6 +1076,7 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     private fun openNativeProfiles() {
+        clearNativeDetail()
         nativeProfileClassic = false
         profileAction("(function(){if(typeof showProfiles!=='function')return false;showProfiles(false);return !document.getElementById('profiles').hidden})()")
     }
@@ -1102,6 +1125,106 @@ class SharedCatalogActivity : ComponentActivity() {
         hideNativeHome()
     }
 
+    private fun clearNativeDetail() {
+        detailToken++
+        detailHandoff = false
+        detailWorking.value = false
+        nativeDetail.value = null
+        detailData.value = null
+        detailMessage.value = ""
+    }
+
+    private fun closeNativeDetail() {
+        if (detailHandoff && canUsePage()) webAction("(function(){window.__atvNativeRequest=0;if(document.querySelector('#modal.open'))closeModal()})()")
+        clearNativeDetail()
+        nativeGeneration++
+        nativeScanBusy = false
+        focusRevision.value++
+        resetAmbientTimer()
+        scanNativeHome()
+    }
+
+    private fun openNativeDetail(item: NativeTitle, resume: Boolean) {
+        if (!nativeVisible || !canUsePage()) return
+        clearNativeDetail()
+        nativeDetail.value = item
+        root.removeCallbacks(ambientTimer)
+        loadNativeDetail(resume)
+    }
+
+    private fun loadNativeDetail(resume: Boolean = true) {
+        val title = nativeDetail.value ?: return
+        if (!canUsePage() || detailWorking.value) return
+        val token = ++detailToken
+        detailWorking.value = true
+        detailMessage.value = ""
+        val profile = JSONObject.quote(nativeData.value.profile)
+        val script = DETAIL_LOAD.replace("__ID__", title.id.toString()).replace("__TOKEN__", token.toString())
+            .replace("__PROFILE__", profile).replace("__RESUME__", resume.toString())
+        browser.evaluateJavascript(script) { result ->
+            if (token != detailToken) return@evaluateJavascript
+            if (result != "true") { detailWorking.value = false; detailMessage.value = "Detaliile nu sunt disponibile."; return@evaluateJavascript }
+            pollDetailResult(token, 0, false)
+        }
+    }
+
+    private fun pollDetailResult(token: Int, attempt: Int, playback: Boolean) {
+        if (token != detailToken || !canUsePage()) return
+        browser.evaluateJavascript("(function(){var r=window.__atvNativeResult;return r&&r.token==="+token+"?JSON.stringify(r):null})()") { raw ->
+            if (token != detailToken || !canUsePage()) return@evaluateJavascript
+            val result = runCatching { JSONObject(JSONTokener(raw ?: "null").nextValue() as String) }.getOrNull()
+            if (result == null && attempt < 75) { root.postDelayed({ pollDetailResult(token, attempt + 1, playback) }, 200L); return@evaluateJavascript }
+            detailWorking.value = false
+            detailHandoff = false
+            if (result?.optBoolean("ok") != true) {
+                detailMessage.value = "Nu s-a putut finaliza. Reîncearcă sau folosește playerul clasic."
+                if (playback) webAction("(function(){window.__atvNativeRequest=0;if(document.querySelector('#modal.open'))closeModal()})()")
+                return@evaluateJavascript
+            }
+            if (playback) {
+                nativeGeneration++
+                nativeScanBusy = false
+                hideNativeHome()
+                resetAmbientTimer()
+            } else {
+                detailData.value = runCatching { TvDetailData.parse(result) }.getOrNull()
+                if (detailData.value == null) detailMessage.value = "Catalogul nu a putut fi citit."
+            }
+        }
+    }
+
+    private fun toggleNativeDetailFavorite() {
+        val title = nativeDetail.value ?: return
+        if (detailWorking.value || !canUsePage()) return
+        val profile = JSONObject.quote(nativeData.value.profile)
+        browser.evaluateJavascript("(function(){if(activeProfileId!=="+profile+"||!ageAllowed("+title.id+"))return null;toggleFavorite("+title.id+");return favorites.includes("+title.id+")})()") { result ->
+            if (nativeDetail.value?.id != title.id || (result != "true" && result != "false")) return@evaluateJavascript
+            nativeDetail.value = title.copy(favorite = result == "true")
+            nativeLastJson = ""
+            scanNativeHome()
+        }
+    }
+
+    private fun playNativeSelection(season: Int, episode: Int, server: Int) {
+        val title = nativeDetail.value ?: return
+        if (!canUsePage() || detailWorking.value || season <= 0 || episode <= 0 || server < 0) return
+        if (detailData.value?.episodes?.find { it.season == season && it.number == episode }?.servers?.getOrNull(server) == null) return
+        val token = ++detailToken
+        detailHandoff = true
+        detailWorking.value = true
+        detailMessage.value = ""
+        nativeGeneration++
+        nativeScanBusy = false
+        val script = DETAIL_PLAY.replace("__ID__", title.id.toString()).replace("__TOKEN__", token.toString())
+            .replace("__PROFILE__", JSONObject.quote(nativeData.value.profile)).replace("__SEASON__", season.toString())
+            .replace("__EPISODE__", episode.toString()).replace("__SERVER__", server.toString())
+        browser.evaluateJavascript(script) { result ->
+            if (token != detailToken) return@evaluateJavascript
+            if (result != "true") { detailHandoff = false; detailWorking.value = false; detailMessage.value = "Redarea nu a putut fi pornită."; return@evaluateJavascript }
+            pollDetailResult(token, 0, true)
+        }
+    }
+
     private fun openNativeTitle(id: Int, resume: Boolean) {
         if (id <= 0 || !nativeVisible || !canUsePage()) return
         closeNativeSettings()
@@ -1116,6 +1239,61 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     companion object {
+        // Read only the existing validated first-party catalog. No inspection of external frames.
+        private val DETAIL_LOAD = """
+            (function(){
+              try {
+                var id=__ID__,token=__TOKEN__,profile=__PROFILE__,wantResume=__RESUME__;
+                if(activeProfileId!==profile||!ageAllowed(id)||!CURATED_IDS.has(id)||!document.getElementById('profiles')?.hidden)return false;
+                var a=allKnownAnime().find(x=>x.id===id);if(!a)return false;
+                window.__atvNativeRequest=token;window.__atvNativeResult=null;
+                Promise.all([atvCatalog(),atvEmbedCatalog()]).then(function(values){
+                  if(window.__atvNativeRequest!==token||activeProfileId!==profile||!ageAllowed(id))return;
+                  var em=atvEmbedData(a,values[1]),entries=atvEntries(a,values[0]).concat(em.entries),map=new Map();
+                  function add(s,n,t,thumb){var key=s+':'+n;if(!map.has(key))map.set(key,{season:s,number:n,title:t||'',thumb:thumb||'',watched:!!episodeWatched(id,s,n),servers:[]});}
+                  for(var n of em.numbers)add(n.season,n.number,n.title,n.thumb);
+                  for(var e of entries)add(e.season,e.number,'',e.thumb);
+                  if(a.id!==20)for(var i=1;i<=atvCount(a);i++)add(1,i,'','');
+                  for(var item of map.values()){
+                    item.servers=atvSortSources(entries.filter(e=>e.season===item.season&&e.number===item.number)).map(e=>({label:atvSourceLabel(e),kind:e.kind}));
+                  }
+                  var list=Array.from(map.values()).sort((x,y)=>x.season-y.season||x.number-y.number).slice(0,5000);
+                  var hist=wantResume?watchHistory.find(x=>x.id===id):null;
+                  window.__atvNativeResult={token:token,ok:true,episodes:list,season:hist?.season||0,episode:hist?.episode||0};
+                }).catch(function(){if(window.__atvNativeRequest===token)window.__atvNativeResult={token:token,ok:false}});
+                return true;
+              }catch(e){return false}
+            })();
+        """.trimIndent()
+        private val DETAIL_PLAY = """
+            (function(){
+              try{
+                var id=__ID__,token=__TOKEN__,profile=__PROFILE__,s=__SEASON__,n=__EPISODE__,server=__SERVER__;
+                if(activeProfileId!==profile||!ageAllowed(id)||!CURATED_IDS.has(id)||!document.getElementById('profiles')?.hidden)return false;
+                var a=allKnownAnime().find(x=>x.id===id);if(!a)return false;
+                window.__atvNativeRequest=token;window.__atvNativeResult=null;
+                function finish(ok){if(window.__atvNativeRequest===token)window.__atvNativeResult={token:token,ok:ok}}
+                Promise.all([atvCatalog(),atvEmbedCatalog()]).then(function(values){
+                  if(window.__atvNativeRequest!==token||activeProfileId!==profile||!ageAllowed(id))return;
+                  var entries=atvEntries(a,values[0]).concat(atvEmbedData(a,values[1]).entries);
+                  var selected=atvSortSources(entries.filter(e=>e.season===s&&e.number===n))[server];
+                  if(!selected){finish(false);return}
+                  openDetails(id,{season:s,episode:n,source:selected.url});
+                  var screen=document.getElementById('atvScreen'),label=atvSourceLabel(selected);
+                  function ready(attempt){
+                    if(window.__atvNativeRequest!==token||activeProfileId!==profile||!ageAllowed(id)||document.getElementById('atvScreen')!==screen||!document.querySelector('#modal.open')){finish(false);return}
+                    var season=document.getElementById('atvSeason'),episode=document.getElementById('atvEpisode'),source=document.getElementById('atvSource'),play=document.getElementById('atvPlay');
+                    if(season?.value===String(s)&&episode?.value===String(n)&&source?.options[server]?.textContent===label&&play&&!play.disabled){
+                      source.value=String(server);play.click();finish(!!screen?.querySelector('video,iframe'));return
+                    }
+                    if(attempt<48)setTimeout(function(){ready(attempt+1)},150);else finish(false)
+                  }
+                  setTimeout(function(){ready(0)},100);
+                }).catch(function(){finish(false)});
+                return true;
+              }catch(e){return false}
+            })();
+        """.trimIndent()
         private val NATIVE_SNAPSHOT = """
             (function(){
               try{
