@@ -2412,7 +2412,7 @@ document.addEventListener('keydown',e=>{
    if(e.key==='ArrowUp'||e.key==='ArrowDown')target=railLinks[Math.max(0,Math.min(railLinks.length-1,index+(e.key==='ArrowDown'?1:-1)))];
    else if(e.key==='ArrowRight'){
     const hash=active.getAttribute('href'),section=hash?.startsWith('#')?document.getElementById(hash.slice(1)):null;
-    target=active.id==='tvSearch'?$('#search'):section?.querySelector('.tv-card-main,.watch-open,#heroDetails,.home-custom summary,.chip,button:not(:disabled)')||$('#heroDetails');
+    target=active.id==='tvSearch'?$('#search'):section?.querySelector('.tv-card-main,.watch-open')||section?.querySelector('#heroDetails,.home-custom summary,.chip,button:not(:disabled)')||$('#heroDetails');
    }else if(e.key==='ArrowLeft')target=active;
    if(target&&target.getClientRects().length){e.preventDefault();target.focus({preventScroll:true});if(!rail.contains(target))target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});return}
   }
