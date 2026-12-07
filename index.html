@@ -2139,9 +2139,9 @@ function initATVPlayer(a,resume=null){
   const video=screen.querySelector('video'),frame=screen.querySelector('iframe');
   if(!frame&&(!video||video.paused))return;
   if(stage.querySelector('#cinemaTvSettings:not([hidden]),.tv-next-card'))return;
-  stage.classList.add('tv-controls-hidden');
   const active=document.activeElement;
   if(active?.closest('.atv-stage-bar,#cinemaOverlay'))stage.focus({preventScroll:true});
+  clearTimeout(tvBarTimer);stage.classList.add('tv-controls-hidden');
  }
  function tvShowControls(){
   if(!ATV_TV_MODE)return;
