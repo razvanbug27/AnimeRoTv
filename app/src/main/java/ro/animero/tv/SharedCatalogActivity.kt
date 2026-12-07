@@ -797,6 +797,7 @@ class SharedCatalogActivity : ComponentActivity() {
             val memory = nativePrefs.getBoolean("focusMemory", true)
             val rows = listOf(
                 TvSetting("General", "Interfață TV", if (nativeEnabled) "Nativă" else "Clasică", "Schimbă interfața aplicației", "ui"),
+                TvSetting("General", "Tranziții cinematografice", if (nativePrefs.getBoolean("cinematicTransitions", true)) "Activate" else "Dezactivate", "Animații scurte, fără efecte grele", "cinematic"),
                 TvSetting("Navigare", "Focus Memory", if (memory) "Activat" else "Dezactivat", "Revino la anime-ul selectat", "memory"),
                 TvSetting("Navigare", "Fast Scroll", if (fast) "Activat" else "Dezactivat", "Salturi rapide prin catalog", "fast"),
                 TvSetting("Navigare", "Viteză cursor", listOf("Lent", "Normal", "Rapid")[(speed - 1).coerceIn(0, 2)], "Pentru playerul extern", "speed"),
@@ -807,7 +808,7 @@ class SharedCatalogActivity : ComponentActivity() {
                 TvSetting("Sistem", "Diagnosticare", "Deschide", "Rețea, RAM și WebView", "diagnostics"),
                 TvSetting("Sistem", "Curăță cache-ul", "Deschide", "Păstrează profilurile și istoricul", "cache"),
                 TvSetting("Sistem", "Mini-player PiP", "Deschide", "Doar pentru video direct compatibil", "pip"),
-                TvSetting("Despre", "AnimeRoTV", versionName, "Android TV · Project Evolution", "about")
+                TvSetting("Despre", "AnimeRoTV", versionName, "Android TV · Cinematic Experience", "about")
             )
             NativeSettingsScreen(rows, revision, onClose = { closeNativeSettings() }) { action ->
                 when (action) {
@@ -818,6 +819,7 @@ class SharedCatalogActivity : ComponentActivity() {
                     }
                     "memory" -> nativePrefs.edit().putBoolean("focusMemory", !memory).apply()
                     "fast" -> nativePrefs.edit().putBoolean("fastScroll", !fast).apply()
+                    "cinematic" -> nativePrefs.edit().putBoolean("cinematicTransitions", !nativePrefs.getBoolean("cinematicTransitions", true)).apply()
                     "speed" -> nativePrefs.edit().putInt("cursorSpeed", speed % 3 + 1).apply()
                     "idle" -> nativePrefs.edit().putInt("cursorIdle", if (idle == 3) 5 else if (idle == 5) 10 else 3).apply()
                     "ambient" -> nativePrefs.edit().putBoolean("ambient", !ambient).apply()
@@ -826,7 +828,7 @@ class SharedCatalogActivity : ComponentActivity() {
                     "diagnostics" -> { closeNativeSettings(); showDiagnostics() }
                     "cache" -> { closeNativeSettings(); confirmCacheClear() }
                     "pip" -> { closeNativeSettings(); enterVideoPip() }
-                    "about" -> { closeNativeSettings(); android.app.AlertDialog.Builder(this).setTitle("AnimeRoTV " + versionName).setMessage("Android TV Edition • Project Evolution").setPositiveButton("OK", null).show() }
+                    "about" -> { closeNativeSettings(); android.app.AlertDialog.Builder(this).setTitle("AnimeRoTV " + versionName).setMessage("Android TV Edition • Cinematic Experience").setPositiveButton("OK", null).show() }
                 }
                 settingRevision.value++
                 focusRevision.value++
@@ -1006,6 +1008,7 @@ class SharedCatalogActivity : ComponentActivity() {
                     restoreFocus = if (nativePrefs.getBoolean("focusMemory", true)) bookmarkFor(nativeData.value.profile, nativePage.value) else null,
                     focusRevision = focusRevision.value + revision,
                     fastScroll = nativePrefs.getBoolean("fastScroll", true),
+                    cinematicTransitions = nativePrefs.getBoolean("cinematicTransitions", true),
                     onProfile = { openNativeProfiles() }, onSettings = { showNativeSettings() },
                     onClassic = { switchToClassic() }, onVoice = { startVoiceSearch() }
                 )
@@ -1014,7 +1017,13 @@ class SharedCatalogActivity : ComponentActivity() {
             nativeHome = compose
         }
         browser.visibility = View.INVISIBLE
+        panel.animate().cancel()
+        panel.alpha = 1f
         panel.visibility = View.VISIBLE
+        if (nativePrefs.getBoolean("cinematicTransitions", true)) {
+            panel.alpha = .84f
+            panel.animate().alpha(1f).setDuration(150L).start()
+        }
         panel.bringToFront()
         settingsPanel?.bringToFront()
         if (settingsPanel == null) panel.requestFocus()
@@ -1027,7 +1036,7 @@ class SharedCatalogActivity : ComponentActivity() {
         nativeVisible = false
         root.removeCallbacks(ambientTimer)
         hideAmbient(false)
-        nativeHome?.visibility = View.GONE
+        nativeHome?.let { it.animate().cancel(); it.alpha = 1f; it.visibility = View.GONE }
         if (!browserDead && ::browser.isInitialized && fullscreenView == null && introPlayer == null) {
             browser.visibility = View.VISIBLE
             browser.requestFocus()

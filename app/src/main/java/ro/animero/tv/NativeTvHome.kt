@@ -1,5 +1,7 @@
 package ro.animero.tv
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -11,6 +13,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
 import coil.request.ImageRequest
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -24,6 +27,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
@@ -74,7 +78,7 @@ internal fun NativeTvHome(
     data: NativeCatalogSnapshot, page: String, query: String,
     onPage: (String) -> Unit, onQuery: (String) -> Unit,
     onOpen: (NativeTitle, Boolean, String) -> Unit, onProfile: () -> Unit,
-    restoreFocus: TvFocusBookmark?, focusRevision: Int, fastScroll: Boolean,
+    restoreFocus: TvFocusBookmark?, focusRevision: Int, fastScroll: Boolean, cinematicTransitions: Boolean,
     onSettings: () -> Unit, onClassic: () -> Unit, onVoice: () -> Unit
 ) {
     val continueItems = remember(data) { data.history.mapNotNull { id -> data.items.firstOrNull { it.id == id } } }
@@ -109,7 +113,7 @@ internal fun NativeTvHome(
         Row(Modifier.fillMaxSize().background(TvBlack).padding(horizontal = 24.dp, vertical = 16.dp)) {
             Column(Modifier.width(150.dp).fillMaxHeight().padding(end = 14.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text("AnimeRoTV", color = TvRed, fontSize = 23.sp, fontWeight = FontWeight.Black)
-                Text("NATIVE  ·  BETA", color = TvMuted, fontSize = 10.sp, letterSpacing = 1.sp)
+                Text("CINEMATIC  ·  TV", color = TvMuted, fontSize = 10.sp, letterSpacing = 1.sp)
                 Spacer(Modifier.height(12.dp))
                 NativeRail("Profil: " + data.name + if (data.kids) " • Kids" else "", false, onProfile)
                 val pages = listOf("Acasă", "Caută", "Catalog", "Seriale", "Filme", "Continuă", "Lista mea")
@@ -123,6 +127,11 @@ internal fun NativeTvHome(
             Spacer(Modifier.width(12.dp))
             key(page, data.profile) {
                 val listState = rememberLazyListState()
+                val pageAlpha = remember { Animatable(if (cinematicTransitions) 0.78f else 1f) }
+                LaunchedEffect(cinematicTransitions) {
+                    if (cinematicTransitions) pageAlpha.animateTo(1f, tween(150))
+                    else pageAlpha.snapTo(1f)
+                }
                 val scope = rememberCoroutineScope()
                 val groups = remember(selected) { selected.chunked(4) }
                 val rowFocus = remember(groups.size) { List(groups.size) { FocusRequester() } }
@@ -151,7 +160,7 @@ internal fun NativeTvHome(
                         } else runCatching { first.requestFocus() }
                     }
                 }
-                LazyColumn(Modifier.weight(1f).fillMaxHeight().onPreviewKeyEvent { event ->
+                LazyColumn(Modifier.weight(1f).fillMaxHeight().graphicsLayer { alpha = pageAlpha.value }.onPreviewKeyEvent { event ->
                     val e = event.nativeKeyEvent
                     if (!fastScroll || page == "Acasă" || groups.isEmpty() || e.action != android.view.KeyEvent.ACTION_DOWN) false
                     else {
@@ -177,7 +186,7 @@ internal fun NativeTvHome(
                 }, state = listState, verticalArrangement = Arrangement.spacedBy(12.dp),
                     contentPadding = PaddingValues(bottom = 20.dp)) {
                     if (page == "Acasă" && hero != null) {
-                        item(key = "hero") { NativeHero(hero, { onOpen(hero, false, "hero") }, heroFocus) }
+                        item(key = "hero") { NativeHero(hero, { onOpen(hero, false, "hero") }, heroFocus, cinematicTransitions) }
                         items(homeShelves, key = { it.first }) { shelf ->
                             NativeShelf(shelf.first, shelf.second, shelf.third, { pendingFeature = it.id },
                                 { title, resume -> onOpen(title, resume, shelf.first) },
@@ -226,19 +235,54 @@ private fun NativeRail(label: String, selected: Boolean, onClick: () -> Unit, mo
 }
 
 @Composable
-private fun NativeHero(a: NativeTitle, open: () -> Unit, focus: FocusRequester) {
-    Box(Modifier.fillMaxWidth().height(184.dp).clip(RoundedCornerShape(14.dp)).background(TvPanel)) {
-        if (a.banner.isNotBlank()) AsyncImage(model = a.banner, contentDescription = null,
-            modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-        Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(listOf(Color(0xF20B0B0F), Color(0xC70B0B0F), Color.Transparent))))
-        Column(Modifier.align(Alignment.CenterStart).fillMaxWidth(.65f).padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("ANIMEROTV  •  RECOMANDAT", color = TvRed, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-            Text(a.title, color = Color.White, fontSize = 26.sp, fontWeight = FontWeight.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Text(listOf(a.year.takeIf { it > 0 }?.toString() ?: "", if (a.movie) "Film" else "Serial", a.genres).filter { it.isNotBlank() }.joinToString("  •  "),
-                color = TvMuted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(a.description, color = Color(0xFFDDDDDF), fontSize = 12.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+private fun NativeHero(a: NativeTitle, open: () -> Unit, focus: FocusRequester, transitions: Boolean) {
+    val context = LocalContext.current
+    val screenHeight = LocalConfiguration.current.screenHeightDp
+    val height = (screenHeight * .64f).coerceIn(200f, 430f).dp
+    val compact = screenHeight < 450
+    val art = a.banner.ifBlank { a.poster }
+    val request = remember(art, context, transitions) {
+        ImageRequest.Builder(context).data(art).size(1280, 720).crossfade(if (transitions) 180 else 0).build()
+    }
+    val copyAlpha = remember { Animatable(1f) }
+    LaunchedEffect(a.id, transitions) {
+        if (transitions) { copyAlpha.snapTo(.76f); copyAlpha.animateTo(1f, tween(160)) }
+        else copyAlpha.snapTo(1f)
+    }
+    Box(Modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(14.dp)).background(TvPanel)) {
+        if (art.isNotBlank()) AsyncImage(model = request, contentDescription = null,
+            modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop, alignment = Alignment.CenterEnd)
+        Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(
+            0f to Color(0xFF0B0B0F), .30f to Color(0xEC0B0B0F), .57f to Color(0x8B0B0B0F), 1f to Color(0x080B0B0F)
+        )))
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(
+            0f to Color(0x160B0B0F), .60f to Color.Transparent, 1f to Color(0xFF0B0B0F)
+        )))
+        Column(Modifier.align(Alignment.CenterStart).fillMaxWidth(.65f).padding(horizontal = 24.dp, vertical = 13.dp),
+            verticalArrangement = Arrangement.spacedBy(if (compact) 5.dp else 9.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                Box(Modifier.width(3.dp).height(15.dp).background(TvRed, RoundedCornerShape(2.dp)))
+                Text("ANIMEROTV  •  RECOMANDAT", color = TvRed, fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+            }
+            Column(Modifier.graphicsLayer { alpha = copyAlpha.value }, verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Text(a.title, color = Color.White, fontSize = if (compact) 28.sp else 38.sp,
+                    fontWeight = FontWeight.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    if (a.age > 0) Text(a.age.toString() + "+", color = Color.White, fontSize = 11.sp,
+                        modifier = Modifier.border(1.dp, TvMuted, RoundedCornerShape(3.dp)).padding(horizontal = 5.dp, vertical = 2.dp))
+                    val meta = listOfNotNull(a.year.takeIf { it > 0 }?.toString(),
+                        if (a.movie) "Film" else if (a.episodes > 0) a.episodes.toString() + " episoade" else "Serial")
+                    Text(meta.joinToString("  •  "), color = Color.White, fontSize = 12.sp)
+                }
+                if (a.genres.isNotBlank()) Text(a.genres, color = TvMuted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(a.description, color = Color(0xFFDDDDDF), fontSize = if (compact) 12.sp else 14.sp,
+                    maxLines = if (compact) 2 else 3, overflow = TextOverflow.Ellipsis)
+            }
             NativeAction("▶  Deschide anime", open, Modifier.focusRequester(focus))
         }
+        if (!compact) Text(if (a.favorite) "♥  În lista mea" else "ANIME  /  TV", color = Color(0xFFD8D8DE),
+            fontSize = 11.sp, modifier = Modifier.align(Alignment.BottomEnd).padding(18.dp))
     }
 }
 
