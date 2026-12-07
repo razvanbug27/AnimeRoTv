@@ -2342,7 +2342,15 @@ document.addEventListener('keydown',e=>{
  if(!ATV_TV_MODE||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter',' '].includes(e.key))return;
  const stage=document.querySelector('#modal.open #atvStage.expanded');if(!stage)return;
  const active=document.activeElement,frame=stage.querySelector('iframe'),video=stage.querySelector('video');
- if(frame||!video)return; // Third-party iframe remains under its own player/cursor.
+ if(frame){ // Keep navigation on our own toolbar, never intercept keys inside a third-party frame.
+  if(active===frame||!['ArrowUp','ArrowDown'].includes(e.key))return;
+  const buttons=[...stage.querySelectorAll('.atv-stage-bar button')].filter(n=>!n.disabled&&!n.closest('[hidden]')&&n.getClientRects().length&&getComputedStyle(n).visibility!=='hidden');
+  if(!buttons.length)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  const i=buttons.indexOf(active),step=e.key==='ArrowDown'?1:-1;
+  buttons[Math.max(0,Math.min(buttons.length-1,i<0?0:i+step))].focus({preventScroll:true});return;
+ }
+ if(!video)return;
  const visible=node=>node&&!node.disabled&&!node.closest('[hidden],[inert]')&&node.getClientRects().length&&getComputedStyle(node).visibility!=='hidden';
  const overlay=stage.querySelector('#cinemaOverlay'),timeline=stage.querySelector('#cinemaTimeline'),pause=stage.querySelector('#cinemaPause');
  const settings=stage.querySelector('#cinemaTvSettings'),nextCard=stage.querySelector('.tv-next-card');
