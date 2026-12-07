@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p public
-cp -r index.html tv.html tv.css anime.json video-sources.json manifest.webmanifest sw.js icon.svg animerotv-icon.webp robots.txt sitemap.xml sitemap.txt googleb421855ada6b6390.html assets subtitles public/
+cp -r index.html tv.html tv.css anime.json video-sources.json live-schedule.json manifest.webmanifest sw.js icon.svg animerotv-icon.webp robots.txt sitemap.xml sitemap.txt googleb421855ada6b6390.html assets subtitles public/
 if [[ -f assets/AnimeRoTv_Christmas_Final_No_Voice.mp4 ]]; then
   cp assets/AnimeRoTv_Christmas_Final_No_Voice.mp4 public/assets/xmas-intro.mp4
 elif [[ -f assets/xmas-intro.mp4 ]]; then

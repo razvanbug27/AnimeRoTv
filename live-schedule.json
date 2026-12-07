@@ -1,0 +1,6 @@
+{
+  "enabled": true,
+  "epoch": "2026-12-07T00:00:00Z",
+  "description": "Canal experimental. În lipsa programelor, redă promo-ul original AnimeRoTV. Adăugați exclusiv episoade cu drepturi de difuzare confirmate, ID AniList din catalog, title, detail, seconds (durată reală), url MP4/WebM direct HTTPS și authorized:true. Filtrul de vârstă al profilului rămâne aplicat.",
+  "programs": []
+}
