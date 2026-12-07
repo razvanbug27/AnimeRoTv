@@ -218,3 +218,67 @@ html.atv-tv #tvChristmasSaver:before{animation:none!important}
 html.atv-tv .tv-saver-content{transition:none!important}
 html.atv-tv .tv-catalog-card .tv-card-list{min-height:38px}
 html.atv-tv .shelf-row:not(.atv-top-row)>.tv-catalog-card{flex-basis:clamp(182px,20vw,345px)}
+
+
+/* TV cinematic redesign v67. Lightweight, remote-first, AnimeRoTV identity. */
+html.atv-tv{--tv-rail:clamp(128px,12vw,205px);--tv-topbar:clamp(52px,7.5vh,80px);--tv-gutter:clamp(20px,3vw,60px);background:#101010;color-scheme:dark;scroll-padding-top:calc(var(--tv-topbar) + 18px)}
+html.atv-tv body{background:#101010}
+html.atv-tv body>.top{background:#0b0b0b;border-right:1px solid #ffffff0d;gap:8px;padding:clamp(10px,2vh,28px) 9px}
+html.atv-tv .top .logo.logo-image{height:clamp(38px,6vh,66px)}
+html.atv-tv .tv-edition-label{font-size:10px;letter-spacing:.18em;color:#a6a6a6;margin-bottom:8px}
+html.atv-tv body>.top nav{padding:5px 3px;gap:5px}
+html.atv-tv body>.top nav a{min-height:clamp(31px,5.4vh,58px);padding:8px 10px;gap:9px;font-weight:650;border-radius:5px;color:#c5c5c5;box-shadow:none}
+html.atv-tv .top nav a.active{background:#ffffff0b;box-shadow:inset 3px 0 #e50914;color:#fff}
+html.atv-tv .top nav a:focus,html.atv-tv .top nav a:focus-visible{background:#fff!important;color:#141414!important;outline:2px solid #fff!important;outline-offset:0!important;box-shadow:none}
+html.atv-tv .tv-topbar{background:#101010;border:0;padding-inline:var(--tv-gutter)}
+html.atv-tv .tv-topbar .search input,html.atv-tv .tv-topbar .search input:focus{background:#242424;border-color:#ffffff20;border-radius:5px}
+html.atv-tv .tv-topbar .profile-switch{border:0;background:transparent}
+html.atv-tv .tv-topbar .profile-avatar{border-radius:8px}
+html.atv-tv #home.hero{height:clamp(285px,55vh,700px);height:clamp(285px,55svh,700px);padding:0 var(--tv-gutter) clamp(36px,6vh,70px);background:#101010}
+html.atv-tv #home .hero-backdrop{opacity:1;background-size:cover;background-position:center 30%}
+html.atv-tv #home.hero:after{background:linear-gradient(90deg,#101010 0%,#101010e8 17%,#1010108c 45%,#1010100a 78%),linear-gradient(0deg,#101010 0%,#10101015 35%,transparent 75%)}
+html.atv-tv #home.hero .hero-content{max-width:min(63%,850px);animation:none!important}
+html.atv-tv #home.hero h1{font-size:clamp(34px,4.4vw,82px);font-weight:850;letter-spacing:-.045em;line-height:1.04;margin:12px 0}
+html.atv-tv #home .hero-content p{font-size:clamp(13px,1.35vw,22px);line-height:1.45;color:#e3e3e3;-webkit-line-clamp:3}
+html.atv-tv #home .hero-content .actions .btn,html.atv-tv #modal .cinema-actions .btn{border-radius:5px;min-height:clamp(42px,5.7vh,62px)}
+html.atv-tv .hero-controls{opacity:.84}
+html.atv-tv .content{padding-inline:var(--tv-gutter)}
+html.atv-tv .home-shelf{padding-top:10px;padding-bottom:12px}
+html.atv-tv .section-head h2{font-size:clamp(18px,1.95vw,34px);font-weight:800;letter-spacing:-.025em}
+html.atv-tv .home-shelf .section-head{margin-bottom:4px}
+html.atv-tv .shelf-tools{display:none}
+html.atv-tv .shelf-row,html.atv-tv .watch-row{gap:clamp(9px,1vw,17px);padding:7px 5px 10px;scroll-snap-type:none;scrollbar-width:none;scroll-behavior:auto}
+html.atv-tv .shelf-row:not(.atv-top-row)>.tv-catalog-card{flex:0 0 clamp(152px,18vw,315px)}
+html.atv-tv .tv-catalog-card{gap:0;box-shadow:none;transform:none!important}
+html.atv-tv .tv-catalog-card .tv-card-list{display:none}
+html.atv-tv .tv-catalog-card .tv-card-main{border-radius:5px}
+html.atv-tv .tv-catalog-card .poster{border-radius:5px;outline:none}
+html.atv-tv .shelf-row .tv-catalog-card .poster{aspect-ratio:16/9}
+html.atv-tv .grid .tv-catalog-card .poster{aspect-ratio:2/3}
+html.atv-tv .tv-catalog-card .poster:after{background:linear-gradient(transparent 65%,#0009)}
+html.atv-tv .tv-catalog-card .card-info{padding:7px 1px 3px}
+html.atv-tv .tv-catalog-card .card-info strong{font-size:clamp(13px,1.2vw,20px)}
+html.atv-tv .tv-catalog-card .card-info span{font-size:clamp(10px,.95vw,15px);color:#aaa}
+html.atv-tv .tv-catalog-card .tv-card-main:focus{outline:3px solid #fff!important;outline-offset:3px!important}
+html.atv-tv .tv-catalog-card .tv-card-main:focus .poster{outline:none!important;box-shadow:none!important}
+html.atv-tv .tv-catalog-card .tv-card-play-mark{display:none}
+html.atv-tv .tv-catalog-card .tv-card-main:focus .card-info strong{color:white}
+html.atv-tv .tv-catalog-card:not(:focus-within) .poster-count{opacity:.8}
+html.atv-tv .atv-rank-item{flex-basis:clamp(185px,21vw,370px);align-items:flex-start}
+html.atv-tv .atv-rank-item .atv-rank-number{padding-bottom:43px;color:#b8b8b8}
+html.atv-tv .watch-item{flex-basis:clamp(180px,20vw,345px)}
+html.atv-tv .watch-art{border-radius:5px;box-shadow:none}
+html.atv-tv .watch-open:focus{outline:3px solid #fff!important;outline-offset:3px!important;border-radius:5px}
+html.atv-tv .watch-progress span{background:#e50914}
+html.atv-tv #modal.open:not(.atv-expanded):not(.mini-mode){background:#101010}
+html.atv-tv #modal.open:not(.atv-expanded):not(.mini-mode) .dialog{width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;background:#101010;box-shadow:none;padding:0}
+html.atv-tv #modal:not(.atv-expanded) .cinema-hero{min-height:clamp(300px,54vh,690px);padding-inline:var(--tv-gutter)}
+html.atv-tv #modal:not(.atv-expanded) .cinema-detail .atv-player{margin-inline:var(--tv-gutter)}
+html.atv-tv #modal .cinema-hero-art{filter:none}
+html.atv-tv #modal .cinema-hero:after{background:linear-gradient(90deg,#101010,#10101099 45%,transparent 85%),linear-gradient(0deg,#101010,transparent 58%)}
+html.atv-tv #modal .cinema-tabs button[aria-selected=true]{background:white;color:#101010}
+html.atv-tv #modal .atv-episodes button{border-radius:5px;box-shadow:none}
+html.atv-tv .tv-options{border-color:#ffffff16}
+html.atv-tv #home .hero-backdrop,html.atv-tv .tv-catalog-card .poster img,html.atv-tv .watch-item{will-change:auto!important;filter:none!important}
+html.atv-tv.atv-tv-lite .tv-catalog-card,html.atv-tv.atv-tv-lite .watch-item{transition:none!important;transform:none!important}
+@media(max-height:560px){html.atv-tv body>.top{gap:3px;padding-block:6px}html.atv-tv body>.top nav{gap:2px}html.atv-tv body>.top nav a{min-height:27px;padding-block:3px}html.atv-tv .tv-edition-label{margin-bottom:2px}}
