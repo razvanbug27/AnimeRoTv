@@ -311,3 +311,13 @@ html.atv-tv .home-shelf{contain:layout style}
 html.atv-tv .watch-art img{filter:none!important}
 html.atv-tv .watch-open:focus,html.atv-tv .tv-card-main:focus{outline:3px solid white!important;outline-offset:2px!important}
 @media(max-height:500px){html.atv-tv body>.top{padding:5px 6px;gap:3px}html.atv-tv body>.top .logo.logo-image{height:30px}html.atv-tv .tv-edition-label{font-size:8px}html.atv-tv body>.top nav{gap:2px;padding:2px}html.atv-tv body>.top nav a{font-size:clamp(10px,1.35vw,15px);padding-inline:6px}html.atv-tv #home.hero{padding-top:14px;min-height:260px}}
+
+
+/* TV v69: clean playback; remote interaction restores the controls. */
+html.atv-tv #atvStage.expanded .atv-stage-bar{transition:none!important}
+html.atv-tv #atvStage.expanded.tv-controls-hidden .atv-stage-bar,
+html.atv-tv #atvStage.expanded.tv-controls-hidden #cinemaOverlay{opacity:0!important;pointer-events:none!important}
+html.atv-tv #atvStage.expanded:focus{outline:none!important}
+html.atv-tv #atvStage.expanded .atv-stage-bar{top:clamp(10px,2vh,22px);right:clamp(12px,2vw,24px)}
+html.atv-tv #atvStage.expanded .atv-stage-bar button{background:#121212e8;border-color:#ffffff30}
+html.atv-tv #atvStage.expanded .atv-stage-bar button:focus{opacity:1;background:#fff;color:#111;outline:2px solid #fff!important}
