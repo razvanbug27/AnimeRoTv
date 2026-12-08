@@ -82,6 +82,34 @@ PY
   rm -f public/subtitles/AnimeRoTV-OnePunchMan-S3-subtitles.zip
   echo 'Staged 13 OPM season 3 SRT subtitles'
 fi
+# One-Punch Man S1: episodes 01 through 12.
+opm_s1_zip="subtitles/AnimeRoTV-OnePunchMan-S1-subtitles.zip"
+if [[ -f "$opm_s1_zip" ]]; then
+  python3 - "$opm_s1_zip" <<'PY'
+import re
+import sys
+import zipfile
+from pathlib import Path
+expected = {f"subtitles/30276/season-1/ep{i:02d}-ro.srt" for i in range(1, 13)}
+with zipfile.ZipFile(sys.argv[1]) as archive:
+    names = [entry.filename for entry in archive.infolist() if not entry.is_dir()]
+    if len(names) != 12 or set(names) != expected:
+        raise SystemExit("Expected OPM S1 episodes 01 through 12")
+    for name in sorted(expected):
+        info = archive.getinfo(name)
+        if not 0 < info.file_size < 500_000:
+            raise SystemExit(f"Unexpected subtitle size: {name}")
+        data = archive.read(name)
+        content = data.decode("utf-8-sig")
+        if not re.search(r"(?m)^\s*\d{2}:\d{2}:\d{2},\d{3}\s*-->\s*\d{2}:\d{2}:\d{2},\d{3}", content):
+            raise SystemExit(f"Invalid SRT: {name}")
+        target = Path("public") / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+PY
+  rm -f public/subtitles/AnimeRoTV-OnePunchMan-S1-subtitles.zip
+  echo 'Staged 12 OPM season 1 SRT subtitles'
+fi
 if [[ -f assets/AnimeRoTv_Christmas_Final_No_Voice.mp4 ]]; then
   cp assets/AnimeRoTv_Christmas_Final_No_Voice.mp4 public/assets/xmas-intro.mp4
 elif [[ -f assets/xmas-intro.mp4 ]]; then
@@ -94,7 +122,7 @@ fi
 echo "Website files staged in public/"
 if [[ "${1:-}" == deploy ]]; then
   # Use an explicit config so a mistyped local public directory cannot deploy a placeholder.
-  printf '%s\n' '{"hosting":{"public":"public","ignore":["firebase.json","**/.*","**/node_modules/**"],"headers":[{"source":"/subtitles/5114/*.vtt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/vtt; charset=utf-8"}]},{"source":"/subtitles/5114/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"}]},{"source":"/subtitles/30276/season-3/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"}]}]}}' > firebase-deploy.json
+  printf '%s\n' '{"hosting":{"public":"public","ignore":["firebase.json","**/.*","**/node_modules/**"],"headers":[{"source":"/subtitles/5114/*.vtt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/vtt; charset=utf-8"}]},{"source":"/subtitles/5114/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"}]},{"source":"/subtitles/30276/season-3/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"}]},{"source":"/subtitles/30276/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"}]}]}}' > firebase-deploy.json
   test -s public/index.html && test -s public/tv.html && test -s public/tv.css
   firebase deploy --config firebase-deploy.json --only hosting --project anime-ro-tv
   if [[ -f "$fma_zip" ]]; then
@@ -136,6 +164,20 @@ if [[ "${1:-}" == deploy ]]; then
     done
     rm -rf "$opm_tmp"
     echo "Verified all 13 OPM S3 subtitle URLs and headers"
+  fi
+  if [[ -f "$opm_s1_zip" ]]; then
+    opm_s1_tmp="$(mktemp -d)"
+    for ep in $(seq -w 1 12); do
+      file="ep${ep}-ro.srt"
+      curl --fail --silent --show-error --retry 6 --retry-all-errors --retry-delay 5 --connect-timeout 10 --max-time 20 \
+        -H 'Origin: https://bingeapi.st' -D "$opm_s1_tmp/headers" \
+        "https://anime-ro-tv.web.app/subtitles/30276/season-1/$file" -o "$opm_s1_tmp/subtitle"
+      cmp "$opm_s1_tmp/subtitle" "public/subtitles/30276/season-1/$file"
+      grep -Eiq '^access-control-allow-origin:[[:space:]]*\*' "$opm_s1_tmp/headers"
+      grep -Eiq '^content-type:[[:space:]]*text/plain' "$opm_s1_tmp/headers"
+    done
+    rm -rf "$opm_s1_tmp"
+    echo "Verified all 12 OPM S1 subtitle URLs and headers"
   fi
   curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/sitemap.txt | grep -Fx 'https://anime-ro-tv.web.app/'
 fi
