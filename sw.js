@@ -1,4 +1,4 @@
-const CACHE='animetvro-shell-v77';
+const CACHE='animetvro-shell-v78';
 const SHELL=['./','./index.html','./tv.html','./tv.css?v=69','./premium.css?v=54','./manifest.webmanifest','./icon.svg','./animerotv-icon.webp','./assets/xmas-intro.mp3','./assets/animerotv-christmas-logo.svg','./assets/IMG_8379.gif'];
 const inScope=url=>url.href.startsWith(self.registration.scope);
 self.addEventListener('install',event=>{
@@ -12,6 +12,8 @@ self.addEventListener('activate',event=>{
 self.addEventListener('fetch',event=>{
  const req=event.request,url=new URL(req.url);
  if(req.method!=='GET'||url.origin!==self.location.origin||!inScope(url))return;
+ // Subtitle files must always be served from the network, not the offline shell.
+ if(/\/subtitles\//.test(url.pathname))return;
  if(req.headers.has('range')||/\.(mp4|mov|webm|mp3)$/i.test(url.pathname))return;
  const tvEntry=url.pathname===new URL('./tv.html',self.registration.scope).pathname;
  const indexEntry=url.pathname===new URL('./index.html',self.registration.scope).pathname||url.pathname===new URL('./',self.registration.scope).pathname;
