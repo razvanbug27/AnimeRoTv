@@ -101,6 +101,19 @@ for episode, content in sorted(files.items()):
     target = Path(f"public/subtitles/30276/season-{season}/ep{episode:02d}-ro.srt")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_bytes(content.encode("utf-8"))
+    if season == 1 and episode == 2:
+        blocks = re.split(r"\n[ \t]*\n", content.strip())
+        plain = []
+        for block in blocks:
+            lines = block.splitlines()
+            if len(lines) < 3 or not re.fullmatch(r"\d+", lines[0].strip()) or not re.fullmatch(r"\d{2}:\d{2}:\d{2},\d{3} --> \d{2}:\d{2}:\d{2},\d{3}", lines[1]):
+                raise SystemExit("Invalid OPM episode 2 cue")
+            body = re.sub(r"</?i>", "", "\n".join(lines[2:]), flags=re.I)
+            plain.append(f"{len(plain)+1}\n{lines[1]}\n{body}")
+        if len(plain) != 290:
+            raise SystemExit("Unexpected OPM episode 2 cue count")
+        target.with_name("ep02-ro-plain.srt").write_bytes(("\n\n".join(plain)+"\n").encode("utf-8"))
+        print("Staged OPM S1E2 plain SRT: 290 cues")
 print(f"Staged {len(files)} OPM season {season} SRT subtitles")
 PY
 done
@@ -174,6 +187,13 @@ if [[ "${1:-}" == deploy ]]; then
       grep -Eiq '^access-control-allow-origin:[[:space:]]*\*' "$opm_s1_tmp/headers"
       grep -Eiq '^content-type:[[:space:]]*text/plain' "$opm_s1_tmp/headers"
     done
+    curl --fail --silent --show-error --retry 6 --retry-all-errors --retry-delay 5 --connect-timeout 10 --max-time 20 \
+      -H 'Origin: https://bingeapi.st' -D "$opm_s1_tmp/headers" \
+      "https://anime-ro-tv.web.app/subtitles/30276/season-1/ep02-ro-plain.srt" -o "$opm_s1_tmp/subtitle"
+    cmp "$opm_s1_tmp/subtitle" public/subtitles/30276/season-1/ep02-ro-plain.srt
+    grep -Eiq '^access-control-allow-origin:[[:space:]]*\*' "$opm_s1_tmp/headers"
+    grep -Eiq '^content-type:[[:space:]]*text/plain' "$opm_s1_tmp/headers"
+    echo "Verified OPM S1E2 plain SRT"
     rm -rf "$opm_s1_tmp"
     echo "Verified all 12 OPM S1 subtitle URLs and headers"
   fi
