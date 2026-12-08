@@ -137,6 +137,8 @@ async function main(){
   const changed=execFileSync('git',['diff','--name-only',before,after],{encoding:'utf8'}).split('\n');
   if(changed.includes('.github/oniko-test-request.json'))await testEpisode();
   if(!changed.includes('anime.json'))return;
+  const subject=execFileSync('git',['show','-s','--format=%s',after],{encoding:'utf8'}).trim();
+  if(subject.endsWith(' [no-oniko]')){console.log('Catalog announcement intentionally deferred for playback testing.');return;}
   const events=compare(catalog(before),catalog(after));
   if(!events.length){console.log('No new playable entries.');return;}
   const config=configuredRoles();
