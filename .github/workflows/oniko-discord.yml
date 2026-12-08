@@ -2,7 +2,7 @@ name: Oniko - Discord notifications
 on:
   push:
     branches: [main]
-    paths: ['anime.json', '.github/oniko-test-request.json']
+    paths: ['anime.json', '.github/oniko-test-request.json', '.github/oniko-opm-announcement.json']
   workflow_dispatch:
     inputs:
       test_kind:

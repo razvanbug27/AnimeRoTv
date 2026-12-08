@@ -119,6 +119,24 @@ async function testEpisode(){
   await send(embed,'episodes');
   console.log('Episode simulation sent to episoade-noi; catalog unchanged.');
 }
+async function announceOnePunchMan(){
+  const current=catalog(process.env.AFTER_SHA).find(a=>Number(a.id)===30276);
+  const episodes=usable(current);
+  for(const season of [1,3]){
+    const numbers=new Set(episodes.filter(e=>Number(e.sezon)===season&&e.surse.some(s=>s.limba==='ro'&&s.embed)).map(e=>Number(e.nr)));
+    if(numbers.size!==12||Array.from({length:12},(_,i)=>i+1).some(i=>!numbers.has(i)))throw new Error('OPM season incomplete: '+season);
+  }
+  const embed={title:'👊 ONE-PUNCH MAN — EPISOADE NOI!',description:'Sezoanele 1 și 3 sunt disponibile pe AnimeRoTV, cu subtitrări în limba română!\n\n✅ Sezonul 1 — 12 episoade\n✅ Sezonul 3 — 12 episoade\n\n🔜 Sezonul 2 urmează să fie adăugat!\n\n▶️ **Vizionează pe AnimeRoTV**\nhttps://anime-ro-tv.web.app/',color:0xE53935,url:'https://anime-ro-tv.web.app/',footer:{text:'Oniko • AnimeRoTV'},timestamp:new Date().toISOString()};
+  const meta=await metadata(current.id);
+  if(typeof meta?.coverImage?.large==='string'&&meta.coverImage.large.startsWith('https://'))embed.thumbnail={url:meta.coverImage.large};
+  const url=webhookFor('episodes');
+  const body=JSON.stringify({username:'Oniko',content:'@everyone',allowed_mentions:{parse:['everyone']},embeds:[embed]});
+  let response;
+  try{response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body,signal:AbortSignal.timeout(15000),redirect:'error'});}catch{throw new Error('OPM announcement delivery uncertain; check Discord before retrying.');}
+  if(!response.ok)throw new Error('Discord announcement HTTP '+response.status);
+  const message=await response.json();
+  console.log('OPM announcement sent to episoade-noi; message ID '+message.id+'; mention_everyone='+message.mention_everyone);
+}
 async function main(){
   if(process.env.EVENT_NAME==='workflow_dispatch'){
     if(process.env.TEST_KIND==='episode'){await testEpisode();return;}
@@ -135,6 +153,11 @@ async function main(){
   const before=process.env.BEFORE_SHA,after=process.env.AFTER_SHA;
   if(!/^[a-f0-9]{40}$/.test(before)||! /^[a-f0-9]{40}$/.test(after))throw new Error('Invalid revision');
   const changed=execFileSync('git',['diff','--name-only',before,after],{encoding:'utf8'}).split('\n');
+  if(changed.includes('.github/oniko-opm-announcement.json')){
+    const request=JSON.parse(execFileSync('git',['show',after+':.github/oniko-opm-announcement.json'],{encoding:'utf8'}));
+    if(request.id!=='opm-s1-s3-2026-12-08'||request.everyone!==true)throw new Error('Invalid explicit OPM announcement request');
+    await announceOnePunchMan();
+  }
   if(changed.includes('.github/oniko-test-request.json'))await testEpisode();
   if(!changed.includes('anime.json'))return;
   const subject=execFileSync('git',['show','-s','--format=%s',after],{encoding:'utf8'}).trim();
