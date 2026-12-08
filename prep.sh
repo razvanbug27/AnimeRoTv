@@ -28,6 +28,8 @@ with zipfile.ZipFile(sys.argv[1]) as archive:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
 PY
+  test "$(find public/subtitles/5114 -maxdepth 1 -name 'ep??-ro.vtt' -type f | wc -l)" -eq 64
+  echo 'Staged 64 FMA WebVTT subtitles'
   rm -f public/subtitles/AnimeRoTV-FMA-subtitles.zip
 fi
 if [[ -f assets/AnimeRoTv_Christmas_Final_No_Voice.mp4 ]]; then
@@ -51,8 +53,9 @@ if [[ "${1:-}" == deploy ]]; then
     trap 'rm -rf "$tmp"' EXIT
     for ep in $(seq -w 1 64); do
       file="ep${ep}-ro.vtt"
-      curl --fail --silent --show-error --retry 4 \
-        -H 'Origin: https://bingeapi.st' -D "$tmp/headers" \
+      echo "Checking $file"
+      curl --fail --silent --show-error --retry 6 --retry-all-errors --retry-delay 5 --connect-timeout 10 --max-time 20 \
+        -H 'Origin: https://bingeapi.st' -H 'Cache-Control: no-cache' -D "$tmp/headers" \
         "https://anime-ro-tv.web.app/subtitles/5114/$file" -o "$tmp/subtitle"
       cmp "$tmp/subtitle" "public/subtitles/5114/$file"
       grep -Eiq '^access-control-allow-origin:[[:space:]]*\*' "$tmp/headers"
