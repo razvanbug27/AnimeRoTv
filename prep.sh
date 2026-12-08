@@ -54,62 +54,60 @@ PY
   echo 'Staged 64 FMA WebVTT and 64 SRT subtitles'
   rm -f public/subtitles/AnimeRoTV-FMA-subtitles.zip
 fi
-# One-Punch Man S3: keep episode 00 as a separate recap.
+# Accept either the prepared archives or the original user-uploaded subtitle archives.
 opm_zip="subtitles/AnimeRoTV-OnePunchMan-S3-subtitles.zip"
-if [[ -f "$opm_zip" ]]; then
-  python3 - "$opm_zip" <<'PY'
-import re
-import sys
-import zipfile
-from pathlib import Path
-expected = {f"subtitles/30276/season-3/ep{i:02d}-ro.srt" for i in range(13)}
-with zipfile.ZipFile(sys.argv[1]) as archive:
-    names = [entry.filename for entry in archive.infolist() if not entry.is_dir()]
-    if len(names) != 13 or set(names) != expected:
-        raise SystemExit("Expected OPM S3 episodes 00 through 12")
-    for name in sorted(expected):
-        info = archive.getinfo(name)
-        if not 0 < info.file_size < 500_000:
-            raise SystemExit(f"Unexpected subtitle size: {name}")
-        data = archive.read(name)
-        content = data.decode("utf-8-sig")
-        if not re.search(r"(?m)^\s*\d{2}:\d{2}:\d{2},\d{3}\s*-->\s*\d{2}:\d{2}:\d{2},\d{3}", content):
-            raise SystemExit(f"Invalid SRT: {name}")
-        target = Path("public") / name
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(data)
-PY
-  rm -f public/subtitles/AnimeRoTV-OnePunchMan-S3-subtitles.zip
-  echo 'Staged 13 OPM season 3 SRT subtitles'
-fi
-# One-Punch Man S1: episodes 01 through 12.
 opm_s1_zip="subtitles/AnimeRoTV-OnePunchMan-S1-subtitles.zip"
-if [[ -f "$opm_s1_zip" ]]; then
-  python3 - "$opm_s1_zip" <<'PY'
+opm_original_s3="subtitles/www.subs.ro_one-punch-man-one-punch-man-wanpanman-sezonul-3-2015.zip"
+opm_original_s1="subtitles/www.subs.ro_one-punch-man-one-punch-man-wanpanman-sezonul-1-2015.zip"
+if [[ ! -f "$opm_zip" && -f "$opm_original_s3" ]]; then opm_zip="$opm_original_s3"; fi
+if [[ ! -f "$opm_s1_zip" && -f "$opm_original_s1" ]]; then opm_s1_zip="$opm_original_s1"; fi
+for season in 1 3; do
+  if [[ "$season" == 1 ]]; then archive="$opm_s1_zip"; else archive="$opm_zip"; fi
+  [[ -f "$archive" ]] || continue
+  python3 - "$archive" "$season" <<'PY'
 import re
 import sys
 import zipfile
 from pathlib import Path
-expected = {f"subtitles/30276/season-1/ep{i:02d}-ro.srt" for i in range(1, 13)}
-with zipfile.ZipFile(sys.argv[1]) as archive:
-    names = [entry.filename for entry in archive.infolist() if not entry.is_dir()]
-    if len(names) != 12 or set(names) != expected:
-        raise SystemExit("Expected OPM S1 episodes 01 through 12")
-    for name in sorted(expected):
-        info = archive.getinfo(name)
+archive_path, season = sys.argv[1], int(sys.argv[2])
+episodes = set(range(1 if season == 1 else 0, 13))
+original = Path(archive_path).name.startswith("www.subs.ro_")
+files = {}
+with zipfile.ZipFile(archive_path) as archive:
+    for info in archive.infolist():
+        if info.is_dir():
+            continue
+        name = info.filename
         if not 0 < info.file_size < 500_000:
             raise SystemExit(f"Unexpected subtitle size: {name}")
-        data = archive.read(name)
-        content = data.decode("utf-8-sig")
+        if original:
+            pattern = r"One-Punch\.Man\.S01E(\d{2})\.WEB\.ro\.srt" if season == 1 else r"\[SubsPlease\] One-Punch Man S3 - (\d{2}) \(1080p\) \[[0-9A-F]{8}\]\.srt"
+            match = re.fullmatch(pattern, Path(name).name)
+        else:
+            match = re.fullmatch(rf"subtitles/30276/season-{season}/ep(\d{{2}})-ro\.srt", name)
+        if not match or int(match[1]) not in episodes:
+            raise SystemExit(f"Unexpected subtitle filename: {name}")
+        episode = int(match[1])
+        encoding = "cp1250" if original and season == 1 else "utf-8-sig"
+        content = archive.read(info).decode(encoding).replace("\r\n", "\n").replace("\r", "\n")
         if not re.search(r"(?m)^\s*\d{2}:\d{2}:\d{2},\d{3}\s*-->\s*\d{2}:\d{2}:\d{2},\d{3}", content):
             raise SystemExit(f"Invalid SRT: {name}")
-        target = Path("public") / name
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(data)
+        if episode in files and files[episode] != content:
+            raise SystemExit(f"Conflicting subtitle versions: episode {episode}")
+        files[episode] = content
+if set(files) != episodes:
+    raise SystemExit(f"Missing episode subtitles: {episodes - set(files)}")
+for episode, content in sorted(files.items()):
+    target = Path(f"public/subtitles/30276/season-{season}/ep{episode:02d}-ro.srt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(content.encode("utf-8"))
+print(f"Staged {len(files)} OPM season {season} SRT subtitles")
 PY
-  rm -f public/subtitles/AnimeRoTV-OnePunchMan-S1-subtitles.zip
-  echo 'Staged 12 OPM season 1 SRT subtitles'
-fi
+done
+# Publish only extracted subtitle files, not archives.
+for archive in "$opm_zip" "$opm_s1_zip" "$opm_original_s1" "$opm_original_s3"; do
+  rm -f "public/$archive"
+done
 if [[ -f assets/AnimeRoTv_Christmas_Final_No_Voice.mp4 ]]; then
   cp assets/AnimeRoTv_Christmas_Final_No_Voice.mp4 public/assets/xmas-intro.mp4
 elif [[ -f assets/xmas-intro.mp4 ]]; then
