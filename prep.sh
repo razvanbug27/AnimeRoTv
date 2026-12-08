@@ -27,7 +27,7 @@ with zipfile.ZipFile(sys.argv[1]) as archive:
         target = Path("public") / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
-        if name.endswith("/ep02-ro.vtt"):
+        if name.endswith(".vtt"):
             import re
             import html
             cues = []
@@ -43,13 +43,15 @@ with zipfile.ZipFile(sys.argv[1]) as archive:
                             start, end = (x.replace(".", ",") for x in match.groups())
                             cues.append(f"{len(cues)+1}\n{start} --> {end}\n{body}")
                         break
-            if len(cues) != 278:
-                raise SystemExit(f"Unexpected episode 2 cue count: {len(cues)}")
+            expected_count = len(re.findall(r"^\d{2}:\d{2}:\d{2}\.\d{3}\s+-->", content, re.M))
+            if not cues or len(cues) != expected_count:
+                raise SystemExit(f"Subtitle conversion mismatch: {name}: {len(cues)} / {expected_count}")
             target.with_suffix(".srt").write_text("\n\n".join(cues) + "\n", encoding="utf-8")
-            print("Staged episode 2 plain SRT: 278 cues")
+            print(f"Staged {target.with_suffix('.srt').name}: {len(cues)} cues")
 PY
   test "$(find public/subtitles/5114 -maxdepth 1 -name 'ep??-ro.vtt' -type f | wc -l)" -eq 64
-  echo 'Staged 64 FMA WebVTT subtitles'
+  test "$(find public/subtitles/5114 -maxdepth 1 -name 'ep??-ro.srt' -type f | wc -l)" -eq 64
+  echo 'Staged 64 FMA WebVTT and 64 SRT subtitles'
   rm -f public/subtitles/AnimeRoTV-FMA-subtitles.zip
 fi
 if [[ -f assets/AnimeRoTv_Christmas_Final_No_Voice.mp4 ]]; then
@@ -82,13 +84,16 @@ if [[ "${1:-}" == deploy ]]; then
       grep -Eiq '^content-type:[[:space:]]*text/vtt' "$tmp/headers"
     done
     echo "Verified all 64 FMA subtitle URLs and CORS headers"
-    curl --fail --silent --show-error --retry 6 --retry-all-errors --retry-delay 5 --connect-timeout 10 --max-time 20 \
-      -H 'Origin: https://bingeapi.st' -D "$tmp/headers" \
-      "https://anime-ro-tv.web.app/subtitles/5114/ep02-ro.srt" -o "$tmp/subtitle"
-    cmp "$tmp/subtitle" public/subtitles/5114/ep02-ro.srt
-    grep -Eiq '^access-control-allow-origin:[[:space:]]*\*' "$tmp/headers"
-    grep -Eiq '^content-type:[[:space:]]*text/plain' "$tmp/headers"
-    echo "Verified episode 2 SRT URL and headers"
+    for ep in $(seq -w 1 64); do
+      file="ep${ep}-ro.srt"
+      curl --fail --silent --show-error --retry 6 --retry-all-errors --retry-delay 5 --connect-timeout 10 --max-time 20 \
+        -H 'Origin: https://bingeapi.st' -D "$tmp/headers" \
+        "https://anime-ro-tv.web.app/subtitles/5114/$file" -o "$tmp/subtitle"
+      cmp "$tmp/subtitle" "public/subtitles/5114/$file"
+      grep -Eiq '^access-control-allow-origin:[[:space:]]*\*' "$tmp/headers"
+      grep -Eiq '^content-type:[[:space:]]*text/plain' "$tmp/headers"
+    done
+    echo "Verified all 64 FMA SRT URLs and headers"
   fi
   curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/sitemap.txt | grep -Fx 'https://anime-ro-tv.web.app/'
 fi
