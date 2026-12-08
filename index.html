@@ -1944,6 +1944,8 @@ function atvValidEmbed(value){
  const safe=atvSafeURL(value);if(!safe)return null;
  const u=new URL(safe);
  if(u.port)return null;
+ // Additional catalog providers: exact HTTPS embed routes only.
+ if(['voe.sx','streamtape.com','veev.to'].includes(u.hostname)&&u.protocol==='https:'&&!u.search&&!u.hash&&/^\/e\/[A-Za-z0-9_-]{8,100}$/.test(u.pathname))return u.href;
  if(u.origin==='https://bingeapi.st'&&!u.username&&!u.password&&/^\/embed\/tv\/tt22248376\/(?:1\/(?:[1-9]|1\d|2[0-8])|2\/(?:[1-9]|10))$/.test(u.pathname)&&u.search==="?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,94,93,84,82,88,92,91"&&!u.hash)return u.href;
  if(u.href==="https://bingeapi.st/embed/tv/31911/1/1?sub_lang=rum&sub_os=1&color=ef4444&theme=dark&servers=81,80,94,85,87,86,93,84,82,88,92,91")return u.href;
  if(u.href==='https://bingeapi.st/embed/tv/63926/1/1?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=81,80,94,85,87,86,93,84,82,88,92,91')return u.href;
