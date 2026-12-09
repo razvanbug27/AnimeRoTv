@@ -282,8 +282,9 @@ class SharedCatalogActivity : ComponentActivity() {
                 setOnClickListener {
                     if (browserDead) { recreate(); return@setOnClickListener }
                     errorPanel.visibility = View.GONE
+                    if (nativeEnabled) showNativeBoot()
                     browser.loadUrl(if (isTv) tvPage else site)
-                    browser.requestFocus()
+                    if (bootPanel == null) browser.requestFocus()
                 }
             })
             addView(Button(context).apply {
@@ -1396,6 +1397,8 @@ class SharedCatalogActivity : ComponentActivity() {
                 if(typeof allKnownAnime!=='function'||typeof ageAllowed!=='function'||typeof activeProfileId==='undefined'||typeof PROFILE_AVATARS==='undefined')return null;
                 var panel=document.getElementById('profiles');if(!panel)return null;
                 if(!panel.hidden){
+                  if(typeof renderAvatarPicker==='function'&&!document.querySelector('#profileAvatars [data-avatar-index]'))renderAvatarPicker();
+                  if(typeof atvAvatarSchedule==='function')atvAvatarSchedule();
                   var avatars=PROFILE_AVATARS.map(function(a,i){var spec=typeof atvAvatarSpec==='function'?atvAvatarSpec(i):null;return {index:i,emoji:a[0]||'',color:a[1]||'#401521',label:a[2]||'',url:spec?atvFemaleSafeImage(spec.cache[spec.key]?.url)||'':'',row:Number.isInteger(a[3])?a[3]:-1,col:Number.isInteger(a[4])?a[4]:-1}});
                   return JSON.stringify({screen:'profiles',required:!!profileRequired||!profiles.length,active:String(activeProfileId||''),profiles:profiles.map(p=>({id:p.id,name:p.name,avatar:p.avatar,kids:!!p.kids})),avatars:avatars});
                 }

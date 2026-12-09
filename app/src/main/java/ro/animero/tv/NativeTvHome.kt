@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -136,8 +137,11 @@ internal fun NativeTvHome(
                 val scope = rememberCoroutineScope()
                 val groups = remember(selected) { selected.chunked(4) }
                 val homeFocus = remember(homeShelves.map { it.first }) { List(homeShelves.size) { FocusRequester() } }
+                val homeStates = remember(homeShelves.map { it.first }) { List(homeShelves.size) { LazyListState() } }
+                val searchFocus = remember { FocusRequester() }
                 val rowFocus = remember(groups.size) { List(groups.size) { FocusRequester() } }
                 var currentRow by remember { mutableIntStateOf(-1) }
+                var tileActionState by remember { mutableIntStateOf(0) }
                 var jumping by remember { mutableStateOf(false) }
                 val headerCount = if (page == "Caută") 3 else 2
                 LaunchedEffect(focusRevision, page, data.profile) {
@@ -164,7 +168,10 @@ internal fun NativeTvHome(
                 }
                 LazyColumn(Modifier.weight(1f).fillMaxHeight().graphicsLayer { alpha = pageAlpha.value }.onPreviewKeyEvent { event ->
                     val e = event.nativeKeyEvent
-                    if (e.action != android.view.KeyEvent.ACTION_DOWN || currentRow < 0 && page != "Acasă" || (page == "Acasă" && currentRow < -1)) false
+                    if (e.action != android.view.KeyEvent.ACTION_DOWN || currentRow < 0 && page != "Acasă" ||
+                        (page == "Acasă" && currentRow < -1) ||
+                        (tileActionState == 1 && e.keyCode == android.view.KeyEvent.KEYCODE_DPAD_DOWN && e.repeatCount == 0) ||
+                        (tileActionState == 2 && e.keyCode == android.view.KeyEvent.KEYCODE_DPAD_UP && e.repeatCount == 0)) false
                     else {
                         val direction = when (e.keyCode) {
                             android.view.KeyEvent.KEYCODE_PAGE_DOWN -> 1
@@ -179,7 +186,7 @@ internal fun NativeTvHome(
                         if (direction == 0 || maxRow < minRow) false else {
                             val target = (currentRow + direction * step).coerceIn(minRow, maxRow)
                             if (target == currentRow) {
-                                if (direction < 0) { runCatching { first.requestFocus() }; true } else true
+                                if (direction < 0) { runCatching { if (page == "Caută") searchFocus.requestFocus() else first.requestFocus() }; true } else true
                             } else {
                                 if (!jumping) scope.launch {
                                     jumping = true
@@ -200,20 +207,20 @@ internal fun NativeTvHome(
                 }, state = listState, verticalArrangement = Arrangement.spacedBy(12.dp),
                     contentPadding = PaddingValues(bottom = 20.dp)) {
                     if (page == "Acasă" && hero != null) {
-                        item(key = "hero") { NativeHero(hero, { onOpen(hero, false, "hero") }, heroFocus, cinematicTransitions) { currentRow = -1 } }
+                        item(key = "hero") { NativeHero(hero, { onOpen(hero, false, "hero") }, heroFocus, cinematicTransitions) { currentRow = -1; tileActionState = 0 } }
                         itemsIndexed(homeShelves, key = { _, shelf -> shelf.first }) { row, shelf ->
-                            NativeShelf(shelf.first, shelf.second, shelf.third, { currentRow = row; pendingFeature = it.id },
+                            NativeShelf(shelf.first, shelf.second, shelf.third, { item, action -> currentRow = row; pendingFeature = item.id; tileActionState = action },
                                 { title, resume -> onOpen(title, resume, shelf.first) },
                                 restoreFocus?.takeIf { it.shelf == shelf.first }?.id, focusRevision,
-                                homeFocus[row], if (shelf.third || shelf.first == "Lista mea") { item -> onRemove(item, shelf.third) } else null)
+                                homeFocus[row], homeStates[row], if (shelf.third || shelf.first == "Lista mea") { item -> onRemove(item, shelf.third) } else null)
                         }
                     } else {
                         item { Text(page, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 29.sp) }
                         if (page == "Caută") item {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                 OutlinedTextField(value = query, onValueChange = onQuery, singleLine = true,
-                                    label = { Text("Titlu sau gen") }, modifier = Modifier.weight(1f))
-                                Button(onClick = onVoice) { Text("Caută vocal") }
+                                    label = { Text("Titlu sau gen") }, modifier = Modifier.weight(1f).focusRequester(searchFocus).onFocusChanged { if (it.hasFocus) { currentRow = -1; tileActionState = 0 } })
+                                Button(onClick = onVoice, modifier = Modifier.onFocusChanged { if (it.hasFocus) { currentRow = -1; tileActionState = 0 } }) { Text("Caută vocal") }
                             }
                         }
                         item { Text(selected.size.toString() + " titluri", color = TvMuted, fontSize = 13.sp) }
@@ -224,7 +231,7 @@ internal fun NativeTvHome(
                                     var mod = Modifier.weight(1f)
                                     if (column == 0) mod = mod.focusRequester(rowFocus[row])
                                     if (restoreFocus?.id == a.id) mod = mod.focusRequester(targetFocus)
-                                    NativeTile(a, page == "Continuă", { currentRow = row }, { onOpen(a, page == "Continuă", "grid") }, mod,
+                                    NativeTile(a, page == "Continuă", { action -> currentRow = row; tileActionState = action }, { onOpen(a, page == "Continuă", "grid") }, mod,
                                         if (page == "Continuă" || page == "Lista mea") { onRemove(a, page == "Continuă") } else null)
                                 }
                                 repeat(4 - group.size) { Spacer(Modifier.weight(1f)) }
@@ -312,11 +319,10 @@ private fun NativeAction(label: String, onClick: () -> Unit, modifier: Modifier 
 }
 
 @Composable
-private fun NativeShelf(label: String, titles: List<NativeTitle>, resume: Boolean, onFocus: (NativeTitle) -> Unit,
+private fun NativeShelf(label: String, titles: List<NativeTitle>, resume: Boolean, onFocus: (NativeTitle, Int) -> Unit,
     onOpen: (NativeTitle, Boolean) -> Unit, restoreId: Int?, revision: Int, rowFocus: FocusRequester,
-    onRemove: ((NativeTitle) -> Unit)?) {
+    state: LazyListState, onRemove: ((NativeTitle) -> Unit)?) {
     if (titles.isEmpty()) return
-    val state = rememberLazyListState()
     val focus = remember { FocusRequester() }
     LaunchedEffect(revision, restoreId) {
         val index = titles.indexOfFirst { it.id == restoreId }
@@ -331,9 +337,9 @@ private fun NativeShelf(label: String, titles: List<NativeTitle>, resume: Boolea
         LazyRow(state = state, horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(3.dp)) {
             itemsIndexed(titles, key = { _, a -> a.id }) { index, a ->
                 var tile = Modifier.width(184.dp)
-                if (index == 0) tile = tile.focusRequester(rowFocus)
+                if (index == state.firstVisibleItemIndex) tile = tile.focusRequester(rowFocus)
                 if (a.id == restoreId) tile = tile.focusRequester(focus)
-                NativeTile(a, resume, { onFocus(a) }, { onOpen(a, resume) }, tile,
+                NativeTile(a, resume, { action -> onFocus(a, action) }, { onOpen(a, resume) }, tile,
                     onRemove?.let { remove -> { remove(a) } })
             }
         }
@@ -341,13 +347,20 @@ private fun NativeShelf(label: String, titles: List<NativeTitle>, resume: Boolea
 }
 
 @Composable
-private fun NativeTile(a: NativeTitle, resume: Boolean, onFocus: () -> Unit, onOpen: () -> Unit, modifier: Modifier = Modifier, onRemove: (() -> Unit)? = null) {
+private fun NativeTile(a: NativeTitle, resume: Boolean, onFocus: (Int) -> Unit, onOpen: () -> Unit, modifier: Modifier = Modifier, onRemove: (() -> Unit)? = null) {
     var focused by remember(a.id) { mutableStateOf(false) }
     val shape = RoundedCornerShape(8.dp)
     val context = LocalContext.current
     val image = remember(a.banner, a.poster, context) { ImageRequest.Builder(context).data(a.banner.ifBlank { a.poster }).size(640, 360).crossfade(false).build() }
+    val openFocus = remember { FocusRequester() }
+    val removeFocusRequester = remember { FocusRequester() }
     Column(modifier) {
-    Column(Modifier.fillMaxWidth().clip(shape).onFocusChanged { focused = it.isFocused; if (focused) onFocus() }
+    Column(Modifier.fillMaxWidth().focusRequester(openFocus).onPreviewKeyEvent { event ->
+        val e = event.nativeKeyEvent
+        if (onRemove != null && e.action == android.view.KeyEvent.ACTION_DOWN && e.keyCode == android.view.KeyEvent.KEYCODE_DPAD_DOWN && e.repeatCount == 0) {
+            runCatching { removeFocusRequester.requestFocus() }; true
+        } else false
+    }.clip(shape).onFocusChanged { focused = it.isFocused; if (focused) onFocus(if (onRemove == null) 0 else 1) }
         .border(if (focused) 3.dp else 1.dp, if (focused) Color.White else Color(0xFF29292D), shape)
         .background(if (focused) Color(0xFF28282C) else TvPanel).clickable(onClick = onOpen).padding(4.dp)) {
         Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(5.dp)).background(Color(0xFF35202B))) {
@@ -366,8 +379,13 @@ private fun NativeTile(a: NativeTitle, resume: Boolean, onFocus: () -> Unit, onO
     }
     if (onRemove != null) {
         var removeFocus by remember(a.id) { mutableStateOf(false) }
-        Box(Modifier.fillMaxWidth().padding(top = 3.dp).clip(RoundedCornerShape(5.dp))
-            .onFocusChanged { removeFocus = it.isFocused; if (removeFocus) onFocus() }
+        Box(Modifier.fillMaxWidth().padding(top = 3.dp).focusRequester(removeFocusRequester).onPreviewKeyEvent { event ->
+            val e = event.nativeKeyEvent
+            if (e.action == android.view.KeyEvent.ACTION_DOWN && e.keyCode == android.view.KeyEvent.KEYCODE_DPAD_UP && e.repeatCount == 0) {
+                runCatching { openFocus.requestFocus() }; true
+            } else false
+        }.clip(RoundedCornerShape(5.dp))
+            .onFocusChanged { removeFocus = it.isFocused; if (removeFocus) onFocus(2) }
             .background(if (removeFocus) Color.White else Color(0xFF262629))
             .clickable(onClick = onRemove).padding(vertical = 5.dp), contentAlignment = Alignment.Center) {
             Text("×  Elimină", color = if (removeFocus) Color.Black else TvMuted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
