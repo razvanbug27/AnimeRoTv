@@ -101,8 +101,8 @@ internal fun NativeTvHome(
     var featured by remember(data.profile) { mutableStateOf<Int?>(null) }
     var pendingFeature by remember(data.profile, page) { mutableStateOf<Pair<Int, Int>?>(null) }
     var heroFocused by remember(data.profile, page) { mutableStateOf(false) }
-    var previewReady by remember(data.profile, page) { mutableStateOf(false) }
     val previewCandidate = pendingFeature
+    var previewReady by remember(data.profile, page, previewCandidate, heroFocused, previewActive, previewEnabled) { mutableStateOf(false) }
     LaunchedEffect(previewCandidate, heroFocused, previewActive, previewEnabled) {
         previewReady = false
         if (page == "Acasă" && previewActive && (previewCandidate != null || heroFocused)) {
