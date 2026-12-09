@@ -116,6 +116,8 @@ class SharedCatalogActivity : ComponentActivity() {
     private val focusRevision = mutableStateOf(0)
     private val focusBookmarks = mutableMapOf<String, TvFocusBookmark>()
     private val ambientTimer = Runnable { showAmbient(false) }
+    private val apkUpdater by lazy { ApkUpdater(this) }
+    private var updateChecked = false
     private val nativePrefs by lazy { getSharedPreferences("atv_native_settings", MODE_PRIVATE) }
     private val versionName: String get() = packageManager.getPackageInfo(packageName, 0).versionName ?: "2.0.0"
     private val cursorIdle = Runnable { cursorLayer?.alpha = 0f }
@@ -720,6 +722,7 @@ class SharedCatalogActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (isTv && !updateChecked) { updateChecked = true; apkUpdater.check(false) }
         if (browserDead) return
         pipRequested = false
         browser.onResume()
@@ -880,6 +883,7 @@ class SharedCatalogActivity : ComponentActivity() {
                 TvSetting("Anime Ambient", "Screensaver", if (ambient) "Activat" else "Dezactivat", "Doar în meniul nativ", "ambient"),
                 TvSetting("Anime Ambient", "Pornire automată", minutes.toString() + " min", "După inactivitate", "minutes"),
                 TvSetting("Anime Ambient", "Previzualizare", "Deschide", "Ceas și peisaj nocturn", "preview"),
+                TvSetting("Sistem", "Actualizare APK", "Verifică", "Verifică versiunea oficială și semnătura APK", "apkUpdate"),
                 TvSetting("Sistem", "Diagnosticare", "Deschide", "Rețea, RAM și WebView", "diagnostics"),
                 TvSetting("Sistem", "Curăță cache-ul", "Deschide", "Păstrează profilurile și istoricul", "cache"),
                 TvSetting("Sistem", "Mini-player PiP", "Deschide", "Doar pentru video direct compatibil", "pip"),
@@ -900,6 +904,7 @@ class SharedCatalogActivity : ComponentActivity() {
                     "ambient" -> nativePrefs.edit().putBoolean("ambient", !ambient).apply()
                     "minutes" -> { val values = listOf(1, 3, 5, 10); nativePrefs.edit().putInt("ambientMinutes", values[(values.indexOf(minutes) + 1) % values.size]).apply() }
                     "preview" -> { closeNativeSettings(); root.post { if (nativeVisible && nativeProfiles.value == null) showAmbient(true) else notifyNative("Deschide catalogul nativ pentru Ambient.") } }
+                    "apkUpdate" -> { closeNativeSettings(); apkUpdater.check(true) }
                     "diagnostics" -> { closeNativeSettings(); showDiagnostics() }
                     "cache" -> { closeNativeSettings(); confirmCacheClear() }
                     "pip" -> { closeNativeSettings(); enterVideoPip() }
