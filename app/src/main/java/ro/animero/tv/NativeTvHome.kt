@@ -237,7 +237,7 @@ internal fun NativeTvHome(
                                     if (column == 0) mod = mod.focusRequester(rowFocus[row])
                                     if (restoreFocus?.id == a.id) mod = mod.focusRequester(targetFocus)
                                     NativeTile(a, page == "Continuă", { action -> currentRow = row; tileActionState = action }, { onOpen(a, page == "Continuă", "grid") }, mod,
-                                        if (page == "Continuă" || page == "Lista mea") { onRemove(a, page == "Continuă") } else null)
+                                        if (page == "Continuă" || page == "Lista mea") { { onRemove(a, page == "Continuă") } } else null)
                                 }
                                 repeat(4 - group.size) { Spacer(Modifier.weight(1f)) }
                             }
