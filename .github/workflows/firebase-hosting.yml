@@ -15,6 +15,7 @@ on:
       - 'assets/**'
       - 'subtitles/**'
       - 'prep.sh'
+      - '.github/scripts/generate-seo.mjs'
       - '.github/workflows/firebase-hosting.yml'
   workflow_dispatch:
 permissions:
@@ -57,3 +58,12 @@ jobs:
           grep -F '<link rel="canonical" href="https://anime-ro-tv.web.app/">' /tmp/animerotv-index.html
           curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/googleb421855ada6b6390.html | grep -Fx 'google-site-verification: googleb421855ada6b6390.html'
           curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/googleb85cd770f0dd3f43.html | grep -Fx 'google-site-verification: googleb85cd770f0dd3f43.html'
+          while IFS= read -r url; do
+            [[ "$url" == "https://anime-ro-tv.web.app/" ]] && continue
+            path="${url#https://anime-ro-tv.web.app/}"
+            curl --fail --silent --show-error --retry 4 "$url" -o /tmp/animerotv-seo.html
+            cmp /tmp/animerotv-seo.html "public/${path}index.html"
+          done < public/sitemap.txt
+          curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/sitemap.xml -o /tmp/animerotv-sitemap.xml
+          cmp /tmp/animerotv-sitemap.xml public/sitemap.xml
+          echo "Verified all generated SEO pages and sitemap"

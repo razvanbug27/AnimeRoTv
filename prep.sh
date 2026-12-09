@@ -134,6 +134,7 @@ elif [[ -f assets/AnimeRoTv_Christmas_Final_No_Voice.mov ]]; then
 elif [[ -f assets/xmas-intro.mov ]]; then
   ffmpeg -hide_banner -loglevel error -y -i assets/xmas-intro.mov -i assets/xmas-intro.mp3 -map 0:v:0 -map 1:a:0 -c:v libx264 -preset fast -crf 20 -pix_fmt yuv420p -c:a aac -b:a 96k -af apad -shortest -movflags +faststart public/assets/xmas-intro.mp4
 fi
+node .github/scripts/generate-seo.mjs public
 echo "Website files staged in public/"
 if [[ "${1:-}" == deploy ]]; then
   # Use an explicit config so a mistyped local public directory cannot deploy a placeholder.
