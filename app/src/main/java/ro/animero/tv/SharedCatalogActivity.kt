@@ -3,6 +3,8 @@ package ro.animero.tv
 import android.app.UiModeManager
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import org.json.JSONTokener
 import android.app.ActivityManager
 import android.app.PictureInPictureParams
@@ -81,7 +83,8 @@ class SharedCatalogActivity : ComponentActivity() {
     private var cursorWatchGeneration = 0
     private var externalPlayerOpen = false
     private var nativeHome: ComposeView? = null
-    private var nativeVisible = false
+    private var nativeVisible by mutableStateOf(false)
+    private var activityResumed by mutableStateOf(false)
     private var bootPanel: LinearLayout? = null
     private val bootTimeout = Runnable { showBootRecovery() }
     private var nativeScanRunning = false
@@ -109,8 +112,8 @@ class SharedCatalogActivity : ComponentActivity() {
     private var bridgeReady = false
     private var directPlaying = false
     private var pipRequested = false
-    private var settingsPanel: ComposeView? = null
-    private var ambientPanel: ComposeView? = null
+    private var settingsPanel: ComposeView? by mutableStateOf(null)
+    private var ambientPanel: ComposeView? by mutableStateOf(null)
     private var ambientWakeKey = -1
     private val settingRevision = mutableStateOf(0)
     private val focusRevision = mutableStateOf(0)
@@ -706,6 +709,7 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     override fun onPause() {
+        activityResumed = false
         super.onPause()
         if (detailWorking.value) { detailToken++; detailWorking.value = false; detailHandoff = false; detailMessage.value = "Reîncearcă operațiunea." }
         root.removeCallbacks(ambientTimer)
@@ -720,6 +724,7 @@ class SharedCatalogActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        activityResumed = true
         if (browserDead) return
         pipRequested = false
         browser.onResume()
@@ -873,6 +878,7 @@ class SharedCatalogActivity : ComponentActivity() {
             val rows = listOf(
                 TvSetting("General", "Interfață TV", if (nativeEnabled) "Nativă" else "Clasică", "Schimbă interfața aplicației", "ui"),
                 TvSetting("General", "Tranziții cinematografice", if (nativePrefs.getBoolean("cinematicTransitions", true)) "Activate" else "Dezactivate", "Animații scurte, fără efecte grele", "cinematic"),
+                TvSetting("General", "Cinematic Preview", if (nativePrefs.getBoolean("cinematicPreview", true)) "Activat" else "Dezactivat", "Previzualizare automată după o secundă; clipuri fără sunet", "cinematicPreview"),
                 TvSetting("Navigare", "Focus Memory", if (memory) "Activat" else "Dezactivat", "Revino la anime-ul selectat", "memory"),
                 TvSetting("Navigare", "Fast Scroll", if (fast) "Activat" else "Dezactivat", "Salturi rapide prin catalog", "fast"),
                 TvSetting("Navigare", "Viteză cursor", listOf("Lent", "Normal", "Rapid")[(speed - 1).coerceIn(0, 2)], "Pentru playerul extern", "speed"),
@@ -895,6 +901,7 @@ class SharedCatalogActivity : ComponentActivity() {
                     "memory" -> nativePrefs.edit().putBoolean("focusMemory", !memory).apply()
                     "fast" -> nativePrefs.edit().putBoolean("fastScroll", !fast).apply()
                     "cinematic" -> nativePrefs.edit().putBoolean("cinematicTransitions", !nativePrefs.getBoolean("cinematicTransitions", true)).apply()
+                    "cinematicPreview" -> nativePrefs.edit().putBoolean("cinematicPreview", !nativePrefs.getBoolean("cinematicPreview", true)).apply()
                     "speed" -> nativePrefs.edit().putInt("cursorSpeed", speed % 3 + 1).apply()
                     "idle" -> nativePrefs.edit().putInt("cursorIdle", if (idle == 3) 5 else if (idle == 5) 10 else 3).apply()
                     "ambient" -> nativePrefs.edit().putBoolean("ambient", !ambient).apply()
@@ -1093,6 +1100,8 @@ class SharedCatalogActivity : ComponentActivity() {
                     focusRevision = focusRevision.value + revision,
                     fastScroll = nativePrefs.getBoolean("fastScroll", true),
                     cinematicTransitions = nativePrefs.getBoolean("cinematicTransitions", true),
+                    previewEnabled = nativePrefs.getBoolean("cinematicPreview", true),
+                    previewActive = nativeVisible && activityResumed && settingsPanel == null && ambientPanel == null,
                     onRemove = { item, resume -> removeNativeHomeItem(item, resume) },
                     onProfile = { openNativeProfiles() }, onSettings = { showNativeSettings() },
                     onClassic = { switchToClassic() }, onVoice = { startVoiceSearch() }
