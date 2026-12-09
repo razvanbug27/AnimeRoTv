@@ -687,7 +687,7 @@ class SharedCatalogActivity : ComponentActivity() {
     private fun showTvExit() {
         root.removeCallbacks(ambientTimer)
         val previousFocus = currentFocus
-        val dialog = android.app.Dialog(this, android.R.style.Theme_Material_NoActionBar_Fullscreen)
+        val dialog = androidx.activity.ComponentDialog(this, android.R.style.Theme_Material_NoActionBar_Fullscreen)
         exitDialog = dialog
         val view = ComposeView(this).apply {
             setViewCompositionStrategy(androidx.compose.ui.platform.ViewCompositionStrategy.DisposeOnDetachedFromWindow)
