@@ -43,7 +43,8 @@ import org.json.JSONObject
 internal data class NativeTitle(
     val id: Int, val title: String, val year: Int, val movie: Boolean, val episodes: Int,
     val description: String, val genres: String, val poster: String, val banner: String,
-    val favorite: Boolean, val available: Int, val age: Int, val season: Int, val episode: Int, val progress: Float
+    val favorite: Boolean, val available: Int, val age: Int, val season: Int, val episode: Int, val progress: Float,
+    val aliases: List<String> = emptyList()
 )
 internal data class NativeCatalogSnapshot(
     val profile: String = "", val name: String = "", val kids: Boolean = false,
@@ -61,7 +62,8 @@ internal data class NativeCatalogSnapshot(
                     a.optInt("episodes"), a.optString("description"), a.optString("genres"),
                     art("poster"), art("banner"), a.optBoolean("favorite"), a.optInt("available", -1),
                     a.optInt("age"), a.optInt("season"), a.optInt("episode"),
-                    a.optDouble("progress", 0.0).coerceIn(0.0, 1.0).toFloat())
+                    a.optDouble("progress", 0.0).coerceIn(0.0, 1.0).toFloat(),
+                    a.optJSONArray("aliases")?.let { arr -> (0 until minOf(arr.length(), 30)).map { arr.optString(it).take(200) } }.orEmpty())
             }
             val h = json.optJSONArray("history")
             val history = if (h == null) emptyList() else (0 until h.length()).map { h.optInt(it) }
@@ -93,7 +95,7 @@ internal fun NativeTvHome(
             "Filme" -> data.items.filter { it.movie }
             "Lista mea" -> favorites
             "Continuă" -> continueItems
-            "Caută" -> data.items.filter { query.isBlank() || (it.title + " " + it.genres).contains(query.trim(), ignoreCase = true) }
+            "Caută" -> smartSearch(data.items, query)
             else -> data.items
         }
     }

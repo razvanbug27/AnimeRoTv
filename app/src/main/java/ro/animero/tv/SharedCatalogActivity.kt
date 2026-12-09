@@ -1411,7 +1411,7 @@ class SharedCatalogActivity : ComponentActivity() {
                   if(!a||seen.has(a.id)||!CURATED_IDS.has(a.id)||!ageAllowed(a.id))continue;
                   seen.add(a.id);
                   var hist=watchHistory.find(r=>r.id===a.id),available=sourceCounts instanceof Map?sourceCounts.get(a.id)||0:null;
-                  items.push({id:a.id,title:titleOf(a),year:a.seasonYear||0,movie:a.format==='MOVIE',episodes:a.episodes||0,
+                  items.push({id:a.id,title:titleOf(a),aliases:[a.title?.english,a.title?.romaji,a.title?.native,...(Array.isArray(a.synonyms)?a.synonyms:[])].filter(x=>typeof x==='string').slice(0,30),year:a.seasonYear||0,movie:a.format==='MOVIE',episodes:a.episodes||0,
                     description:String(atvDescriptionRO(a)||'').slice(0,420),genres:genresRO(a.genres||[]),
                     poster:atvSafeURL(a.coverImage?.extraLarge||a.coverImage?.large)||'',
                     banner:atvSafeURL(a.bannerImage)||atvSafeURL(a.coverImage?.extraLarge||a.coverImage?.large)||'',
