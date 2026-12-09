@@ -2,6 +2,7 @@ package ro.animero.tv
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -13,6 +14,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
 import coil.request.ImageRequest
@@ -112,10 +114,13 @@ internal fun NativeTvHome(
         ).filter { it.second.isNotEmpty() }
     }
     MaterialTheme(colorScheme = darkColorScheme(primary = TvRed, background = TvBlack, surface = TvPanel)) {
-        Row(Modifier.fillMaxSize().background(TvBlack).padding(horizontal = 24.dp, vertical = 16.dp)) {
-            Column(Modifier.width(150.dp).fillMaxHeight().padding(end = 14.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text("AnimeRoTV", color = TvRed, fontSize = 23.sp, fontWeight = FontWeight.Black)
-                Text("CINEMATIC  ·  TV", color = TvMuted, fontSize = 10.sp, letterSpacing = 1.sp)
+        Row(Modifier.fillMaxSize().background(TvBlack).padding(horizontal = 20.dp, vertical = 12.dp)) {
+            Column(Modifier.width(146.dp).fillMaxHeight().padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Image(painterResource(R.drawable.animerotv_icon), contentDescription = null, modifier = Modifier.size(29.dp).clip(RoundedCornerShape(6.dp)))
+                    Text("AnimeRoTV", color = TvRed, fontSize = 18.sp, fontWeight = FontWeight.Black, maxLines = 1)
+                }
+                Text("TV EXPERIENCE", color = TvMuted, fontSize = 10.sp, letterSpacing = 1.sp)
                 Spacer(Modifier.height(12.dp))
                 NativeRail("Profil: " + data.name + if (data.kids) " • Kids" else "", false, onProfile)
                 val pages = listOf("Acasă", "Caută", "Catalog", "Seriale", "Filme", "Continuă", "Lista mea")
@@ -252,8 +257,11 @@ private fun NativeRail(label: String, selected: Boolean, onClick: () -> Unit, mo
         .onFocusChanged { focus = it.isFocused }
         .background(if (focus) Color.White else if (selected) Color(0xFF392027) else Color.Transparent)
         .clickable(onClick = onClick).padding(horizontal = 10.dp), contentAlignment = Alignment.CenterStart) {
-        Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis, fontSize = 13.sp,
-            color = if (focus) Color.Black else if (selected) TvRed else Color.White, fontWeight = FontWeight.SemiBold)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.width(3.dp).height(18.dp).background(if (selected) TvRed else Color.Transparent, RoundedCornerShape(2.dp)))
+            Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis, fontSize = 13.sp,
+                color = if (focus) Color.Black else if (selected) TvRed else Color.White, fontWeight = FontWeight.SemiBold)
+        }
     }
 }
 
@@ -276,10 +284,10 @@ private fun NativeHero(a: NativeTitle, open: () -> Unit, focus: FocusRequester, 
         if (art.isNotBlank()) AsyncImage(model = request, contentDescription = null,
             modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop, alignment = Alignment.CenterEnd)
         Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(
-            0f to Color(0xFF0B0B0F), .30f to Color(0xEC0B0B0F), .57f to Color(0x8B0B0B0F), 1f to Color(0x080B0B0F)
+            0f to TvBlack, .24f to Color(0xF0101012), .55f to Color(0x80101012), 1f to Color(0x00101012)
         )))
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(
-            0f to Color(0x160B0B0F), .60f to Color.Transparent, 1f to Color(0xFF0B0B0F)
+            0f to Color(0x00101012), .62f to Color.Transparent, 1f to TvBlack
         )))
         Column(Modifier.align(Alignment.CenterStart).fillMaxWidth(.65f).padding(horizontal = 24.dp, vertical = 13.dp),
             verticalArrangement = Arrangement.spacedBy(if (compact) 5.dp else 9.dp)) {
@@ -333,11 +341,11 @@ private fun NativeShelf(label: String, titles: List<NativeTitle>, resume: Boolea
         }
     }
     Column(verticalArrangement = Arrangement.spacedBy(7.dp)) {
-        Text(label, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+        Text(label, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 19.sp)
         LazyRow(state = state, horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(3.dp)) {
             itemsIndexed(titles, key = { _, a -> a.id }) { index, a ->
                 var tile = Modifier.width(184.dp)
-                if (index == state.firstVisibleItemIndex) tile = tile.focusRequester(rowFocus)
+                if (index == state.firstVisibleItemIndex.coerceIn(0, titles.lastIndex)) tile = tile.focusRequester(rowFocus)
                 if (a.id == restoreId) tile = tile.focusRequester(focus)
                 NativeTile(a, resume, { action -> onFocus(a, action) }, { onOpen(a, resume) }, tile,
                     onRemove?.let { remove -> { remove(a) } })
@@ -362,7 +370,7 @@ private fun NativeTile(a: NativeTitle, resume: Boolean, onFocus: (Int) -> Unit, 
         } else false
     }.clip(shape).onFocusChanged { focused = it.isFocused; if (focused) onFocus(if (onRemove == null) 0 else 1) }
         .border(if (focused) 3.dp else 1.dp, if (focused) Color.White else Color(0xFF29292D), shape)
-        .background(if (focused) Color(0xFF28282C) else TvPanel).clickable(onClick = onOpen).padding(4.dp)) {
+        .background(if (focused) Color(0xFF28282C) else TvBlack).clickable(onClick = onOpen).padding(3.dp)) {
         Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(5.dp)).background(Color(0xFF35202B))) {
             Text(a.title.take(2).uppercase(), modifier = Modifier.align(Alignment.Center), fontWeight = FontWeight.Black, fontSize = 28.sp, color = TvMuted)
             if (a.banner.isNotBlank() || a.poster.isNotBlank()) AsyncImage(model = image, contentDescription = null,
