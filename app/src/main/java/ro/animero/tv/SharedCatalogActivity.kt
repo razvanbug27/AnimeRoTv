@@ -111,11 +111,14 @@ class SharedCatalogActivity : ComponentActivity() {
     private var pipRequested = false
     private var settingsPanel: ComposeView? = null
     private var ambientPanel: ComposeView? = null
+    private var exitDialog: android.app.Dialog? = null
     private var ambientWakeKey = -1
     private val settingRevision = mutableStateOf(0)
     private val focusRevision = mutableStateOf(0)
     private val focusBookmarks = mutableMapOf<String, TvFocusBookmark>()
     private val ambientTimer = Runnable { showAmbient(false) }
+    private val apkUpdater by lazy { ApkUpdater(this) }
+    private var updateChecked = false
     private val nativePrefs by lazy { getSharedPreferences("atv_native_settings", MODE_PRIVATE) }
     private val versionName: String get() = packageManager.getPackageInfo(packageName, 0).versionName ?: "2.0.0"
     private val cursorIdle = Runnable { cursorLayer?.alpha = 0f }
@@ -666,7 +669,11 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     private fun confirmExit() {
-        if (isFinishing || isDestroyed) return
+        if (isFinishing || isDestroyed || exitDialog != null) return
+        if (isTv) {
+            showTvExit()
+            return
+        }
         android.app.AlertDialog.Builder(this)
             .setTitle("AnimeRoTv")
             .setMessage("Închizi aplicația sau deschizi catalogul local?")
@@ -674,6 +681,45 @@ class SharedCatalogActivity : ComponentActivity() {
             .setNeutralButton("Catalog local") { _, _ -> openLocalCatalog() }
             .setNegativeButton("Continuă", null)
             .show()
+    }
+
+    @Suppress("DEPRECATION")
+    private fun showTvExit() {
+        root.removeCallbacks(ambientTimer)
+        val previousFocus = currentFocus
+        val dialog = androidx.activity.ComponentDialog(this, android.R.style.Theme_Material_NoActionBar_Fullscreen)
+        exitDialog = dialog
+        val view = ComposeView(this).apply {
+            setViewCompositionStrategy(androidx.compose.ui.platform.ViewCompositionStrategy.DisposeOnDetachedFromWindow)
+            setContent {
+                NativeExitScreen(
+                    onStay = { dialog.dismiss() },
+                    onExit = { dialog.dismiss(); finish() }
+                )
+            }
+        }
+        dialog.setContentView(view)
+        dialog.setCancelable(true)
+        dialog.setCanceledOnTouchOutside(false)
+        dialog.setOnDismissListener {
+            if (exitDialog === dialog) exitDialog = null
+            view.disposeComposition()
+            if (!isFinishing && !isDestroyed) {
+                if (previousFocus?.isShown == true) previousFocus.requestFocus()
+                else if (nativeVisible) nativeHome?.requestFocus()
+                else if (!browserDead && browser.isShown) browser.requestFocus()
+                resetAmbientTimer()
+            }
+        }
+        dialog.window?.apply {
+            setBackgroundDrawable(android.graphics.drawable.ColorDrawable(Color.BLACK))
+            addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
+            clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+            decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_FULLSCREEN or
+                View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+        }
+        dialog.show()
+        dialog.window?.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT)
     }
 
     private fun showError() {
@@ -720,6 +766,7 @@ class SharedCatalogActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (isTv && !updateChecked) { updateChecked = true; apkUpdater.check(false) }
         if (browserDead) return
         pipRequested = false
         browser.onResume()
@@ -730,6 +777,7 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
+        exitDialog?.dismiss()
         stopNativeScan()
         dismissNativeBoot()
         nativeHome?.disposeComposition()
@@ -819,7 +867,7 @@ class SharedCatalogActivity : ComponentActivity() {
     private fun resetAmbientTimer() {
         if (!::root.isInitialized) return
         root.removeCallbacks(ambientTimer)
-        if (isTv && nativeVisible && nativeProfiles.value == null && nativeDetail.value == null && settingsPanel == null && ambientPanel == null &&
+        if (isTv && exitDialog == null && nativeVisible && nativeProfiles.value == null && nativeDetail.value == null && settingsPanel == null && ambientPanel == null &&
             nativePrefs.getBoolean("ambient", true) && !directPlaying && !externalPlayerOpen && fullscreenView == null &&
             introPlayer == null && hasWindowFocus()) {
             root.postDelayed(ambientTimer, nativePrefs.getInt("ambientMinutes", 3).coerceIn(1, 10) * 60000L)
@@ -827,7 +875,7 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     private fun showAmbient(manual: Boolean) {
-        if (!isTv || !nativeVisible || nativeProfiles.value != null || nativeDetail.value != null || settingsPanel != null || ambientPanel != null ||
+        if (!isTv || exitDialog != null || !nativeVisible || nativeProfiles.value != null || nativeDetail.value != null || settingsPanel != null || ambientPanel != null ||
             directPlaying || externalPlayerOpen || fullscreenView != null || introPlayer != null || isFinishing || isDestroyed ||
             !hasWindowFocus() || (!manual && !nativePrefs.getBoolean("ambient", true))) return
         root.removeCallbacks(ambientTimer)
@@ -880,6 +928,8 @@ class SharedCatalogActivity : ComponentActivity() {
                 TvSetting("Anime Ambient", "Screensaver", if (ambient) "Activat" else "Dezactivat", "Doar în meniul nativ", "ambient"),
                 TvSetting("Anime Ambient", "Pornire automată", minutes.toString() + " min", "După inactivitate", "minutes"),
                 TvSetting("Anime Ambient", "Previzualizare", "Deschide", "Ceas și peisaj nocturn", "preview"),
+                TvSetting("Sistem", "Actualizare APK", "Verifică", "Verifică versiunea oficială și semnătura APK", "apkUpdate"),
+                TvSetting("Sistem", "Catalog local", "Deschide", "Accesează catalogul offline", "localCatalog"),
                 TvSetting("Sistem", "Diagnosticare", "Deschide", "Rețea, RAM și WebView", "diagnostics"),
                 TvSetting("Sistem", "Curăță cache-ul", "Deschide", "Păstrează profilurile și istoricul", "cache"),
                 TvSetting("Sistem", "Mini-player PiP", "Deschide", "Doar pentru video direct compatibil", "pip"),
@@ -900,6 +950,8 @@ class SharedCatalogActivity : ComponentActivity() {
                     "ambient" -> nativePrefs.edit().putBoolean("ambient", !ambient).apply()
                     "minutes" -> { val values = listOf(1, 3, 5, 10); nativePrefs.edit().putInt("ambientMinutes", values[(values.indexOf(minutes) + 1) % values.size]).apply() }
                     "preview" -> { closeNativeSettings(); root.post { if (nativeVisible && nativeProfiles.value == null) showAmbient(true) else notifyNative("Deschide catalogul nativ pentru Ambient.") } }
+                    "apkUpdate" -> { closeNativeSettings(); apkUpdater.check(true) }
+                    "localCatalog" -> { closeNativeSettings(); openLocalCatalog() }
                     "diagnostics" -> { closeNativeSettings(); showDiagnostics() }
                     "cache" -> { closeNativeSettings(); confirmCacheClear() }
                     "pip" -> { closeNativeSettings(); enterVideoPip() }
@@ -1095,7 +1147,8 @@ class SharedCatalogActivity : ComponentActivity() {
                     cinematicTransitions = nativePrefs.getBoolean("cinematicTransitions", true),
                     onRemove = { item, resume -> removeNativeHomeItem(item, resume) },
                     onProfile = { openNativeProfiles() }, onSettings = { showNativeSettings() },
-                    onClassic = { switchToClassic() }, onVoice = { startVoiceSearch() }
+                    onClassic = { switchToClassic() }, onVoice = { startVoiceSearch() },
+                    onFavorite = { toggleNativeHomeFavorite(it) }, onExit = { confirmExit() }, onHelp = { showTvHelp() }
                 )
             }
             root.addView(compose, FrameLayout.LayoutParams(-1, -1))
@@ -1290,6 +1343,26 @@ class SharedCatalogActivity : ComponentActivity() {
         }
     }
 
+    private fun showTvHelp() {
+        android.app.AlertDialog.Builder(this).setTitle("AnimeRoTV • Ajutor")
+            .setMessage("Folosește săgețile și OK pentru a naviga. BACK revine la pagina anterioară. MENU deschide setările, inclusiv actualizările APK și interfața clasică.")
+            .setPositiveButton("OK", null).show()
+    }
+
+    private fun toggleNativeHomeFavorite(title: NativeTitle) {
+        if (!nativeVisible || !canUsePage() || nativeProfileBusy) return
+        val snapshot = nativeData.value
+        val profile = JSONObject.quote(snapshot.profile)
+        nativeProfileBusy = true
+        browser.evaluateJavascript("(function(){if(activeProfileId!=="+profile+"||!ageAllowed("+title.id+"))return null;toggleFavorite("+title.id+");return favorites.includes("+title.id+")})()") { result ->
+            nativeProfileBusy = false
+            if (nativeData.value.profile != snapshot.profile || (result != "true" && result != "false")) return@evaluateJavascript
+            nativeData.value = nativeData.value.copy(items = nativeData.value.items.map { if(it.id==title.id) it.copy(favorite=result=="true") else it })
+            nativeLastJson = ""
+            scanNativeHome()
+        }
+    }
+
     private fun toggleNativeDetailFavorite() {
         val title = nativeDetail.value ?: return
         if (detailWorking.value || !canUsePage()) return
@@ -1411,10 +1484,11 @@ class SharedCatalogActivity : ComponentActivity() {
                   if(!a||seen.has(a.id)||!CURATED_IDS.has(a.id)||!ageAllowed(a.id))continue;
                   seen.add(a.id);
                   var hist=watchHistory.find(r=>r.id===a.id),available=sourceCounts instanceof Map?sourceCounts.get(a.id)||0:null;
-                  items.push({id:a.id,title:titleOf(a),year:a.seasonYear||0,movie:a.format==='MOVIE',episodes:a.episodes||0,
+                  items.push({id:a.id,title:titleOf(a),aliases:[a.title?.english,a.title?.romaji,a.title?.native,...(Array.isArray(a.synonyms)?a.synonyms:[])].filter(x=>typeof x==='string').slice(0,30),year:a.seasonYear||0,movie:a.format==='MOVIE',episodes:a.episodes||0,
                     description:String(atvDescriptionRO(a)||'').slice(0,420),genres:genresRO(a.genres||[]),
                     poster:atvSafeURL(a.coverImage?.extraLarge||a.coverImage?.large)||'',
                     banner:atvSafeURL(a.bannerImage)||atvSafeURL(a.coverImage?.extraLarge||a.coverImage?.large)||'',
+                    watchArt:atvSafeURL(hist?.thumb)||'',
                     favorite:favorites.includes(a.id),available:available,age:ATV_AGE[a.id]||0,
                     season:hist?.season||0,episode:hist?.episode||0,progress:hist&&hist.kind!=='embed'&&hist.duration>0?Math.max(0,Math.min(1,(hist.position||0)/hist.duration)):0});
                 }

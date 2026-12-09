@@ -1,0 +1,3 @@
+# Native TV home redesign
+
+The approved 16:9 concept is the layout reference: branded sidebar with icons and red landscape, fixed search/profile toolbar, compact featured banner, three horizontal continue-watching cards with actual progress, seven portrait recommendation cards. Catalog artwork/title data, profile filters, favorites and navigation stay live. The top-right star opens new titles (sorted by release year); it is not a fake notification inbox. The main play action opens the existing native episode selection flow with resume enabled. No trailer autoplay. The artwork and title logos depend on catalog metadata; title text is rendered natively. Device testing is required for 720p/1080p safe margins, focus, history removal and favorites.

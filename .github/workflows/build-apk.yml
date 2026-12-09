@@ -2,7 +2,7 @@ name: Build ANIME RO APK
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "smart-tools-3-2" ]
   workflow_dispatch:
 
 jobs:
