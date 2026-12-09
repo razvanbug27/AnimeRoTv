@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p public
-cp -r index.html tv.html tv.css anime.json video-sources.json manifest.webmanifest sw.js icon.svg animerotv-icon.webp robots.txt sitemap.xml sitemap.txt googleb421855ada6b6390.html assets subtitles public/
+cp -r index.html tv.html tv.css anime.json video-sources.json manifest.webmanifest sw.js icon.svg animerotv-icon.webp robots.txt sitemap.xml sitemap.txt googleb421855ada6b6390.html googleb85cd770f0dd3f43.html assets subtitles public/
 # Accept the prepared archive as a single upload; publish only validated WebVTT files.
 fma_zip="subtitles/AnimeRoTV-FMA-subtitles.zip"
 if [[ -f "$fma_zip" ]]; then

@@ -56,3 +56,4 @@ jobs:
           curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/sitemap.xml | grep -F '<loc>https://anime-ro-tv.web.app/</loc>'
           grep -F '<link rel="canonical" href="https://anime-ro-tv.web.app/">' /tmp/animerotv-index.html
           curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/googleb421855ada6b6390.html | grep -Fx 'google-site-verification: googleb421855ada6b6390.html'
+          curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/googleb85cd770f0dd3f43.html | grep -Fx 'google-site-verification: googleb85cd770f0dd3f43.html'
