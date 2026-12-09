@@ -61,7 +61,7 @@ private val avatarCache = LruCache<Int, Bitmap>(20)
 private fun ProfileArt(a: NativeAvatar?, modifier: Modifier) {
     val context = LocalContext.current
     val fallback = remember(a?.color) { runCatching { Color(android.graphics.Color.parseColor(a?.color ?: "#511D2C")) }.getOrDefault(Color(0xFF511D2C)) }
-    val local by produceState<Bitmap?>(initialValue = null, a?.index) {
+    val local by produceState<Bitmap?>(initialValue = null, a?.index, a?.row, a?.col) {
         value = null
         if (a != null && a.row in 0..3 && a.col in 0..4) {
             value = withContext(Dispatchers.IO) {
@@ -69,9 +69,8 @@ private fun ProfileArt(a: NativeAvatar?, modifier: Modifier) {
                     val row = context.assets.open("avatars/row-" + a.row + ".webp").use { BitmapFactory.decodeStream(it) }
                     val side = row.width / 5
                     val crop = Bitmap.createBitmap(row, side * a.col, 0, side, row.height)
-                    val scaled = Bitmap.createScaledBitmap(crop, 240, 240, true)
-                    avatarCache.put(a.index, scaled)
-                    scaled
+                    avatarCache.put(a.index, crop)
+                    crop
                 }.getOrNull()
             }
         }
@@ -80,8 +79,8 @@ private fun ProfileArt(a: NativeAvatar?, modifier: Modifier) {
         Text(a?.let { av -> av.emoji.ifBlank { av.label.split(" ").take(2).joinToString("") { it.take(1) } } } ?: "＋",
             fontSize = 34.sp, color = Color.White, fontWeight = FontWeight.Black)
         if (local != null) Image(local!!.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-        else if (!a?.url.isNullOrBlank()) {
-            val request = remember(a?.url, context) { ImageRequest.Builder(context).data(a?.url).size(240, 240).crossfade(false).build() }
+        if (!a?.url.isNullOrBlank()) {
+            val request = remember(a?.url, context) { ImageRequest.Builder(context).data(a?.url).size(512, 512).crossfade(160).build() }
             AsyncImage(request, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         }
     }
@@ -122,7 +121,7 @@ internal fun NativeProfilesScreen(
                     Spacer(Modifier.height(7.dp))
                     BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                         val count = (data.profiles.size + if (data.profiles.size < 5) 1 else 0).coerceAtLeast(1)
-                        val card = ((maxWidth - 12.dp * (count - 1)) / count).coerceAtMost(122.dp)
+                        val card = ((maxWidth - 12.dp * (count - 1)) / count).coerceAtMost(148.dp)
                         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
                             data.profiles.forEachIndexed { i, p ->
                                 ProfileCard(p.name + if (p.kids) " · Kids" else "", avatars[p.avatar], card, if (i == 0) Modifier.focusRequester(first) else Modifier) { if (manage) begin(p) else onSelect(p.id) }
@@ -182,7 +181,7 @@ internal fun NativeProfilesScreen(
 @Composable
 private fun ProfileCard(label: String, avatar: NativeAvatar?, width: androidx.compose.ui.unit.Dp, modifier: Modifier, onClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(13.dp)
+    val shape = RoundedCornerShape(8.dp)
     Column(modifier.width(width).onFocusChanged { focused = it.isFocused }.clickable(onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Box(Modifier.size(width).border(if (focused) 3.dp else 1.dp, if (focused) Color.White else Color(0x557A5260), shape).padding(4.dp).clip(shape)) {

@@ -82,6 +82,8 @@ class SharedCatalogActivity : ComponentActivity() {
     private var externalPlayerOpen = false
     private var nativeHome: ComposeView? = null
     private var nativeVisible = false
+    private var bootPanel: LinearLayout? = null
+    private val bootTimeout = Runnable { showBootRecovery() }
     private var nativeScanRunning = false
     private var nativeScanBusy = false
     private var nativeGeneration = 0
@@ -291,6 +293,7 @@ class SharedCatalogActivity : ComponentActivity() {
         }
         root.addView(errorPanel, FrameLayout.LayoutParams(-1, -1))
         setContentView(root)
+        if (nativeEnabled) showNativeBoot()
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 if (ambientPanel != null) { hideAmbient(); return }
@@ -338,7 +341,7 @@ class SharedCatalogActivity : ComponentActivity() {
                 browser.loadUrl(if (isTv) tvPage else site)
             }
             introDone = true
-            browser.requestFocus()
+            if (bootPanel == null) browser.requestFocus()
         }
     }
 
@@ -594,11 +597,67 @@ class SharedCatalogActivity : ComponentActivity() {
         introDone = true
         releaseTvIntro()
         if (browserDead) return
-        browser.visibility = View.VISIBLE
         if (!introPreloaded) browser.loadUrl(tvPage)
-        if (errorPanel.visibility == View.VISIBLE) errorPanel.getChildAt(1).requestFocus()
-        else browser.requestFocus()
+        if (errorPanel.visibility == View.VISIBLE) { dismissNativeBoot(); errorPanel.getChildAt(1).requestFocus() }
+        else if (nativeEnabled) showNativeBoot()
+        else { browser.visibility = View.VISIBLE; browser.requestFocus() }
         if (nativeScanRunning) root.post { scanNativeHome() }
+    }
+
+    private fun showNativeBoot() {
+        if (!nativeEnabled || nativeVisible || browserDead || errorPanel.visibility == View.VISIBLE) return
+        browser.visibility = View.INVISIBLE
+        val panel = bootPanel ?: LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setBackgroundColor(Color.rgb(10, 10, 13))
+            addView(TextView(context).apply {
+                text = "AnimeRoTV"
+                textSize = 34f
+                setTextColor(Color.rgb(229, 30, 48))
+                gravity = Gravity.CENTER
+            })
+            addView(TextView(context).apply {
+                text = "Se pregătește experiența TV…"
+                textSize = 16f
+                setTextColor(Color.WHITE)
+                gravity = Gravity.CENTER
+            })
+            root.addView(this, FrameLayout.LayoutParams(-1, -1))
+            bootPanel = this
+        }
+        if (introView == null) {
+            panel.bringToFront()
+            root.removeCallbacks(bootTimeout)
+            root.postDelayed(bootTimeout, 20000L)
+        }
+    }
+
+    private fun showBootRecovery() {
+        val panel = bootPanel ?: return
+        if (nativeVisible || introPlayer != null || browserDead || panel.childCount > 2) return
+        (panel.getChildAt(1) as TextView).text = "Catalogul se încarcă mai greu decât de obicei."
+        val retry = Button(this).apply {
+            text = "Reîncearcă"
+            setOnClickListener {
+                dismissNativeBoot()
+                nativeLastJson = ""
+                showNativeBoot()
+                browser.reload()
+            }
+        }
+        panel.addView(retry)
+        panel.addView(Button(this).apply {
+            text = "Deschide interfața clasică"
+            setOnClickListener { switchToClassic() }
+        })
+        retry.requestFocus()
+    }
+
+    private fun dismissNativeBoot() {
+        root.removeCallbacks(bootTimeout)
+        bootPanel?.let { root.removeView(it) }
+        bootPanel = null
     }
 
     private fun openLocalCatalog() {
@@ -617,6 +676,7 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     private fun showError() {
+        dismissNativeBoot()
         hideNativeHome()
         setCursorActive(false)
         errorPanel.visibility = View.VISIBLE
@@ -670,6 +730,7 @@ class SharedCatalogActivity : ComponentActivity() {
 
     override fun onDestroy() {
         stopNativeScan()
+        dismissNativeBoot()
         nativeHome?.disposeComposition()
         nativeHome?.let { root.removeView(it) }
         nativeHome = null
@@ -997,6 +1058,7 @@ class SharedCatalogActivity : ComponentActivity() {
         setCursorActive(false)
         externalPlayerOpen = false
         nativeVisible = true
+        dismissNativeBoot()
         val panel = nativeHome ?: ComposeView(this).also { compose ->
             compose.setContent {
                 val profiles = nativeProfiles.value
@@ -1030,6 +1092,7 @@ class SharedCatalogActivity : ComponentActivity() {
                     focusRevision = focusRevision.value + revision,
                     fastScroll = nativePrefs.getBoolean("fastScroll", true),
                     cinematicTransitions = nativePrefs.getBoolean("cinematicTransitions", true),
+                    onRemove = { item, resume -> removeNativeHomeItem(item, resume) },
                     onProfile = { openNativeProfiles() }, onSettings = { showNativeSettings() },
                     onClassic = { switchToClassic() }, onVoice = { startVoiceSearch() }
                 )
@@ -1072,6 +1135,8 @@ class SharedCatalogActivity : ComponentActivity() {
         nativeGeneration++
         nativeScanBusy = false
         hideNativeHome()
+        dismissNativeBoot()
+        if (!browserDead && introPlayer == null && fullscreenView == null) { browser.visibility = View.VISIBLE; browser.requestFocus() }
         notifyNative("Interfață clasică. Revii la Native UI din MENU → Interfață TV.")
     }
 
@@ -1190,6 +1255,37 @@ class SharedCatalogActivity : ComponentActivity() {
                 detailData.value = runCatching { TvDetailData.parse(result) }.getOrNull()
                 if (detailData.value == null) detailMessage.value = "Catalogul nu a putut fi citit."
             }
+        }
+    }
+
+    // Reuse the web application's existing per-profile persistence, without deleting episode marks.
+    private fun removeNativeHomeItem(item: NativeTitle, resume: Boolean) {
+        if (!nativeVisible || !canUsePage() || nativeProfileBusy) return
+        val snapshot = nativeData.value
+        val profile = JSONObject.quote(snapshot.profile)
+        val id = item.id
+        val action = if (resume)
+            "watchHistory=watchHistory.filter(x=>x.id!=="+id+");saveWatchHistory();renderWatchHistory();return !watchHistory.some(x=>x.id==="+id+")"
+        else
+            "if(favorites.includes("+id+"))toggleFavorite("+id+");return !favorites.includes("+id+")"
+        nativeGeneration++
+        nativeScanBusy = false
+        nativeProfileBusy = true
+        browser.evaluateJavascript("(function(){try{if(activeProfileId!=="+profile+"||!ageAllowed("+id+"))return false;"+action+"}catch(e){return false}})()") { result ->
+            nativeProfileBusy = false
+            if (result == "true" && nativeData.value.profile == snapshot.profile) {
+                val current = nativeData.value
+                nativeData.value = if (resume) current.copy(history = current.history.filterNot { it == id })
+                    else current.copy(items = current.items.map { if (it.id == id) it.copy(favorite = false) else it })
+                val key = current.profile + "|" + nativePage.value
+                if (bookmarkFor(current.profile, nativePage.value)?.id == id) {
+                    focusBookmarks.remove(key)
+                    nativePrefs.edit().remove("focus|" + key).apply()
+                }
+                focusRevision.value++
+            } else notifyNative("Titlul nu a putut fi eliminat. Reîncearcă.")
+            nativeLastJson = ""
+            scanNativeHome()
         }
     }
 
