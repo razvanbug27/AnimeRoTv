@@ -1147,7 +1147,8 @@ class SharedCatalogActivity : ComponentActivity() {
                     cinematicTransitions = nativePrefs.getBoolean("cinematicTransitions", true),
                     onRemove = { item, resume -> removeNativeHomeItem(item, resume) },
                     onProfile = { openNativeProfiles() }, onSettings = { showNativeSettings() },
-                    onClassic = { switchToClassic() }, onVoice = { startVoiceSearch() }
+                    onClassic = { switchToClassic() }, onVoice = { startVoiceSearch() },
+                    onFavorite = { toggleNativeHomeFavorite(it) }, onExit = { confirmExit() }, onHelp = { showTvHelp() }
                 )
             }
             root.addView(compose, FrameLayout.LayoutParams(-1, -1))
@@ -1342,6 +1343,26 @@ class SharedCatalogActivity : ComponentActivity() {
         }
     }
 
+    private fun showTvHelp() {
+        android.app.AlertDialog.Builder(this).setTitle("AnimeRoTV • Ajutor")
+            .setMessage("Folosește săgețile și OK pentru a naviga. BACK revine la pagina anterioară. MENU deschide setările, inclusiv actualizările APK și interfața clasică.")
+            .setPositiveButton("OK", null).show()
+    }
+
+    private fun toggleNativeHomeFavorite(title: NativeTitle) {
+        if (!nativeVisible || !canUsePage() || nativeProfileBusy) return
+        val snapshot = nativeData.value
+        val profile = JSONObject.quote(snapshot.profile)
+        nativeProfileBusy = true
+        browser.evaluateJavascript("(function(){if(activeProfileId!=="+profile+"||!ageAllowed("+title.id+"))return null;toggleFavorite("+title.id+");return favorites.includes("+title.id+")})()") { result ->
+            nativeProfileBusy = false
+            if (nativeData.value.profile != snapshot.profile || (result != "true" && result != "false")) return@evaluateJavascript
+            nativeData.value = nativeData.value.copy(items = nativeData.value.items.map { if(it.id==title.id) it.copy(favorite=result=="true") else it })
+            nativeLastJson = ""
+            scanNativeHome()
+        }
+    }
+
     private fun toggleNativeDetailFavorite() {
         val title = nativeDetail.value ?: return
         if (detailWorking.value || !canUsePage()) return
@@ -1467,6 +1488,7 @@ class SharedCatalogActivity : ComponentActivity() {
                     description:String(atvDescriptionRO(a)||'').slice(0,420),genres:genresRO(a.genres||[]),
                     poster:atvSafeURL(a.coverImage?.extraLarge||a.coverImage?.large)||'',
                     banner:atvSafeURL(a.bannerImage)||atvSafeURL(a.coverImage?.extraLarge||a.coverImage?.large)||'',
+                    watchArt:atvSafeURL(hist?.thumb)||'',
                     favorite:favorites.includes(a.id),available:available,age:ATV_AGE[a.id]||0,
                     season:hist?.season||0,episode:hist?.episode||0,progress:hist&&hist.kind!=='embed'&&hist.duration>0?Math.max(0,Math.min(1,(hist.position||0)/hist.duration)):0});
                 }
