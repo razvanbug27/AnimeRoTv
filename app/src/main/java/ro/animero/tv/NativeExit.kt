@@ -80,8 +80,8 @@ private class TvExitLayout(context: Context) : FrameLayout(context) {
         setLineSpacing(0f, 1.04f)
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
     }
-    val exitButton = makeButton("Ieși")
-    val continueButton = makeButton("Continuă")
+    val exitButton = makeButton("Ieși din aplicație")
+    val continueButton = makeButton("Continuă vizionarea")
     init {
         setBackgroundColor(0xFF0B060C.toInt())
         isFocusable = false
@@ -114,6 +114,7 @@ private class TvExitLayout(context: Context) : FrameLayout(context) {
         gravity = Gravity.CENTER
         includeFontPadding = false
         setPadding(0, 0, 0, 0)
+        maxLines = 2
         minimumWidth = 0
         minimumHeight = 0
         minWidth = 0
@@ -143,11 +144,14 @@ private class TvExitLayout(context: Context) : FrameLayout(context) {
     }
 
     // Work in relative coordinates so both HD and 4K TVs match the approved 16:9 art.
-    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
-        super.onSizeChanged(w, h, oldw, oldh)
-        if (w <= 0 || h <= 0) return
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        val w = View.MeasureSpec.getSize(widthMeasureSpec)
+        val h = View.MeasureSpec.getSize(heightMeasureSpec)
+        if (w <= 0 || h <= 0) { super.onMeasure(widthMeasureSpec, heightMeasureSpec); return }
         fun place(view: View, x: Float, y: Float, width: Float, height: Float) {
-            view.layoutParams = LayoutParams((w * width).roundToInt(), (h * height).roundToInt()).apply {
+            (view.layoutParams as LayoutParams).apply {
+                this.width = (w * width).roundToInt().coerceAtLeast(1)
+                this.height = (h * height).roundToInt().coerceAtLeast(1)
                 leftMargin = (w * x).roundToInt()
                 topMargin = (h * y).roundToInt()
                 gravity = Gravity.TOP or Gravity.LEFT
@@ -155,13 +159,22 @@ private class TvExitLayout(context: Context) : FrameLayout(context) {
         }
         place(accent, .091f, .402f, .068f, .011f)
         place(heading, .091f, .438f, .53f, .175f)
-        heading.setTextSize(TypedValue.COMPLEX_UNIT_PX, min(w * .041f, h * .073f))
+        val headingSize = min(w * .041f, h * .073f)
+        if (heading.textSize != headingSize) heading.setTextSize(TypedValue.COMPLEX_UNIT_PX, headingSize)
+        heading.elevation = 2f
+        accent.elevation = 2f
         val buttonHeight = (h * .104f).roundToInt()
-        place(exitButton, .084f, .681f, .197f, .104f)
-        place(continueButton, .299f, .681f, .198f, .104f)
+        place(exitButton, .084f, .681f, .235f, .104f)
+        place(continueButton, .337f, .681f, .285f, .104f)
         for (button in listOf(exitButton, continueButton)) {
-            button.setTextSize(TypedValue.COMPLEX_UNIT_PX, min(w * .024f, h * .041f))
-            button.background = buttonBackground(buttonHeight)
+            val size = min(w * .020f, h * .036f)
+            if (button.textSize != size) button.setTextSize(TypedValue.COMPLEX_UNIT_PX, size)
+            if (button.tag != buttonHeight) {
+                button.background = buttonBackground(buttonHeight)
+                button.tag = buttonHeight
+            }
+            button.elevation = 4f
         }
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec)
     }
 }

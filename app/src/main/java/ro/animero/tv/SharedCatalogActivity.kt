@@ -570,7 +570,10 @@ class SharedCatalogActivity : ComponentActivity() {
         if (settingsPanel != null || nativeVisible) return super.dispatchKeyEvent(event)
         if (isTv && canUseCursor() && event.keyCode == KeyEvent.KEYCODE_MENU) {
             if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) {
-                if (externalPlayerOpen || fullscreenView != null || cursorActive) setCursorActive(!cursorActive)
+                if (externalPlayerOpen || fullscreenView != null || cursorActive) {
+                    setCursorActive(!cursorActive)
+                    if (!cursorActive && externalPlayerOpen && fullscreenView == null) webAction("(function(){var s=document.querySelector('#atvStage.expanded');if(s){s.atvShowControls?.();(s.querySelector('#atvExternalNext:not([hidden])')||s.querySelector('#atvTvEnter:not(:disabled)')||s.querySelector('#atvExpand'))?.focus({preventScroll:true})}})()")
+                }
                 else if (event.eventTime - event.downTime >= 650L) showNativeSettings() else showNativeSettings(true)
             }
             return true
@@ -585,10 +588,8 @@ class SharedCatalogActivity : ComponentActivity() {
             event.keyCode == KeyEvent.KEYCODE_DPAD_DOWN ||
             event.keyCode == KeyEvent.KEYCODE_DPAD_LEFT ||
             event.keyCode == KeyEvent.KEYCODE_DPAD_RIGHT
-        // Never forward D-pad navigation to an external fullscreen player, even
-        // after Back has hidden the pointer. A new direction reactivates it.
-        if (!cursorActive && direction && canUseCursor() &&
-            (externalPlayerOpen || fullscreenView != null)) {
+        // MENU switches between the cursor and the D-pad toolbar in the web player.
+        if (!cursorActive && direction && canUseCursor() && fullscreenView != null) {
             if (down) setCursorActive(true)
             if (!cursorActive) return true
         }
@@ -869,7 +870,7 @@ class SharedCatalogActivity : ComponentActivity() {
                                 directPlaying = message.data == "playing"
                             }
                             "settings" -> if (canUseCursor() && !externalPlayerOpen && !directPlaying && fullscreenView == null) showNativeSettings(true)
-                            "surface" -> { resetAmbientTimer(); if (nativeScanRunning) root.post { scanNativeHome() } }
+                            "surface" -> { if (ambientPanel != null) hideAmbient(false); resetAmbientTimer(); if (nativeScanRunning) root.post { scanNativeHome() } }
                         }
                         if (introPlayer == null && fullscreenView == null) {
                             if (directPlaying || externalPlayerOpen || ambientPanel != null) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -917,7 +918,7 @@ class SharedCatalogActivity : ComponentActivity() {
         root.removeCallbacks(ambientTimer)
         ambientGeneration++
         if (isTv && introDone && canUsePage() && exitDialog?.isShowing != true && updateCenter?.isShowing != true &&
-            nativeProfiles.value == null && nativeDetail.value == null && settingsPanel == null && ambientPanel == null &&
+            nativeProfiles.value == null && nativeDetail.value == null && settingsPanel == null && ambientPanel == null && bootPanel == null &&
             nativePrefs.getBoolean("ambient", true) && !directPlaying && !externalPlayerOpen && fullscreenView == null &&
             introPlayer == null && hasWindowFocus() && errorPanel.visibility != View.VISIBLE) {
             root.postDelayed(ambientTimer, nativePrefs.getInt("ambientMinutes", 3).coerceIn(1, 30) * 60000L)
@@ -1126,7 +1127,7 @@ class SharedCatalogActivity : ComponentActivity() {
         val formatted = if (last > 0) java.text.DateFormat.getDateTimeInstance().format(java.util.Date(last)) else "Niciodată"
         updateInfoView?.text = buildString {
             append("Versiune instalată: ").append(versionName)
-            append("\nUltima versiune publicată: ").append(release?.version ?: "Necunoscută")
+            append("\nUltima versiune stabilă publicată: ").append(release?.version ?: "Necunoscută")
             append("\nUltima verificare reușită: ").append(formatted)
             append("\nVerificare automată: ").append(if (nativePrefs.getBoolean("autoUpdate", true)) "Activată" else "Dezactivată")
             append("\n\n").append(updateStatus)
@@ -1175,7 +1176,7 @@ class SharedCatalogActivity : ComponentActivity() {
                 val newer = isNewerTvVersion(release.version, versionName)
                 checkedUpdateAvailable = newer
                 updateStatus = if (newer) "Actualizare disponibilă: " + release.version
-                    else "Nu există actualizări. Ai cea mai recentă versiune."
+                    else "Nu există actualizări oficiale mai noi."
                 refreshUpdateCenter()
                 if (!manual && newer && updateCenter?.isShowing != true) notifyNative("AnimeRoTV " + release.version + " este disponibil. Deschide Update Center.")
             }
@@ -1343,7 +1344,7 @@ class SharedCatalogActivity : ComponentActivity() {
     private fun scanNativeHome() {
         root.removeCallbacks(nativeScan)
         if (!nativeScanRunning || isDestroyed || isFinishing) return
-        root.postDelayed(nativeScan, if (nativeProfiles.value != null) 2500L else if (nativeVisible) 12000L else 800L)
+        root.postDelayed(nativeScan, if (nativeProfiles.value != null || bootPanel != null) 800L else if (bridgeReady) 4000L else 800L)
         if (!nativeProfilesEnabled || !introDone || introPlayer != null || fullscreenView != null ||
             pipRequested || browserDead || errorPanel.visibility == View.VISIBLE || !canUsePage() || nativeScanBusy || nativeProfileBusy || detailHandoff) return
         nativeScanBusy = true
