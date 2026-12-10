@@ -125,6 +125,55 @@ done
 for archive in "$opm_zip" "$opm_s1_zip" "$opm_original_s1" "$opm_original_s3"; do
   rm -f "public/$archive"
 done
+# Import the prepared Romanian Jujutsu Kaisen S1 archive.
+jjk_zip=""
+for candidate in "subtitles/AnimeRoTV_Jujutsu_Kaisen_S01_RO_E01-E13.zip" "subtitles/AnimeRoTV_Jujutsu_Kaisen_S01_RO_E01-E13(1).zip"; do
+  if [[ -f "$candidate" ]]; then
+    if [[ -n "$jjk_zip" ]]; then
+      echo "Keep only one Jujutsu Kaisen subtitle archive" >&2
+      exit 1
+    fi
+    jjk_zip="$candidate"
+  fi
+done
+if [[ -n "$jjk_zip" ]]; then
+  python3 - "$jjk_zip" <<'PY'
+import re
+import sys
+import zipfile
+from pathlib import Path
+expected = {f"subtitles/95479/s01/ep{i:02d}-ro.srt" for i in range(1, 14)}
+cue = re.compile(r"(?m)^[ \t]*(\d+)[ \t]*\n(\d{2}:\d{2}:\d{2},\d{3} --> \d{2}:\d{2}:\d{2},\d{3})[ \t]*\n")
+with zipfile.ZipFile(sys.argv[1]) as archive:
+    entries = [info for info in archive.infolist() if not info.is_dir()]
+    if len(entries) != 13 or {info.filename for info in entries} != expected:
+        raise SystemExit("Expected exactly JJK S1 episodes 01–13")
+    for info in sorted(entries, key=lambda x: x.filename):
+        if not 0 < info.file_size < 500_000:
+            raise SystemExit(f"Unexpected subtitle size: {info.filename}")
+        content = archive.read(info).decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
+        matches = list(cue.finditer(content))
+        if not matches or content[:matches[0].start()].strip():
+            raise SystemExit(f"Invalid SRT: {info.filename}")
+        if [int(m[1]) for m in matches] != list(range(1, len(matches)+1)):
+            raise SystemExit(f"Unexpected subtitle numbering: {info.filename}")
+        plain, normal = [], []
+        for i, match in enumerate(matches):
+            end = matches[i+1].start() if i+1 < len(matches) else len(content)
+            original = "\n".join(line for line in content[match.end():end].strip().splitlines() if line.strip())
+            body = re.sub(r"</?(?:i|b|u|font)(?:\s+[^>]*)?>", "", original, flags=re.I)
+            if not body.strip():
+                raise SystemExit(f"Empty subtitle cue: {info.filename} #{i+1}")
+            normal.append(f"{i+1}\n{match[2]}\n{original}")
+            plain.append(f"{i+1}\n{match[2]}\n{body}")
+        target = Path("public/subtitles/95479/season-1") / Path(info.filename).name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text("\n\n".join(normal)+"\n", encoding="utf-8")
+        target.with_name(target.stem + "-plain.srt").write_text("\n\n".join(plain)+"\n", encoding="utf-8")
+        print(f"Staged JJK {target.name}: {len(plain)} cues")
+PY
+  rm -f "public/$jjk_zip"
+fi
 if [[ -f assets/AnimeRoTv_Christmas_Final_No_Voice.mp4 ]]; then
   cp assets/AnimeRoTv_Christmas_Final_No_Voice.mp4 public/assets/xmas-intro.mp4
 elif [[ -f assets/xmas-intro.mp4 ]]; then
@@ -137,7 +186,7 @@ fi
 echo "Website files staged in public/"
 if [[ "${1:-}" == deploy ]]; then
   # Use an explicit config so a mistyped local public directory cannot deploy a placeholder.
-  printf '%s\n' '{"hosting":{"public":"public","ignore":["firebase.json","**/.*","**/node_modules/**"],"headers":[{"source":"/subtitles/5114/*.vtt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/vtt; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/5114/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30276/season-3/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30276/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]}]}}' > firebase-deploy.json
+  printf '%s\n' '{"hosting":{"public":"public","ignore":["firebase.json","**/.*","**/node_modules/**"],"headers":[{"source":"/subtitles/5114/*.vtt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/vtt; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/5114/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30276/season-3/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30276/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/95479/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]}]}}' > firebase-deploy.json
   test -s public/index.html && test -s public/tv.html && test -s public/tv.css
   firebase deploy --config firebase-deploy.json --only hosting --project anime-ro-tv
   if [[ -f "$fma_zip" ]]; then
@@ -211,5 +260,21 @@ if [[ "${1:-}" == deploy ]]; then
     rm -rf "$plain_tmp"
     echo "Verified all plain SRT URLs for OPM season $season"
   done
+  if [[ -n "$jjk_zip" ]]; then
+    jjk_tmp="$(mktemp -d)"
+    for ep in $(seq -w 1 13); do
+      for suffix in "-ro.srt" "-ro-plain.srt"; do
+        path="subtitles/95479/season-1/ep${ep}${suffix}"
+        curl --fail --silent --show-error --retry 6 --retry-all-errors --retry-delay 5 --connect-timeout 10 --max-time 20 \
+          -H 'Origin: https://bingeapi.st' -D "$jjk_tmp/headers" \
+          "https://anime-ro-tv.web.app/$path" -o "$jjk_tmp/subtitle"
+        cmp "$jjk_tmp/subtitle" "public/$path"
+        grep -Eiq '^access-control-allow-origin:[[:space:]]*\*' "$jjk_tmp/headers"
+        grep -Eiq '^content-type:[[:space:]]*text/plain' "$jjk_tmp/headers"
+      done
+    done
+    rm -rf "$jjk_tmp"
+    echo "Verified all 13 JJK SRT and plain SRT subtitle URLs"
+  fi
   curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/sitemap.txt | grep -Fx 'https://anime-ro-tv.web.app/'
 fi
