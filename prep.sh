@@ -174,7 +174,7 @@ with zipfile.ZipFile(sys.argv[1]) as archive:
 PY
   rm -f "public/$jjk_zip"
 fi
-# Publish the rights-cleared HxH archive with absolute episode numbering.
+# Publish the rights-cleared HxH archive with absolute episode numbering (cue-header parser).
 hxh_zip="subtitles/www.subs.ro_hunter-x-hunter-sezoanele-1-6-2011.zip"
 if [[ -f "$hxh_zip" ]]; then
   python3 scripts/stage_hxh.py "$hxh_zip" --output public/subtitles/11061/season-1

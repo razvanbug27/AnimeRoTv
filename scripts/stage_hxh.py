@@ -30,22 +30,23 @@ with zipfile.ZipFile(args.archive) as z:
         except UnicodeDecodeError:
             content = raw.decode("cp1250")
         content = unicodedata.normalize("NFC",content.replace("\r\n","\n").replace("\r","\n"))
-        blocks = re.split(r"\n[ \t]*\n",content.strip())
+        cue_header = re.compile(r"(?m)^[ \t]*(\d+)[ \t]*\n[ \t]*(\d{2}:\d{2}:\d{2},\d{3})[ \t]*-->[ \t]*(\d{2}:\d{2}:\d{2},\d{3})[ \t]*(?:X1:\d+[ \t]+X2:\d+[ \t]+Y1:\d+[ \t]+Y2:\d+[ \t]*)?\n")
+        matches = list(cue_header.finditer(content))
+        if not matches or content[:matches[0].start()].strip() or content.count("-->") != len(matches):
+            raise SystemExit(f"Unrecognized SRT timestamps in episode {ep}")
         cues = []
         last = ""
-        for block in blocks:
-            lines = block.splitlines()
-            if len(lines) < 3 or not lines[0].strip().isdigit():
-                raise SystemExit(f"Invalid SRT block in episode {ep}")
-            m = timing.fullmatch(lines[1].strip())
-            if not m or m[1] >= m[2] or (last and m[1] < last):
-                raise SystemExit(f"Invalid timing in episode {ep}, cue {lines[0]}")
-            last = m[1]
-            body = "\n".join(lines[2:])
+        for i, m in enumerate(matches):
+            if m[2] >= m[3] or (last and m[2] < last):
+                raise SystemExit(f"Invalid timing in episode {ep}, cue {m[1]}")
+            last = m[2]
+            end = matches[i+1].start() if i+1 < len(matches) else len(content)
+            body = content[m.end():end].strip()
             body = re.sub(r"</?(?:i|b|u|font)(?:\s+[^>]*)?>","",body,flags=re.I)
+            body = "\n".join(line for line in body.splitlines() if line.strip())
             if not body.strip():
-                raise SystemExit(f"Empty cue in episode {ep}")
-            cues.append(f"{len(cues)+1}\n{m[1]} --> {m[2]}\n{body}")
+                raise SystemExit(f"Empty cue in episode {ep}, cue {m[1]}")
+            cues.append(f"{len(cues)+1}\n{m[2]} --> {m[3]}\n{body}")
         if not cues:
             raise SystemExit(f"No cues in episode {ep}")
         files[ep] = "\n\n".join(cues)+"\n"
