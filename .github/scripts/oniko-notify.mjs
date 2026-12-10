@@ -137,6 +137,28 @@ async function announceOnePunchMan(){
   const message=await response.json();
   console.log('OPM announcement sent to episoade-noi; message ID '+message.id+'; mention_everyone='+message.mention_everyone);
 }
+// HxH launch: announce only after the new catalog is live on Firebase.
+async function waitForHxHRelease(event){
+  const expected=event.all;
+  if(expected.length!==148 || !expected.every((e,i)=>Number(e.nr)===i+1&&Number(e.sezon)===1))throw new Error('HxH release incomplete');
+  for(let i=0;i<16;i++){
+    try {
+      const r=await fetch('https://anime-ro-tv.web.app/anime.json?oniko='+process.env.AFTER_SHA+'&attempt='+i,{cache:'no-store',signal:AbortSignal.timeout(10000)});
+      if(r.ok){
+        const live=(await r.json()).find(a=>Number(a.id)===11061);
+        const eps=usable(live);
+        if(live?.completed===true&&eps.length===148&&expected.every(e=>eps.some(x=>epKey(x)===epKey(e)&&x.surse.some(s=>s.embed===e.surse[0].embed))))return;
+      }
+    }catch{}
+    if(i<15)await sleep(25000);
+  }
+  throw new Error('HxH Firebase catalog not confirmed live; no announcement sent.');
+}
+function hxhLaunchEmbed(meta){
+  const embed={title:'⚡ HUNTER × HUNTER (2011) – SERIAL COMPLET!',color:0xE53935,url:'https://anime-ro-tv.web.app/',description:'🎉 **LANSARE NOUĂ PE ANIMEROTV!**\n\nAm adăugat întregul serial Hunter × Hunter (2011), cu toate cele **148 de episoade**, subtitrate în limba română!',fields:[{name:'📖 Despre anime:',value:'Gon Freecss, un băiat curajos și plin de energie, pornește într-o aventură pentru a deveni Hunter și pentru a-și găsi tatăl. Alături de Killua, Kurapika și Leorio, acesta descoperă o lume plină de mistere, puteri extraordinare, adversari periculoși și prietenii de neuitat.\n\nPregătiți-vă pentru o poveste legendară, lupte spectaculoase și momente emoționante!'},{name:'📺 Detalii:',value:'・Sezoane: 1\n・Episoade: 148/148\n・Limbă: Japoneză\n・Subtitrare: Română 🇷🇴\n・Genuri: Acțiune, Aventură, Fantasy, Shōnen\n・Status: 🟢 COMPLET'},{name:'🌐 AnimeRoTV:',value:'https://anime-ro-tv.web.app/\n\n❤️ Vizionare plăcută, vă urează Oniko și echipa AnimeRoTV!'}],footer:{text:'Oniko • AnimeRoTV'},timestamp:new Date().toISOString()};
+  if(typeof meta?.coverImage?.large==='string'&&meta.coverImage.large.startsWith('https://'))embed.thumbnail={url:meta.coverImage.large};
+  return embed;
+}
 async function main(){
   if(process.env.EVENT_NAME==='workflow_dispatch'){
     if(process.env.TEST_KIND==='episode'){await testEpisode();return;}
@@ -170,7 +192,13 @@ async function main(){
     const fetched=await metadata(event.a.id);
     const meta={...fetched,synopsis:await synopsisFor(event.a,fetched)};
     const kind=classify(event,meta);
+    if(Number(event.a.id)===11061&&kind==='complete'&&event.all.length===148){
+      await waitForHxHRelease(event);
+      const roles=[...new Set([...roleMentions(event,meta,kind,config),config.shonen].filter(Boolean))];
+      announcements.push({id:event.a.id,channel:'anime',embed:hxhLaunchEmbed(meta),roles});
+    }else{
     announcements.push({id:event.a.id,channel:route(kind),embed:makeEmbed(event,meta),roles:roleMentions(event,meta,kind,config)});
+    }
   }
   for(const item of announcements)webhookFor(item.channel);
   for(const item of announcements){
