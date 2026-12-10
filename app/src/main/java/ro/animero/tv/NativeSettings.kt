@@ -72,6 +72,7 @@ internal fun NativeSettingsScreen(rows: List<TvSetting>, revision: Int, onClose:
     }
 }
 
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 internal fun NativeQuickSettingsScreen(rows: List<TvSetting>, onClose: () -> Unit, onAction: (String) -> Unit) {
     BackHandler { onClose() }
