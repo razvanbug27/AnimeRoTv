@@ -109,6 +109,7 @@ class SharedCatalogActivity : ComponentActivity() {
     private var bridgeReady = false
     private var directPlaying = false
     private var pipRequested = false
+    private var exitDialog: android.app.Dialog? = null
     private var settingsPanel: ComposeView? = null
     private var quickSettings = false
     private var updateChecking = false
@@ -702,6 +703,26 @@ class SharedCatalogActivity : ComponentActivity() {
 
     private fun confirmExit() {
         if (isFinishing || isDestroyed) return
+        if (isTv) {
+            if (exitDialog?.isShowing == true) return
+            heldOk = null
+            root.removeCallbacks(ambientTimer)
+            val previousFocus = currentFocus
+            val dialog = createNativeExitDialog(this, onExit = { finish() })
+            exitDialog = dialog
+            dialog.setOnDismissListener {
+                if (exitDialog === dialog) exitDialog = null
+                if (!isFinishing && !isDestroyed) {
+                    if (previousFocus?.isShown == true) previousFocus.requestFocus()
+                    else if (nativeVisible) { nativeHome?.requestFocus(); focusRevision.value++ }
+                    else if (!browserDead && browser.isShown) browser.requestFocus()
+                    root.post { resetAmbientTimer() }
+                }
+            }
+            dialog.show()
+            configureNativeExitWindow(dialog)
+            return
+        }
         android.app.AlertDialog.Builder(this)
             .setTitle("AnimeRoTv")
             .setMessage("Închizi aplicația sau deschizi catalogul local?")
@@ -767,6 +788,9 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
+        exitDialog?.setOnDismissListener(null)
+        exitDialog?.dismiss()
+        exitDialog = null
         stopNativeScan()
         dismissNativeBoot()
         nativeHome?.disposeComposition()
@@ -856,7 +880,7 @@ class SharedCatalogActivity : ComponentActivity() {
     private fun resetAmbientTimer() {
         if (!::root.isInitialized) return
         root.removeCallbacks(ambientTimer)
-        if (isTv && nativeVisible && nativeProfiles.value == null && nativeDetail.value == null && settingsPanel == null && ambientPanel == null &&
+        if (isTv && exitDialog?.isShowing != true && nativeVisible && nativeProfiles.value == null && nativeDetail.value == null && settingsPanel == null && ambientPanel == null &&
             nativePrefs.getBoolean("ambient", true) && !directPlaying && !externalPlayerOpen && fullscreenView == null &&
             introPlayer == null && hasWindowFocus()) {
             root.postDelayed(ambientTimer, nativePrefs.getInt("ambientMinutes", 3).coerceIn(1, 10) * 60000L)
@@ -864,7 +888,7 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     private fun showAmbient(manual: Boolean) {
-        if (!isTv || !nativeVisible || nativeProfiles.value != null || nativeDetail.value != null || settingsPanel != null || ambientPanel != null ||
+        if (!isTv || exitDialog?.isShowing == true || !nativeVisible || nativeProfiles.value != null || nativeDetail.value != null || settingsPanel != null || ambientPanel != null ||
             directPlaying || externalPlayerOpen || fullscreenView != null || introPlayer != null || isFinishing || isDestroyed ||
             !hasWindowFocus() || (!manual && !nativePrefs.getBoolean("ambient", true))) return
         root.removeCallbacks(ambientTimer)

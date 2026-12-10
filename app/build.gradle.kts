@@ -9,8 +9,8 @@ android {
         applicationId = "ro.animero.tv"
         minSdk = 23
         targetSdk = 34
-        versionCode = 19
-        versionName = "3.2.0"
+        versionCode = 20
+        versionName = "3.2.1"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
