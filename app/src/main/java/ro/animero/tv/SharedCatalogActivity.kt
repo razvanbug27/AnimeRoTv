@@ -114,6 +114,10 @@ class SharedCatalogActivity : ComponentActivity() {
     private var settingsPanel: ComposeView? = null
     private var quickSettings = false
     private var updateChecking = false
+    private var updateDownloading = false
+    @Volatile private var cancelUpdateDownload = false
+    private var downloadedUpdate: java.io.File? = null
+    private var checkedUpdateAvailable = false
     private var updateCenter: android.app.AlertDialog? = null
     private var lastOfficialRelease: OfficialTvRelease? = null
     private var updateStatus = "Nicio verificare în această sesiune."
@@ -801,6 +805,7 @@ class SharedCatalogActivity : ComponentActivity() {
         exitDialog?.setOnDismissListener(null)
         exitDialog?.dismiss()
         exitDialog = null
+        cancelUpdateDownload = true
         updateCenter?.setOnDismissListener(null)
         updateCenter?.dismiss()
         updateCenter = null
@@ -1085,21 +1090,20 @@ class SharedCatalogActivity : ComponentActivity() {
             .setTitle("AnimeRoTV • Update Center")
             .setView(scroll)
             .setPositiveButton("Verifică", null)
-            .setNeutralButton("GitHub oficial", null)
+            .setNeutralButton("Descarcă", null)
             .setNegativeButton("Închide", null)
             .create()
         updateCenter = dialog
         updateInfoView = info
         dialog.setOnDismissListener {
+            cancelUpdateDownload = true
             if (updateCenter === dialog) { updateCenter = null; updateInfoView = null }
             resetAmbientTimer()
         }
         dialog.setOnShowListener {
             dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener { checkTvUpdate(true) }
             dialog.getButton(android.app.AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
-                val url = lastOfficialRelease?.page ?: "https://github.com/razvanbug27/AnimeRoTv/releases"
-                try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
-                catch (_: Exception) { android.app.AlertDialog.Builder(this).setTitle("Pagina oficială").setMessage(url).setPositiveButton("OK", null).show() }
+                if (downloadedUpdate?.isFile == true) installDownloadedTvUpdate() else startTvUpdateDownload()
             }
             dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).requestFocus()
         }
@@ -1123,20 +1127,28 @@ class SharedCatalogActivity : ComponentActivity() {
                 if (release.published.isNotBlank()) append("\nPublicată: ").append(release.published.take(10))
                 if (release.notes.isNotBlank()) append("\n\nNoutăți:\n").append(release.notes)
             }
-            append("\n\nDescărcarea se face de pe pagina oficială. Android confirmă instalarea; actualizările trebuie să aibă aceeași semnătură.")
+            if (checkedUpdateAvailable) append("\n\nAPK-ul se descarcă direct în aplicație. Android solicită confirmarea instalării.")
         }
-        if (dialog.isShowing) dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE)?.isEnabled = !updateChecking
+        if (dialog.isShowing) {
+            dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE)?.isEnabled = !updateChecking && !updateDownloading
+            dialog.getButton(android.app.AlertDialog.BUTTON_NEUTRAL)?.apply {
+                visibility = if (checkedUpdateAvailable) View.VISIBLE else View.GONE
+                isEnabled = !updateChecking && !updateDownloading
+                text = if (downloadedUpdate?.isFile == true) "Instalează" else "Descarcă"
+            }
+        }
     }
 
     private fun checkTvUpdate(manual: Boolean) {
         if (!isTv || isFinishing || isDestroyed) return
-        if (updateChecking) { refreshUpdateCenter(); return }
+        if (updateChecking || updateDownloading) { refreshUpdateCenter(); return }
         val now = System.currentTimeMillis()
         if (!manual && (!nativePrefs.getBoolean("autoUpdate", true) ||
             (now - updateLastAttempt in 0L..599999L) ||
             (now - nativePrefs.getLong("updateLastChecked", 0L) in 0L..86399999L))) return
         updateLastAttempt = now
         updateChecking = true
+        checkedUpdateAvailable = false
         updateStatus = "Se verifică actualizările…"
         refreshUpdateCenter()
         Thread {
@@ -1150,15 +1162,75 @@ class SharedCatalogActivity : ComponentActivity() {
                     refreshUpdateCenter()
                     return@runOnUiThread
                 }
+                if (lastOfficialRelease?.version != release.version) { downloadedUpdate?.delete(); downloadedUpdate = null }
                 lastOfficialRelease = release
                 nativePrefs.edit().putLong("updateLastChecked", System.currentTimeMillis()).apply()
                 val newer = isNewerTvVersion(release.version, versionName)
+                checkedUpdateAvailable = newer
                 updateStatus = if (newer) "Actualizare disponibilă: " + release.version
-                    else "Nu există o versiune oficială mai nouă."
+                    else "Nu există actualizări. Ai cea mai recentă versiune."
                 refreshUpdateCenter()
                 if (!manual && newer && updateCenter?.isShowing != true) notifyNative("AnimeRoTV " + release.version + " este disponibil. Deschide Update Center.")
             }
         }.start()
+    }
+
+    private fun startTvUpdateDownload() {
+        val release = lastOfficialRelease ?: return
+        if (!checkedUpdateAvailable || !isNewerTvVersion(release.version, versionName) || updateChecking || updateDownloading) return
+        if (updateCenter?.isShowing != true) return
+        updateDownloading = true
+        cancelUpdateDownload = false
+        updateStatus = "Descărcare: 0%"
+        refreshUpdateCenter()
+        Thread {
+            val result = runCatching { downloadOfficialTvApk(applicationContext, release, { cancelUpdateDownload }) { percent ->
+                runOnUiThread {
+                    if (updateDownloading && !cancelUpdateDownload && !isDestroyed) {
+                        updateStatus = "Descărcare: " + percent + "%"
+                        refreshUpdateCenter()
+                    }
+                }
+            } }
+            runOnUiThread {
+                updateDownloading = false
+                if (isFinishing || isDestroyed || cancelUpdateDownload) {
+                    result.getOrNull()?.delete()
+                    updateStatus = "Descărcare anulată."
+                    refreshUpdateCenter()
+                    return@runOnUiThread
+                }
+                downloadedUpdate = result.getOrNull()
+                updateStatus = if (downloadedUpdate != null) "APK descărcat și verificat. Alege Instalează."
+                    else "Descărcarea nu a reușit: " + (result.exceptionOrNull()?.message ?: "Eroare necunoscută.").take(220)
+                refreshUpdateCenter()
+            }
+        }.start()
+    }
+
+    private fun installDownloadedTvUpdate() {
+        val file = downloadedUpdate ?: return
+        val release = lastOfficialRelease ?: return
+        if (!checkedUpdateAvailable || !isNewerTvVersion(release.version, versionName)) return
+        try {
+            validateTvUpdateApk(this, file, release.version)
+            if (Build.VERSION.SDK_INT >= 26 && !packageManager.canRequestPackageInstalls()) {
+                updateStatus = "Instalarea nu este autorizată de Android pe acest dispozitiv. APK-ul rămâne descărcat."
+                refreshUpdateCenter()
+                return
+            }
+            val uri = androidx.core.content.FileProvider.getUriForFile(this, packageName + ".updates", file)
+            val intent = Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(uri, "application/vnd.android.package-archive")
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                clipData = android.content.ClipData.newRawUri("AnimeRoTV update", uri)
+            }
+            startActivity(intent)
+            updateStatus = "APK verificat. Instalarea este gestionată de Android."
+        } catch (_: Exception) {
+            updateStatus = "Instalarea nu este disponibilă sau APK-ul nu mai este valid."
+        }
+        refreshUpdateCenter()
     }
 
     private fun showNativeNavigation() {
