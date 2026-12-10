@@ -174,6 +174,13 @@ with zipfile.ZipFile(sys.argv[1]) as archive:
 PY
   rm -f "public/$jjk_zip"
 fi
+# Publish the rights-cleared HxH archive with absolute episode numbering.
+hxh_zip="subtitles/www.subs.ro_hunter-x-hunter-sezoanele-1-6-2011.zip"
+if [[ -f "$hxh_zip" ]]; then
+  python3 scripts/stage_hxh.py "$hxh_zip" --output public/subtitles/11061/season-1
+  test "$(find public/subtitles/11061/season-1 -maxdepth 1 -name 'ep???-ro.srt' -type f | wc -l)" -eq 148
+  rm -f "public/$hxh_zip"
+fi
 if [[ -f assets/AnimeRoTv_Christmas_Final_No_Voice.mp4 ]]; then
   cp assets/AnimeRoTv_Christmas_Final_No_Voice.mp4 public/assets/xmas-intro.mp4
 elif [[ -f assets/xmas-intro.mp4 ]]; then
@@ -186,7 +193,7 @@ fi
 echo "Website files staged in public/"
 if [[ "${1:-}" == deploy ]]; then
   # Use an explicit config so a mistyped local public directory cannot deploy a placeholder.
-  printf '%s\n' '{"hosting":{"public":"public","ignore":["firebase.json","**/.*","**/node_modules/**"],"headers":[{"source":"/subtitles/5114/*.vtt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/vtt; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/5114/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30276/season-3/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30276/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/95479/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]}]}}' > firebase-deploy.json
+  printf '%s\n' '{"hosting":{"public":"public","ignore":["firebase.json","**/.*","**/node_modules/**"],"headers":[{"source":"/subtitles/5114/*.vtt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/vtt; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/5114/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30276/season-3/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30276/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/95479/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/11061/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]}]}}' > firebase-deploy.json
   test -s public/index.html && test -s public/tv.html && test -s public/tv.css
   firebase deploy --config firebase-deploy.json --only hosting --project anime-ro-tv
   if [[ -f "$fma_zip" ]]; then
@@ -275,6 +282,18 @@ if [[ "${1:-}" == deploy ]]; then
     done
     rm -rf "$jjk_tmp"
     echo "Verified all 13 JJK SRT and plain SRT subtitle URLs"
+  fi
+  if [[ -f "$hxh_zip" ]]; then
+    hxh_tmp="$(mktemp -d)"
+    for ep in $(seq -w 1 148); do
+      path="subtitles/11061/season-1/ep${ep}-ro.srt"
+      curl --fail --silent --show-error --retry 4 --retry-all-errors --connect-timeout 10 --max-time 20 -H 'Origin: https://example.com' -D "$hxh_tmp/headers" "https://anime-ro-tv.web.app/$path" -o "$hxh_tmp/subtitle"
+      cmp "$hxh_tmp/subtitle" "public/$path"
+      grep -Eiq '^access-control-allow-origin:[[:space:]]*\*' "$hxh_tmp/headers"
+      grep -Eiq '^content-type:[[:space:]]*text/plain' "$hxh_tmp/headers"
+    done
+    rm -rf "$hxh_tmp"
+    echo "Verified all 148 HxH SRT URLs and headers"
   fi
   curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/sitemap.txt | grep -Fx 'https://anime-ro-tv.web.app/'
 fi
