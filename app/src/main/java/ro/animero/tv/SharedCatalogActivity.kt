@@ -102,7 +102,8 @@ class SharedCatalogActivity : ComponentActivity() {
     private val nativeQuery = mutableStateOf("")
     private val nativePage = mutableStateOf("Acasă")
     private val nativeScan = Runnable { scanNativeHome() }
-    private val nativeEnabled get() = isTv && nativePrefs.getBoolean("nativeUi", true)
+    // The classic WebView catalog is the only supported TV home.
+    private val nativeEnabled: Boolean get() = false
     private var browserDead = false
     private var introPreloaded = false
     private var nativePort: WebMessagePort? = null
@@ -146,6 +147,7 @@ class SharedCatalogActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (isTv) nativePrefs.edit().remove("nativeUi").apply()
         root = FrameLayout(this).apply { setBackgroundColor(Color.BLACK) }
         browser = WebView(this).apply {
             setBackgroundColor(Color.BLACK)
@@ -204,6 +206,7 @@ class SharedCatalogActivity : ComponentActivity() {
                     if (isTv && isSite(Uri.parse(url)) && errorPanel.visibility != View.VISIBLE) {
                         view.evaluateJavascript(TV_NAV, null)
                         installNativeBridge(view)
+                        if (introDone) checkTvUpdate(false)
                     }
                 }
 
@@ -552,7 +555,7 @@ class SharedCatalogActivity : ComponentActivity() {
         if (isTv && canUseCursor() && event.keyCode == KeyEvent.KEYCODE_MENU) {
             if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) {
                 if (externalPlayerOpen || fullscreenView != null || cursorActive) setCursorActive(!cursorActive)
-                else showNativeSettings()
+                else if (event.eventTime - event.downTime >= 650L) showNativeSettings() else showNativeSettings(true)
             }
             return true
         }
@@ -639,6 +642,7 @@ class SharedCatalogActivity : ComponentActivity() {
         else if (nativeEnabled) showNativeBoot()
         else { browser.visibility = View.VISIBLE; browser.requestFocus() }
         if (nativeScanRunning) root.post { scanNativeHome() }
+        if (canUsePage()) checkTvUpdate(false)
     }
 
     private fun showNativeBoot() {
@@ -783,7 +787,7 @@ class SharedCatalogActivity : ComponentActivity() {
         startCursorWatch()
         startNativeScan()
         resetAmbientTimer()
-        if (nativeVisible) checkTvUpdate(false)
+        if (isTv && introDone && canUsePage()) checkTvUpdate(false)
         introPlayer?.let { it.play(); introHandler.removeCallbacks(introTimeout); introHandler.postDelayed(introTimeout, 60000L) }
     }
 
@@ -842,7 +846,7 @@ class SharedCatalogActivity : ComponentActivity() {
                                 if (externalPlayerOpen) { externalPlayerOpen = false; setCursorActive(false) }
                                 directPlaying = message.data == "playing"
                             }
-                            "settings" -> if (canUseCursor()) showNativeSettings()
+                            "settings" -> if (canUseCursor() && !externalPlayerOpen && !directPlaying && fullscreenView == null) showNativeSettings(true)
                             "surface" -> if (nativeScanRunning) root.post { scanNativeHome() }
                         }
                         if (introPlayer == null && fullscreenView == null) {
@@ -888,9 +892,23 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     private fun showAmbient(manual: Boolean) {
-        if (!isTv || exitDialog?.isShowing == true || !nativeVisible || nativeProfiles.value != null || nativeDetail.value != null || settingsPanel != null || ambientPanel != null ||
+        if (!isTv || exitDialog?.isShowing == true || !canUsePage() || nativeProfiles.value != null || nativeDetail.value != null || settingsPanel != null || ambientPanel != null ||
             directPlaying || externalPlayerOpen || fullscreenView != null || introPlayer != null || isFinishing || isDestroyed ||
             !hasWindowFocus() || (!manual && !nativePrefs.getBoolean("ambient", true))) return
+        if (!nativeVisible) {
+            if (!manual) return
+            browser.evaluateJavascript("(function(){return !!document.querySelector('#profiles[hidden]')&&!!document.querySelector('#atvStartup[hidden]')&&!document.querySelector('#modal.open')&&!Array.from(document.querySelectorAll('audio,video')).some(function(x){return !x.paused&&!x.ended})})()") { allowed ->
+                if (allowed == "true" && canUsePage() && settingsPanel == null && ambientPanel == null && exitDialog?.isShowing != true && !directPlaying && !externalPlayerOpen && fullscreenView == null && introPlayer == null && hasWindowFocus()) {
+                    webAction("window.atvDismissScreensaver?.()")
+                    mountAmbient()
+                } else notifyNative("Deschide meniul principal pentru Anime Ambient.")
+            }
+            return
+        }
+        mountAmbient()
+    }
+
+    private fun mountAmbient() {
         root.removeCallbacks(ambientTimer)
         val panel = ComposeView(this)
         ambientPanel = panel
@@ -904,7 +922,11 @@ class SharedCatalogActivity : ComponentActivity() {
         ambientPanel = null
         root.removeView(panel)
         panel.disposeComposition()
-        if (restore && nativeVisible) { nativeHome?.requestFocus(); focusRevision.value++; resetAmbientTimer() }
+        if (restore) {
+            if (nativeVisible) { nativeHome?.requestFocus(); focusRevision.value++ }
+            else if (!browserDead && ::browser.isInitialized) { browser.requestFocus(); webAction("window.atvDismissScreensaver?.()") }
+            resetAmbientTimer()
+        }
     }
 
     private fun closeNativeSettings(restoreFocus: Boolean = true) {
@@ -953,29 +975,21 @@ class SharedCatalogActivity : ComponentActivity() {
             val preview = nativePrefs.getBoolean("cinematicPreview", true)
             val autoUpdate = nativePrefs.getBoolean("autoUpdate", true)
             val rows = listOf(
-                TvSetting("General", "Cinematic Preview", if (preview) "Activat" else "Dezactivat", "Imagine și detalii la focalizare", "cinematicPreview"),
-                TvSetting("General", "Interfață TV", if (nativeEnabled) "Nativă" else "Clasică", "Schimbă interfața aplicației", "ui"),
-                TvSetting("General", "Tranziții cinematografice", if (nativePrefs.getBoolean("cinematicTransitions", true)) "Activate" else "Dezactivate", "Animații scurte, fără efecte grele", "cinematic"),
-                TvSetting("Navigare", "Focus Memory", if (memory) "Activat" else "Dezactivat", "Revino la anime-ul selectat", "memory"),
-                TvSetting("Navigare", "Fast Scroll", if (fast) "Activat" else "Dezactivat", "Salturi rapide prin catalog", "fast"),
                 TvSetting("Navigare", "Viteză cursor", listOf("Lent", "Normal", "Rapid")[(speed - 1).coerceIn(0, 2)], "Pentru playerul extern", "speed"),
                 TvSetting("Navigare", "Ascundere cursor", idle.toString() + " sec", "Timp de inactivitate", "idle"),
-                TvSetting("Anime Ambient", "Screensaver", if (ambient) "Activat" else "Dezactivat", "Doar în meniul nativ", "ambient"),
-                TvSetting("Anime Ambient", "Pornire automată", minutes.toString() + " min", "După inactivitate", "minutes"),
                 TvSetting("Anime Ambient", "Temă", theme, "Anotimpuri și peisaje japoneze", "ambientTheme"),
                 TvSetting("Anime Ambient", "Sunet ambiental", if (sound) "Activat" else "Dezactivat", "Ambianță discretă, opțională", "ambientSound"),
                 TvSetting("Anime Ambient", "Previzualizare", "Deschide", "Ceas și peisaj animat", "preview"),
                 TvSetting("Actualizări", "Verificare automată", if (autoUpdate) "Activată" else "Dezactivată", "O dată pe zi, din GitHub Releases", "autoUpdate"),
                 TvSetting("Actualizări", "Caută actualizări", "Verifică", "Versiuni oficiale APK", "updateNow"),
-                TvSetting("Telecomandă", "OK apăsat lung", remoteShortcut(), "Alege o scurtătură pentru butonul central", "remoteLongOk"),
                 TvSetting("Telecomandă", "Scurtături", "Ajutor", "Funcționează fără taste colorate", "remoteHelp"),
                 TvSetting("Sistem", "Diagnosticare", "Deschide", "Rețea, RAM și WebView", "diagnostics"),
                 TvSetting("Sistem", "Curăță cache-ul", "Deschide", "Păstrează profilurile și istoricul", "cache"),
                 TvSetting("Sistem", "Mini-player PiP", "Deschide", "Doar pentru video direct compatibil", "pip"),
                 TvSetting("Despre", "AnimeRoTV", versionName, "Android TV · Cinematic Experience", "about")
             )
-            val quickActions = setOf("cinematicPreview", "cinematic", "fast", "ambientTheme", "ambientSound", "preview", "updateNow")
-            val navigationRows = if (nativeVisible && nativeProfiles.value == null && nativeDetail.value == null) listOf(
+            val quickActions = setOf("speed", "idle", "ambientTheme", "ambientSound", "preview", "updateNow")
+            val navigationRows = if (canUsePage() && !externalPlayerOpen && !directPlaying && fullscreenView == null) listOf(
                 TvSetting("Navigare rapidă", "Catalog", "›", "Toate animeurile", "goCatalog"),
                 TvSetting("Navigare rapidă", "Lista mea", "›", "Favoritele profilului", "goFavorites"),
                 TvSetting("Navigare rapidă", "Caută", "›", "Căutare după titlu", "goSearch"),
@@ -984,11 +998,6 @@ class SharedCatalogActivity : ComponentActivity() {
             val quickRows = navigationRows + rows.filter { it.action in quickActions } + listOf(TvSetting("General", "Toate setările", "›", "Configurare completă", "full"), TvSetting("General", "Închide", "×", "Revino la ecranul curent", "close"))
             val onAction: (String) -> Unit = { action ->
                 when (action) {
-                    "ui" -> {
-                        closeNativeSettings()
-                        if (nativeEnabled) switchToClassic()
-                        else { nativePrefs.edit().putBoolean("nativeUi", true).apply(); nativePage.value = "Acasă"; root.post { scanNativeHome() } }
-                    }
                     "full" -> { closeNativeSettings(false); showNativeSettings() }
                     "close" -> closeNativeSettings()
                     "cinematicPreview" -> nativePrefs.edit().putBoolean("cinematicPreview", !preview).apply()
@@ -996,11 +1005,12 @@ class SharedCatalogActivity : ComponentActivity() {
                     "ambientSound" -> nativePrefs.edit().putBoolean("ambientSound", !sound).apply()
                     "autoUpdate" -> { nativePrefs.edit().putBoolean("autoUpdate", !autoUpdate).apply(); if (!autoUpdate) { updateLastAttempt = 0L; checkTvUpdate(false) } }
                     "updateNow" -> { closeNativeSettings(); checkTvUpdate(true) }
-                    "remoteHelp" -> { closeNativeSettings(); android.app.AlertDialog.Builder(this).setTitle("Scurtături telecomandă").setMessage("OK scurt: deschide selecția. Ține OK apăsat cel puțin o secundă, apoi eliberează pentru scurtătura configurată. Funcționează în catalogul nativ, nu în player sau căutare. Poți deschide Setări rapide și din meniul lateral. MENU și SEARCH sunt opționale.").setPositiveButton("OK", null).show() }
+                    "remoteHelp" -> { closeNativeSettings(); android.app.AlertDialog.Builder(this).setTitle("Scurtături telecomandă").setMessage("OK: deschide selecția. MENU scurt (dacă există): setări rapide; MENU lung: setări complete. Setările rapide sunt accesibile și din secțiunea Setări a interfeței clasice. SEARCH: căutare vocală. În player, MENU păstrează controlul cursorului.").setPositiveButton("OK", null).show() }
                     "remoteLongOk" -> { val next = (remoteActions.indexOf(remoteShortcut()) + 1) % remoteActions.size; nativePrefs.edit().putString("remoteLongOk", remoteActions[next]).apply() }
                     "goCatalog", "goFavorites", "goSearch", "goHistory" -> {
-                        val destination = when (action) { "goCatalog" -> "Catalog"; "goFavorites" -> "Lista mea"; "goSearch" -> "Caută"; else -> "Continuă" }
-                        closeNativeSettings(); nativePage.value = destination; nativeQuery.value = ""; focusRevision.value++
+                        val selector = when (action) { "goCatalog" -> "#tvAll"; "goFavorites" -> ".top nav a[href='#favorites']"; "goSearch" -> "#tvSearch"; else -> "#tvHistory" }
+                        closeNativeSettings()
+                        webAction("(function(){if(document.querySelector('#modal.open')||document.querySelector('#profiles:not([hidden])'))return;var a=document.querySelector("+JSONObject.quote(selector)+");if(a){a.click();if(a.id!=='tvSearch')a.focus({preventScroll:true})}})()")
                     }
                     "memory" -> nativePrefs.edit().putBoolean("focusMemory", !memory).apply()
                     "fast" -> nativePrefs.edit().putBoolean("fastScroll", !fast).apply()
@@ -1009,7 +1019,7 @@ class SharedCatalogActivity : ComponentActivity() {
                     "idle" -> nativePrefs.edit().putInt("cursorIdle", if (idle == 3) 5 else if (idle == 5) 10 else 3).apply()
                     "ambient" -> nativePrefs.edit().putBoolean("ambient", !ambient).apply()
                     "minutes" -> { val values = listOf(1, 3, 5, 10); nativePrefs.edit().putInt("ambientMinutes", values[(values.indexOf(minutes) + 1) % values.size]).apply() }
-                    "preview" -> { closeNativeSettings(); root.post { if (nativeVisible && nativeProfiles.value == null && nativeDetail.value == null) showAmbient(true) else notifyNative("Deschide catalogul nativ pentru Ambient.") } }
+                    "preview" -> { closeNativeSettings(); root.post { showAmbient(true) } }
                     "diagnostics" -> { closeNativeSettings(); showDiagnostics() }
                     "cache" -> { closeNativeSettings(); confirmCacheClear() }
                     "pip" -> { closeNativeSettings(); enterVideoPip() }
@@ -1154,7 +1164,7 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     private fun startNativeScan() {
-        if (!isTv || nativeScanRunning) return
+        if (!nativeEnabled || nativeScanRunning) return
         nativeScanRunning = true
         root.post(nativeScan)
     }
@@ -1293,7 +1303,7 @@ class SharedCatalogActivity : ComponentActivity() {
         hideNativeHome()
         dismissNativeBoot()
         if (!browserDead && introPlayer == null && fullscreenView == null) { browser.visibility = View.VISIBLE; browser.requestFocus() }
-        notifyNative("Interfață clasică. Revii la Native UI din MENU → Interfață TV.")
+        notifyNative("Interfață clasică Android TV.")
     }
 
     private fun openNativeProfiles() {
@@ -1592,7 +1602,7 @@ class SharedCatalogActivity : ComponentActivity() {
               if(profilePanel)new MutationObserver(surfaceChanged).observe(profilePanel,{attributes:true,attributeFilter:['hidden']});
               ['playing','pause','ended','emptied'].forEach(function(n){document.addEventListener(n,queue,true)});
               var settings=document.querySelector('#homeCustomize details');
-              if(settings&&!document.getElementById('atvNativeSettings')){var button=document.createElement('button');button.id='atvNativeSettings';button.type='button';button.className='btn ghost';button.textContent='⚙ Setări native Android TV';button.onclick=function(){if(port)port.postMessage('settings');else alert('Apasă MENU pe telecomandă pentru setările Android TV.')};settings.appendChild(button)}
+              if(settings&&!document.getElementById('atvNativeSettings')){var button=document.createElement('button');button.id='atvNativeSettings';button.type='button';button.className='btn ghost';button.textContent='⚙ Setări rapide Android TV';button.onclick=function(){if(port)port.postMessage('settings');else alert('Apasă MENU pe telecomandă pentru setările Android TV.')};settings.appendChild(button)}
             })();
         """.trimIndent()
         // TV-only enhancement. The site itself is not modified and video iframe controls retain their own focus.
