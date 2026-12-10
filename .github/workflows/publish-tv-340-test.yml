@@ -1,0 +1,31 @@
+name: Publish Android TV 3.4.0 test APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/publish-tv-340-test.yml"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download previously compiled APK
+        uses: actions/download-artifact@v4
+        with:
+          name: ANIME-RO-APK
+          run-id: 48603156899
+          github-token: ${{ github.token }}
+          path: apk
+      - name: Publish test release without changing the latest stable version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          test -s apk/app-debug.apk
+          gh release create v3.4.0 apk/app-debug.apk --target 60ce4b92a511da572f4b60b53d33f5ee4f19386a --title "AnimeRoTV 3.4.0 - Android TV (test)" --notes "Versiune de test Android TV. Smart Ending, Update Center, Anime Ambient 2.0. Necesita testare pe televizoare reale. Actualizarea necesita o semnatura compatibila." --prerelease --latest=false
