@@ -140,7 +140,7 @@ private fun AmbientAudio(enabled: Boolean) {
                     .setAudioFormat(android.media.AudioFormat.Builder().setEncoding(android.media.AudioFormat.ENCODING_PCM_16BIT).setSampleRate(rate).setChannelMask(android.media.AudioFormat.CHANNEL_OUT_MONO).build())
                     .setTransferMode(android.media.AudioTrack.MODE_STATIC).setBufferSizeInBytes(count * 2).build()
                 track = audio
-                if (audio.state == android.media.AudioTrack.STATE_INITIALIZED && audio.write(pcm,0,count) == count) {
+                if (audio.state != android.media.AudioTrack.STATE_UNINITIALIZED && audio.write(pcm,0,count) == count && audio.state == android.media.AudioTrack.STATE_INITIALIZED) {
                     audio.setLoopPoints(0,count,-1); audio.setVolume(.35f); audio.play()
                 }
             }

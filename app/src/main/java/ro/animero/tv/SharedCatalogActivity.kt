@@ -112,7 +112,7 @@ class SharedCatalogActivity : ComponentActivity() {
     private var settingsPanel: ComposeView? = null
     private var quickSettings = false
     private var updateChecking = false
-    private var autoUpdateChecked = false
+    private var updateLastAttempt = 0L
     private val remoteActions = listOf("Catalog", "Lista mea", "Anime Ambient", "Setări rapide", "Setări complete", "Caută", "Dezactivat")
     private val remoteDefaults = listOf("Catalog", "Lista mea", "Anime Ambient", "Setări rapide")
     private val remoteLabels = listOf("Roșu", "Verde", "Galben", "Albastru")
@@ -745,6 +745,7 @@ class SharedCatalogActivity : ComponentActivity() {
         startCursorWatch()
         startNativeScan()
         resetAmbientTimer()
+        if (nativeVisible) checkTvUpdate(false)
         introPlayer?.let { it.play(); introHandler.removeCallbacks(introTimeout); introHandler.postDelayed(introTimeout, 60000L) }
     }
 
@@ -865,15 +866,17 @@ class SharedCatalogActivity : ComponentActivity() {
         if (restore && nativeVisible) { nativeHome?.requestFocus(); focusRevision.value++; resetAmbientTimer() }
     }
 
-    private fun closeNativeSettings() {
+    private fun closeNativeSettings(restoreFocus: Boolean = true) {
         val panel = settingsPanel ?: return
         settingsPanel = null
         quickSettings = false
         root.removeView(panel)
         panel.disposeComposition()
-        if (nativeVisible) { nativeHome?.requestFocus(); focusRevision.value++ }
-        else if (!browserDead && ::browser.isInitialized) browser.requestFocus()
-        resetAmbientTimer()
+        if (restoreFocus) {
+            if (nativeVisible) { nativeHome?.requestFocus(); focusRevision.value++ }
+            else if (!browserDead && ::browser.isInitialized) browser.requestFocus()
+            resetAmbientTimer()
+        }
     }
 
     private fun remoteShortcut(index: Int): String = nativePrefs.getString("remoteColor" + index, remoteDefaults[index]) ?: remoteDefaults[index]
@@ -936,12 +939,12 @@ class SharedCatalogActivity : ComponentActivity() {
                         if (nativeEnabled) switchToClassic()
                         else { nativePrefs.edit().putBoolean("nativeUi", true).apply(); nativePage.value = "Acasă"; root.post { scanNativeHome() } }
                     }
-                    "full" -> { closeNativeSettings(); showNativeSettings() }
+                    "full" -> { closeNativeSettings(false); showNativeSettings() }
                     "close" -> closeNativeSettings()
                     "cinematicPreview" -> nativePrefs.edit().putBoolean("cinematicPreview", !preview).apply()
                     "ambientTheme" -> nativePrefs.edit().putString("ambientTheme", ambientThemes[(ambientThemes.indexOf(theme) + 1) % ambientThemes.size]).apply()
                     "ambientSound" -> nativePrefs.edit().putBoolean("ambientSound", !sound).apply()
-                    "autoUpdate" -> { nativePrefs.edit().putBoolean("autoUpdate", !autoUpdate).apply(); if (!autoUpdate) { autoUpdateChecked = false; checkTvUpdate(false) } }
+                    "autoUpdate" -> { nativePrefs.edit().putBoolean("autoUpdate", !autoUpdate).apply(); if (!autoUpdate) { updateLastAttempt = 0L; checkTvUpdate(false) } }
                     "updateNow" -> { closeNativeSettings(); checkTvUpdate(true) }
                     "remoteHelp" -> { closeNativeSettings(); android.app.AlertDialog.Builder(this).setTitle("Scurtături telecomandă").setMessage("MENU: apăsare scurtă pentru setări rapide, lungă pentru setări complete. SEARCH: căutare vocală. Tastele colorate pot fi configurate dacă telecomanda le transmite aplicației.").setPositiveButton("OK", null).show() }
                     "remote0", "remote1", "remote2", "remote3" -> { val index = action.last().digitToInt(); val next = (remoteActions.indexOf(remoteShortcut(index)) + 1) % remoteActions.size; nativePrefs.edit().putString("remoteColor" + index, remoteActions[next]).apply() }
@@ -952,7 +955,7 @@ class SharedCatalogActivity : ComponentActivity() {
                     "idle" -> nativePrefs.edit().putInt("cursorIdle", if (idle == 3) 5 else if (idle == 5) 10 else 3).apply()
                     "ambient" -> nativePrefs.edit().putBoolean("ambient", !ambient).apply()
                     "minutes" -> { val values = listOf(1, 3, 5, 10); nativePrefs.edit().putInt("ambientMinutes", values[(values.indexOf(minutes) + 1) % values.size]).apply() }
-                    "preview" -> { closeNativeSettings(); root.post { if (nativeVisible && nativeProfiles.value == null) showAmbient(true) else notifyNative("Deschide catalogul nativ pentru Ambient.") } }
+                    "preview" -> { closeNativeSettings(); root.post { if (nativeVisible && nativeProfiles.value == null && nativeDetail.value == null) showAmbient(true) else notifyNative("Deschide catalogul nativ pentru Ambient.") } }
                     "diagnostics" -> { closeNativeSettings(); showDiagnostics() }
                     "cache" -> { closeNativeSettings(); confirmCacheClear() }
                     "pip" -> { closeNativeSettings(); enterVideoPip() }
@@ -972,9 +975,10 @@ class SharedCatalogActivity : ComponentActivity() {
         if (!isTv || isFinishing || isDestroyed) return
         if (updateChecking) { if (manual) notifyNative("Verificarea este deja în curs."); return }
         val now = System.currentTimeMillis()
-        if (!manual && (!nativePrefs.getBoolean("autoUpdate", true) || autoUpdateChecked ||
+        if (!manual && (!nativePrefs.getBoolean("autoUpdate", true) ||
+            (now - updateLastAttempt in 0L..599999L) ||
             (now - nativePrefs.getLong("updateLastChecked", 0L) in 0L..86399999L))) return
-        if (!manual) autoUpdateChecked = true
+        updateLastAttempt = now
         updateChecking = true
         if (manual) notifyNative("Se verifică actualizările…")
         Thread {
@@ -1185,7 +1189,7 @@ class SharedCatalogActivity : ComponentActivity() {
                         openNativeDetail(item, resume)
                     },
                     restoreFocus = if (nativePrefs.getBoolean("focusMemory", true)) bookmarkFor(nativeData.value.profile, nativePage.value) else null,
-                    focusRevision = focusRevision.value + revision,
+                    focusRevision = focusRevision.value,
                     fastScroll = nativePrefs.getBoolean("fastScroll", true),
                     cinematicTransitions = nativePrefs.getBoolean("cinematicTransitions", true),
                     cinematicPreview = nativePrefs.getBoolean("cinematicPreview", true),
