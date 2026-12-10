@@ -420,3 +420,12 @@ html.atv-tv .home-shelf .tv-card-main:focus,html.atv-tv .watch-open:focus{outlin
 html.atv-tv #homeCustomize{padding-top:14px;padding-bottom:12px}
 @media(max-width:900px){html.atv-tv body>.top{gap:5px;padding-inline:12px}html.atv-tv body>.top .logo.logo-image{width:clamp(84px,14vw,125px);flex-basis:clamp(84px,14vw,125px)}html.atv-tv body>.top nav{gap:2px}html.atv-tv body>.top nav a{padding-inline:5px;font-size:clamp(10px,1.5vw,14px)}html.atv-tv #home.hero .hero-content{max-width:50%}html.atv-tv .shelf-row:not(.atv-top-row)>.tv-catalog-card{flex-basis:calc((100% - 4 * 8px)/5)}html.atv-tv .tv-movie-shelf .shelf-row:not(.atv-top-row)>.tv-catalog-card{flex-basis:calc((100% - 4 * 8px)/5)}html.atv-tv .watch-item{flex-basis:calc((100% - 2 * 8px)/3)}}
 @media(max-height:500px){html.atv-tv #home.hero{min-height:195px;padding-top:12px;padding-bottom:28px}html.atv-tv #home #heroTitle{font-size:clamp(24px,3.8vw,44px)}html.atv-tv #home .hero-content p{margin:6px 0 9px;-webkit-line-clamp:2}}
+
+/* v72: Smart Ending on the existing TV player. */
+html.atv-tv .tv-next-card.smart-ending-card{width:min(760px,54vw);max-width:92%;right:4%;bottom:15%;display:grid;grid-template-columns:34% minmax(0,1fr);gap:clamp(10px,1.3vw,24px);padding:clamp(12px,1.4vw,25px);background:#151821f5;border:1px solid #ffffff45;border-radius:12px;z-index:15}
+html.atv-tv .smart-ending-card strong{font-size:clamp(18px,2vw,34px);line-height:1.15}
+html.atv-tv .smart-ending-card .smart-ending-detail,html.atv-tv .smart-ending-card .smart-ending-status{font-size:clamp(12px,1.15vw,20px);margin:0}
+html.atv-tv .smart-ending-card .smart-ending-kicker{font-size:clamp(10px,.95vw,16px)}
+html.atv-tv .smart-ending-card .smart-ending-actions{gap:8px}
+html.atv-tv .smart-ending-card .smart-ending-actions button{margin:0;padding:8px 12px;font-size:clamp(12px,1.15vw,20px);min-height:40px}
+html.atv-tv .smart-ending-card button:focus{outline:3px solid white!important;outline-offset:3px!important}
