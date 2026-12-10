@@ -429,3 +429,57 @@ html.atv-tv .smart-ending-card .smart-ending-kicker{font-size:clamp(10px,.95vw,1
 html.atv-tv .smart-ending-card .smart-ending-actions{gap:8px}
 html.atv-tv .smart-ending-card .smart-ending-actions button{margin:0;padding:8px 12px;font-size:clamp(12px,1.15vw,20px);min-height:40px}
 html.atv-tv .smart-ending-card button:focus{outline:3px solid white!important;outline-offset:3px!important}
+
+/* v73: Android TV APK only — collapsed navigation rail expands on focus without reflow. */
+html.atv-tv.atv-native-rail{--tv-rail:clamp(54px,6.1vw,110px);--tv-rail-open:clamp(190px,19vw,340px);--tv-gutter:clamp(15px,2.1vw,40px);--tv-topbar:0px;background:#0a0a10;scroll-padding-top:12px}
+html.atv-tv.atv-native-rail body{background:#0a0a10}
+html.atv-tv.atv-native-rail body>.top{inset:0 auto 0 0;width:var(--tv-rail);height:100vh;height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:clamp(10px,2vh,24px) clamp(6px,.65vw,12px);gap:clamp(8px,2vh,24px);background:#09090ef7;border:0;border-right:1px solid #ffffff0d;z-index:60;overflow:visible;transition:width 180ms ease,box-shadow 180ms ease}
+html.atv-tv.atv-native-rail body>.top:focus-within{width:var(--tv-rail-open);box-shadow:40px 0 85px #000b}
+html.atv-tv.atv-native-rail body>.top .tv-topbar{position:static;inset:auto;width:auto;height:auto;display:flex;flex:0 0 auto;justify-content:flex-start;padding:0;background:transparent;border:0}
+html.atv-tv.atv-native-rail .tv-topbar .profile-switch{width:100%;justify-content:flex-start;padding:4px;gap:12px;overflow:hidden;border-radius:12px}
+html.atv-tv.atv-native-rail .tv-topbar .profile-switch:after{display:none}
+html.atv-tv.atv-native-rail .tv-topbar .profile-switch .profile-avatar{width:calc(var(--tv-rail) - clamp(20px,2vw,36px));height:calc(var(--tv-rail) - clamp(20px,2vw,36px));border-radius:50%;border:2px solid #ed334a;flex:none}
+html.atv-tv.atv-native-rail .tv-topbar .profile-switch .profile-name{display:block;white-space:nowrap;opacity:0;font-size:clamp(13px,1.3vw,23px)}
+html.atv-tv.atv-native-rail body>.top:focus-within .profile-name{opacity:1}
+html.atv-tv.atv-native-rail body>.top nav{display:flex;flex:1 1 auto;min-height:0;width:100%;height:auto;flex-direction:column;align-items:stretch;justify-content:center;gap:clamp(4px,1vh,12px);padding:0;overflow:visible}
+html.atv-tv.atv-native-rail body>.top nav a:not(.tv-secondary-link){box-sizing:border-box;display:flex;flex:0 0 auto;width:100%;min-height:clamp(30px,6vh,62px);height:auto;padding:5px clamp(8px,1.2vw,22px);justify-content:flex-start;align-items:center;gap:clamp(10px,1.25vw,24px);border:1px solid transparent;border-radius:10px;color:#c7c7ce;background:transparent;overflow:hidden;white-space:nowrap;box-shadow:none}
+html.atv-tv.atv-native-rail .tv-rail-icon{width:clamp(21px,2.5vw,39px);height:clamp(21px,2.5vw,39px);flex:none;display:block}
+html.atv-tv.atv-native-rail .tv-rail-label{opacity:0;white-space:nowrap;font-size:clamp(13px,1.4vw,25px);font-weight:650;transition:opacity 100ms}
+html.atv-tv.atv-native-rail body>.top:focus-within .tv-rail-label{opacity:1}
+html.atv-tv.atv-native-rail body>.top nav #tvSearch{margin-left:0}
+html.atv-tv.atv-native-rail body>.top nav a.active{background:#721628;color:#fff;border-color:#c92a46}
+html.atv-tv.atv-native-rail body>.top nav a:focus{background:linear-gradient(100deg,#a9142e,#dc1734)!important;color:white!important;border-color:#ff6677!important;outline:2px solid #fff!important;outline-offset:1px;box-shadow:0 0 15px #e5091438!important}
+html.atv-tv.atv-native-rail body>.top nav .tv-secondary-link{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;clip-path:inset(50%);overflow:hidden;pointer-events:none}
+html.atv-tv.atv-native-rail body>.top .logo.logo-image{width:100%;height:clamp(36px,6vh,65px);flex:0 0 auto;max-width:none;min-width:0;margin:0;padding:0;border:0;opacity:0;pointer-events:none}
+html.atv-tv.atv-native-rail body>.top:focus-within .logo.logo-image{opacity:1}
+html.atv-tv.atv-native-rail .tv-rail-brand{position:absolute;bottom:clamp(10px,2vh,24px);left:0;width:var(--tv-rail);text-align:center;pointer-events:none;font-size:clamp(25px,3vw,50px);font-weight:950;font-style:italic;color:#ef233c;text-shadow:0 0 12px #ec142b70}
+html.atv-tv.atv-native-rail body>.top:focus-within .tv-rail-brand{opacity:0}
+html.atv-tv.atv-native-rail .tv-search-controls{position:absolute;inset:clamp(12px,3vh,32px) auto auto calc(var(--tv-rail-open) + 10px);width:min(560px,54vw);max-width:calc(100vw - var(--tv-rail-open) - 25px);background:#171821;border-color:#ffffff30;z-index:95}
+html.atv-tv.atv-native-rail:not(.atv-tv-searching) .tv-search-controls:not(:focus-within){width:1px;padding:0;clip-path:inset(50%);pointer-events:none}
+html.atv-tv.atv-native-rail.atv-tv-searching .tv-search-controls:not(:focus-within){left:calc(var(--tv-rail) + 10px)}
+html.atv-tv.atv-native-rail body>main,html.atv-tv.atv-native-rail body>footer{margin-left:var(--tv-rail);width:calc(100% - var(--tv-rail));min-width:0;box-sizing:border-box}
+html.atv-tv.atv-native-rail body>main{padding-top:0!important}
+html.atv-tv.atv-native-rail #home.hero{min-height:clamp(275px,60vh,780px);height:auto;max-height:none;align-items:center;padding:clamp(24px,5vh,65px) var(--tv-gutter) clamp(35px,8vh,95px);background:#0a0a10;border:0}
+html.atv-tv.atv-native-rail #home.hero .hero-content{max-width:min(47%,760px);position:relative;z-index:3}
+html.atv-tv.atv-native-rail #home .hero-backdrop{inset:0;opacity:1;background-size:cover;background-position:center 36%}
+html.atv-tv.atv-native-rail #home.hero:after{background:linear-gradient(90deg,#09090ff5 0%,#09090fdc 23%,#09090f85 47%,transparent 80%),linear-gradient(0deg,#0a0a10 0%,#0a0a1040 24%,transparent 55%)}
+html.atv-tv.atv-native-rail #home #heroTitle{font-size:clamp(30px,4vw,77px);line-height:1.04;font-weight:850;letter-spacing:-.035em}
+html.atv-tv.atv-native-rail #home .hero-meta{font-size:clamp(12px,1.25vw,23px);color:#e2e2e9}
+html.atv-tv.atv-native-rail #home .hero-content p{font-size:clamp(12px,1.18vw,22px);line-height:1.45;-webkit-line-clamp:3}
+html.atv-tv.atv-native-rail #home.hero .hero-content .actions .btn{border-radius:12px;padding:8px clamp(12px,1.35vw,25px);min-height:clamp(34px,6vh,65px)}
+html.atv-tv.atv-native-rail #home #heroDetails{background:#e50924;box-shadow:0 4px 16px #b0002440}
+html.atv-tv.atv-native-rail #home #heroFavorite,html.atv-tv.atv-native-rail #home #tvHeroInfo{background:#20212ac9}
+html.atv-tv.atv-native-rail #home .hero-controls{bottom:clamp(6px,1.5vh,20px)}
+html.atv-tv.atv-native-rail .content{padding-inline:var(--tv-gutter)}
+html.atv-tv.atv-native-rail .shelf-row:not(.atv-top-row)>.tv-catalog-card{flex-basis:calc((100% - 5 * clamp(7px,.8vw,15px))/6)}
+html.atv-tv.atv-native-rail .home-shelf .tv-card-main{border-radius:10px;background:#15151d}
+html.atv-tv.atv-native-rail .watch-item{flex-basis:calc((100% - 3 * clamp(7px,.8vw,15px))/4);background:#15151d;border-radius:10px;overflow:visible}
+html.atv-tv.atv-native-rail .watch-open{display:block;position:relative;border-radius:10px}
+html.atv-tv.atv-native-rail .watch-art{width:100%;aspect-ratio:16/9}
+html.atv-tv.atv-native-rail .tv-watch-copy{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#07070ce8 34%);padding:clamp(15px,3vh,36px) 10px 8px;gap:4px}
+html.atv-tv.atv-native-rail .tv-watch-copy .watch-progress{height:4px}
+html.atv-tv.atv-native-rail .section-head h2{font-size:clamp(17px,1.75vw,32px)}
+@media(max-height:500px){html.atv-tv.atv-native-rail body>.top{gap:4px;padding-block:6px}html.atv-tv.atv-native-rail body>.top nav{gap:3px}html.atv-tv.atv-native-rail body>.top nav a:not(.tv-secondary-link){min-height:29px;padding-block:3px}html.atv-tv.atv-native-rail #home.hero{min-height:230px;padding-block:18px 30px}html.atv-tv.atv-native-rail #home .hero-content p{-webkit-line-clamp:2}}
+@media(max-width:850px){html.atv-tv.atv-native-rail .shelf-row:not(.atv-top-row)>.tv-catalog-card{flex-basis:calc((100% - 4 * 8px)/5)}html.atv-tv.atv-native-rail .watch-item{flex-basis:calc((100% - 2 * 8px)/3)}}
+@media(prefers-reduced-motion:reduce){html.atv-tv.atv-native-rail body>.top,html.atv-tv.atv-native-rail .tv-rail-label{transition:none}}
+html.atv-tv.atv-native-rail.atv-tv-playing body>.top,html.atv-tv.atv-native-rail.atv-tv-idle body>.top{visibility:hidden!important}
