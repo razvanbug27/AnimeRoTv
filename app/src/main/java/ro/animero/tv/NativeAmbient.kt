@@ -25,7 +25,7 @@ import java.util.Locale
 import kotlin.math.sin
 
 private data class AmbientPalette(val name: String, val sky: Color, val horizon: Color, val moon: Color, val far: Color, val near: Color, val petal: Color)
-internal val ambientThemes = listOf("Automat", "Sakura", "Vară", "Toamnă", "Iarnă", "Noapte")
+internal val ambientThemes = listOf("Automat", "Sakura", "Vară", "Toamnă", "Iarnă", "Noapte", "Fuji", "Amurg")
 private fun paletteFor(theme: String): AmbientPalette {
     val selected = if (theme == "Automat") when (Calendar.getInstance().get(Calendar.MONTH)) {
         2, 3, 4 -> "Sakura"; 5, 6, 7 -> "Vară"; 8, 9, 10 -> "Toamnă"; else -> "Iarnă"
@@ -35,11 +35,13 @@ private fun paletteFor(theme: String): AmbientPalette {
         "Vară" -> AmbientPalette("VARĂ", Color(0xFF122C40), Color(0xFF5C9683), Color(0xFFFFD6A0), Color(0xFF284E52), Color(0xFF102F32), Color(0xFFDFD69C))
         "Toamnă" -> AmbientPalette("TOAMNĂ", Color(0xFF291B32), Color(0xFFB66D49), Color(0xFFFFD099), Color(0xFF654039), Color(0xFF30202C), Color(0xFFF59C57))
         "Iarnă" -> AmbientPalette("IARNĂ", Color(0xFF101D35), Color(0xFF526D91), Color(0xFFDFEBFF), Color(0xFF344A6A), Color(0xFF192B44), Color(0xFFEAF4FF))
+        "Fuji" -> AmbientPalette("FUJI", Color(0xFF152A47), Color(0xFF8A96B5), Color(0xFFE9E5F4), Color(0xFF3D4F6F), Color(0xFF17283E), Color(0xFFB7C7E4))
+        "Amurg" -> AmbientPalette("AMURG", Color(0xFF281831), Color(0xFFB86A56), Color(0xFFFFC58B), Color(0xFF5E3B53), Color(0xFF241C36), Color(0xFFE9A482))
         else -> AmbientPalette("NOAPTE", Color(0xFF10101E), Color(0xFF44344F), Color(0xFFE0BBD0), Color(0xFF362C45), Color(0xFF1B1A2B), Color(0xFFC9BCD9))
     }
 }
 @Composable
-internal fun NativeAmbientScreen(theme: String, sound: Boolean, onExit: () -> Unit) {
+internal fun NativeAmbientScreen(theme: String, sound: Boolean, showClock: Boolean = true, motion: Boolean = true, onExit: () -> Unit) {
     BackHandler { onExit() }
     var now by remember { mutableStateOf(System.currentTimeMillis()) }
     var position by remember { mutableIntStateOf((now / 60000L % 4).toInt()) }
@@ -55,11 +57,12 @@ internal fun NativeAmbientScreen(theme: String, sound: Boolean, onExit: () -> Un
             if (previous / 60000L != now / 60000L) position = (position + 1) % 4
         }
     }
-    LaunchedEffect(Unit) {
+    LaunchedEffect(motion) {
+        if (!motion) { phase.value = 0f; return@LaunchedEffect }
         val start = android.os.SystemClock.elapsedRealtime()
         while (true) {
             phase.value = ((android.os.SystemClock.elapsedRealtime() - start) % 600000L) / 1000f
-            delay(50L)
+            delay(100L)
         }
     }
     AmbientAudio(sound)
@@ -84,6 +87,17 @@ internal fun NativeAmbientScreen(theme: String, sound: Boolean, onExit: () -> Un
                 }
                 drawPath(p, if (layer == 0) palette.far else if (layer == 1) palette.near else Color(0xFF101623))
             }
+            if (theme == "Fuji" || theme == "Amurg") {
+                val mountain = Path().apply {
+                    moveTo(w * .25f, h * .75f); lineTo(w * .59f, h * .24f); lineTo(w * .94f, h * .75f); close()
+                }
+                drawPath(mountain, palette.far)
+                val snow = Path().apply {
+                    moveTo(w * .59f, h * .24f); lineTo(w * .70f, h * .41f); lineTo(w * .64f, h * .39f)
+                    lineTo(w * .59f, h * .43f); lineTo(w * .55f, h * .38f); lineTo(w * .49f, h * .40f); close()
+                }
+                drawPath(snow, palette.moon.copy(alpha = .8f))
+            }
             // Distant Japanese pagoda silhouette, layered roofs and lantern glow.
             val px = w * .18f; val py = h * .81f; val unit = h * .072f
             for (i in 0..3) {
@@ -103,7 +117,7 @@ internal fun NativeAmbientScreen(theme: String, sound: Boolean, onExit: () -> Un
             }
             drawRect(Brush.verticalGradient(listOf(Color(0x56000000), Color(0x36000000), Color(0x85000000))))
         }
-        Column(Modifier.align(alignments[position]).padding(horizontal = 52.dp, vertical = 34.dp),
+        if (showClock) Column(Modifier.align(alignments[position]).padding(horizontal = 52.dp, vertical = 34.dp),
             horizontalAlignment = Alignment.CenterHorizontally) {
             Text("ANIMEROTV  •  AMBIENT 2.0  /  " + palette.name, color = palette.petal.copy(alpha=.85f), fontSize = 12.sp, letterSpacing = 1.6.sp)
             Text(clock.format(Date(now)), color = Color(0xFFD8CCD3), fontSize = 70.sp, fontWeight = FontWeight.Light)
@@ -121,6 +135,7 @@ private fun AmbientAudio(enabled: Boolean) {
         var track: android.media.AudioTrack? = null
         val listener = android.media.AudioManager.OnAudioFocusChangeListener { change ->
             if (change < 0) runCatching { track?.pause() }
+            else if (change == android.media.AudioManager.AUDIOFOCUS_GAIN && enabled) runCatching { track?.play() }
         }
         var focus = false
         if (enabled) runCatching {

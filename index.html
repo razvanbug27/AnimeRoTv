@@ -3022,17 +3022,18 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
  const lite=panel.querySelector('#tvLite'),saver=panel.querySelector('#tvSaver'),preview=panel.querySelector('#tvPreviewSaver');
  const screen=document.createElement('section');screen.id='tvChristmasSaver';screen.hidden=true;screen.tabIndex=-1;screen.setAttribute('role','dialog');screen.setAttribute('aria-label','Screensaver AnimeRoTv');
  screen.innerHTML='<div class="tv-saver-content"><img src="./assets/tv-christmas-banner.webp" alt="AnimeRoTv"><time></time><p>Sărbători fericite! ❄️</p><small>Apasă orice buton pentru a reveni</small></div>';document.body.append(screen);
- let previous=null,last=Date.now(),clock=null,position=0;
+ let previous=null,last=Date.now(),clock=null,position=0,nativeAmbient=false;
  function apply(){root.classList.toggle('atv-tv-lite',pref.lite===true);lite.textContent='Mod performanță: '+(pref.lite?'Activat':'Dezactivat');lite.setAttribute('aria-pressed',String(!!pref.lite));saver.textContent='Screensaver: '+(pref.saver?'Activat':'Dezactivat');saver.setAttribute('aria-pressed',String(!!pref.saver));try{localStorage.setItem(key,JSON.stringify(pref))}catch(_){}}
  function allowed(){return !document.hidden&&document.querySelector('#profiles').hidden&&document.querySelector('#atvStartup').hidden&&!document.querySelector('#modal.open')&&![...document.querySelectorAll('audio,video')].some(x=>!x.paused&&!x.ended)&&!document.querySelector('#musicToggle.playing')}
  function update(){const now=new Date();screen.querySelector('time').textContent=now.toLocaleTimeString('ro-RO',{hour:'2-digit',minute:'2-digit'});const pos=[[0,0],[-13,-9],[13,9],[9,-12],[-9,12]][position++%5];screen.querySelector('.tv-saver-content').style.transform='translate('+pos[0]+'vw,'+pos[1]+'vh)'}
  function show(){if(!screen.hidden||!allowed())return;previous=document.activeElement;screen.hidden=false;root.classList.add('atv-tv-idle');screen.focus({preventScroll:true});update();clock=setInterval(update,30000)}
  function dismiss(){last=Date.now();if(screen.hidden)return false;screen.hidden=true;root.classList.remove('atv-tv-idle');clearInterval(clock);if(previous?.isConnected)previous.focus({preventScroll:true});return true}
  window.atvDismissScreensaver=dismiss;
+ window.atvSetNativeAmbient=enabled=>{nativeAmbient=!!enabled;dismiss();saver.hidden=nativeAmbient;preview.hidden=nativeAmbient;const description=panel.querySelector('p');if(nativeAmbient&&description)description.textContent='Screensaverul se configurează din Setări rapide Android TV.';};
  function wake(e){if(dismiss()){e.preventDefault();e.stopImmediatePropagation()}}
  for(const type of ['keydown','pointerdown','touchstart'])document.addEventListener(type,wake,{capture:true,passive:false});
  document.addEventListener('visibilitychange',()=>{dismiss();last=Date.now()});
- setInterval(()=>{if(!allowed()){last=Date.now();dismiss();return}if(pref.saver&&Date.now()-last>=180000)show()},1000);
+ setInterval(()=>{if(!allowed()){last=Date.now();dismiss();return}if(!nativeAmbient&&pref.saver&&Date.now()-last>=180000)show()},1000);
  lite.onclick=()=>{pref.lite=!pref.lite;apply()};saver.onclick=()=>{pref.saver=!pref.saver;apply()};preview.onclick=show;apply();
  // Search and profile are moved to the fixed TV top bar by setupTVLayout.
  // Move existing secondary controls after the shelves on TV only.

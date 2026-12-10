@@ -114,6 +114,11 @@ class SharedCatalogActivity : ComponentActivity() {
     private var settingsPanel: ComposeView? = null
     private var quickSettings = false
     private var updateChecking = false
+    private var updateCenter: android.app.AlertDialog? = null
+    private var lastOfficialRelease: OfficialTvRelease? = null
+    private var updateStatus = "Nicio verificare în această sesiune."
+    private var updateInfoView: TextView? = null
+    private var ambientGeneration = 0
     private var updateLastAttempt = 0L
     private val remoteActions = listOf("Catalog", "Lista mea", "Anime Ambient", "Setări rapide", "Setări complete", "Caută", "Dezactivat")
     private var heldOk: KeyEvent? = null
@@ -769,6 +774,7 @@ class SharedCatalogActivity : ComponentActivity() {
         heldOk = null
         super.onPause()
         if (detailWorking.value) { detailToken++; detailWorking.value = false; detailHandoff = false; detailMessage.value = "Reîncearcă operațiunea." }
+        ambientGeneration++
         root.removeCallbacks(ambientTimer)
         hideAmbient(false)
         stopNativeScan()
@@ -795,6 +801,10 @@ class SharedCatalogActivity : ComponentActivity() {
         exitDialog?.setOnDismissListener(null)
         exitDialog?.dismiss()
         exitDialog = null
+        updateCenter?.setOnDismissListener(null)
+        updateCenter?.dismiss()
+        updateCenter = null
+        updateInfoView = null
         stopNativeScan()
         dismissNativeBoot()
         nativeHome?.disposeComposition()
@@ -847,12 +857,14 @@ class SharedCatalogActivity : ComponentActivity() {
                                 directPlaying = message.data == "playing"
                             }
                             "settings" -> if (canUseCursor() && !externalPlayerOpen && !directPlaying && fullscreenView == null) showNativeSettings(true)
-                            "surface" -> if (nativeScanRunning) root.post { scanNativeHome() }
+                            "surface" -> { resetAmbientTimer(); if (nativeScanRunning) root.post { scanNativeHome() } }
                         }
                         if (introPlayer == null && fullscreenView == null) {
-                            if (directPlaying || externalPlayerOpen) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                            if (directPlaying || externalPlayerOpen || ambientPanel != null) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                             else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                         }
+                        if (directPlaying || externalPlayerOpen) { hideAmbient(false); root.removeCallbacks(ambientTimer) }
+                        else if (message.data == "idle") resetAmbientTimer()
                     }
                 })
                 view.postWebMessage(WebMessage("atv-native-port-v2", arrayOf(ports[1])), Uri.parse("https://razvanbug27.github.io"))
@@ -881,27 +893,38 @@ class SharedCatalogActivity : ComponentActivity() {
         }.getOrNull()
     }
 
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (!::root.isInitialized || !::errorPanel.isInitialized) return
+        if (hasFocus) resetAmbientTimer()
+        else { ambientGeneration++; root.removeCallbacks(ambientTimer) }
+    }
+
     private fun resetAmbientTimer() {
         if (!::root.isInitialized) return
         root.removeCallbacks(ambientTimer)
-        if (isTv && exitDialog?.isShowing != true && nativeVisible && nativeProfiles.value == null && nativeDetail.value == null && settingsPanel == null && ambientPanel == null &&
+        ambientGeneration++
+        if (isTv && introDone && canUsePage() && exitDialog?.isShowing != true && updateCenter?.isShowing != true &&
+            nativeProfiles.value == null && nativeDetail.value == null && settingsPanel == null && ambientPanel == null &&
             nativePrefs.getBoolean("ambient", true) && !directPlaying && !externalPlayerOpen && fullscreenView == null &&
-            introPlayer == null && hasWindowFocus()) {
-            root.postDelayed(ambientTimer, nativePrefs.getInt("ambientMinutes", 3).coerceIn(1, 10) * 60000L)
+            introPlayer == null && hasWindowFocus() && errorPanel.visibility != View.VISIBLE) {
+            root.postDelayed(ambientTimer, nativePrefs.getInt("ambientMinutes", 3).coerceIn(1, 30) * 60000L)
         }
     }
 
     private fun showAmbient(manual: Boolean) {
-        if (!isTv || exitDialog?.isShowing == true || !canUsePage() || nativeProfiles.value != null || nativeDetail.value != null || settingsPanel != null || ambientPanel != null ||
+        if (!isTv || !introDone || exitDialog?.isShowing == true || updateCenter?.isShowing == true || !canUsePage() || nativeProfiles.value != null || nativeDetail.value != null || settingsPanel != null || ambientPanel != null ||
             directPlaying || externalPlayerOpen || fullscreenView != null || introPlayer != null || isFinishing || isDestroyed ||
             !hasWindowFocus() || (!manual && !nativePrefs.getBoolean("ambient", true))) return
         if (!nativeVisible) {
-            if (!manual) return
-            browser.evaluateJavascript("(function(){return !!document.querySelector('#profiles[hidden]')&&!!document.querySelector('#atvStartup[hidden]')&&!document.querySelector('#modal.open')&&!Array.from(document.querySelectorAll('audio,video')).some(function(x){return !x.paused&&!x.ended})})()") { allowed ->
-                if (allowed == "true" && canUsePage() && settingsPanel == null && ambientPanel == null && exitDialog?.isShowing != true && !directPlaying && !externalPlayerOpen && fullscreenView == null && introPlayer == null && hasWindowFocus()) {
+            val generation = ambientGeneration
+            browser.evaluateJavascript("(function(){return !document.hidden&&!!document.querySelector('#profiles[hidden]')&&!!document.querySelector('#atvStartup[hidden]')&&!document.querySelector('#modal.open,#atvConnectMenu[open],#musicToggle.playing')&&!Array.from(document.querySelectorAll('audio,video')).some(function(x){return !x.paused&&!x.ended})})()") { allowed ->
+                if (generation != ambientGeneration) return@evaluateJavascript
+                if (allowed == "true" && canUsePage() && settingsPanel == null && ambientPanel == null && exitDialog?.isShowing != true && updateCenter?.isShowing != true && !directPlaying && !externalPlayerOpen && fullscreenView == null && introPlayer == null && hasWindowFocus() && (manual || nativePrefs.getBoolean("ambient", true))) {
                     webAction("window.atvDismissScreensaver?.()")
                     mountAmbient()
-                } else notifyNative("Deschide meniul principal pentru Anime Ambient.")
+                } else if (manual) notifyNative("Deschide meniul principal pentru Anime Ambient.")
+                else resetAmbientTimer()
             }
             return
         }
@@ -912,7 +935,14 @@ class SharedCatalogActivity : ComponentActivity() {
         root.removeCallbacks(ambientTimer)
         val panel = ComposeView(this)
         ambientPanel = panel
-        panel.setContent { NativeAmbientScreen(nativePrefs.getString("ambientTheme", "Automat") ?: "Automat", nativePrefs.getBoolean("ambientSound", false), onExit = { hideAmbient() }) }
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        panel.setContent { NativeAmbientScreen(
+            nativePrefs.getString("ambientTheme", "Automat") ?: "Automat",
+            nativePrefs.getBoolean("ambientSound", false),
+            nativePrefs.getBoolean("ambientClock", true),
+            nativePrefs.getBoolean("ambientMotion", true),
+            onExit = { hideAmbient() }
+        ) }
         root.addView(panel, FrameLayout.LayoutParams(-1, -1))
         panel.requestFocus()
     }
@@ -920,6 +950,7 @@ class SharedCatalogActivity : ComponentActivity() {
     private fun hideAmbient(restore: Boolean = true) {
         val panel = ambientPanel ?: return
         ambientPanel = null
+        if (!directPlaying && !externalPlayerOpen && fullscreenView == null && introPlayer == null) window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         root.removeView(panel)
         panel.disposeComposition()
         if (restore) {
@@ -977,18 +1008,22 @@ class SharedCatalogActivity : ComponentActivity() {
             val rows = listOf(
                 TvSetting("Navigare", "Viteză cursor", listOf("Lent", "Normal", "Rapid")[(speed - 1).coerceIn(0, 2)], "Pentru playerul extern", "speed"),
                 TvSetting("Navigare", "Ascundere cursor", idle.toString() + " sec", "Timp de inactivitate", "idle"),
-                TvSetting("Anime Ambient", "Temă", theme, "Anotimpuri și peisaje japoneze", "ambientTheme"),
-                TvSetting("Anime Ambient", "Sunet ambiental", if (sound) "Activat" else "Dezactivat", "Ambianță discretă, opțională", "ambientSound"),
-                TvSetting("Anime Ambient", "Previzualizare", "Deschide", "Ceas și peisaj animat", "preview"),
+                TvSetting("Anime Ambient 2.0", "Pornire automată", if (ambient) "Activată" else "Dezactivată", "Numai în meniu, nu în player", "ambient"),
+                TvSetting("Anime Ambient 2.0", "După inactivitate", minutes.toString() + " min", "Alege 1, 3, 5, 10, 15 sau 30 de minute", "minutes"),
+                TvSetting("Anime Ambient 2.0", "Temă", theme, "Anotimpuri, Fuji și peisaje japoneze", "ambientTheme"),
+                TvSetting("Anime Ambient 2.0", "Ceas și dată", if (nativePrefs.getBoolean("ambientClock", true)) "Afișate" else "Ascunse", "Poziție schimbată periodic", "ambientClock"),
+                TvSetting("Anime Ambient 2.0", "Animații", if (nativePrefs.getBoolean("ambientMotion", true)) "Activate" else "Dezactivate", "Mișcare discretă sau imagine statică", "ambientMotion"),
+                TvSetting("Anime Ambient 2.0", "Sunet ambiental", if (sound) "Activat" else "Dezactivat", "Ambianță discretă, opțională", "ambientSound"),
+                TvSetting("Anime Ambient 2.0", "Previzualizare", "Deschide", "Ceas și peisaj animat", "preview"),
                 TvSetting("Actualizări", "Verificare automată", if (autoUpdate) "Activată" else "Dezactivată", "O dată pe zi, din GitHub Releases", "autoUpdate"),
-                TvSetting("Actualizări", "Caută actualizări", "Verifică", "Versiuni oficiale APK", "updateNow"),
+                TvSetting("Actualizări", "Update Center", "Deschide", "Versiune instalată, ultima versiune oficială și noutăți", "updateNow"),
                 TvSetting("Telecomandă", "Scurtături", "Ajutor", "Funcționează fără taste colorate", "remoteHelp"),
                 TvSetting("Sistem", "Diagnosticare", "Deschide", "Rețea, RAM și WebView", "diagnostics"),
                 TvSetting("Sistem", "Curăță cache-ul", "Deschide", "Păstrează profilurile și istoricul", "cache"),
                 TvSetting("Sistem", "Mini-player PiP", "Deschide", "Doar pentru video direct compatibil", "pip"),
                 TvSetting("Despre", "AnimeRoTV", versionName, "Android TV · Cinematic Experience", "about")
             )
-            val quickActions = setOf("speed", "idle", "ambientTheme", "ambientSound", "preview", "updateNow")
+            val quickActions = setOf("speed", "idle", "ambient", "minutes", "ambientTheme", "ambientSound", "preview", "updateNow")
             val navigationRows = if (canUsePage() && !externalPlayerOpen && !directPlaying && fullscreenView == null) listOf(
                 TvSetting("Navigare rapidă", "Catalog", "›", "Toate animeurile", "goCatalog"),
                 TvSetting("Navigare rapidă", "Lista mea", "›", "Favoritele profilului", "goFavorites"),
@@ -1004,7 +1039,7 @@ class SharedCatalogActivity : ComponentActivity() {
                     "ambientTheme" -> nativePrefs.edit().putString("ambientTheme", ambientThemes[(ambientThemes.indexOf(theme) + 1) % ambientThemes.size]).apply()
                     "ambientSound" -> nativePrefs.edit().putBoolean("ambientSound", !sound).apply()
                     "autoUpdate" -> { nativePrefs.edit().putBoolean("autoUpdate", !autoUpdate).apply(); if (!autoUpdate) { updateLastAttempt = 0L; checkTvUpdate(false) } }
-                    "updateNow" -> { closeNativeSettings(); checkTvUpdate(true) }
+                    "updateNow" -> { closeNativeSettings(); showUpdateCenter() }
                     "remoteHelp" -> { closeNativeSettings(); android.app.AlertDialog.Builder(this).setTitle("Scurtături telecomandă").setMessage("OK: deschide selecția. MENU scurt (dacă există): setări rapide; MENU lung: setări complete. Setările rapide sunt accesibile și din secțiunea Setări a interfeței clasice. SEARCH: căutare vocală. În player, MENU păstrează controlul cursorului.").setPositiveButton("OK", null).show() }
                     "remoteLongOk" -> { val next = (remoteActions.indexOf(remoteShortcut()) + 1) % remoteActions.size; nativePrefs.edit().putString("remoteLongOk", remoteActions[next]).apply() }
                     "goCatalog", "goFavorites", "goSearch", "goHistory" -> {
@@ -1018,7 +1053,9 @@ class SharedCatalogActivity : ComponentActivity() {
                     "speed" -> nativePrefs.edit().putInt("cursorSpeed", speed % 3 + 1).apply()
                     "idle" -> nativePrefs.edit().putInt("cursorIdle", if (idle == 3) 5 else if (idle == 5) 10 else 3).apply()
                     "ambient" -> nativePrefs.edit().putBoolean("ambient", !ambient).apply()
-                    "minutes" -> { val values = listOf(1, 3, 5, 10); nativePrefs.edit().putInt("ambientMinutes", values[(values.indexOf(minutes) + 1) % values.size]).apply() }
+                    "ambientClock" -> nativePrefs.edit().putBoolean("ambientClock", !nativePrefs.getBoolean("ambientClock", true)).apply()
+                    "ambientMotion" -> nativePrefs.edit().putBoolean("ambientMotion", !nativePrefs.getBoolean("ambientMotion", true)).apply()
+                    "minutes" -> { val values = listOf(1, 3, 5, 10, 15, 30); nativePrefs.edit().putInt("ambientMinutes", values[(values.indexOf(minutes) + 1) % values.size]).apply() }
                     "preview" -> { closeNativeSettings(); root.post { showAmbient(true) } }
                     "diagnostics" -> { closeNativeSettings(); showDiagnostics() }
                     "cache" -> { closeNativeSettings(); confirmCacheClear() }
@@ -1035,16 +1072,73 @@ class SharedCatalogActivity : ComponentActivity() {
         panel.requestFocus()
     }
 
+    private fun showUpdateCenter() {
+        if (!isTv || isFinishing || isDestroyed || updateCenter?.isShowing == true) return
+        root.removeCallbacks(ambientTimer)
+        val info = TextView(this).apply {
+            textSize = 17f
+            setTextColor(Color.WHITE)
+            setPadding(32, 18, 32, 24)
+        }
+        val scroll = android.widget.ScrollView(this).apply { addView(info); isFocusable = true }
+        val dialog = android.app.AlertDialog.Builder(this, android.R.style.Theme_Material_Dialog_Alert)
+            .setTitle("AnimeRoTV • Update Center")
+            .setView(scroll)
+            .setPositiveButton("Verifică", null)
+            .setNeutralButton("GitHub oficial", null)
+            .setNegativeButton("Închide", null)
+            .create()
+        updateCenter = dialog
+        updateInfoView = info
+        dialog.setOnDismissListener {
+            if (updateCenter === dialog) { updateCenter = null; updateInfoView = null }
+            resetAmbientTimer()
+        }
+        dialog.setOnShowListener {
+            dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener { checkTvUpdate(true) }
+            dialog.getButton(android.app.AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
+                val url = lastOfficialRelease?.page ?: "https://github.com/razvanbug27/AnimeRoTv/releases"
+                try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+                catch (_: Exception) { android.app.AlertDialog.Builder(this).setTitle("Pagina oficială").setMessage(url).setPositiveButton("OK", null).show() }
+            }
+            dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).requestFocus()
+        }
+        dialog.show()
+        refreshUpdateCenter()
+        checkTvUpdate(true)
+    }
+
+    private fun refreshUpdateCenter() {
+        val dialog = updateCenter ?: return
+        val release = lastOfficialRelease
+        val last = nativePrefs.getLong("updateLastChecked", 0L)
+        val formatted = if (last > 0) java.text.DateFormat.getDateTimeInstance().format(java.util.Date(last)) else "Niciodată"
+        updateInfoView?.text = buildString {
+            append("Versiune instalată: ").append(versionName)
+            append("\nUltima versiune publicată: ").append(release?.version ?: "Necunoscută")
+            append("\nUltima verificare reușită: ").append(formatted)
+            append("\nVerificare automată: ").append(if (nativePrefs.getBoolean("autoUpdate", true)) "Activată" else "Dezactivată")
+            append("\n\n").append(updateStatus)
+            if (release != null) {
+                if (release.published.isNotBlank()) append("\nPublicată: ").append(release.published.take(10))
+                if (release.notes.isNotBlank()) append("\n\nNoutăți:\n").append(release.notes)
+            }
+            append("\n\nDescărcarea se face de pe pagina oficială. Android confirmă instalarea; actualizările trebuie să aibă aceeași semnătură.")
+        }
+        if (dialog.isShowing) dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE)?.isEnabled = !updateChecking
+    }
+
     private fun checkTvUpdate(manual: Boolean) {
         if (!isTv || isFinishing || isDestroyed) return
-        if (updateChecking) { if (manual) notifyNative("Verificarea este deja în curs."); return }
+        if (updateChecking) { refreshUpdateCenter(); return }
         val now = System.currentTimeMillis()
         if (!manual && (!nativePrefs.getBoolean("autoUpdate", true) ||
             (now - updateLastAttempt in 0L..599999L) ||
             (now - nativePrefs.getLong("updateLastChecked", 0L) in 0L..86399999L))) return
         updateLastAttempt = now
         updateChecking = true
-        if (manual) notifyNative("Se verifică actualizările…")
+        updateStatus = "Se verifică actualizările…"
+        refreshUpdateCenter()
         Thread {
             val result = runCatching { fetchOfficialTvRelease() }
             runOnUiThread {
@@ -1052,26 +1146,17 @@ class SharedCatalogActivity : ComponentActivity() {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 val release = result.getOrNull()
                 if (release == null) {
-                    if (manual) notifyNative("Nu s-a putut verifica GitHub. Încearcă din nou.")
+                    updateStatus = "Verificarea a eșuat. Verifică internetul și încearcă din nou."
+                    refreshUpdateCenter()
                     return@runOnUiThread
                 }
+                lastOfficialRelease = release
                 nativePrefs.edit().putLong("updateLastChecked", System.currentTimeMillis()).apply()
-                if (!isNewerTvVersion(release.version, versionName)) {
-                    if (manual) android.app.AlertDialog.Builder(this).setTitle("Actualizări AnimeRoTV")
-                        .setMessage("Versiune instalată: " + versionName + "\nUltima versiune publicată: " + release.version + "\nNu este disponibilă o versiune mai nouă.")
-                        .setPositiveButton("OK", null).show()
-                    return@runOnUiThread
-                }
-                if (!manual) {
-                    notifyNative("AnimeRoTV " + release.version + " este disponibil. Deschide Setări → Actualizări.")
-                    return@runOnUiThread
-                }
-                android.app.AlertDialog.Builder(this).setTitle("Actualizare disponibilă")
-                    .setMessage("Versiune instalată: " + versionName + "\nVersiune nouă: " + release.version + "\nDeschide pagina oficială GitHub pentru a descărca APK-ul. Android va solicita confirmarea instalării.")
-                    .setNegativeButton("Mai târziu", null).setPositiveButton("Deschide GitHub") { _, _ ->
-                        try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(release.page))) }
-                        catch (_: Exception) { android.app.AlertDialog.Builder(this).setTitle("Descarcă de pe alt dispozitiv").setMessage(release.page).setPositiveButton("OK", null).show() }
-                    }.show()
+                val newer = isNewerTvVersion(release.version, versionName)
+                updateStatus = if (newer) "Actualizare disponibilă: " + release.version
+                    else "Nu există o versiune oficială mai nouă."
+                refreshUpdateCenter()
+                if (!manual && newer && updateCenter?.isShowing != true) notifyNative("AnimeRoTV " + release.version + " este disponibil. Deschide Update Center.")
             }
         }.start()
     }
@@ -1595,7 +1680,7 @@ class SharedCatalogActivity : ComponentActivity() {
               var port=null,last='',queued=false;
               function send(){queued=false;if(!port)return;var s=document.querySelector('#modal.open #atvStage.expanded'),v=s&&s.querySelector('video');var state=s&&s.querySelector('iframe')?'external':v&&!v.paused&&!v.ended?'playing':'idle';if(state!==last){last=state;port.postMessage(state)}}
               function queue(){if(!queued){queued=true;requestAnimationFrame(send)}}
-              window.addEventListener('message',function(e){if(e.data!=='atv-native-port-v2'||!e.ports||!e.ports[0])return;if(e.origin&&e.origin!=='null'&&e.origin!==location.origin)return;port=e.ports[0];last='';send();surface='';surfaceChanged()});
+              window.addEventListener('message',function(e){if(e.data!=='atv-native-port-v2'||!e.ports||!e.ports[0])return;if(e.origin&&e.origin!=='null'&&e.origin!==location.origin)return;port=e.ports[0];window.atvSetNativeAmbient?.(true);last='';send();surface='';surfaceChanged()});
               var modal=document.getElementById('modal'),profilePanel=document.getElementById('profiles'),surface='';
               function surfaceChanged(){var next=(modal&&modal.classList.contains('open')?'player':'home')+(profilePanel&&!profilePanel.hidden?':profiles':'');if(next!==surface){surface=next;if(port)port.postMessage('surface')}}
               if(modal){new MutationObserver(queue).observe(modal,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});new MutationObserver(surfaceChanged).observe(modal,{attributes:true,attributeFilter:['class']})}

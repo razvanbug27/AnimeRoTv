@@ -4,7 +4,7 @@ import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 
-internal data class OfficialTvRelease(val version: String, val page: String)
+internal data class OfficialTvRelease(val version: String, val page: String, val notes: String, val published: String)
 
 internal fun isNewerTvVersion(candidate: String, installed: String): Boolean {
     fun parts(value: String): List<Int>? {
@@ -47,6 +47,7 @@ internal fun fetchOfficialTvRelease(): OfficialTvRelease {
             val name = a.optString("name")
             name.endsWith(".apk", ignoreCase = true) && a.optString("browser_download_url") == prefix + name
         })
-        return OfficialTvRelease(tag.removePrefix("v"), "https://github.com/razvanbug27/AnimeRoTv/releases/tag/" + tag)
+        return OfficialTvRelease(tag.removePrefix("v"), "https://github.com/razvanbug27/AnimeRoTv/releases/tag/" + tag,
+            json.optString("body").take(2500), json.optString("published_at").take(30))
     } finally { connection.disconnect() }
 }
