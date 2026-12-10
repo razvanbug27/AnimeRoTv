@@ -81,7 +81,7 @@ internal fun NativeTvHome(
     data: NativeCatalogSnapshot, page: String, query: String,
     onPage: (String) -> Unit, onQuery: (String) -> Unit,
     onOpen: (NativeTitle, Boolean, String) -> Unit, onProfile: () -> Unit,
-    restoreFocus: TvFocusBookmark?, focusRevision: Int, fastScroll: Boolean, cinematicTransitions: Boolean,
+    restoreFocus: TvFocusBookmark?, focusRevision: Int, fastScroll: Boolean, cinematicTransitions: Boolean, cinematicPreview: Boolean,
     onRemove: (NativeTitle, Boolean) -> Unit,
     onSettings: () -> Unit, onClassic: () -> Unit, onVoice: () -> Unit
 ) {
@@ -97,9 +97,9 @@ internal fun NativeTvHome(
             else -> data.items
         }
     }
-    var featured by remember(data.profile) { mutableStateOf<Int?>(null) }
-    var pendingFeature by remember(data.profile) { mutableStateOf<Int?>(null) }
-    LaunchedEffect(pendingFeature) { if (pendingFeature != null) { delay(300); featured = pendingFeature } }
+    var featured by remember(data.profile, page) { mutableStateOf<Int?>(null) }
+    var pendingFeature by remember(data.profile, page) { mutableStateOf<Int?>(null) }
+    LaunchedEffect(pendingFeature, cinematicPreview) { if (cinematicPreview && pendingFeature != null) { delay(320); featured = pendingFeature } else if (!cinematicPreview) featured = null }
     val hero = data.items.firstOrNull { it.id == featured } ?: data.items.firstOrNull()
     val first = remember { FocusRequester() }
     val heroFocus = remember { FocusRequester() }
@@ -120,7 +120,7 @@ internal fun NativeTvHome(
                     Image(painterResource(R.drawable.animerotv_icon), contentDescription = null, modifier = Modifier.size(29.dp).clip(RoundedCornerShape(6.dp)))
                     Text("AnimeRoTV", color = TvRed, fontSize = 18.sp, fontWeight = FontWeight.Black, maxLines = 1)
                 }
-                Text("TV EXPERIENCE", color = TvMuted, fontSize = 10.sp, letterSpacing = 1.sp)
+                Text("TV • MENU = RAPID", color = TvMuted, fontSize = 10.sp, letterSpacing = .5.sp)
                 Spacer(Modifier.height(12.dp))
                 NativeRail("Profil: " + data.name + if (data.kids) " • Kids" else "", false, onProfile)
                 val pages = listOf("Acasă", "Caută", "Catalog", "Seriale", "Filme", "Continuă", "Lista mea")
@@ -128,7 +128,7 @@ internal fun NativeTvHome(
                     NativeRail(label, page == label, { onPage(label) }, if (index == 0) Modifier.focusRequester(first) else Modifier)
                 }
                 Spacer(Modifier.weight(1f))
-                NativeRail("Setări", false, onSettings)
+                NativeRail("Setări rapide", false, onSettings)
                 NativeRail("Interfață clasică", false, onClassic)
             }
             Spacer(Modifier.width(12.dp))
@@ -171,7 +171,9 @@ internal fun NativeTvHome(
                         } else runCatching { first.requestFocus() }
                     }
                 }
-                LazyColumn(Modifier.weight(1f).fillMaxHeight().graphicsLayer { alpha = pageAlpha.value }.onPreviewKeyEvent { event ->
+                Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (cinematicPreview && featured != null && hero != null && (page != "Acasă" || currentRow >= 0)) NativeFocusPreview(hero, cinematicTransitions)
+                LazyColumn(Modifier.weight(1f).fillMaxWidth().graphicsLayer { alpha = pageAlpha.value }.onPreviewKeyEvent { event ->
                     val e = event.nativeKeyEvent
                     if (e.action != android.view.KeyEvent.ACTION_DOWN || currentRow < 0 && page != "Acasă" ||
                         (page == "Acasă" && currentRow < -1) ||
@@ -236,7 +238,7 @@ internal fun NativeTvHome(
                                     var mod = Modifier.weight(1f)
                                     if (column == 0) mod = mod.focusRequester(rowFocus[row])
                                     if (restoreFocus?.id == a.id) mod = mod.focusRequester(targetFocus)
-                                    NativeTile(a, page == "Continuă", { action -> currentRow = row; tileActionState = action }, { onOpen(a, page == "Continuă", "grid") }, mod,
+                                    NativeTile(a, page == "Continuă", { action -> currentRow = row; pendingFeature = a.id; tileActionState = action }, { onOpen(a, page == "Continuă", "grid") }, mod,
                                         if (page == "Continuă" || page == "Lista mea") { { onRemove(a, page == "Continuă") } } else null)
                                 }
                                 repeat(4 - group.size) { Spacer(Modifier.weight(1f)) }
@@ -244,7 +246,27 @@ internal fun NativeTvHome(
                         }
                     }
                 }
+                }
             }
+        }
+    }
+}
+
+@Composable
+private fun NativeFocusPreview(a: NativeTitle, transitions: Boolean) {
+    val context = LocalContext.current
+    val art = a.banner.ifBlank { a.poster }
+    val request = remember(art, context, transitions) { ImageRequest.Builder(context).data(art).size(960, 400).crossfade(if (transitions) 250 else 0).build() }
+    val scale = remember { Animatable(1f) }
+    LaunchedEffect(a.id, transitions) { scale.snapTo(1f); if (transitions) scale.animateTo(1.055f, tween(2200)) }
+    Box(Modifier.fillMaxWidth().height(if (LocalConfiguration.current.screenHeightDp < 420) 88.dp else 118.dp).clip(RoundedCornerShape(12.dp)).background(TvPanel)) {
+        if (art.isNotBlank()) AsyncImage(model = request, contentDescription = null, modifier = Modifier.fillMaxSize().graphicsLayer { scaleX = scale.value; scaleY = scale.value }, contentScale = ContentScale.Crop, alignment = Alignment.CenterEnd)
+        Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0f to Color(0xFF101012), .55f to Color(0xDF101012), 1f to Color(0x20101012))))
+        Column(Modifier.align(Alignment.CenterStart).fillMaxWidth(.70f).padding(horizontal = 16.dp, vertical = 7.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text("CINEMATIC PREVIEW", color = TvRed, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+            Text(a.title, color = Color.White, fontWeight = FontWeight.Black, fontSize = 21.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(listOf(a.year.takeIf { it > 0 }?.toString().orEmpty(), a.genres).filter { it.isNotBlank() }.joinToString(" • "), color = TvMuted, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(a.description, color = Color(0xFFDFDFE4), fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }

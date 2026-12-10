@@ -15,6 +15,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -60,6 +64,47 @@ internal fun NativeSettingsScreen(rows: List<TvSetting>, revision: Int, onClose:
                         }
                         Text(row.value, color = if (focused) Color.White else red, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                         Text("›", color = Color.White, fontSize = 20.sp)
+                    }
+                }
+            }
+        }
+        LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
+    }
+}
+
+@Composable
+internal fun NativeQuickSettingsScreen(rows: List<TvSetting>, onClose: () -> Unit, onAction: (String) -> Unit) {
+    BackHandler { onClose() }
+    val first = remember { FocusRequester() }
+    val red = Color(0xFFFF4058)
+    MaterialTheme(colorScheme = darkColorScheme(primary = red, background = Color(0xFF121218))) {
+        Box(Modifier.fillMaxSize().background(Color(0x77000000)).onPreviewKeyEvent {
+            val e = it.nativeKeyEvent
+            e.keyCode == android.view.KeyEvent.KEYCODE_DPAD_LEFT || e.keyCode == android.view.KeyEvent.KEYCODE_DPAD_RIGHT
+        }) {
+            Column(Modifier.align(Alignment.CenterEnd).width((LocalConfiguration.current.screenWidthDp * .43f).coerceIn(260f, 430f).dp)
+                .fillMaxHeight().background(Brush.horizontalGradient(listOf(Color(0xEE15151D), Color(0xFA101017)))).padding(18.dp),
+                verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                Text("ANIMEROTV  •  TV", color = red, fontSize = 11.sp, letterSpacing = 1.4.sp, fontWeight = FontWeight.Bold)
+                Text("Setări rapide", color = Color.White, fontSize = 27.sp, fontWeight = FontWeight.Black)
+                Text("MENU • Închide  |  OK • Modifică", color = Color(0xFFB4B2C0), fontSize = 11.sp)
+                LazyColumn(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                    itemsIndexed(rows, key = { _, row -> row.action }) { index, row ->
+                        var focused by remember(row.action) { mutableStateOf(false) }
+                        val shape = RoundedCornerShape(10.dp)
+                        Row((if (index == 0) Modifier.focusRequester(first) else Modifier).fillMaxWidth()
+                            .focusProperties { if (index == 0) up = FocusRequester.Cancel; if (index == rows.lastIndex) down = FocusRequester.Cancel }
+                            .clip(shape).onFocusChanged { focused = it.isFocused }
+                            .background(if (focused) Color(0xFF452632) else Color(0xFF22222C))
+                            .border(if (focused) 2.dp else 1.dp, if (focused) Color.White else Color(0xFF363643), shape)
+                            .clickable { onAction(row.action) }.padding(horizontal = 12.dp, vertical = 9.dp),
+                            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Column(Modifier.weight(1f)) {
+                                Text(row.title, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                                Text(row.detail, color = Color(0xFFB4B2C0), fontSize = 10.sp)
+                            }
+                            Text(row.value, color = if (focused) Color.White else red, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        }
                     }
                 }
             }

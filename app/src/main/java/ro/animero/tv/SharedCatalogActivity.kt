@@ -110,6 +110,12 @@ class SharedCatalogActivity : ComponentActivity() {
     private var directPlaying = false
     private var pipRequested = false
     private var settingsPanel: ComposeView? = null
+    private var quickSettings = false
+    private var updateChecking = false
+    private var autoUpdateChecked = false
+    private val remoteActions = listOf("Catalog", "Lista mea", "Anime Ambient", "Setări rapide", "Setări complete", "Caută", "Dezactivat")
+    private val remoteDefaults = listOf("Catalog", "Lista mea", "Anime Ambient", "Setări rapide")
+    private val remoteLabels = listOf("Roșu", "Verde", "Galben", "Albastru")
     private var ambientPanel: ComposeView? = null
     private var ambientWakeKey = -1
     private val settingRevision = mutableStateOf(0)
@@ -506,11 +512,24 @@ class SharedCatalogActivity : ComponentActivity() {
             return true
         }
         if (event.action == KeyEvent.ACTION_DOWN) resetAmbientTimer()
+        if (isTv && settingsPanel != null && event.keyCode == KeyEvent.KEYCODE_MENU) {
+            if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) closeNativeSettings()
+            return true
+        }
         if (settingsPanel == null && nativeVisible && (event.keyCode == KeyEvent.KEYCODE_MENU || event.keyCode == KeyEvent.KEYCODE_SEARCH)) {
             if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) {
-                if (event.keyCode == KeyEvent.KEYCODE_MENU) showNativeSettings() else if (nativeProfiles.value == null && nativeDetail.value == null) startVoiceSearch()
+                if (event.keyCode == KeyEvent.KEYCODE_MENU) {
+                    if (event.eventTime - event.downTime >= 650L) showNativeSettings() else showNativeSettings(true)
+                } else if (nativeProfiles.value == null && nativeDetail.value == null) startVoiceSearch()
             }
             return true
+        }
+        if (isTv && nativeVisible && settingsPanel == null && nativeProfiles.value == null && nativeDetail.value == null && !directPlaying && !externalPlayerOpen && fullscreenView == null && introPlayer == null) {
+            val colorKey = listOf(KeyEvent.KEYCODE_PROG_RED, KeyEvent.KEYCODE_PROG_GREEN, KeyEvent.KEYCODE_PROG_YELLOW, KeyEvent.KEYCODE_PROG_BLUE).indexOf(event.keyCode)
+            if (colorKey >= 0) {
+                if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) runRemoteShortcut(colorKey)
+                return true
+            }
         }
         if (settingsPanel != null || nativeVisible) return super.dispatchKeyEvent(event)
         if (isTv && canUseCursor() && event.keyCode == KeyEvent.KEYCODE_MENU) {
@@ -833,7 +852,7 @@ class SharedCatalogActivity : ComponentActivity() {
         root.removeCallbacks(ambientTimer)
         val panel = ComposeView(this)
         ambientPanel = panel
-        panel.setContent { NativeAmbientScreen(onExit = { hideAmbient() }) }
+        panel.setContent { NativeAmbientScreen(nativePrefs.getString("ambientTheme", "Automat") ?: "Automat", nativePrefs.getBoolean("ambientSound", false), onExit = { hideAmbient() }) }
         root.addView(panel, FrameLayout.LayoutParams(-1, -1))
         panel.requestFocus()
     }
@@ -849,6 +868,7 @@ class SharedCatalogActivity : ComponentActivity() {
     private fun closeNativeSettings() {
         val panel = settingsPanel ?: return
         settingsPanel = null
+        quickSettings = false
         root.removeView(panel)
         panel.disposeComposition()
         if (nativeVisible) { nativeHome?.requestFocus(); focusRevision.value++ }
@@ -856,12 +876,24 @@ class SharedCatalogActivity : ComponentActivity() {
         resetAmbientTimer()
     }
 
-    private fun showNativeSettings() {
+    private fun remoteShortcut(index: Int): String = nativePrefs.getString("remoteColor" + index, remoteDefaults[index]) ?: remoteDefaults[index]
+
+    private fun runRemoteShortcut(index: Int) {
+        when (val action = remoteShortcut(index)) {
+            "Catalog", "Lista mea", "Caută" -> { nativePage.value = action; nativeQuery.value = ""; focusRevision.value++ }
+            "Anime Ambient" -> showAmbient(true)
+            "Setări rapide" -> showNativeSettings(true)
+            "Setări complete" -> showNativeSettings()
+        }
+    }
+
+    private fun showNativeSettings(quick: Boolean = false) {
         if (!isTv || isFinishing || isDestroyed || settingsPanel != null || introPlayer != null) return
         hideAmbient(false)
         root.removeCallbacks(ambientTimer)
         val panel = ComposeView(this)
         settingsPanel = panel
+        quickSettings = quick
         panel.setContent {
             val revision = settingRevision.value
             val speed = nativePrefs.getInt("cursorSpeed", 2)
@@ -870,7 +902,12 @@ class SharedCatalogActivity : ComponentActivity() {
             val minutes = nativePrefs.getInt("ambientMinutes", 3)
             val fast = nativePrefs.getBoolean("fastScroll", true)
             val memory = nativePrefs.getBoolean("focusMemory", true)
+            val theme = nativePrefs.getString("ambientTheme", "Automat") ?: "Automat"
+            val sound = nativePrefs.getBoolean("ambientSound", false)
+            val preview = nativePrefs.getBoolean("cinematicPreview", true)
+            val autoUpdate = nativePrefs.getBoolean("autoUpdate", true)
             val rows = listOf(
+                TvSetting("General", "Cinematic Preview", if (preview) "Activat" else "Dezactivat", "Imagine și detalii la focalizare", "cinematicPreview"),
                 TvSetting("General", "Interfață TV", if (nativeEnabled) "Nativă" else "Clasică", "Schimbă interfața aplicației", "ui"),
                 TvSetting("General", "Tranziții cinematografice", if (nativePrefs.getBoolean("cinematicTransitions", true)) "Activate" else "Dezactivate", "Animații scurte, fără efecte grele", "cinematic"),
                 TvSetting("Navigare", "Focus Memory", if (memory) "Activat" else "Dezactivat", "Revino la anime-ul selectat", "memory"),
@@ -879,19 +916,35 @@ class SharedCatalogActivity : ComponentActivity() {
                 TvSetting("Navigare", "Ascundere cursor", idle.toString() + " sec", "Timp de inactivitate", "idle"),
                 TvSetting("Anime Ambient", "Screensaver", if (ambient) "Activat" else "Dezactivat", "Doar în meniul nativ", "ambient"),
                 TvSetting("Anime Ambient", "Pornire automată", minutes.toString() + " min", "După inactivitate", "minutes"),
-                TvSetting("Anime Ambient", "Previzualizare", "Deschide", "Ceas și peisaj nocturn", "preview"),
+                TvSetting("Anime Ambient", "Temă", theme, "Anotimpuri și peisaje japoneze", "ambientTheme"),
+                TvSetting("Anime Ambient", "Sunet ambiental", if (sound) "Activat" else "Dezactivat", "Ambianță discretă, opțională", "ambientSound"),
+                TvSetting("Anime Ambient", "Previzualizare", "Deschide", "Ceas și peisaj animat", "preview"),
+                TvSetting("Actualizări", "Verificare automată", if (autoUpdate) "Activată" else "Dezactivată", "O dată pe zi, din GitHub Releases", "autoUpdate"),
+                TvSetting("Actualizări", "Caută actualizări", "Verifică", "Versiuni oficiale APK", "updateNow"),
+                TvSetting("Telecomandă", "Scurtături", "MENU", "Apăsare scurtă: rapid • lungă: complet", "remoteHelp"),
                 TvSetting("Sistem", "Diagnosticare", "Deschide", "Rețea, RAM și WebView", "diagnostics"),
                 TvSetting("Sistem", "Curăță cache-ul", "Deschide", "Păstrează profilurile și istoricul", "cache"),
                 TvSetting("Sistem", "Mini-player PiP", "Deschide", "Doar pentru video direct compatibil", "pip"),
                 TvSetting("Despre", "AnimeRoTV", versionName, "Android TV · Cinematic Experience", "about")
-            )
-            NativeSettingsScreen(rows, revision, onClose = { closeNativeSettings() }) { action ->
+            ) + remoteLabels.mapIndexed { index, label -> TvSetting("Telecomandă • taste colorate", label, remoteShortcut(index), "OK pentru a schimba acțiunea", "remote" + index) }
+            val quickActions = setOf("cinematicPreview", "cinematic", "fast", "ambientTheme", "ambientSound", "preview", "updateNow")
+            val quickRows = rows.filter { it.action in quickActions } + listOf(TvSetting("General", "Toate setările", "›", "Configurare completă", "full"), TvSetting("General", "Închide", "×", "Revino la ecranul curent", "close"))
+            val onAction: (String) -> Unit = { action ->
                 when (action) {
                     "ui" -> {
                         closeNativeSettings()
                         if (nativeEnabled) switchToClassic()
                         else { nativePrefs.edit().putBoolean("nativeUi", true).apply(); nativePage.value = "Acasă"; root.post { scanNativeHome() } }
                     }
+                    "full" -> { closeNativeSettings(); showNativeSettings() }
+                    "close" -> closeNativeSettings()
+                    "cinematicPreview" -> nativePrefs.edit().putBoolean("cinematicPreview", !preview).apply()
+                    "ambientTheme" -> nativePrefs.edit().putString("ambientTheme", ambientThemes[(ambientThemes.indexOf(theme) + 1) % ambientThemes.size]).apply()
+                    "ambientSound" -> nativePrefs.edit().putBoolean("ambientSound", !sound).apply()
+                    "autoUpdate" -> { nativePrefs.edit().putBoolean("autoUpdate", !autoUpdate).apply(); if (!autoUpdate) { autoUpdateChecked = false; checkTvUpdate(false) } }
+                    "updateNow" -> { closeNativeSettings(); checkTvUpdate(true) }
+                    "remoteHelp" -> { closeNativeSettings(); android.app.AlertDialog.Builder(this).setTitle("Scurtături telecomandă").setMessage("MENU: apăsare scurtă pentru setări rapide, lungă pentru setări complete. SEARCH: căutare vocală. Tastele colorate pot fi configurate dacă telecomanda le transmite aplicației.").setPositiveButton("OK", null).show() }
+                    "remote0", "remote1", "remote2", "remote3" -> { val index = action.last().digitToInt(); val next = (remoteActions.indexOf(remoteShortcut(index)) + 1) % remoteActions.size; nativePrefs.edit().putString("remoteColor" + index, remoteActions[next]).apply() }
                     "memory" -> nativePrefs.edit().putBoolean("focusMemory", !memory).apply()
                     "fast" -> nativePrefs.edit().putBoolean("fastScroll", !fast).apply()
                     "cinematic" -> nativePrefs.edit().putBoolean("cinematicTransitions", !nativePrefs.getBoolean("cinematicTransitions", true)).apply()
@@ -906,11 +959,53 @@ class SharedCatalogActivity : ComponentActivity() {
                     "about" -> { closeNativeSettings(); android.app.AlertDialog.Builder(this).setTitle("AnimeRoTV " + versionName).setMessage("Android TV Edition • Cinematic Experience").setPositiveButton("OK", null).show() }
                 }
                 settingRevision.value++
-                focusRevision.value++
+                if (settingsPanel == null) focusRevision.value++
             }
+            if (quickSettings) NativeQuickSettingsScreen(quickRows, onClose = { closeNativeSettings() }, onAction = onAction)
+            else NativeSettingsScreen(rows, revision, onClose = { closeNativeSettings() }, onAction = onAction)
         }
         root.addView(panel, FrameLayout.LayoutParams(-1, -1))
         panel.requestFocus()
+    }
+
+    private fun checkTvUpdate(manual: Boolean) {
+        if (!isTv || isFinishing || isDestroyed) return
+        if (updateChecking) { if (manual) notifyNative("Verificarea este deja în curs."); return }
+        val now = System.currentTimeMillis()
+        if (!manual && (!nativePrefs.getBoolean("autoUpdate", true) || autoUpdateChecked ||
+            (now - nativePrefs.getLong("updateLastChecked", 0L) in 0L..86399999L))) return
+        if (!manual) autoUpdateChecked = true
+        updateChecking = true
+        if (manual) notifyNative("Se verifică actualizările…")
+        Thread {
+            val result = runCatching { fetchOfficialTvRelease() }
+            runOnUiThread {
+                updateChecking = false
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                val release = result.getOrNull()
+                if (release == null) {
+                    if (manual) notifyNative("Nu s-a putut verifica GitHub. Încearcă din nou.")
+                    return@runOnUiThread
+                }
+                nativePrefs.edit().putLong("updateLastChecked", System.currentTimeMillis()).apply()
+                if (!isNewerTvVersion(release.version, versionName)) {
+                    if (manual) android.app.AlertDialog.Builder(this).setTitle("Actualizări AnimeRoTV")
+                        .setMessage("Versiune instalată: " + versionName + "\nUltima versiune publicată: " + release.version + "\nNu este disponibilă o versiune mai nouă.")
+                        .setPositiveButton("OK", null).show()
+                    return@runOnUiThread
+                }
+                if (!manual) {
+                    notifyNative("AnimeRoTV " + release.version + " este disponibil. Deschide Setări → Actualizări.")
+                    return@runOnUiThread
+                }
+                android.app.AlertDialog.Builder(this).setTitle("Actualizare disponibilă")
+                    .setMessage("Versiune instalată: " + versionName + "\nVersiune nouă: " + release.version + "\nDeschide pagina oficială GitHub pentru a descărca APK-ul. Android va solicita confirmarea instalării.")
+                    .setNegativeButton("Mai târziu", null).setPositiveButton("Deschide GitHub") { _, _ ->
+                        try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(release.page))) }
+                        catch (_: Exception) { android.app.AlertDialog.Builder(this).setTitle("Descarcă de pe alt dispozitiv").setMessage(release.page).setPositiveButton("OK", null).show() }
+                    }.show()
+            }
+        }.start()
     }
 
     private fun showNativeNavigation() {
@@ -1093,8 +1188,9 @@ class SharedCatalogActivity : ComponentActivity() {
                     focusRevision = focusRevision.value + revision,
                     fastScroll = nativePrefs.getBoolean("fastScroll", true),
                     cinematicTransitions = nativePrefs.getBoolean("cinematicTransitions", true),
+                    cinematicPreview = nativePrefs.getBoolean("cinematicPreview", true),
                     onRemove = { item, resume -> removeNativeHomeItem(item, resume) },
-                    onProfile = { openNativeProfiles() }, onSettings = { showNativeSettings() },
+                    onProfile = { openNativeProfiles() }, onSettings = { showNativeSettings(true) },
                     onClassic = { switchToClassic() }, onVoice = { startVoiceSearch() }
                 )
             }
@@ -1114,6 +1210,7 @@ class SharedCatalogActivity : ComponentActivity() {
         if (settingsPanel == null) panel.requestFocus()
         focusRevision.value++
         resetAmbientTimer()
+        checkTvUpdate(false)
     }
 
     private fun hideNativeHome() {
