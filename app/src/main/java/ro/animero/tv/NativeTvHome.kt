@@ -120,7 +120,7 @@ internal fun NativeTvHome(
                     Image(painterResource(R.drawable.animerotv_icon), contentDescription = null, modifier = Modifier.size(29.dp).clip(RoundedCornerShape(6.dp)))
                     Text("AnimeRoTV", color = TvRed, fontSize = 18.sp, fontWeight = FontWeight.Black, maxLines = 1)
                 }
-                Text("TV • MENU = RAPID", color = TvMuted, fontSize = 10.sp, letterSpacing = .5.sp)
+                Text("TV • OK LUNG", color = TvMuted, fontSize = 10.sp, letterSpacing = .5.sp)
                 Spacer(Modifier.height(12.dp))
                 NativeRail("Profil: " + data.name + if (data.kids) " • Kids" else "", false, onProfile)
                 val pages = listOf("Acasă", "Caută", "Catalog", "Seriale", "Filme", "Continuă", "Lista mea")

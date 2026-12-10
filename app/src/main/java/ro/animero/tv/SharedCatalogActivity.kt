@@ -114,8 +114,7 @@ class SharedCatalogActivity : ComponentActivity() {
     private var updateChecking = false
     private var updateLastAttempt = 0L
     private val remoteActions = listOf("Catalog", "Lista mea", "Anime Ambient", "Setări rapide", "Setări complete", "Caută", "Dezactivat")
-    private val remoteDefaults = listOf("Catalog", "Lista mea", "Anime Ambient", "Setări rapide")
-    private val remoteLabels = listOf("Roșu", "Verde", "Galben", "Albastru")
+    private var heldOk: KeyEvent? = null
     private var ambientPanel: ComposeView? = null
     private var ambientWakeKey = -1
     private val settingRevision = mutableStateOf(0)
@@ -524,10 +523,27 @@ class SharedCatalogActivity : ComponentActivity() {
             }
             return true
         }
-        if (isTv && nativeVisible && settingsPanel == null && nativeProfiles.value == null && nativeDetail.value == null && !directPlaying && !externalPlayerOpen && fullscreenView == null && introPlayer == null) {
-            val colorKey = listOf(KeyEvent.KEYCODE_PROG_RED, KeyEvent.KEYCODE_PROG_GREEN, KeyEvent.KEYCODE_PROG_YELLOW, KeyEvent.KEYCODE_PROG_BLUE).indexOf(event.keyCode)
-            if (colorKey >= 0) {
-                if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) runRemoteShortcut(colorKey)
+        // Delay ordinary OK until release so a long press cannot also open the selected title.
+        // Leave text input, profiles, details and all player controls entirely untouched.
+        val okKey = event.keyCode == KeyEvent.KEYCODE_DPAD_CENTER || event.keyCode == KeyEvent.KEYCODE_ENTER || event.keyCode == KeyEvent.KEYCODE_NUMPAD_ENTER
+        if (!okKey && event.action == KeyEvent.ACTION_DOWN) heldOk = null
+        if (okKey) {
+            val pending = heldOk
+            if (pending != null && pending.keyCode == event.keyCode) {
+                if (event.action == KeyEvent.ACTION_UP) {
+                    heldOk = null
+                    if (!event.isCanceled && shortcutContext()) {
+                        if (event.eventTime - pending.downTime >= 650L) runRemoteShortcut()
+                        else {
+                            super.dispatchKeyEvent(pending)
+                            super.dispatchKeyEvent(event)
+                        }
+                    }
+                }
+                return true
+            }
+            if (shortcutContext() && remoteShortcut() != "Dezactivat" && event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+                heldOk = KeyEvent(event)
                 return true
             }
         }
@@ -725,6 +741,7 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     override fun onPause() {
+        heldOk = null
         super.onPause()
         if (detailWorking.value) { detailToken++; detailWorking.value = false; detailHandoff = false; detailMessage.value = "Reîncearcă operațiunea." }
         root.removeCallbacks(ambientTimer)
@@ -879,10 +896,12 @@ class SharedCatalogActivity : ComponentActivity() {
         }
     }
 
-    private fun remoteShortcut(index: Int): String = nativePrefs.getString("remoteColor" + index, remoteDefaults[index]) ?: remoteDefaults[index]
+    private fun shortcutContext(): Boolean = isTv && nativeVisible && settingsPanel == null && ambientPanel == null && nativeProfiles.value == null && nativeDetail.value == null && nativePage.value != "Caută" && !directPlaying && !externalPlayerOpen && fullscreenView == null && introPlayer == null
 
-    private fun runRemoteShortcut(index: Int) {
-        when (val action = remoteShortcut(index)) {
+    private fun remoteShortcut(): String = nativePrefs.getString("remoteLongOk", "Setări rapide") ?: "Setări rapide"
+
+    private fun runRemoteShortcut() {
+        when (val action = remoteShortcut()) {
             "Catalog", "Lista mea", "Caută" -> { nativePage.value = action; nativeQuery.value = ""; focusRevision.value++ }
             "Anime Ambient" -> showAmbient(true)
             "Setări rapide" -> showNativeSettings(true)
@@ -924,14 +943,21 @@ class SharedCatalogActivity : ComponentActivity() {
                 TvSetting("Anime Ambient", "Previzualizare", "Deschide", "Ceas și peisaj animat", "preview"),
                 TvSetting("Actualizări", "Verificare automată", if (autoUpdate) "Activată" else "Dezactivată", "O dată pe zi, din GitHub Releases", "autoUpdate"),
                 TvSetting("Actualizări", "Caută actualizări", "Verifică", "Versiuni oficiale APK", "updateNow"),
-                TvSetting("Telecomandă", "Scurtături", "MENU", "Apăsare scurtă: rapid • lungă: complet", "remoteHelp"),
+                TvSetting("Telecomandă", "OK apăsat lung", remoteShortcut(), "Alege o scurtătură pentru butonul central", "remoteLongOk"),
+                TvSetting("Telecomandă", "Scurtături", "Ajutor", "Funcționează fără taste colorate", "remoteHelp"),
                 TvSetting("Sistem", "Diagnosticare", "Deschide", "Rețea, RAM și WebView", "diagnostics"),
                 TvSetting("Sistem", "Curăță cache-ul", "Deschide", "Păstrează profilurile și istoricul", "cache"),
                 TvSetting("Sistem", "Mini-player PiP", "Deschide", "Doar pentru video direct compatibil", "pip"),
                 TvSetting("Despre", "AnimeRoTV", versionName, "Android TV · Cinematic Experience", "about")
-            ) + remoteLabels.mapIndexed { index, label -> TvSetting("Telecomandă • taste colorate", label, remoteShortcut(index), "OK pentru a schimba acțiunea", "remote" + index) }
+            )
             val quickActions = setOf("cinematicPreview", "cinematic", "fast", "ambientTheme", "ambientSound", "preview", "updateNow")
-            val quickRows = rows.filter { it.action in quickActions } + listOf(TvSetting("General", "Toate setările", "›", "Configurare completă", "full"), TvSetting("General", "Închide", "×", "Revino la ecranul curent", "close"))
+            val navigationRows = if (nativeVisible && nativeProfiles.value == null && nativeDetail.value == null) listOf(
+                TvSetting("Navigare rapidă", "Catalog", "›", "Toate animeurile", "goCatalog"),
+                TvSetting("Navigare rapidă", "Lista mea", "›", "Favoritele profilului", "goFavorites"),
+                TvSetting("Navigare rapidă", "Caută", "›", "Căutare după titlu", "goSearch"),
+                TvSetting("Navigare rapidă", "Continuă vizionarea", "›", "Istoricul profilului", "goHistory")
+            ) else emptyList()
+            val quickRows = navigationRows + rows.filter { it.action in quickActions } + listOf(TvSetting("General", "Toate setările", "›", "Configurare completă", "full"), TvSetting("General", "Închide", "×", "Revino la ecranul curent", "close"))
             val onAction: (String) -> Unit = { action ->
                 when (action) {
                     "ui" -> {
@@ -946,8 +972,12 @@ class SharedCatalogActivity : ComponentActivity() {
                     "ambientSound" -> nativePrefs.edit().putBoolean("ambientSound", !sound).apply()
                     "autoUpdate" -> { nativePrefs.edit().putBoolean("autoUpdate", !autoUpdate).apply(); if (!autoUpdate) { updateLastAttempt = 0L; checkTvUpdate(false) } }
                     "updateNow" -> { closeNativeSettings(); checkTvUpdate(true) }
-                    "remoteHelp" -> { closeNativeSettings(); android.app.AlertDialog.Builder(this).setTitle("Scurtături telecomandă").setMessage("MENU: apăsare scurtă pentru setări rapide, lungă pentru setări complete. SEARCH: căutare vocală. Tastele colorate pot fi configurate dacă telecomanda le transmite aplicației.").setPositiveButton("OK", null).show() }
-                    "remote0", "remote1", "remote2", "remote3" -> { val index = action.last().digitToInt(); val next = (remoteActions.indexOf(remoteShortcut(index)) + 1) % remoteActions.size; nativePrefs.edit().putString("remoteColor" + index, remoteActions[next]).apply() }
+                    "remoteHelp" -> { closeNativeSettings(); android.app.AlertDialog.Builder(this).setTitle("Scurtături telecomandă").setMessage("OK scurt: deschide selecția. Ține OK apăsat cel puțin o secundă, apoi eliberează pentru scurtătura configurată. Funcționează în catalogul nativ, nu în player sau căutare. Poți deschide Setări rapide și din meniul lateral. MENU și SEARCH sunt opționale.").setPositiveButton("OK", null).show() }
+                    "remoteLongOk" -> { val next = (remoteActions.indexOf(remoteShortcut()) + 1) % remoteActions.size; nativePrefs.edit().putString("remoteLongOk", remoteActions[next]).apply() }
+                    "goCatalog", "goFavorites", "goSearch", "goHistory" -> {
+                        val destination = when (action) { "goCatalog" -> "Catalog"; "goFavorites" -> "Lista mea"; "goSearch" -> "Caută"; else -> "Continuă" }
+                        closeNativeSettings(); nativePage.value = destination; nativeQuery.value = ""; focusRevision.value++
+                    }
                     "memory" -> nativePrefs.edit().putBoolean("focusMemory", !memory).apply()
                     "fast" -> nativePrefs.edit().putBoolean("fastScroll", !fast).apply()
                     "cinematic" -> nativePrefs.edit().putBoolean("cinematicTransitions", !nativePrefs.getBoolean("cinematicTransitions", true)).apply()

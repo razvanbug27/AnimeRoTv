@@ -88,7 +88,7 @@ internal fun NativeQuickSettingsScreen(rows: List<TvSetting>, onClose: () -> Uni
                 verticalArrangement = Arrangement.spacedBy(9.dp)) {
                 Text("ANIMEROTV  •  TV", color = red, fontSize = 11.sp, letterSpacing = 1.4.sp, fontWeight = FontWeight.Bold)
                 Text("Setări rapide", color = Color.White, fontSize = 27.sp, fontWeight = FontWeight.Black)
-                Text("MENU • Închide  |  OK • Modifică", color = Color(0xFFB4B2C0), fontSize = 11.sp)
+                Text("BACK • Închide  |  OK • Modifică", color = Color(0xFFB4B2C0), fontSize = 11.sp)
                 LazyColumn(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(7.dp)) {
                     itemsIndexed(rows, key = { _, row -> row.action }) { index, row ->
                         var focused by remember(row.action) { mutableStateOf(false) }
