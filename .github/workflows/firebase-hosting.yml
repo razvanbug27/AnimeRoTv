@@ -15,7 +15,6 @@ on:
       - 'assets/**'
       - 'subtitles/**'
       - 'prep.sh'
-      - 'site-closed/**'
       - '.github/workflows/firebase-hosting.yml'
   workflow_dispatch:
 permissions:
@@ -37,19 +36,24 @@ jobs:
           node-version: '22'
       - name: Install deployment CLI
         run: npm install -g firebase-tools@15.34.2
+      - name: Prepare site
+        run: bash prep.sh
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v3
         with:
           workload_identity_provider: projects/113460753539/locations/global/workloadIdentityPools/animerotv-github/providers/github
           service_account: github-deploy@anime-ro-tv.iam.gserviceaccount.com
-      - name: Publish closure notice only
+      - name: Publish only website files
+        run: bash prep.sh deploy
+      - name: Verify published website
         run: |
-          printf '%s\n' '{"hosting":{"public":"site-closed","ignore":["**/.*"],"headers":[{"source":"**","headers":[{"key":"Cache-Control","value":"no-store, max-age=0"},{"key":"X-Robots-Tag","value":"noindex, nofollow"}]}]}}' > firebase-closed.json
-          firebase deploy --config firebase-closed.json --only hosting --project anime-ro-tv
-      - name: Verify closure
-        run: |
-          curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/ | grep -F 'Platforma a fost închisă.'
-          for path in tv.html video-sources.json anime.json subtitles/95479/season-1/ep01-ro-plain.srt; do
-            code="$(curl --silent --show-error -o /dev/null -w '%{http_code}' "https://anime-ro-tv.web.app/$path")"
-            test "$code" = 404
-          done
+          curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/ -o /tmp/animerotv-index.html
+          grep -qi 'AnimeRoTv' /tmp/animerotv-index.html
+          curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/tv.html -o /tmp/animerotv-tv.html
+          curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/tv.css -o /tmp/animerotv-tv.css
+          test -s /tmp/animerotv-tv.html && test -s /tmp/animerotv-tv.css
+          curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/robots.txt | grep -Fx 'Sitemap: https://anime-ro-tv.web.app/sitemap.xml'
+          curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/sitemap.xml | grep -F '<loc>https://anime-ro-tv.web.app/</loc>'
+          grep -F '<link rel="canonical" href="https://anime-ro-tv.web.app/">' /tmp/animerotv-index.html
+          curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/googleb421855ada6b6390.html | grep -Fx 'google-site-verification: googleb421855ada6b6390.html'
+          curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/googleb85cd770f0dd3f43.html | grep -Fx 'google-site-verification: googleb85cd770f0dd3f43.html'
