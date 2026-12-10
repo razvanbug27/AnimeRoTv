@@ -1,5 +1,5 @@
-const CACHE='animetvro-shell-v80';
-const SHELL=['./','./index.html','./tv.html','./tv.css?v=69','./premium.css?v=54','./manifest.webmanifest','./icon.svg','./animerotv-icon.webp','./assets/xmas-intro.mp3','./assets/animerotv-christmas-logo.svg','./assets/IMG_8379.gif','./assets/oniko-mini.svg'];
+const CACHE='animetvro-shell-v81';
+const SHELL=['./','./index.html','./tv.html','./tv.css?v=69','./premium.css?v=54','./manifest.webmanifest','./icon.svg','./animerotv-icon.webp','./assets/xmas-intro.mp3','./assets/animerotv-christmas-logo.svg','./assets/IMG_8379.gif'];
 const inScope=url=>url.href.startsWith(self.registration.scope);
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(async cache=>{
