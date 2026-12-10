@@ -178,6 +178,8 @@ fi
 bleach_zip="subtitles/www.subs.ro_bleach-2004.zip"
 if [[ -f "$bleach_zip" ]]; then
   python3 scripts/stage_bleach.py "$bleach_zip" public/subtitles/30984
+  mkdir -p public/subtitles/269
+  cp public/subtitles/30984/* public/subtitles/269/
   rm -f "public/$bleach_zip"
 fi
 if [[ -f assets/AnimeRoTv_Christmas_Final_No_Voice.mp4 ]]; then
@@ -192,7 +194,7 @@ fi
 echo "Website files staged in public/"
 if [[ "${1:-}" == deploy ]]; then
   # Use an explicit config so a mistyped local public directory cannot deploy a placeholder.
-  printf '%s\n' '{"hosting":{"public":"public","ignore":["firebase.json","**/.*","**/node_modules/**"],"headers":[{"source":"/subtitles/5114/*.vtt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/vtt; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/5114/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30276/season-3/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30276/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30984/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/95479/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]}]}}' > firebase-deploy.json
+  printf '%s\n' '{"hosting":{"public":"public","ignore":["firebase.json","**/.*","**/node_modules/**"],"headers":[{"source":"/subtitles/5114/*.vtt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/vtt; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/5114/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30276/season-3/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30276/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/269/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/269/*.vtt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/vtt; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30984/*.vtt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/vtt; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30984/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/95479/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]}]}}' > firebase-deploy.json
   test -s public/index.html && test -s public/tv.html && test -s public/tv.css
   firebase deploy --config firebase-deploy.json --only hosting --project anime-ro-tv
   if [[ -f "$fma_zip" ]]; then
@@ -284,17 +286,21 @@ if [[ "${1:-}" == deploy ]]; then
   fi
   if [[ -f "$bleach_zip" ]]; then
     bleach_tmp="$(mktemp -d)"
-    for ep in $(seq -w 1 51); do
-      for suffix in "-ro.srt" "-ro-plain.srt"; do
-        path="subtitles/30984/ep${ep}${suffix}"
-        curl --fail --silent --show-error --retry 4 --retry-all-errors --connect-timeout 10 --max-time 20 -H 'Origin: https://example.com' -D "$bleach_tmp/headers" "https://anime-ro-tv.web.app/$path" -o "$bleach_tmp/subtitle"
-        cmp "$bleach_tmp/subtitle" "public/$path"
-        grep -Eiq '^access-control-allow-origin:[[:space:]]*\*' "$bleach_tmp/headers"
-        grep -Eiq '^content-type:[[:space:]]*text/plain' "$bleach_tmp/headers"
+    for id in 30984 269; do
+      for ep in $(seq -w 1 51); do
+        for suffix in "-ro.srt" "-ro-plain.srt" "-ro.vtt"; do
+          path="subtitles/$id/ep${ep}${suffix}"
+          mime="text/plain"
+          if [[ "$suffix" == *.vtt ]]; then mime="text/vtt"; fi
+          curl --fail --silent --show-error --retry 4 --retry-all-errors --connect-timeout 10 --max-time 20 -H 'Origin: https://example.com' -D "$bleach_tmp/headers" "https://anime-ro-tv.web.app/$path" -o "$bleach_tmp/subtitle"
+          cmp "$bleach_tmp/subtitle" "public/$path"
+          grep -Eiq '^access-control-allow-origin:[[:space:]]*\*' "$bleach_tmp/headers"
+          grep -Eiq "^content-type:[[:space:]]*$mime" "$bleach_tmp/headers"
+        done
       done
     done
     rm -rf "$bleach_tmp"
-    echo "Verified all 102 Bleach subtitle URLs and headers"
+    echo "Verified all 306 Bleach SRT and WebVTT URLs and headers"
   fi
   curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/sitemap.txt | grep -Fx 'https://anime-ro-tv.web.app/'
 fi
