@@ -346,3 +346,77 @@ html.atv-tv .watch-remove{display:grid;place-items:center;min-width:36px;min-hei
 html.atv-tv .card .atv-preview-panel{display:none!important}
 html.atv-tv .watch-item:focus-within{transform:none!important;box-shadow:none!important}
 @media(max-height:500px){html.atv-tv #home.hero{min-height:200px;padding-top:12px;padding-bottom:40px}}
+
+
+/* TV v71 — approved landscape concept: full-width horizontal header, live artwork and compact shelves. */
+html.atv-tv{--tv-rail:0px;--tv-topbar:clamp(48px,8.2vh,100px);--tv-gutter:clamp(22px,2.3vw,48px);background:#10131c;scroll-padding-top:calc(var(--tv-topbar) + 10px)}
+html.atv-tv body{background:#10131c}
+html.atv-tv body>.top{position:fixed;inset:0 0 auto;width:100%;height:var(--tv-topbar);display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:clamp(8px,1.3vw,25px);padding:0 var(--tv-gutter);overflow:visible;background:#10131c;border:0;border-bottom:1px solid #ffffff0d;z-index:40}
+html.atv-tv body>.top .logo.logo-image{width:clamp(105px,15vw,280px);height:calc(var(--tv-topbar) - 8px);flex:0 0 clamp(105px,15vw,280px);margin:0;padding-right:clamp(5px,1vw,20px);border-right:1px solid #ffffff25}
+html.atv-tv body>.top .logo.logo-image img{object-position:center}
+html.atv-tv body>.top nav{display:flex;flex-direction:row;align-items:center;flex:1 1 auto;width:auto;min-width:0;height:100%;gap:clamp(4px,.75vw,15px);padding:3px;overflow:visible}
+html.atv-tv body>.top nav a{position:relative;width:auto;height:auto;min-height:clamp(30px,5vh,58px);flex:0 0 auto;justify-content:center;padding:clamp(4px,.7vh,10px) clamp(6px,.95vw,18px);font-size:clamp(12px,1.27vw,24px);font-weight:650;border-radius:12px;color:#f5f5f6;gap:5px}
+html.atv-tv body>.top nav a.active{background:#761b29;box-shadow:none}
+html.atv-tv body>.top nav a:focus{background:#fff!important;color:#141418!important;outline:2px solid #fff!important;box-shadow:none!important}
+html.atv-tv body>.top nav a .tv-nav-icon{display:none}
+html.atv-tv body>.top nav #tvSearch{margin-left:auto}
+html.atv-tv body>.top nav #tvSearch .tv-nav-icon,html.atv-tv body>.top nav #tvSettings .tv-nav-icon{display:inline-grid;flex:0 0 auto;font-size:clamp(16px,1.6vw,27px)}
+html.atv-tv body>.top nav .tv-secondary-link:not(:focus){position:absolute;width:1px;height:1px;min-height:0;padding:0;clip-path:inset(50%);overflow:hidden;pointer-events:none}
+html.atv-tv body>.top nav .tv-secondary-link:focus{position:absolute;top:calc(100% + 5px);left:var(--tv-gutter);z-index:95}
+html.atv-tv .tv-topbar{position:static;inset:auto;width:auto;height:auto;flex:0 0 auto;display:flex;gap:0;padding:0;background:transparent;border:0;z-index:auto}
+html.atv-tv .tv-topbar .profile-switch{width:auto;max-width:none;min-width:0;min-height:0;display:flex;gap:6px;align-items:center;justify-content:center;padding:4px;background:transparent;border:0;margin:0}
+html.atv-tv .tv-topbar .profile-switch .profile-name{display:none}
+html.atv-tv .tv-topbar .profile-switch .profile-avatar{width:clamp(30px,4.7vh,60px);height:clamp(30px,4.7vh,60px);border-radius:50%;border:1px solid #ffffff50}
+html.atv-tv .tv-topbar .profile-switch:after{content:"⌄";color:white;font-size:clamp(14px,1.25vw,24px)}
+html.atv-tv .tv-search-controls{position:absolute;top:100%;right:var(--tv-gutter);width:min(540px,60vw);max-width:none;display:flex;gap:8px;padding:10px;background:#1a1e29;border:1px solid #ffffff2a;border-radius:8px;z-index:94}
+html.atv-tv:not(.atv-tv-searching) .tv-search-controls:not(:focus-within){width:1px;height:1px;padding:0;border:0;clip-path:inset(50%);overflow:hidden;pointer-events:none}
+html.atv-tv .tv-search-controls .search{width:auto;flex:1;min-width:0}
+html.atv-tv .tv-search-controls .search-suggestions{left:0;top:calc(100% + 6px);right:0;width:100%;max-height:60vh}
+html.atv-tv body>main,html.atv-tv body>footer{margin-left:0;width:100%;min-width:0}
+html.atv-tv body>main{padding-top:var(--tv-topbar)!important}
+html.atv-tv.atv-tv-searching #catalog{padding-top:clamp(76px,12vh,130px)}
+html.atv-tv #home.hero{height:auto;min-height:clamp(220px,38vh,510px);max-height:none;align-items:center;padding:clamp(14px,2vh,32px) calc(var(--tv-gutter)*1.8) clamp(24px,4vh,58px);background:#10131c;border:0}
+html.atv-tv #home.hero .hero-content{max-width:min(43%,810px);min-width:0}
+html.atv-tv #home .hero-kicker,html.atv-tv #heroAvailability{display:none}
+html.atv-tv #home #heroTitle{font-size:clamp(27px,4.1vw,78px);font-weight:900;line-height:.98;letter-spacing:-.045em;margin:0 0 clamp(10px,1.3vh,20px);text-shadow:0 3px 12px #000b}
+html.atv-tv #home .hero-meta{font-size:clamp(11px,1.12vw,21px);line-height:1.2;font-weight:650;color:#fff;gap:5px}
+html.atv-tv #home .hero-content p{font-size:clamp(11px,1.05vw,20px);line-height:1.35;-webkit-line-clamp:3;margin:10px 0 16px;color:#f0f0f4;max-width:100%}
+html.atv-tv #home .hero-backdrop{inset:0 0 0 26%;opacity:1;background-size:cover;background-position:center 38%;background-repeat:no-repeat;filter:none!important}
+html.atv-tv #home.hero:after{background:linear-gradient(90deg,#10131c 0%,#10131c 21%,#10131cf0 28%,#10131c8c 43%,#10131c00 66%),linear-gradient(0deg,#10131c 0%,#10131c30 24%,transparent 60%);pointer-events:none}
+html.atv-tv #home .hero-secondary{display:none}
+html.atv-tv #home.hero .hero-content .actions{gap:clamp(6px,.9vw,16px);flex-wrap:wrap}
+html.atv-tv #home.hero .hero-content .actions .btn{font-size:clamp(12px,1.3vw,23px);font-weight:700;min-height:clamp(32px,5.4vh,60px);padding:5px clamp(11px,1.4vw,25px);border-radius:7px;box-shadow:none}
+html.atv-tv #home #heroDetails{background:linear-gradient(#e12430,#b90916);color:#fff;border:1px solid #ff565f70}
+html.atv-tv #home #tvHeroInfo,html.atv-tv #home #heroFavorite{background:#292d36;border:1px solid #ffffff32;color:#fff}
+html.atv-tv #home .hero-controls{left:auto;right:var(--tv-gutter);bottom:clamp(8px,1.6vh,24px);justify-content:flex-end;gap:4px;opacity:1}
+html.atv-tv #home .hero-controls button{width:clamp(18px,2vw,30px);height:clamp(18px,2vw,30px)}
+html.atv-tv #home .hero-arrow,html.atv-tv #home .hero-pause{background:transparent;border:0;font-size:clamp(12px,1.4vw,23px);opacity:.65}
+html.atv-tv #home .hero-dot[aria-current=true]:after{background:#e50914}
+html.atv-tv .content{padding-inline:var(--tv-gutter)}
+html.atv-tv #continueWatching,html.atv-tv .home-shelf{padding-top:4px;padding-bottom:5px}
+html.atv-tv .home-shelf .section-head,html.atv-tv #continueWatching .section-head{margin:0 0 3px}
+html.atv-tv .section-head h2{font-size:clamp(17px,1.55vw,29px);font-weight:750;letter-spacing:-.025em}
+html.atv-tv .shelf-row,html.atv-tv .watch-row{gap:clamp(7px,.8vw,15px);padding:5px 4px 8px;margin:0 -4px;scroll-padding-inline:5px}
+html.atv-tv .shelf-row:not(.atv-top-row)>.tv-catalog-card{flex:0 0 calc((100% - 6 * clamp(7px,.8vw,15px))/7)}
+html.atv-tv .tv-movie-shelf .shelf-row:not(.atv-top-row)>.tv-catalog-card{flex-basis:calc((100% - 5 * clamp(7px,.8vw,15px))/6)}
+html.atv-tv .home-shelf .tv-card-main{position:relative;border-radius:8px;overflow:hidden;background:#191e28;border:1px solid #ffffff20}
+html.atv-tv .home-shelf .tv-catalog-card .poster{aspect-ratio:16/9;border-radius:0}
+html.atv-tv .home-shelf .tv-catalog-card .poster:after{inset:0;background:linear-gradient(90deg,#10131cba 0%,#10131c30 55%,transparent 80%),linear-gradient(0deg,#10131caa 0%,transparent 50%)}
+html.atv-tv .home-shelf .tv-catalog-card .card-info{position:absolute;z-index:6;left:8px;right:8px;bottom:8px;padding:0;pointer-events:none}
+html.atv-tv .home-shelf .tv-catalog-card .card-info strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;font-size:clamp(12px,1.14vw,21px);line-height:1.1;font-weight:850;color:white;text-shadow:0 2px 6px black}
+html.atv-tv .home-shelf .tv-catalog-card .card-info span,html.atv-tv .home-shelf .poster-count{display:none}
+html.atv-tv .home-shelf .atv-card-age{font-size:clamp(8px,.7vw,12px);padding:2px 4px;left:auto;right:5px;top:5px}
+html.atv-tv .watch-item{flex:0 0 calc((100% - 3 * clamp(7px,.8vw,15px))/4);min-width:0;border:1px solid #ffffff25;border-radius:8px;background:#1c202b;overflow:visible}
+html.atv-tv .watch-open{display:grid;grid-template-columns:55% minmax(0,1fr);align-items:stretch;min-height:0;border-radius:8px;overflow:hidden;background:transparent}
+html.atv-tv .watch-art{aspect-ratio:16/9;border-radius:0;height:auto;min-width:0}
+html.atv-tv .watch-icon{display:none}
+html.atv-tv .tv-watch-copy{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:clamp(5px,.7vw,13px);gap:clamp(3px,.6vh,8px)}
+html.atv-tv .watch-open .tv-watch-copy strong{font-size:clamp(11px,1.12vw,21px);line-height:1.15;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:0}
+html.atv-tv .watch-open .tv-watch-copy small{font-size:clamp(9px,.9vw,16px);color:#d2d3d8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+html.atv-tv .tv-watch-copy .watch-progress{position:static;width:100%;height:5px;margin-top:3px;border-radius:5px;overflow:hidden;background:#ffffff30}
+html.atv-tv .watch-remove{right:4px;top:4px;width:clamp(24px,2vw,36px);height:clamp(24px,2vw,36px);min-width:0;min-height:0;font-size:clamp(14px,1.5vw,25px);opacity:0}
+html.atv-tv .watch-item:focus-within .watch-remove,html.atv-tv .watch-item:hover .watch-remove{opacity:1}
+html.atv-tv .home-shelf .tv-card-main:focus,html.atv-tv .watch-open:focus{outline:3px solid #fff!important;outline-offset:2px!important}
+html.atv-tv #homeCustomize{padding-top:14px;padding-bottom:12px}
+@media(max-width:900px){html.atv-tv body>.top{gap:5px;padding-inline:12px}html.atv-tv body>.top .logo.logo-image{width:clamp(84px,14vw,125px);flex-basis:clamp(84px,14vw,125px)}html.atv-tv body>.top nav{gap:2px}html.atv-tv body>.top nav a{padding-inline:5px;font-size:clamp(10px,1.5vw,14px)}html.atv-tv #home.hero .hero-content{max-width:50%}html.atv-tv .shelf-row:not(.atv-top-row)>.tv-catalog-card{flex-basis:calc((100% - 4 * 8px)/5)}html.atv-tv .tv-movie-shelf .shelf-row:not(.atv-top-row)>.tv-catalog-card{flex-basis:calc((100% - 4 * 8px)/5)}html.atv-tv .watch-item{flex-basis:calc((100% - 2 * 8px)/3)}}
+@media(max-height:500px){html.atv-tv #home.hero{min-height:195px;padding-top:12px;padding-bottom:28px}html.atv-tv #home #heroTitle{font-size:clamp(24px,3.8vw,44px)}html.atv-tv #home .hero-content p{margin:6px 0 9px;-webkit-line-clamp:2}}

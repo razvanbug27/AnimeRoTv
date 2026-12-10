@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#100609">
 <script>(function(){var p=new URLSearchParams(location.search);if(p.get("mode")==="tv"||(p.get("mode")!=="web"&&/Android TV|Google TV|AFT[A-Z0-9]|SMART-TV|HbbTV|Web0S|BRAVIA/i.test(navigator.userAgent)))document.documentElement.classList.add("atv-tv")})();</script>
-<link rel="stylesheet" href="./tv.css?v=70">
+<link rel="stylesheet" href="./tv.css?v=71">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./animerotv-icon.webp" type="image/webp" sizes="192x192">
 <link rel="apple-touch-icon" href="./animerotv-icon.webp" sizes="192x192">
@@ -1532,7 +1532,7 @@ const HOME_SHELF_NAMES=['Adăugate recent','Recomandate pentru tine','Top 10 Ani
 let homeLayout=[],preferredPlayerSpeed=1;
 function cleanHomeLayout(input){
  const list=[],seen=new Set();if(Array.isArray(input))for(const r of input){if(!r||!HOME_SHELF_NAMES.includes(r.name)||seen.has(r.name))continue;seen.add(r.name);list.push({name:r.name,visible:r.visible!==false})}
- for(const name of HOME_SHELF_NAMES)if(!seen.has(name)){const item={name,visible:true};if(name==='Adăugate recent')list.unshift(item);else if(name==='Top 10 AnimeRoTv'){const pos=list.findIndex(x=>x.name==='Adăugate recent');list.splice(pos+1,0,item)}else list.push(item)}return list;
+ for(const name of HOME_SHELF_NAMES)if(!seen.has(name)){const item={name,visible:true};if(name==='Adăugate recent')list.unshift(item);else if(name==='Top 10 AnimeRoTv'){const pos=list.findIndex(x=>x.name==='Adăugate recent');list.splice(pos+1,0,item)}else list.push(item)}if(ATV_TV_MODE){const old=['Adăugate recent','Top 10 AnimeRoTv','Recomandate pentru tine','Filme anime','Cu surse configurate','Populare acum','Acțiune și aventură','Fantasy și supranatural','Comedie și romantism','Cele mai apreciate','Cele mai scurte'];const defaults=!Array.isArray(input)||!input.length||(list.every(r=>r.visible)&&list.map(r=>r.name).join('|')===old.join('|'));if(defaults){const priority=['Populare acum','Filme anime'];return [...priority.map(name=>list.find(r=>r.name===name)).filter(Boolean),...list.filter(r=>!priority.includes(r.name))]}}return list;
 }
 function safePlayerSpeed(v){return [0.75,1,1.25,1.5,2].includes(v)?v:1}
 const MARKS_KEY='animetvro-episode-marks-v1',FAV_MEDIA_KEY='animetvro-favorite-media-v1';
@@ -1567,7 +1567,7 @@ function renderWatchHistory(){
   const icon=document.createElement('span');icon.className='watch-icon';icon.textContent='▶';art.append(icon);
   if(record.kind!=='embed'&&Number.isFinite(record.duration)&&record.duration>0){const progress=document.createElement('div');progress.className='watch-progress';const bar=document.createElement('span');bar.style.width=Math.max(0,Math.min(100,100*(Number(record.position)||0)/record.duration))+'%';progress.append(bar);art.append(progress)}
   const name=document.createElement('strong');name.textContent=title;const sub=document.createElement('small');sub.textContent='Sezonul '+record.season+' · Episodul '+record.episode;
-  open.append(art,name,sub);const remove=document.createElement('button');remove.type='button';remove.className='watch-remove';remove.textContent='×';remove.setAttribute('aria-label','Elimină '+title+' din Continuă vizionarea');remove.onclick=()=>{const restore=ATV_TV_MODE&&document.activeElement===remove;const index=[...row.children].indexOf(item);watchHistory=watchHistory.filter(x=>x.id!==record.id);saveWatchHistory();renderWatchHistory();if(restore){const target=row.children[Math.min(index,row.children.length-1)]?.querySelector('.watch-open')||$('#tvHistory')||$('#libraryAll');if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'})}}};item.append(open,remove);row.append(item);
+  if(ATV_TV_MODE){const copy=document.createElement('span');copy.className='tv-watch-copy';copy.append(name,sub);sub.textContent='S'+record.season+', Ep. '+record.episode;const progress=art.querySelector('.watch-progress');if(progress)copy.append(progress);open.append(art,copy)}else open.append(art,name,sub);const remove=document.createElement('button');remove.type='button';remove.className='watch-remove';remove.textContent='×';remove.setAttribute('aria-label','Elimină '+title+' din Continuă vizionarea');remove.onclick=()=>{const restore=ATV_TV_MODE&&document.activeElement===remove;const index=[...row.children].indexOf(item);watchHistory=watchHistory.filter(x=>x.id!==record.id);saveWatchHistory();renderWatchHistory();if(restore){const target=row.children[Math.min(index,row.children.length-1)]?.querySelector('.watch-open')||$('#tvHistory')||$('#libraryAll');if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'})}}};item.append(open,remove);row.append(item);
  }
 }
 const genreRO={Action:'Acțiune',Adventure:'Aventură',Fantasy:'Fantastic',Drama:'Dramă',Comedy:'Comedie','Sci-Fi':'Science-fiction',Romance:'Romantic',Mystery:'Mister',Horror:'Groază',Sports:'Sport',SliceofLife:'Viața de zi cu zi',Supernatural:'Supranatural',Thriller:'Thriller',Music:'Muzică',Ecchi:'Ecchi',Psychological:'Psihologic',Mecha:'Mecha'};
@@ -1678,7 +1678,7 @@ function tvCardDirectional(active,key){
  const rail=()=>$('.top nav a.active')||$('.top nav a');
  if(key==='ArrowLeft'||key==='ArrowRight'){
   const i=index+(key==='ArrowRight'?1:-1);
-  return nodes[i]||(i<0?rail():main);
+  return nodes[i]||main;
  }
  if(key!=='ArrowUp'&&key!=='ArrowDown')return null;
  // Keep the visual column when moving between adjacent horizontal shelves.
@@ -1858,7 +1858,7 @@ function setupTVLayout(){
  const header=$('.top'),topbar=document.createElement('header');topbar.className='tv-topbar';topbar.setAttribute('aria-label','Căutare și profil');
  const searchWrap=searchInput.closest('.discovery-search'),profile=$('#profileSwitch');const clear=document.createElement('button');clear.type='button';clear.id='tvSearchClear';clear.className='tv-search-clear';clear.textContent='×';clear.setAttribute('aria-label','Șterge căutarea');clear.hidden=true;
  const searchButton=document.createElement('button');searchButton.id='tvSearchSubmit';searchButton.type='button';searchButton.className='tv-search-submit';searchButton.textContent='Caută';
- const controls=document.createElement('div');controls.className='tv-search-controls';controls.append(searchWrap,clear,searchButton);topbar.append(controls,profile);header.after(topbar);searchInput.placeholder='Caută anime sau filme…';searchInput.setAttribute('enterkeyhint','search');
+ const controls=document.createElement('div');controls.className='tv-search-controls';controls.append(searchWrap,clear,searchButton);topbar.append(controls,profile);header.append(topbar);searchInput.placeholder='Caută anime sau filme…';searchInput.setAttribute('enterkeyhint','search');
  const title=$('#catalog .section-head h2');
  function closeSuggestions(){const root=$('#searchSuggestions');root.hidden=true;searchInput.setAttribute('aria-expanded','false')}
  function resultFocus(){if(searchInput.value.trim())rememberSearch(searchInput.value);closeSuggestions();const target=$('#grid .tv-card-main')||$('#catalogQuick button');if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'})}}
@@ -1881,7 +1881,18 @@ function setupTVLayout(){
  addLink('tvSettings','Setări','⚙','#homeCustomize',()=>{$('#homeCustomize details').open=true});
  nav.addEventListener('click',e=>{const link=e.target.closest('a');if(!link)return;if(link!==searchLink&&searchInput.value.trim())clearSearch();nav.querySelectorAll('a').forEach(x=>{x.classList.toggle('active',x===link);if(x===link)x.setAttribute('aria-current','location');else x.removeAttribute('aria-current')})});
  nav.querySelector('a.active')?.setAttribute('aria-current','location');
- const badge=document.createElement('span');badge.className='tv-edition-label';badge.textContent='TV EDITION';$('.top .logo').after(badge);
+ // Four primary tabs, plus search and settings. Keep the existing shortcut IDs for Android.
+ const secondary=[document.getElementById('tvAll'),document.getElementById('tvHistory'),document.getElementById('navReady')];
+ secondary.forEach(link=>{link.classList.add('tv-secondary-link');link.tabIndex=-1});
+ [links[0],links[1],links[2],links[4],searchLink,document.getElementById('tvSettings'),...secondary].forEach(link=>nav.append(link));
+ searchLink.lastChild.textContent='Căutare';
+ profile.setAttribute('aria-label','Profiluri – schimbă profilul');
+ const settingsSection=$('#homeCustomize'),shelves=$('#homeShelves');
+ shelves.after(settingsSection);
+ const detailAction=document.createElement('button');detailAction.type='button';detailAction.id='tvHeroInfo';detailAction.className='btn ghost';detailAction.textContent='ⓘ Detalii';detailAction.hidden=true;
+ $('#heroDetails').after(detailAction);
+ detailAction.onclick=()=>{if(!featured)return;openDetails(featured.id);const modal=$('#modal');delete modal.dataset.tvAwaitPlay;modal.querySelector('button.close')?.focus({preventScroll:true})};
+ profile.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();$('#tvSettings').focus({preventScroll:true})}});
  document.body.classList.add('tv-navigation');
  const detail=$('#modal');let previous=null;
  detail?.addEventListener('keydown',()=>delete detail.dataset.tvAwaitPlay,true);
@@ -1940,7 +1951,7 @@ let heroBackdropAnimation=null,heroTextAnimation=null;
 
 let heroVisible=false,heroTrailerTimer=null,heroTrailerEnd=null,heroTrailerKey='';
 function clearHeroTrailer(){clearTimeout(heroTrailerTimer);clearTimeout(heroTrailerEnd);const layer=$('#heroTrailerLayer');layer.classList.remove('is-ready');layer.hidden=true;layer.replaceChildren()}
-function refreshHeroAvailability(){const badge=$('#heroAvailability');if(!badge||!featured)return;const ready=(sourceCounts?.get(featured.id)||0)>0;badge.textContent=ready?'DISPONIBIL PE SITE':'ÎN PRIM-PLAN';$('#heroDetails').textContent=ready?'▶ Vizionează acum':'▶ Vezi detalii'}
+function refreshHeroAvailability(){const badge=$('#heroAvailability');if(!badge||!featured)return;const ready=(sourceCounts?.get(featured.id)||0)>0;badge.textContent=ready?'DISPONIBIL PE SITE':'ÎN PRIM-PLAN';$('#heroDetails').textContent=ATV_TV_MODE?(ready?'▶ Vizionează':'▶ Vezi episoade'):(ready?'▶ Vizionează acum':'▶ Vezi detalii')}
 function syncHeroTrailer(){
  const a=featured,layer=$('#heroTrailerLayer'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const eligible=!!a&&heroVisible&&!ATV_TV_MODE&&!kidsMode()&&!heroPaused&&!document.hidden&&!navigator.connection?.saveData&&!reduced&&$('#profiles').hidden&&!$('#modal').classList.contains('open')&&!$('#atvConnectMenu').open&&a.trailer?.site?.toLowerCase()==='youtube'&&/^[A-Za-z0-9_-]{11}$/.test(a.trailer.id);
@@ -1958,12 +1969,13 @@ new MutationObserver(syncHeroTrailer).observe($('#atvConnectMenu'),{attributes:t
 function syncHeroFavorite(){const b=$('#heroFavorite');if(!b)return;b.hidden=!featured||!ageAllowed(featured.id);if(b.hidden)return;const saved=favorites.includes(featured.id);b.textContent=saved?(ATV_TV_MODE?'✓ În lista mea':'♥ În lista mea'):'＋ Lista mea';b.setAttribute('aria-pressed',String(saved));b.onclick=()=>toggleFavorite(featured.id)}
 function setHero(a){
  if(!a)return;featured=a;$('#heroTitle').textContent=titleOf(a);$('#heroMeta').textContent=[a.seasonYear,genresRO((a.genres||[]).slice(0,3)),a.averageScore?'★ '+(a.averageScore/10).toFixed(1):''].filter(Boolean).join(' · ');
+ if(ATV_TV_MODE){$('#heroTitle').textContent=a.id===11061?'HUNTER × HUNTER (2011)':titleOf(a);$('#heroMeta').textContent=[genresRO((a.genres||[]).slice(0,2)),a.format==='MOVIE'?'Film':(a.episodes||'?')+' episoade'].filter(Boolean).join('  ·  ');const info=$('#tvHeroInfo');if(info)info.hidden=false}
  $('#heroDesc').textContent=atvDescriptionRO(a);
  const image=atvSafeURL(a.bannerImage||a.coverImage?.extraLarge||a.coverImage?.large);$('#heroBackdrop').style.backgroundImage=image?'url('+JSON.stringify(image)+')':'none';$('#heroDetails').onclick=()=>openDetails(a.id);refreshHeroAvailability();$('#heroPosition').textContent=String(heroIndex+1).padStart(2,'0')+' / '+String(heroItems.length).padStart(2,'0');syncHeroFavorite();heroBackdropAnimation?.cancel();heroTextAnimation?.cancel();if(!ATV_TV_MODE&&!navigator.connection?.saveData&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!heroPaused){const backdrop=$('#heroBackdrop'),copy=$('#home .hero-content');if(backdrop.animate&&image)heroBackdropAnimation=backdrop.animate([{opacity:.45,transform:'scale(1)'},{opacity:.94,transform:'scale(1.055)'}],{duration:8000,easing:'ease-out',fill:'forwards'});if(copy.animate)heroTextAnimation=copy.animate([{opacity:.3,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],{duration:400,easing:'ease-out'})}
  Array.from($('#heroDots').children).forEach((el,i)=>el.setAttribute('aria-current',String(i===heroIndex)));syncHeroTrailer();
 }
 function setupHero(items){items=curatedAnime(items);
- const unique=[...new Map(items.map(a=>[a.id,a])).values()];const banners=unique.filter(a=>a.bannerImage);heroItems=[...banners,...unique.filter(a=>!a.bannerImage)].slice(0,6);if(!heroItems.length){featured=null;syncHeroTrailer();syncHeroFavorite();$('#heroControls').hidden=true;clearInterval(heroTimer);return;}
+ const unique=[...new Map(items.map(a=>[a.id,a])).values()];const banners=unique.filter(a=>a.bannerImage);let candidates=[...banners,...unique.filter(a=>!a.bannerImage)];if(ATV_TV_MODE){const hunter=unique.find(a=>a.id===11061&&a.bannerImage);if(hunter)candidates=[hunter,...candidates.filter(a=>a.id!==hunter.id)]}heroItems=candidates.slice(0,ATV_TV_MODE?4:6);if(!heroItems.length){featured=null;if(ATV_TV_MODE&&$('#tvHeroInfo'))$('#tvHeroInfo').hidden=true;syncHeroTrailer();syncHeroFavorite();$('#heroControls').hidden=true;clearInterval(heroTimer);return;}
  heroIndex=0;const dots=$('#heroDots');dots.replaceChildren();heroItems.forEach((a,i)=>{const dot=document.createElement('button');dot.type='button';dot.className='hero-dot';dot.setAttribute('aria-label',titleOf(a));dot.onclick=()=>{showHero(i);restartHero()};dots.append(dot)});
  $('#heroControls').hidden=heroItems.length<2;showHero(0);restartHero();
 }
@@ -1994,9 +2006,9 @@ function renderHomeShelves(){
  const all=curatedAnime(homeAnime.length?homeAnime:fallback);
  const byId=new Map(all.map(a=>[a.id,a]));
  const ranked=all.filter(a=>Number.isFinite(a.popularity)&&a.popularity>0).sort((a,b)=>b.popularity-a.popularity||a.id-b.id).slice(0,10);
- const shelves=[['Top 10 AnimeRoTv',ranked],['Adăugate recent',recentSourceIds.map(id=>byId.get(id)).filter(Boolean).slice(0,12)],['Recomandate pentru tine',atvRecommendations(all)],['Filme anime',all.filter(a=>a.format==='MOVIE')],['Cu surse configurate',sourceCounts===null?[]:all.filter(a=>(sourceCounts.get(a.id)||0)>0)],['Cele mai scurte',all.filter(a=>a.format!=='MOVIE').sort((a,b)=>a.episodes-b.episodes).slice(0,6)],['Populare acum',all.slice(0,15)],['Acțiune și aventură',all.filter(a=>(a.genres||[]).some(g=>g==='Action'||g==='Adventure')).slice(0,15)],['Fantasy și supranatural',all.filter(a=>(a.genres||[]).some(g=>g==='Fantasy'||g==='Supernatural')).slice(0,15)],['Comedie și romantism',all.filter(a=>(a.genres||[]).some(g=>g==='Comedy'||g==='Romance')).slice(0,15)],['Cele mai apreciate',[...all].filter(a=>a.averageScore).sort((a,b)=>b.averageScore-a.averageScore).slice(0,12)]];
+ const shelves=[['Top 10 AnimeRoTv',ranked],['Adăugate recent',recentSourceIds.map(id=>byId.get(id)).filter(Boolean).slice(0,12)],['Recomandate pentru tine',atvRecommendations(all)],['Filme anime',all.filter(a=>a.format==='MOVIE')],['Cu surse configurate',sourceCounts===null?[]:all.filter(a=>(sourceCounts.get(a.id)||0)>0)],['Cele mai scurte',all.filter(a=>a.format!=='MOVIE').sort((a,b)=>a.episodes-b.episodes).slice(0,6)],['Populare acum',ATV_TV_MODE?[...all].sort((a,b)=>(b.popularity||0)-(a.popularity||0)).slice(0,15):all.slice(0,15)],['Acțiune și aventură',all.filter(a=>(a.genres||[]).some(g=>g==='Action'||g==='Adventure')).slice(0,15)],['Fantasy și supranatural',all.filter(a=>(a.genres||[]).some(g=>g==='Fantasy'||g==='Supernatural')).slice(0,15)],['Comedie și romantism',all.filter(a=>(a.genres||[]).some(g=>g==='Comedy'||g==='Romance')).slice(0,15)],['Cele mai apreciate',[...all].filter(a=>a.averageScore).sort((a,b)=>b.averageScore-a.averageScore).slice(0,12)]];
  const positions=new Map(Array.from(root.querySelectorAll('.home-shelf')).map(el=>[el.querySelector('h2')?.textContent,el.querySelector('.shelf-row')?.scrollLeft||0]));const ordered=homeLayout.filter(x=>x.visible).map(x=>shelves.find(y=>y[0]===x.name)).filter(Boolean);
- const markup=ordered.filter(([title,items])=>items.length>0||title==='Adăugate recent'||title==='Top 10 AnimeRoTv').map(([title,items])=>{const rank=title==='Top 10 AnimeRoTv';const content=items.length?(rank?items.map((a,i)=>'<div class="atv-rank-item"><span class="atv-rank-number" aria-hidden="true">'+(i+1)+'</span>'+card(a,true)+'</div>').join(''):items.map(a=>card(a,true)).join('')):'<p class="muted">'+(rank?'Datele de popularitate AniList nu sunt disponibile momentan.':sourceCounts===null?'Se verifică titlurile disponibile…':'Anime-urile noi cu episoade disponibile vor apărea aici.')+'</p>';return '<section class="content home-shelf"><div class="section-head"><h2>'+escapeHTML(title)+'</h2><div class="shelf-tools"><button type="button" class="shelf-arrow" aria-label="Anterior">‹</button><button type="button" class="shelf-arrow" aria-label="Următor">›</button></div></div>'+(rank?'<p class="atv-rank-caption">După popularitatea pe AniList · din catalogul profilului</p>':'')+'<div class="shelf-row'+(rank?' atv-top-row':'')+'">'+content+'</div></section>'}).join('');
+ const markup=ordered.filter(([title,items])=>items.length>0||title==='Adăugate recent'||title==='Top 10 AnimeRoTv').map(([title,items])=>{const rank=title==='Top 10 AnimeRoTv';const content=items.length?(rank?items.map((a,i)=>'<div class="atv-rank-item"><span class="atv-rank-number" aria-hidden="true">'+(i+1)+'</span>'+card(a,true)+'</div>').join(''):items.map(a=>card(a,true)).join('')):'<p class="muted">'+(rank?'Datele de popularitate AniList nu sunt disponibile momentan.':sourceCounts===null?'Se verifică titlurile disponibile…':'Anime-urile noi cu episoade disponibile vor apărea aici.')+'</p>';return '<section class="content home-shelf'+(ATV_TV_MODE&&title==='Filme anime'?' tv-movie-shelf':'')+'"><div class="section-head"><h2>'+escapeHTML(title)+'</h2><div class="shelf-tools"><button type="button" class="shelf-arrow" aria-label="Anterior">‹</button><button type="button" class="shelf-arrow" aria-label="Următor">›</button></div></div>'+(rank?'<p class="atv-rank-caption">După popularitatea pe AniList · din catalogul profilului</p>':'')+'<div class="shelf-row'+(rank?' atv-top-row':'')+'">'+content+'</div></section>'}).join('');
  if(!atvSetMarkup(root,markup))return;
  root.querySelectorAll('.home-shelf').forEach((section,i)=>{const row=section.querySelector('.shelf-row'),buttons=section.querySelectorAll('.shelf-arrow');row.scrollLeft=positions.get(section.querySelector('h2')?.textContent)||0;buttons[0].onclick=()=>row.scrollBy({left:-row.clientWidth*.85,behavior:'smooth'});buttons[1].onclick=()=>row.scrollBy({left:row.clientWidth*.85,behavior:'smooth'})});tvRestoreCardFocus(tvFocusState);
 }
@@ -2544,25 +2556,28 @@ document.addEventListener('keydown',e=>{
  const scope=!$('#profiles').hidden?$('#profiles'):$('#modal').classList.contains('open')&&!isMiniPlayer()?($('#atvStage.expanded')||$('#modal')):document;
  if(ATV_TV_MODE&&scope===document){const now=performance.now();if(e.repeat&&now-tvLastRepeat<100){e.preventDefault();return}tvLastRepeat=now}
  if(ATV_TV_MODE&&scope===document){
-  const rail=$('.top nav'),railLinks=[...rail.querySelectorAll('a')].filter(n=>n.getClientRects().length);
+  const rail=$('.top nav'),railLinks=[...rail.querySelectorAll('a')].filter(n=>n.getClientRects().length&&(!n.classList.contains('tv-secondary-link')||n===active));
   if(active===document.body||active===document.documentElement||active?.matches('.top .logo')){e.preventDefault();(rail.querySelector('a.active')||railLinks[0])?.focus({preventScroll:true});return}
+  if(active?.closest('#home .hero-content')&&e.key==='ArrowUp'){e.preventDefault();(rail.querySelector('a.active:not(.tv-secondary-link)')||railLinks[0])?.focus({preventScroll:true});return}
   if(railLinks.includes(active)){
    let target=null;const index=railLinks.indexOf(active);
-   if(e.key==='ArrowUp'||e.key==='ArrowDown')target=railLinks[Math.max(0,Math.min(railLinks.length-1,index+(e.key==='ArrowDown'?1:-1)))];
-   else if(e.key==='ArrowRight'){
-    const hash=active.getAttribute('href'),section=hash?.startsWith('#')?document.getElementById(hash.slice(1)):null;
-    target=active.id==='tvSearch'?$('#search'):section?.querySelector('.tv-card-main,.watch-open')||section?.querySelector('#heroDetails,.home-custom summary,.chip,button:not(:disabled)')||$('#heroDetails');
-   }else if(e.key==='ArrowLeft')target=active;
-   e.preventDefault();if(target&&target.getClientRects().length){target.focus({preventScroll:true});if(!rail.contains(target))target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'})}return
+   if(e.key==='ArrowRight')target=railLinks[index+1]||$('#profileSwitch');
+   else if(e.key==='ArrowLeft')target=railLinks[Math.max(0,index-1)];
+   else if(e.key==='ArrowUp')target=active;
+   else if(e.key==='ArrowDown'){
+    const selected=rail.querySelector('a.active')||railLinks[0],hash=selected?.getAttribute('href'),section=hash?.startsWith('#')?document.getElementById(hash.slice(1)):null;
+    target=active.id==='tvSearch'?$('#search'):document.documentElement.classList.contains('atv-tv-searching')?($('#grid .tv-card-main')||$('#catalogQuick button')):section?.querySelector('.tv-card-main,.watch-open,#heroDetails,.home-custom summary,.chip,button:not(:disabled)')||$('#heroDetails');
+   }
+   e.preventDefault();if(target&&target.getClientRects().length){target.focus({preventScroll:true});if(!target.closest('.top'))target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'})}return
   }
   const target=tvCardDirectional(active,e.key);if(target){e.preventDefault();target.focus({preventScroll:true});target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});return}}
- const nodes=Array.from(scope.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),[tabindex="0"]')).filter(node=>!node.closest('[hidden],[inert]')&&node.getClientRects().length&&getComputedStyle(node).visibility!=='hidden'&&node.tabIndex>=0);
+ const nodes=Array.from(scope.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),[tabindex="0"]')).filter(node=>!node.closest('[hidden],[inert]')&&node.getClientRects().length&&getComputedStyle(node).visibility!=='hidden'&&node.tabIndex>=0&&!(ATV_TV_MODE&&node.closest('.tv-search-controls')&&!document.documentElement.classList.contains('atv-tv-searching')&&!node.closest('.tv-search-controls').matches(':focus-within')));
  if(!nodes.length)return;
  if(!nodes.includes(active)){if(active!==document.body&&active!==document.documentElement&&!(ATV_TV_MODE&&scope!==document))return;e.preventDefault();document.body.classList.add('tv-navigation');const target=ATV_TV_MODE&&scope!==document?(scope.querySelector('#atvEpisodes button.active')||nodes[0]):nodes[0];target.focus({preventScroll:true});target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});return}
 
  const originCard=ATV_TV_MODE?active.closest('.tv-catalog-card'):null;
  const items=nodes.filter(node=>node!==active&&!active.contains(node)&&!node.contains(active)&&!(ATV_TV_MODE&&scope===document&&(node.classList.contains('tv-card-list')||(originCard&&originCard.contains(node))))).map(node=>({node,rect:node.getBoundingClientRect()}));
- if(ATV_TV_MODE&&scope===document&&e.key==='ArrowLeft'&&!active.closest('.top')&&!active.closest('input,select,iframe')){const row=active.closest('.shelf-row,.watch-row,.grid');const cards=row?Array.from(row.querySelectorAll('.card,.watch-card,[tabindex="0"]')).filter(x=>!x.closest('[hidden]')):[];const first=cards[0];if(first&&(first===active||first.contains(active))&&row.scrollLeft<5){const link=$('.top nav a.active')||$('.top nav a');if(link){e.preventDefault();link.focus({preventScroll:true});return}}}
+ if(ATV_TV_MODE&&scope===document&&e.key==='ArrowLeft'&&!active.closest('.top')&&!active.closest('input,select,iframe')){const row=active.closest('.shelf-row,.watch-row,.grid');const cards=row?Array.from(row.querySelectorAll('.card,.watch-card,[tabindex="0"]')).filter(x=>!x.closest('[hidden]')):[];const first=cards[0];if(first&&(first===active||first.contains(active))&&row.scrollLeft<5){e.preventDefault();return}}
  if(ATV_TV_MODE&&scope.id==='modal'&&['ArrowDown','ArrowUp'].includes(e.key)){
   const down=e.key==='ArrowDown';let target=null;
   if(down&&active.closest('#atvEpisodes,.atv-page-buttons,#cinemaSeasons'))target=$('#atvTvJump');
