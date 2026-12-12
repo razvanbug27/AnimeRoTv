@@ -189,6 +189,23 @@ function monsterLaunchEmbed(meta){
   if(typeof meta?.coverImage?.large==='string'&&meta.coverImage.large.startsWith('https://'))embed.thumbnail={url:meta.coverImage.large};
   return embed;
 }
+function monsterRoles(config){
+  const wanted=['episodes','drama','horror'];
+  const missing=wanted.filter(key=>!config[key]);
+  if(missing.length)console.log('Monster opt-in roles not configured: '+missing.join(', '));
+  const available=[...new Set(wanted.map(key=>config[key]).filter(Boolean))];
+  console.log('Monster configured opt-in roles: '+wanted.filter(key=>config[key]).join(', '));
+  return available;
+}
+async function retryMonsterAnnouncement(){
+  const current=catalog(process.env.AFTER_SHA).find(a=>Number(a.id)===19);
+  const all=usable(current);
+  if(current?.completed!==true||all.length!==74)throw new Error('Monster catalog is incomplete');
+  await waitForMonsterRelease({a:current,all});
+  const meta=await metadata(current.id);
+  await send(monsterLaunchEmbed(meta),'anime',monsterRoles(configuredRoles()));
+  console.log('Monster announcement sent to anime-noi');
+}
 async function main(){
   if(process.env.EVENT_NAME==='workflow_dispatch'){
     if(process.env.TEST_KIND==='episode'){await testEpisode();return;}
@@ -210,7 +227,15 @@ async function main(){
     if(request.id!=='opm-s1-s3-2026-12-08'||request.everyone!==true)throw new Error('Invalid explicit OPM announcement request');
     await announceOnePunchMan();
   }
-  if(changed.includes('.github/oniko-test-request.json'))await testEpisode();
+  if(changed.includes('.github/oniko-test-request.json')){
+    const request=JSON.parse(execFileSync('git',['show',after+':.github/oniko-test-request.json'],{encoding:'utf8'}));
+    if(request.request==='monster-launch-recovery-49040950801'){
+      if(changed.includes('anime.json'))throw new Error('Monster recovery must not change catalog');
+      await retryMonsterAnnouncement();
+      return;
+    }
+    await testEpisode();
+  }
   if(!changed.includes('anime.json'))return;
   const subject=execFileSync('git',['show','-s','--format=%s',after],{encoding:'utf8'}).trim();
   if(subject.endsWith(' [no-oniko]')){console.log('Catalog announcement intentionally deferred for playback testing.');return;}
@@ -224,9 +249,7 @@ async function main(){
     const kind=classify(event,meta);
     if(Number(event.a.id)===19&&kind==='complete'&&event.all.length===74){
       await waitForMonsterRelease(event);
-      const roles=[config.episodes,config.drama,config.horror];
-      if(roles.some(id=>!id))throw new Error('Monster announcement: required opt-in roles missing; no announcement sent.');
-      announcements.push({id:event.a.id,channel:'anime',embed:monsterLaunchEmbed(meta),roles:[...new Set(roles)]});
+      announcements.push({id:event.a.id,channel:'anime',embed:monsterLaunchEmbed(meta),roles:monsterRoles(config)});
     }else if(Number(event.a.id)===11061&&kind==='complete'&&event.all.length===148){
       await waitForHxHRelease(event);
       const roles=[...new Set([...roleMentions(event,meta,kind,config),config.shonen].filter(Boolean))];
