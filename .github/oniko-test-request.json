@@ -1,4 +1,4 @@
 {
-  "request": "episode-simulation-2026-12-05",
-  "description": "Send one clearly labeled NANA E4 simulation, not a catalog update"
+  "request": "monster-launch-recovery-49040950801",
+  "description": "Send the previously unsent Monster launch notification exactly once; use configured opt-in roles only."
 }
