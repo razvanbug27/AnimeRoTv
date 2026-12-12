@@ -181,6 +181,125 @@ if [[ -f "$hxh_zip" ]]; then
   test "$(find public/subtitles/11061/season-1 -maxdepth 1 -name 'ep???-ro.srt' -type f | wc -l)" -eq 148
   rm -f "public/$hxh_zip"
 fi
+# Monster: user has confirmed permission to distribute these subtitles.
+monster_zip="subtitles/Monster-subtitles.zip"
+rm -f public/subtitles/www.subs.ro_monster-sezonul-1-2004.rar public/subtitles/www.subs.ro_monster-sezonul-1-2004.zip public/subtitles/Monster-subtitles.zip
+if [[ -f "$monster_zip" ]]; then
+  rm -rf public/subtitles/19
+  python3 - "$monster_zip" --output public/subtitles/19 --rights-cleared <<'MONSTER_PY'
+#!/usr/bin/env python3
+"""Validate and convert a rights-cleared local Monster SRT set to WebVTT.
+
+Accept a genuine ZIP or a local extracted directory. This tool neither downloads
+nor deploys any content. Use only subtitles you are authorized to distribute.
+"""
+import argparse
+from pathlib import Path
+import re
+import tempfile
+import zipfile
+
+NAME = re.compile(r"^\[AnimeKayo\] Monster - (\d{2}) - .+\.srt$", re.I)
+TIME = re.compile(r"^(\d{2}:\d{2}:\d{2},\d{3})[ \t]+-->[ \t]+(\d{2}:\d{2}:\d{2},\d{3})[ \t]*$")
+EXPECTED = set(range(1, 75))
+
+
+def milliseconds(stamp):
+    h, m, s, ms = map(int, re.split("[:,]", stamp))
+    if m >= 60 or s >= 60:
+        raise ValueError(f"Invalid timestamp: {stamp}")
+    return ((h * 60 + m) * 60 + s) * 1000 + ms
+
+
+def convert(text):
+    text = text.replace("\r\n", "\n").replace("\r", "\n").strip("\ufeff \n\t")
+    blocks = re.split(r"\n[ \t]*\n", text)
+    cues = []
+    previous = -1
+    for block in blocks:
+        lines = block.splitlines()
+        if len(lines) < 3 or not lines[0].strip().isdigit():
+            raise ValueError("Malformed SRT cue")
+        timing = TIME.fullmatch(lines[1].strip())
+        if not timing:
+            raise ValueError("Malformed SRT timing")
+        start, end = timing.groups()
+        start_ms, end_ms = milliseconds(start), milliseconds(end)
+        if end_ms <= start_ms or start_ms < previous:
+            raise ValueError("Invalid or out-of-order cue")
+        previous = start_ms
+        body = "\n".join(lines[2:]).strip()
+        if not body:
+            raise ValueError("Empty cue")
+        cues.append(f"{start.replace(',', '.')} --> {end.replace(',', '.')}\n{body}")
+    if not cues:
+        raise ValueError("No subtitle cues")
+    return "WEBVTT\n\n" + "\n\n".join(cues) + "\n", len(cues)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input", type=Path, help="Local ZIP archive or extracted subtitle directory")
+    parser.add_argument("--output", type=Path, required=True, help="New output directory")
+    parser.add_argument("--encoding", choices=["utf-8-sig", "cp1250", "cp1252"], default="utf-8-sig")
+    parser.add_argument("--rights-cleared", action="store_true", help="Confirm rights to use the subtitles")
+    args = parser.parse_args()
+    if not args.rights_cleared:
+        parser.error("Use --rights-cleared only if you have the required rights.")
+    if not args.input.exists() or args.output.exists():
+        parser.error("Input must exist and output must not exist.")
+    files = {}
+
+    def add(name, size, read):
+        match = NAME.fullmatch(Path(name).name)
+        if not match:
+            raise SystemExit(f"Unexpected subtitle filename: {name}")
+        episode = int(match[1])
+        if episode not in EXPECTED or episode in files:
+            raise SystemExit(f"Unexpected or duplicate episode: {episode}")
+        if not 0 < size < 500_000:
+            raise SystemExit(f"Unexpected subtitle size: episode {episode}")
+        files[episode] = read()
+
+    if args.input.is_dir():
+        for path in args.input.rglob("*"):
+            if not path.is_symlink() and path.is_file() and path.suffix.lower() == ".srt":
+                add(path.name, path.stat().st_size, path.read_bytes)
+    elif zipfile.is_zipfile(args.input):
+        with zipfile.ZipFile(args.input) as archive:
+            for info in archive.infolist():
+                if not info.is_dir() and info.filename.lower().endswith(".srt"):
+                    add(info.filename, info.file_size, lambda: archive.read(info))
+    else:
+        parser.error("Input is not a valid ZIP or directory.")
+    if set(files) != EXPECTED:
+        raise SystemExit(f"Missing episodes: {sorted(EXPECTED - set(files))}")
+    converted = {}
+    for episode, data in sorted(files.items()):
+        try:
+            content = data.decode(args.encoding).replace("\r\n", "\n").replace("\r", "\n").strip("\ufeff \n\t")
+            vtt, count = convert(content)
+            converted[episode] = (content + "\n", vtt, count)
+        except (UnicodeError, ValueError) as error:
+            raise SystemExit(f"Episode {episode}: {error}") from error
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=args.output.parent) as tmp:
+        staged = Path(tmp) / "validated"
+        staged.mkdir()
+        for episode, (srt, vtt, count) in converted.items():
+            (staged / f"ep{episode:02d}-ro.srt").write_text(srt, encoding="utf-8")
+            (staged / f"ep{episode:02d}-ro.vtt").write_text(vtt, encoding="utf-8")
+            print(f"Episode {episode:02d}: {count} cues")
+        staged.rename(args.output)
+    print(f"Validated and converted {len(converted)} episodes. Nothing published.")
+
+
+if __name__ == "__main__":
+    main()
+MONSTER_PY
+  test "$(find public/subtitles/19 -maxdepth 1 -name 'ep??-ro.srt' -type f | wc -l)" -eq 74
+  test "$(find public/subtitles/19 -maxdepth 1 -name 'ep??-ro.vtt' -type f | wc -l)" -eq 74
+fi
 if [[ -f assets/AnimeRoTv_Christmas_Final_No_Voice.mp4 ]]; then
   cp assets/AnimeRoTv_Christmas_Final_No_Voice.mp4 public/assets/xmas-intro.mp4
 elif [[ -f assets/xmas-intro.mp4 ]]; then
@@ -193,7 +312,7 @@ fi
 echo "Website files staged in public/"
 if [[ "${1:-}" == deploy ]]; then
   # Use an explicit config so a mistyped local public directory cannot deploy a placeholder.
-  printf '%s\n' '{"hosting":{"public":"public","ignore":["firebase.json","**/.*","**/node_modules/**"],"headers":[{"source":"/subtitles/5114/*.vtt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/vtt; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/5114/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30276/season-3/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30276/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/95479/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/11061/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]}]}}' > firebase-deploy.json
+  printf '%s\n' '{"hosting":{"public":"public","ignore":["firebase.json","**/.*","**/node_modules/**"],"headers":[{"source":"/subtitles/5114/*.vtt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/vtt; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/19/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/19/*.vtt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/vtt; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/5114/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30276/season-3/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30276/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/95479/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/11061/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]}]}}' > firebase-deploy.json
   test -s public/index.html && test -s public/tv.html && test -s public/tv.css
   firebase deploy --config firebase-deploy.json --only hosting --project anime-ro-tv
   if [[ -f "$fma_zip" ]]; then
@@ -294,6 +413,18 @@ if [[ "${1:-}" == deploy ]]; then
     done
     rm -rf "$hxh_tmp"
     echo "Verified all 148 HxH SRT URLs and headers"
+  fi
+  if [[ -f "$monster_zip" ]]; then
+    monster_tmp="$(mktemp -d)"
+    for ep in $(seq -w 1 74); do
+      path="subtitles/19/ep${ep}-ro.srt"
+      curl --fail --silent --show-error --retry 4 --retry-all-errors --connect-timeout 10 --max-time 20 -H 'Origin: https://bingeapi.st' -D "$monster_tmp/headers" "https://anime-ro-tv.web.app/$path" -o "$monster_tmp/subtitle"
+      cmp "$monster_tmp/subtitle" "public/$path"
+      grep -Eiq '^access-control-allow-origin:[[:space:]]*\*' "$monster_tmp/headers"
+      grep -Eiq '^content-type:[[:space:]]*text/plain' "$monster_tmp/headers"
+    done
+    rm -rf "$monster_tmp"
+    echo "Verified all 74 Monster SRT URLs and headers"
   fi
   curl --fail --silent --show-error --retry 4 https://anime-ro-tv.web.app/sitemap.txt | grep -Fx 'https://anime-ro-tv.web.app/'
 fi
