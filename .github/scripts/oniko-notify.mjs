@@ -159,6 +159,36 @@ function hxhLaunchEmbed(meta){
   if(typeof meta?.coverImage?.large==='string'&&meta.coverImage.large.startsWith('https://'))embed.thumbnail={url:meta.coverImage.large};
   return embed;
 }
+// Announce Monster only when its configured catalog and player rule are live.
+async function waitForMonsterRelease(event){
+  const expected=event.all;
+  if(expected.length!==74||!expected.every((e,i)=>Number(e.nr)===i+1&&Number(e.sezon)===1))throw new Error('Monster release incomplete');
+  for(let i=0;i<16;i++){
+    try{
+      const suffix='?oniko='+process.env.AFTER_SHA+'&attempt='+i;
+      const base='https://anime-ro-tv.web.app/';
+      const opts={cache:'no-store',signal:AbortSignal.timeout(10000)};
+      const [r,html,first,last]=await Promise.all([
+        fetch(base+'anime.json'+suffix,opts),fetch(base+'index.html'+suffix,opts),
+        fetch(base+'subtitles/19/ep01-ro.srt'+suffix,opts),
+        fetch(base+'subtitles/19/ep74-ro.srt'+suffix,opts)
+      ]);
+      if([r,html,first,last].every(x=>x.ok)){
+        const live=(await r.json()).find(a=>Number(a.id)===19);
+        const eps=usable(live);
+        const validSrt=x=>/^text\/plain\b/i.test(x.headers.get('content-type')||'')&&x.headers.get('access-control-allow-origin')==='*';
+        if(live?.completed===true&&eps.length===74&&expected.every(e=>eps.some(x=>epKey(x)===epKey(e)&&x.surse.some(s=>s.embed===e.surse[0].embed)))&&(await html.text()).includes('Monster: exact Romanian subtitle URLs')&&validSrt(first)&&validSrt(last)&&(await first.text()).includes('-->')&&(await last.text()).includes('-->'))return;
+      }
+    }catch{}
+    if(i<15)await sleep(25000);
+  }
+  throw new Error('Monster Firebase catalog not confirmed live; no announcement sent.');
+}
+function monsterLaunchEmbed(meta){
+  const embed={title:'🚨 ANIME NOU PE ANIMEROTV!',color:0xE53935,url:'https://anime-ro-tv.web.app/',description:'🧠 **MONSTER (2004)**\n\nUnul dintre cele mai apreciate thrillere psihologice din istoria anime-urilor!\n\n📺 **74 de episoade**\n🇷🇴 **Subtitrări în limba română**\n🎭 **Genuri:** Thriller, Dramă, Mister, Psihologic\n✅ **Serial complet**\n\nO singură decizie a neurochirurgului Kenzo Tenma îi schimbă întreaga viață și declanșează o poveste plină de mistere și dileme morale.\n\n👹 **Oniko recomandă:** Dacă ți-a plăcut Death Note, nu rata Monster!\n\n🌐 https://anime-ro-tv.web.app/\n\n❤️ **AnimeRoTV — Lumea anime, în limba ta.**',footer:{text:'Oniko • AnimeRoTV'},timestamp:new Date().toISOString()};
+  if(typeof meta?.coverImage?.large==='string'&&meta.coverImage.large.startsWith('https://'))embed.thumbnail={url:meta.coverImage.large};
+  return embed;
+}
 async function main(){
   if(process.env.EVENT_NAME==='workflow_dispatch'){
     if(process.env.TEST_KIND==='episode'){await testEpisode();return;}
@@ -192,7 +222,12 @@ async function main(){
     const fetched=await metadata(event.a.id);
     const meta={...fetched,synopsis:await synopsisFor(event.a,fetched)};
     const kind=classify(event,meta);
-    if(Number(event.a.id)===11061&&kind==='complete'&&event.all.length===148){
+    if(Number(event.a.id)===19&&kind==='complete'&&event.all.length===74){
+      await waitForMonsterRelease(event);
+      const roles=[config.episodes,config.drama,config.horror];
+      if(roles.some(id=>!id))throw new Error('Monster announcement: required opt-in roles missing; no announcement sent.');
+      announcements.push({id:event.a.id,channel:'anime',embed:monsterLaunchEmbed(meta),roles:[...new Set(roles)]});
+    }else if(Number(event.a.id)===11061&&kind==='complete'&&event.all.length===148){
       await waitForHxHRelease(event);
       const roles=[...new Set([...roleMentions(event,meta,kind,config),config.shonen].filter(Boolean))];
       announcements.push({id:event.a.id,channel:'anime',embed:hxhLaunchEmbed(meta),roles});
