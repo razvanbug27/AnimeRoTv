@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Validate and convert a rights-cleared local Monster SRT set to WebVTT.
 
-Extract the RAR into a private directory first. This tool neither downloads
-nor publishes any content. Use only subtitles you are authorized to distribute.
+Accept a genuine ZIP or a local extracted directory. This tool neither downloads
+nor deploys any content. Use only subtitles you are authorized to distribute.
 """
 import argparse
 from pathlib import Path
 import re
 import tempfile
+import zipfile
 
 NAME = re.compile(r"^\[AnimeKayo\] Monster - (\d{2}) - .+\.srt$", re.I)
 TIME = re.compile(r"^(\d{2}:\d{2}:\d{2},\d{3})[ \t]+-->[ \t]+(\d{2}:\d{2}:\d{2},\d{3})[ \t]*$")
@@ -49,42 +50,55 @@ def convert(text):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("input", type=Path, help="Local extracted subtitle directory")
-    parser.add_argument("--output", type=Path, required=True, help="New private output directory")
+    parser.add_argument("input", type=Path, help="Local ZIP archive or extracted subtitle directory")
+    parser.add_argument("--output", type=Path, required=True, help="New output directory")
     parser.add_argument("--encoding", choices=["utf-8-sig", "cp1250", "cp1252"], default="utf-8-sig")
     parser.add_argument("--rights-cleared", action="store_true", help="Confirm rights to use the subtitles")
     args = parser.parse_args()
     if not args.rights_cleared:
         parser.error("Use --rights-cleared only if you have the required rights.")
-    if not args.input.is_dir() or args.output.exists():
-        parser.error("Input must be an existing directory and output must not exist.")
+    if not args.input.exists() or args.output.exists():
+        parser.error("Input must exist and output must not exist.")
     files = {}
-    for path in args.input.rglob("*"):
-        if path.is_symlink() or not path.is_file() or path.suffix.lower() != ".srt":
-            continue
-        match = NAME.fullmatch(path.name)
+
+    def add(name, size, read):
+        match = NAME.fullmatch(Path(name).name)
         if not match:
-            raise SystemExit(f"Unexpected subtitle filename: {path.name}")
+            raise SystemExit(f"Unexpected subtitle filename: {name}")
         episode = int(match[1])
         if episode not in EXPECTED or episode in files:
             raise SystemExit(f"Unexpected or duplicate episode: {episode}")
-        if not 0 < path.stat().st_size < 500_000:
+        if not 0 < size < 500_000:
             raise SystemExit(f"Unexpected subtitle size: episode {episode}")
-        files[episode] = path
+        files[episode] = read()
+
+    if args.input.is_dir():
+        for path in args.input.rglob("*"):
+            if not path.is_symlink() and path.is_file() and path.suffix.lower() == ".srt":
+                add(path.name, path.stat().st_size, path.read_bytes)
+    elif zipfile.is_zipfile(args.input):
+        with zipfile.ZipFile(args.input) as archive:
+            for info in archive.infolist():
+                if not info.is_dir() and info.filename.lower().endswith(".srt"):
+                    add(info.filename, info.file_size, lambda: archive.read(info))
+    else:
+        parser.error("Input is not a valid ZIP or directory.")
     if set(files) != EXPECTED:
         raise SystemExit(f"Missing episodes: {sorted(EXPECTED - set(files))}")
-    # Complete validation before creating any final files.
     converted = {}
-    for episode, path in sorted(files.items()):
+    for episode, data in sorted(files.items()):
         try:
-            converted[episode] = convert(path.read_text(encoding=args.encoding))
+            content = data.decode(args.encoding).replace("\r\n", "\n").replace("\r", "\n").strip("\ufeff \n\t")
+            vtt, count = convert(content)
+            converted[episode] = (content + "\n", vtt, count)
         except (UnicodeError, ValueError) as error:
             raise SystemExit(f"Episode {episode}: {error}") from error
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=args.output.parent) as tmp:
         staged = Path(tmp) / "validated"
         staged.mkdir()
-        for episode, (vtt, count) in converted.items():
+        for episode, (srt, vtt, count) in converted.items():
+            (staged / f"ep{episode:02d}-ro.srt").write_text(srt, encoding="utf-8")
             (staged / f"ep{episode:02d}-ro.vtt").write_text(vtt, encoding="utf-8")
             print(f"Episode {episode:02d}: {count} cues")
         staged.rename(args.output)
