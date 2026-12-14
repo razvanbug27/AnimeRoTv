@@ -85,3 +85,43 @@ html:not(.atv-tv) #modal .close{top:max(8px,env(safe-area-inset-top,0px))}
 html:not(.atv-tv) #modal .atv-web-video-empty strong{font-size:clamp(17px,2.4vw,23px);line-height:1.3}
 html:not(.atv-tv) #modal .atv-web-video-empty p{white-space:normal;overflow-wrap:anywhere}
 html:not(.atv-tv) #modal .atv-web-video-empty{margin:auto;box-sizing:border-box}
+
+/* Web Settings 2.0 — separate from native TV settings. */
+html:not(.atv-tv)[data-web-view=settings] main>.atv-settings-hub,html:not(.atv-tv)[data-web-view=settings] main>.atv-settings-panel{box-sizing:border-box;width:min(100% - 32px,920px);margin:16px auto;padding:22px;border:1px solid #ffffff17;border-radius:18px;background:#15151c}
+html:not(.atv-tv)[data-web-view=settings] main>.atv-settings-hub{margin-top:30px;background:linear-gradient(130deg,#27141d,#15151c 65%);padding:clamp(20px,4vw,36px)}
+html:not(.atv-tv) .atv-settings-heading small{font-size:10px;font-weight:800;letter-spacing:.14em;color:#ff6b80}
+html:not(.atv-tv) .atv-settings-heading h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.04em;margin:8px 0}
+html:not(.atv-tv) .atv-settings-heading p,html:not(.atv-tv) .atv-settings-panel header p{color:#bab6c3;font-size:13px;margin:6px 0 14px;line-height:1.55}
+html:not(.atv-tv) .atv-settings-profile,html:not(.atv-tv) .atv-settings-sync{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid #ffffff17;border-radius:13px;background:#111118}
+html:not(.atv-tv) .atv-settings-profile>div:nth-child(2),html:not(.atv-tv) .atv-settings-sync>div{flex:1;min-width:0}
+html:not(.atv-tv) .atv-settings-profile strong,html:not(.atv-tv) .atv-settings-sync strong{display:block;color:white;overflow-wrap:anywhere}
+html:not(.atv-tv) .atv-settings-profile small,html:not(.atv-tv) .atv-settings-sync small{display:block;color:#b8b5c1;font-size:12px;line-height:1.4;margin-top:4px}
+html:not(.atv-tv) #atvSettingsAvatar{flex:0 0 54px;width:54px;height:54px;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:#3a1823}
+html:not(.atv-tv) #atvSettingsAvatar>*{width:100%;height:100%;max-width:54px;max-height:54px}
+html:not(.atv-tv) .atv-settings-nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+html:not(.atv-tv) .atv-settings-nav a{color:#f2eff5;background:#25212a;border:1px solid #ffffff15;border-radius:10px;padding:10px 14px;min-height:44px;display:flex;align-items:center;text-decoration:none;font-size:13px}
+html:not(.atv-tv) .atv-settings-nav a:focus-visible,html:not(.atv-tv) .atv-settings-nav a:hover{border-color:#ff6579;outline-offset:3px}
+html:not(.atv-tv) .atv-settings-panel h2{font-size:22px;letter-spacing:-.025em;margin:0 0 8px}
+html:not(.atv-tv) .atv-settings-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-top:1px solid #ffffff13}
+html:not(.atv-tv) .atv-settings-row label{flex:1;min-width:0}
+html:not(.atv-tv) .atv-settings-row label strong{display:block;font-size:15px;color:#fff}
+html:not(.atv-tv) .atv-settings-row label small{display:block;font-size:12px;line-height:1.45;color:#b8b5c1;margin-top:4px}
+html:not(.atv-tv) .atv-settings-switch{appearance:none;-webkit-appearance:none;flex-shrink:0;width:48px;height:28px;border:1px solid #ffffff30;border-radius:30px;background:#373540;position:relative;cursor:pointer;margin:8px 0}
+html:not(.atv-tv) .atv-settings-switch:before{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:transform .15s}
+html:not(.atv-tv) .atv-settings-switch:checked{background:#d72542}
+html:not(.atv-tv) .atv-settings-switch:checked:before{transform:translateX(20px)}
+html:not(.atv-tv) .atv-settings-switch:disabled{opacity:.5;cursor:default}
+html:not(.atv-tv) .atv-settings-switch:focus-visible{outline:2px solid #ff7b90;outline-offset:4px}
+html:not(.atv-tv) #atvSettingsSpeed{max-width:120px;min-height:44px;border:1px solid #ffffff26;border-radius:9px;background:#23212a;color:#fff;padding:6px 9px}
+html:not(.atv-tv) #atvSettingsSaveStatus,html:not(.atv-tv) #atvSettingsSyncStatus{font-size:12px;color:#e3bac5;margin:0;line-height:1.5}
+html:not(.atv-tv) #atvSettingsSaveStatus:empty{display:none}
+html:not(.atv-tv) .atv-settings-sync{flex-wrap:wrap}
+html:not(.atv-tv)[data-web-view=settings] #homeCustomize #atvSyncOpen{display:none}
+html:not(.atv-tv)[data-web-view=settings] #homeCustomize .home-custom{padding:0;background:transparent;border:0}
+html:not(.atv-tv)[data-web-view=settings] #homeCustomize summary{font-size:20px;font-weight:750;color:#fff;cursor:pointer}
+html:not(.atv-tv)[data-web-view=settings] #homeCustomize .home-shelf-option{background:#1d1c24;border:1px solid #ffffff12;padding:9px;border-radius:10px}
+html:not(.atv-tv)[data-web-view=settings] #homeCustomize .home-shelf-option label{font-size:13px}
+html:not(.atv-tv)[data-web-view=settings] #homeCustomize .home-shelf-option input{accent-color:#e92d47}
+html:not(.atv-tv)[data-web-view=settings] #homeCustomize .home-shelf-option button{min-width:44px;min-height:44px;padding:5px}
+@media(max-width:680px){html:not(.atv-tv)[data-web-view=settings] main>.atv-settings-hub,html:not(.atv-tv)[data-web-view=settings] main>.atv-settings-panel{width:calc(100% - 24px);padding:16px;margin:12px auto}html:not(.atv-tv) .atv-settings-profile{flex-wrap:wrap}html:not(.atv-tv) .atv-settings-profile .btn{width:100%}html:not(.atv-tv) .atv-settings-sync .btn{width:100%}html:not(.atv-tv) .atv-settings-nav a{font-size:12px;padding:9px 11px}html:not(.atv-tv) .atv-settings-row{gap:12px}html:not(.atv-tv) .atv-settings-row label strong{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html:not(.atv-tv) .atv-settings-switch:before{transition:none}}

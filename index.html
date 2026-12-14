@@ -2249,7 +2249,7 @@ $('#connectAchievements').onclick=()=>{$('#atvConnectMenu').close()};
 $('#profileAchievementsLink').onclick=()=>{hideProfiles();if(window.atvWebNavigate)window.atvWebNavigate('profileAchievements');else $('#profileAchievements').scrollIntoView({block:'start'});};
 
 function renderProfileStats(){
- renderAchievements();
+ window.atvRefreshWebSettings?.();renderAchievements();
  const root=$('#statsSummary');if(!root)return;root.replaceChildren();
  const m=Math.floor(playSeconds/60),marked=Object.values(episodeMarks).filter(x=>x===true).length;
  for(const [value,label] of [[Math.floor(m/60)+' h '+(m%60)+' min','Timp măsurat'],[String(marked),'Episoade marcate'],[String(favorites.length),'Favorite']]){
@@ -2694,21 +2694,53 @@ function setupWebStreaming(){
  const section=document.getElementById('continueWatching'),row=document.getElementById('watchRow');
  if(section&&row){const controls=document.createElement('div');controls.className='shelf-tools';for(const [delta,label] of [[-1,'Anterior'],[1,'Următor']]){const b=document.createElement('button');b.type='button';b.className='shelf-arrow';b.setAttribute('aria-label',label);b.textContent=delta<0?'‹':'›';b.onclick=()=>row.scrollBy({left:delta*row.clientWidth*.85,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});controls.append(b);}section.querySelector('.section-head')?.append(controls);}
  atvWebQuickLinks();
- setupWebRoutes();
+ setupWebSettings();setupWebRoutes();
 }
+// Web settings use the existing profile, playback and Sync state; no separate copies.
+function setupWebSettings(){
+ if(ATV_TV_MODE||document.getElementById('atvWebSettingsHub'))return;
+ const custom=$('#homeCustomize'),stats=$('#profileStats'),service=$('#serviceStatus');
+ if(!custom||!stats||!service)return;
+ const hub=document.createElement('section');hub.id='atvWebSettingsHub';hub.className='content atv-settings-hub';
+ hub.innerHTML='<header class="atv-settings-heading"><small>ANIMEROTV / PROJECT AESTHETIC</small><h1>Setări</h1><p>Personalizează experiența ta de vizionare.</p></header><div class="atv-settings-profile"><div id="atvSettingsAvatar" aria-hidden="true"></div><div><strong id="atvSettingsProfileName">Profilul meu</strong><small id="atvSettingsProfileType">Preferințe locale</small></div><button type="button" class="btn ghost" id="atvSettingsProfiles">Gestionează profilurile</button></div><nav class="atv-settings-nav" aria-label="Categorii setări"><a href="#atvWebPlaybackSettings">Redare</a><a href="#homeCustomize">Interfață</a><a href="#profileStats">Statistici</a><a href="#serviceStatus">Asistență</a><a href="#colinde">Radio</a></nav><div class="atv-settings-sync"><div><strong>AnimeRoTV Sync</strong><small>Conectează dispozitivele prin cod QR sau cod numeric.</small></div><button type="button" class="btn ghost" id="atvSettingsSync">Deschide Sync ›</button><p id="atvSettingsSyncStatus" role="status" hidden></p></div>';
+ custom.before(hub);
+ const play=document.createElement('section');play.id='atvWebPlaybackSettings';play.className='content atv-settings-panel';
+ play.innerHTML='<header><h2>Redare video</h2><p>Preferințe pentru profilul curent. Unele funcții sunt disponibile numai pentru video direct.</p></header><div class="atv-settings-row"><label for="atvSettingsAutoplay"><strong>Episodul următor automat</strong><small>Continuă automat când playerul video direct permite.</small></label><input id="atvSettingsAutoplay" type="checkbox" class="atv-settings-switch"></div><div class="atv-settings-row"><label for="atvSettingsEnding"><strong>Smart Ending</strong><small>Opțiuni pentru trecerea la următorul episod.</small></label><input id="atvSettingsEnding" type="checkbox" class="atv-settings-switch"></div><div class="atv-settings-row"><label for="atvSettingsShortcuts"><strong>Scurtături de tastatură</strong><small>Comenzi rapide pentru playerul compatibil.</small></label><input id="atvSettingsShortcuts" type="checkbox" class="atv-settings-switch"></div><div class="atv-settings-row"><label for="atvSettingsSpeed"><strong>Viteza implicită</strong><small>Pentru redarea video directă.</small></label><select id="atvSettingsSpeed"><option value="0.75">0,75×</option><option value="1">Normală</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></div><p id="atvSettingsSaveStatus" role="status"></p>';
+ custom.before(play);
+ for(const section of [custom,stats,service])section.classList.add('atv-settings-panel');
+ const summary=custom.querySelector('summary');if(summary)summary.textContent='Personalizarea paginii principale';
+ const prefs=[['atvSettingsAutoplay','autoplay'],['atvSettingsEnding','smartEnding'],['atvSettingsShortcuts','shortcuts']];
+ let avatarKey='';
+ window.atvRefreshWebSettings=()=>{
+  const p=profiles.find(x=>x.id===activeProfileId),key=p?p.id+':'+p.avatar:'none';
+  $('#atvSettingsProfileName').textContent=p?.name||'Niciun profil selectat';$('#atvSettingsProfileType').textContent=p?(p.kids?'Profil Kids · Preferințe locale':'Profil local · Preferințe personale'):'Alege un profil';
+  if(key!==avatarKey){avatarKey=key;const avatar=$('#atvSettingsAvatar');avatar.replaceChildren();if(p)avatar.append(avatarNode(p.avatar));else avatar.textContent='◉';}
+  for(const [id,k] of prefs){const input=$('#'+id);input.checked=!!playerPrefs[k];input.disabled=!p;}
+  $('#atvSettingsSpeed').value=String(preferredPlayerSpeed);$('#atvSettingsSpeed').disabled=!p;
+  $('#atvSettingsSync').disabled=!p;
+ };
+ const status=msg=>{$('#atvSettingsSaveStatus').textContent=msg;};
+ for(const [id,k] of prefs)$('#'+id).onchange=e=>{if(!profiles.some(p=>p.id===activeProfileId))return;const next=cleanPlayerPrefs({...playerPrefs,[k]:e.target.checked});if(writeLocal(profileKey(PLAYER_PREFS_KEY),next)){playerPrefs=next;status('Preferințe salvate.');}else{e.target.checked=!!playerPrefs[k];status('Nu s-a putut salva preferința.');}};
+ $('#atvSettingsSpeed').onchange=e=>{if(!profiles.some(p=>p.id===activeProfileId))return;const next=safePlayerSpeed(Number(e.target.value));if(writeLocal(profileKey(PLAYER_SPEED_KEY),next)){preferredPlayerSpeed=next;status('Preferințe salvate.');}else{e.target.value=String(preferredPlayerSpeed);status('Nu s-a putut salva preferința.');}};
+ $('#atvSettingsProfiles').onclick=()=>$('#profileSwitch').click();
+ $('#atvSettingsSync').onclick=()=>{const result=$('#atvSettingsSyncStatus');if(typeof window.atvOpenSync==='function'){result.hidden=true;window.atvOpenSync();}else{result.hidden=false;result.textContent='Sync nu este disponibil momentan. Reîncarcă pagina.';}};
+ const menu=$('#atvConnectMenu'),link=document.createElement('a');link.href='#setari';link.className='connect-link';link.innerHTML='<span class="connect-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></span><span class="connect-copy"><strong>Setări</strong><small>Redare, interfață, profil și Sync</small></span><span class="connect-end" aria-hidden="true">›</span>';link.onclick=()=>menu.close();menu.querySelector('.connect-head').after(link);
+ window.atvRefreshWebSettings();
+}
+
 // The browser and phone have distinct browsing screens; Android TV keeps its own navigation.
 function setupWebRoutes(){
  if(ATV_TV_MODE||window.atvWebNavigate)return;
  const main=document.querySelector('main'),root=document.documentElement;
- const groups={home:['home','atvWebCollections','continueWatching','homeShelves','atvRecentEpisodes'],catalog:['genres','catalog'],favorites:['favorites'],settings:['homeCustomize','profileStats','serviceStatus','colinde']};
+ const groups={home:['home','atvWebCollections','continueWatching','homeShelves','atvRecentEpisodes'],catalog:['genres','catalog'],favorites:['favorites'],settings:['atvWebSettingsHub','atvWebPlaybackSettings','homeCustomize','profileStats','serviceStatus','colinde']};
  for(const [group,ids] of Object.entries(groups))for(const id of ids){const el=document.getElementById(id);if(el&&el.parentElement===main)el.dataset.webSection=group;}
- const routeNames={home:'home',catalog:'catalog',seriale:'catalog',filme:'catalog',disponibile:'catalog',cautare:'catalog',favorites:'favorites',setari:'settings',profileStats:'settings',profileAchievements:'settings',serviceStatus:'settings',homeCustomize:'settings',colinde:'settings',genres:'catalog',continueWatching:'home',homeShelves:'home',atvRecentEpisodes:'home'};
+ const routeNames={home:'home',catalog:'catalog',seriale:'catalog',filme:'catalog',disponibile:'catalog',cautare:'catalog',favorites:'favorites',setari:'settings',atvWebPlaybackSettings:'settings',profileStats:'settings',profileAchievements:'settings',serviceStatus:'settings',homeCustomize:'settings',colinde:'settings',genres:'catalog',continueWatching:'home',homeShelves:'home',atvRecentEpisodes:'home'};
  const current=()=>location.hash.slice(1)||'home';
  function groupFor(name){return routeNames[name]||(/^atv-shelf-\d+$/.test(name)?'home':null);}
  function focusTop(){window.scrollTo({top:0,behavior:'auto'});}
  function setView(name,{reset=true,scroll=true}={}){
   const group=groupFor(name);if(!group)return false;
-  root.dataset.webView=group;root.dataset.webRoute=name;if(group!=='home')syncHeroTrailer();
+  root.dataset.webView=group;root.dataset.webRoute=name;if(group!=='home')syncHeroTrailer();if(group==='settings'){if(search.trim()){search='';$('#search').value='';render();}window.atvRefreshWebSettings?.();if(name==='homeCustomize')$('#homeCustomize details').open=true;}
   if(reset){
    if(name==='seriale')selectDiscovery('all','TV');
    else if(name==='filme')selectDiscovery('all','MOVIE');
@@ -2720,10 +2752,10 @@ function setupWebRoutes(){
   if(heading)heading.textContent=name==='seriale'?'Seriale anime':name==='filme'?'Filme anime':name==='disponibile'?'Anime disponibile':name==='cautare'?'Rezultatele căutării':'Catalog anime';
   for(const link of document.querySelectorAll('.top nav a,.bottom-nav a')){
    const target=link.getAttribute('href')?.slice(1);
-   const active=target===name||(group==='home'&&target==='home')||(link.closest('.bottom-nav')&&group==='catalog'&&target==='catalog');
+   const active=target===name||(group==='home'&&target==='home')||(link.closest('.bottom-nav')&&group==='catalog'&&target==='catalog')||(group==='settings'&&(target==='setari'||target==='atvConnectMenu'));
    link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
   }
-  if(scroll){const target=document.getElementById(name);if(['profileAchievements','profileStats','serviceStatus','homeCustomize','colinde','genres','continueWatching','homeShelves','atvRecentEpisodes'].includes(name)||/^atv-shelf-\d+$/.test(name)){requestAnimationFrame(()=>target?.scrollIntoView({block:'start',behavior:'auto'}));}else focusTop();}
+  if(scroll){const target=document.getElementById(name);if(['atvWebPlaybackSettings','profileAchievements','profileStats','serviceStatus','homeCustomize','colinde','genres','continueWatching','homeShelves','atvRecentEpisodes'].includes(name)||/^atv-shelf-\d+$/.test(name)){requestAnimationFrame(()=>target?.scrollIntoView({block:'start',behavior:'auto'}));}else focusTop();}
   atvWebQuickLinks();return true;
  }
  function navigate(name,{reset=true,scroll=true,replace=false}={}){
@@ -2733,7 +2765,7 @@ function setupWebRoutes(){
  }
  window.atvWebNavigate=navigate;
  $('#navSeries').href='#seriale';$('#navMovies').href='#filme';$('#navReady').href='#disponibile';$('#navReady').textContent='Disponibile';
- const nav=$('.top nav');const settings=document.createElement('a');settings.href='#setari';settings.textContent='Mai multe';settings.className='atv-web-more-link';nav.append(settings);
+ const nav=$('.top nav');const settings=document.createElement('a');settings.href='#setari';settings.textContent='Setări';settings.className='atv-web-more-link';nav.append(settings);
  const footer=document.querySelector('body>.footer');if(footer){const links=document.createElement('span');links.className='atv-web-footer-links';for(const [label,hash] of [['Personalizare','#homeCustomize'],['Profil și realizări','#profileStats'],['Asistență și stare servicii','#serviceStatus'],['Radio de Crăciun','#colinde']]){const link=document.createElement('a');link.textContent=label;link.href=hash;links.append(link);}footer.append(links);}
  document.addEventListener('click',e=>{const link=e.target.closest?.('a[href^="#"]');if(!link||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;const name=link.getAttribute('href').slice(1);if(!groupFor(name))return;e.preventDefault();navigate(name,{reset:!['genres','continueWatching','homeShelves','atvRecentEpisodes'].includes(name)&&!/^atv-shelf-\d+$/.test(name)});});
  const catalogButton=$('#home .hero-secondary');if(catalogButton)catalogButton.onclick=()=>navigate('catalog');
@@ -3782,7 +3814,7 @@ loadAnime();refreshSourceCounts();
 @media(max-width:850px){.api-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.api-tile img{height:190px}}
 @media(max-width:520px){.api-section{padding:20px 17px}.api-grid{gap:10px}.api-tile img{height:165px}.trace-result{grid-template-columns:1fr}.api-heading h2{font-size:18px}}
 </style>
-<link rel="stylesheet" href="./assets/web-aesthetic.css?v=2">
+<link rel="stylesheet" href="./assets/web-aesthetic.css?v=3">
 
 <section class="api-section" id="discover">
  <div class="api-heading"><div><h2>Mai multe universuri anime</h2><p>Mai multe titluri, cu postere și informații despre fiecare anime.</p></div></div>
