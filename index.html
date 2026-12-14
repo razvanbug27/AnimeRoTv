@@ -3102,15 +3102,16 @@ function initATVPlayer(a,resume=null){
  get('cinemaEpisodesTab').onclick=()=>selectCinemaTab('episodes');get('cinemaSeasonsTab').onclick=()=>selectCinemaTab('seasons');
  refreshSeasons();
  const stage=get('atvStage'),expand=get('atvExpand'),hint=get('atvStageHint'),playButton=get('atvPlay');
- const recovery=document.createElement('div');recovery.className='atv-recovery-panel';recovery.hidden=true;recovery.innerHTML='<p class="atv-recovery-message" role="status" aria-live="polite"></p><div class="atv-recovery-actions"><button type="button" class="btn ghost">↻ Reîncearcă redarea</button><button type="button" class="btn ghost">Copiază raportul</button></div><p class="atv-recovery-status" role="status"></p>';get('atvScreen').after(recovery);const recoveryMessage=recovery.querySelector('.atv-recovery-message'),recoveryButtons=recovery.querySelectorAll('button'),recoveryStatus=recovery.querySelector('.atv-recovery-status');
- function clearRecovery(){recovery.hidden=true;recoveryMessage.textContent='';recoveryStatus.textContent='';recovery.querySelector('.atv-report-text')?.remove();recoveryButtons[0].onclick=null;recoveryButtons[1].onclick=null;}
+ const recovery=document.createElement('div');recovery.className='atv-recovery-panel';recovery.hidden=true;recovery.innerHTML='<p class="atv-recovery-message" role="status" aria-live="polite"></p><div class="atv-recovery-actions"><button type="button" class="btn ghost">↻ Reîncearcă redarea</button><button type="button" class="btn ghost">Copiază raportul</button><button type="button" class="btn ghost">Închide</button></div><p class="atv-recovery-status" role="status"></p>';get('atvScreen').after(recovery);const recoveryMessage=recovery.querySelector('.atv-recovery-message'),recoveryButtons=recovery.querySelectorAll('button'),recoveryStatus=recovery.querySelector('.atv-recovery-status');
+ function clearRecovery(){const restore=recovery.contains(document.activeElement);recovery.hidden=true;recoveryMessage.textContent='';recoveryStatus.textContent='';recovery.querySelector('.atv-report-text')?.remove();recoveryButtons[0].onclick=null;recoveryButtons[1].onclick=null;if(restore){const target=ATV_TV_MODE&&stage.classList.contains('expanded')?get('cinemaPause'):get('atvRetry');if(target&&!target.disabled&&!target.closest('[hidden]'))target.focus({preventScroll:true});else get('atvExpand')?.focus({preventScroll:true});}}
+ recoveryButtons[2].onclick=clearRecovery;
  const autoplayBox=get('atvAutoplay'),smartBox=get('atvSmartEnding'),shortcutBox=get('atvShortcuts'),theater=get('atvTheater'),externalNext=get('atvExternalNext');
  let tvJump=null,tvEnter=null,tvRetry=null,tvReturn=null,tvScroll=0,tvBarTimer=null;
  function tvHideControls(){
   if(!ATV_TV_MODE||!stage.classList.contains('expanded'))return;
   const video=screen.querySelector('video'),frame=screen.querySelector('iframe');
   if(!frame&&(!video||video.paused))return;
-  if(stage.querySelector('#cinemaTvSettings:not([hidden]),.tv-next-card'))return;
+  if(stage.querySelector('#cinemaTvSettings:not([hidden]),.tv-next-card,.atv-recovery-panel:not([hidden])'))return;
   const active=document.activeElement;
   if(active?.closest('.atv-stage-bar,#cinemaOverlay'))stage.focus({preventScroll:true});
   clearTimeout(tvBarTimer);stage.classList.add('tv-controls-hidden');
@@ -3195,7 +3196,7 @@ function initATVPlayer(a,resume=null){
   const controls=get('atvDirectControls'),speed=get('atvSpeed'),quality=get('atvQuality'),retry=get('atvRetry'),info=get('atvStreamInfo');
   controls.hidden=false;speed.value=String(preferredPlayerSpeed);el.playbackRate=preferredPlayerSpeed;quality.replaceChildren();option(quality,-1,'Automată');quality.disabled=true;retry.hidden=true;info.textContent='Se încarcă...';
   let hls=null,disposed=false,stallTimer=null;const current=()=>!disposed&&screen.isConnected&&screen.contains(el);const clearStall=()=>{clearTimeout(stallTimer);stallTimer=null;};
-  function showRecovery(message,reason){if(!current())return;persistProgress();recovery.hidden=false;recoveryMessage.textContent=message;recoveryButtons[0].onclick=()=>{if(current())play(e,label,demo)};recoveryButtons[0].disabled=navigator.onLine===false;recoveryButtons[1].onclick=()=>atvCopyReport(reason,recoveryStatus,recovery);if(ATV_TV_MODE){tvShowControls();}retry.hidden=false;}
+  function showRecovery(message,reason){if(!current())return;const wasHidden=recovery.hidden;persistProgress();recovery.hidden=false;recoveryMessage.textContent=message;recoveryButtons[0].onclick=()=>{if(current())play(e,label,demo)};recoveryButtons[0].disabled=navigator.onLine===false;recoveryButtons[1].onclick=()=>atvCopyReport(reason,recoveryStatus,recovery);if(ATV_TV_MODE){tvShowControls();if(wasHidden&&stage.classList.contains('expanded'))(recoveryButtons[0].disabled?recoveryButtons[1]:recoveryButtons[0]).focus({preventScroll:true});}retry.hidden=false;}
   function offline(){if(current()){clearStall();showRecovery('Conexiune întreruptă. Progresul disponibil a fost păstrat.','offline');}}
   function online(){if(current()&&!recovery.hidden){recoveryMessage.textContent='Conexiunea a revenit. Poți reîncerca de la progresul salvat.';recoveryButtons[0].disabled=false;}}
   window.addEventListener('offline',offline);window.addEventListener('online',online);
@@ -3453,6 +3454,7 @@ document.addEventListener('keydown',e=>{
  if(!ATV_TV_MODE||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter',' '].includes(e.key))return;
  const stage=document.querySelector('#modal.open #atvStage.expanded');if(!stage)return;
  const active=document.activeElement,frame=stage.querySelector('iframe'),video=stage.querySelector('video');
+ const recovery=stage.querySelector('.atv-recovery-panel:not([hidden])');if(recovery){const controls=[...recovery.querySelectorAll('button:not(:disabled),textarea')].filter(n=>n.getClientRects().length&&!n.closest('[hidden]'));if(!controls.length)return;if(['Enter',' '].includes(e.key)){if(controls.includes(active))return;e.preventDefault();e.stopImmediatePropagation();controls[0].focus({preventScroll:true});return;}e.preventDefault();e.stopImmediatePropagation();const i=controls.indexOf(active),step=['ArrowLeft','ArrowUp'].includes(e.key)?-1:1;controls[i<0?0:(i+step+controls.length)%controls.length].focus({preventScroll:true});return;}
  if(active!==frame&&stage.classList.contains('tv-controls-hidden')){
   e.preventDefault();e.stopImmediatePropagation();stage.atvShowControls?.();
   (frame?stage.querySelector('#atvExternalNext:not([hidden])')||stage.querySelector('#atvTvEnter:not(:disabled)')||stage.querySelector('#atvExpand'):stage.querySelector('#cinemaPause'))?.focus({preventScroll:true});
@@ -3851,7 +3853,7 @@ loadAnime();refreshSourceCounts();
 @media(max-width:850px){.api-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.api-tile img{height:190px}}
 @media(max-width:520px){.api-section{padding:20px 17px}.api-grid{gap:10px}.api-tile img{height:165px}.trace-result{grid-template-columns:1fr}.api-heading h2{font-size:18px}}
 </style>
-<link rel="stylesheet" href="./assets/web-aesthetic.css?v=6">
+<link rel="stylesheet" href="./assets/web-aesthetic.css?v=7">
 
 <section class="api-section" id="discover">
  <div class="api-heading"><div><h2>Mai multe universuri anime</h2><p>Mai multe titluri, cu postere și informații despre fiecare anime.</p></div></div>
