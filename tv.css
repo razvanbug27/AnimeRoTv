@@ -530,3 +530,6 @@ html.atv-tv.atv-fluid-performance :focus-visible{outline:3px solid #fff!importan
 html.atv-tv.atv-fluid-smooth .tv-card-main .tv-card-play-mark{transition:opacity 140ms ease!important}
 html.atv-tv.atv-fluid-smooth .tv-card-main:focus-visible .tv-card-play-mark{opacity:1}
 @media(prefers-reduced-motion:reduce){html.atv-tv.atv-fluid-smooth .tv-card-main .tv-card-play-mark{transition:none!important}}
+
+/* Android APK only: video catalog, no web radio or decorative music toggle. */
+html.atv-apk-video-only #colinde,html.atv-apk-video-only #musicToggle,html.atv-apk-video-only a[href='#colinde']{display:none!important}

@@ -18,6 +18,8 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.layout.ContentScale
+import coil.compose.AsyncImage
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
@@ -41,12 +43,13 @@ internal fun NativeSettingsScreen(rows: List<TvSetting>, revision: Int, onClose:
     val muted = Color(0xFFB7B4C0)
     val compact = LocalConfiguration.current.screenHeightDp < 420
     var openRows by remember { mutableIntStateOf(0) }
+    val sectionIcon = mapOf("Project Fluid" to "⚡", "Redare" to "▶", "Subtitrări" to "CC", "Interfață" to "▣", "Profiluri" to "◎", "Sync" to "↻", "Actualizări" to "↓", "Despre" to "ⓘ", "Telecomandă" to "✥", "Sistem" to "⚙")
     MaterialTheme(colorScheme = darkColorScheme(primary = red, background = Color(0xFF0B0B10))) {
-        Column(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF201016), Color(0xFF0B0B10), Color(0xFF101016)))).padding(if (compact) 14.dp else 24.dp)) {
+        Column(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF291018), Color(0xFF0B0B10), Color(0xFF220B14)))).padding(if (compact) 14.dp else 24.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 androidx.compose.foundation.Image(painter = androidx.compose.ui.res.painterResource(R.drawable.animerotv_icon), contentDescription = null, modifier = Modifier.size(if (compact) 36.dp else 48.dp).clip(RoundedCornerShape(10.dp)))
                 Column(Modifier.weight(1f)) {
-                    Text("ANIMEROTV  /  NATIVE EXPERIENCE", color = red, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                    Text("AnimeRoTV  /  APK ANDROID TV", color = red, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                     Text("Setări 2.0", color = Color.White, fontSize = if (compact) 24.sp else 32.sp, fontWeight = FontWeight.Black)
                 }
                 Text("Android TV", color = muted, fontSize = 12.sp)
@@ -54,7 +57,7 @@ internal fun NativeSettingsScreen(rows: List<TvSetting>, revision: Int, onClose:
             }
             Spacer(Modifier.height(12.dp))
             Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-                LazyColumn(Modifier.width((LocalConfiguration.current.screenWidthDp * .28f).coerceIn(145f, 260f).dp).fillMaxHeight(),
+                LazyColumn(Modifier.width((LocalConfiguration.current.screenWidthDp *  .23f).coerceIn(130f, 240f).dp).fillMaxHeight(),
                     verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     itemsIndexed(sections, key = { _, section -> section }) { index, section ->
                         var focused by remember(section) { mutableStateOf(false) }
@@ -69,17 +72,19 @@ internal fun NativeSettingsScreen(rows: List<TvSetting>, revision: Int, onClose:
                                     true
                                 } else false
                             }.clip(shape).onFocusChanged { focused = it.isFocused }
-                            .background(if (focused) Color.White else if (active) Color(0xFF39202A) else Color(0xFF19191F))
+                            .background(if (focused) Color(0xFF9B112B) else if (active) Color(0xFF451625) else Color(0xFF1B151C))
+                            .border(if (focused) 2.dp else 1.dp, if (focused) Color(0xFFFF8796) else if (active) red else Color(0xFF30242B), shape)
                             .clickable { selected = section; openRows++ }.padding(horizontal = 10.dp, vertical = if (compact) 8.dp else 12.dp),
                             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Box(Modifier.width(3.dp).height(18.dp).background(if (active || focused) red else Color.Transparent, RoundedCornerShape(2.dp)))
-                            Text(section, modifier = Modifier.weight(1f), color = if (focused) Color.Black else Color.White, fontSize = 13.sp, fontWeight = if (active) FontWeight.Bold else FontWeight.Medium)
-                            Text("›", color = if (focused) Color.Black else muted)
+                            Text(sectionIcon[section] ?: "·", color = if (focused || active) Color.White else red, fontSize = 15.sp, fontWeight = FontWeight.Bold, modifier = Modifier.width(22.dp))
+                            Text(section, modifier = Modifier.weight(1f), color = Color.White, fontSize = 13.sp, fontWeight = if (active) FontWeight.Bold else FontWeight.Medium)
+                            Text("›", color = muted)
                         }
                     }
                 }
-                Column(Modifier.weight(1f).fillMaxHeight().background(Color(0xFF15151C), RoundedCornerShape(14.dp)).padding(if (compact) 10.dp else 16.dp)) {
-                    Text(selectedSection, color = Color.White, fontSize = if (compact) 20.sp else 25.sp, fontWeight = FontWeight.Bold)
+                Column(Modifier.weight(1f).fillMaxHeight().background(Color(0xFF151219), RoundedCornerShape(14.dp)).padding(if (compact) 10.dp else 16.dp)) {
+                    Text(" /  " + selectedSection, color = Color.White, fontSize = if (compact) 20.sp else 25.sp, fontWeight = FontWeight.Bold)
                     Text("Alege o opțiune pentru a modifica experiența aplicației.", color = muted, fontSize = 11.sp)
                     Spacer(Modifier.height(10.dp))
                     key(selectedSection) {
@@ -98,15 +103,24 @@ internal fun NativeSettingsScreen(rows: List<TvSetting>, revision: Int, onClose:
                                     .border(if (focused) 2.dp else 1.dp, if (focused) Color.White else Color(0xFF30303A), shape)
                                     .clickable { onAction(row.action) }.padding(horizontal = 12.dp, vertical = if (compact) 8.dp else 11.dp),
                                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    Box(Modifier.size(if (compact) 30.dp else 38.dp).background(Color(0xFF4A1A29), RoundedCornerShape(8.dp)), contentAlignment = Alignment.Center) {
+                                        Text(sectionIcon[row.section] ?: "·", color = red, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                                    }
                                     Column(Modifier.weight(1f)) {
                                         Text(row.title, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                                         Text(row.detail, color = muted, fontSize = 11.sp)
                                     }
-                                    Text(row.value, color = if (focused) Color.White else red, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                                    Text(row.value, color = if (focused) Color.White else Color(0xFFFFA0AB), fontSize = 12.sp, fontWeight = FontWeight.Bold, modifier = Modifier.background(Color(0xFF351B25), RoundedCornerShape(7.dp)).padding(horizontal = 8.dp, vertical = 5.dp))
                                     Text("›", color = muted, fontSize = 19.sp)
                                 }
                             }
                         }
+                    }
+                }
+                if (LocalConfiguration.current.screenWidthDp >= 650) {
+                    Box(Modifier.width((LocalConfiguration.current.screenWidthDp * .21f).coerceIn(128f, 250f).dp).fillMaxHeight().clip(RoundedCornerShape(16.dp)).background(Brush.verticalGradient(listOf(Color(0xFF46121F), Color(0xFF160D13)))), contentAlignment = Alignment.Center) {
+                        AsyncImage(model = "file:///android_asset/sync-oniko.webp", contentDescription = "Oniko", modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+                        Text("ONIKO  •  TV", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold, modifier = Modifier.align(Alignment.BottomCenter).background(Color(0xCC140B11), RoundedCornerShape(7.dp)).padding(8.dp))
                     }
                 }
             }

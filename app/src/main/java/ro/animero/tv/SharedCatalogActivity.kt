@@ -965,6 +965,7 @@ class SharedCatalogActivity : ComponentActivity() {
                                 directPlaying = message.data == "playing"
                             }
                             "settings" -> if (canUseCursor() && !externalPlayerOpen && !directPlaying && fullscreenView == null) showNativeSettings(true)
+                            "settings-full" -> if (canUseCursor() && !externalPlayerOpen && !directPlaying && fullscreenView == null) showNativeSettings(false)
                             "surface" -> { if (ambientPanel != null) hideAmbient(false); resetAmbientTimer(); if (nativeScanRunning) root.post { scanNativeHome() } }
                         }
                         if (introPlayer == null && fullscreenView == null) {
@@ -1115,23 +1116,27 @@ class SharedCatalogActivity : ComponentActivity() {
             val autoUpdate = nativePrefs.getBoolean("autoUpdate", true)
             val rows = listOf(
                 TvSetting("Project Fluid", "Mod de performanță", fluidMode(), "Adaptiv, Performanță sau Ultra Smooth", "fluidMode"),
-                TvSetting("Project Fluid", "Test telecomandă", "Deschide", "Verifică butoanele primite de Android", "remoteTest"),
-                TvSetting("Navigare", "Viteză cursor", listOf("Lent", "Normal", "Rapid")[(speed - 1).coerceIn(0, 2)], "Pentru playerul extern", "speed"),
-                TvSetting("Navigare", "Ascundere cursor", idle.toString() + " sec", "Timp de inactivitate", "idle"),
-                TvSetting("Anime Ambient 2.0", "Pornire automată", if (ambient) "Activată" else "Dezactivată", "Numai în meniu, nu în player", "ambient"),
-                TvSetting("Anime Ambient 2.0", "După inactivitate", minutes.toString() + " min", "Alege 1, 3, 5, 10, 15 sau 30 de minute", "minutes"),
-                TvSetting("Anime Ambient 2.0", "Temă", theme, "Anotimpuri, Fuji și peisaje japoneze", "ambientTheme"),
-                TvSetting("Anime Ambient 2.0", "Ceas și dată", if (nativePrefs.getBoolean("ambientClock", true)) "Afișate" else "Ascunse", "Poziție schimbată periodic", "ambientClock"),
-                TvSetting("Anime Ambient 2.0", "Animații", if (nativePrefs.getBoolean("ambientMotion", true)) "Activate" else "Dezactivate", "Mișcare discretă sau imagine statică", "ambientMotion"),
-                TvSetting("Anime Ambient 2.0", "Sunet ambiental", if (sound) "Activat" else "Dezactivat", "Ambianță discretă, opțională", "ambientSound"),
-                TvSetting("Anime Ambient 2.0", "Previzualizare", "Deschide", "Ceas și peisaj animat", "preview"),
+                TvSetting("Project Fluid", "Ghid de bun venit", "Deschide", "Revezi configurarea inițială", "firstLaunch"),
+                TvSetting("Redare", "Viteză cursor", listOf("Lent", "Normal", "Rapid")[(speed - 1).coerceIn(0, 2)], "Pentru playerul extern", "speed"),
+                TvSetting("Redare", "Ascundere cursor", idle.toString() + " sec", "Timp de inactivitate", "idle"),
+                TvSetting("Redare", "Mini-player PiP", "Deschide", "Doar pentru video direct compatibil", "pip"),
+                TvSetting("Subtitrări", "Subtitrări video", "Română dacă există", "Disponibilitatea și sincronizarea depind de sursa video", "subtitleHelp"),
+                TvSetting("Interfață", "Personalizează catalogul", "Deschide", "Alege ordinea secțiunilor pentru profilul curent", "customize"),
+                TvSetting("Interfață", "Pornire automată Anime Ambient", if (ambient) "Activată" else "Dezactivată", "Numai în meniu, nu în player", "ambient"),
+                TvSetting("Interfață", "După inactivitate", minutes.toString() + " min", "Alege 1, 3, 5, 10, 15 sau 30 de minute", "minutes"),
+                TvSetting("Interfață", "Temă", theme, "Anotimpuri, Fuji și peisaje japoneze", "ambientTheme"),
+                TvSetting("Interfață", "Ceas și dată", if (nativePrefs.getBoolean("ambientClock", true)) "Afișate" else "Ascunse", "Poziție schimbată periodic", "ambientClock"),
+                TvSetting("Interfață", "Animații", if (nativePrefs.getBoolean("ambientMotion", true)) "Activate" else "Dezactivate", "Mișcare discretă sau imagine statică", "ambientMotion"),
+                TvSetting("Interfață", "Sunet ambiental", if (sound) "Activat" else "Dezactivat", "Ambianță discretă, opțională", "ambientSound"),
+                TvSetting("Interfață", "Previzualizare", "Deschide", "Ceas și peisaj animat", "preview"),
+                TvSetting("Profiluri", "Schimbă profilul", "Deschide", "Selectează sau gestionează profilurile locale", "profiles"),
+                TvSetting("Sync", "AnimeRoTV Sync", "Deschide", "Asociază dispozitive prin cod QR sau cod numeric", "sync"),
                 TvSetting("Actualizări", "Verificare automată", if (autoUpdate) "Activată" else "Dezactivată", "O dată pe zi, din GitHub Releases", "autoUpdate"),
                 TvSetting("Actualizări", "Update Center", "Deschide", "Versiune instalată, ultima versiune oficială și noutăți", "updateNow"),
+                TvSetting("Telecomandă", "Test telecomandă", "Deschide", "Verifică butoanele primite de Android", "remoteTest"),
                 TvSetting("Telecomandă", "Scurtături", "Ajutor", "Funcționează fără taste colorate", "remoteHelp"),
                 TvSetting("Sistem", "Diagnosticare", "Deschide", "Rețea, RAM și WebView", "diagnostics"),
                 TvSetting("Sistem", "Curăță cache-ul", "Deschide", "Păstrează profilurile și istoricul", "cache"),
-                TvSetting("Sistem", "Mini-player PiP", "Deschide", "Doar pentru video direct compatibil", "pip"),
-                TvSetting("Despre", "Ghid de bun venit", "Deschide", "Revezi configurarea inițială și comenzile telecomenzii", "firstLaunch"),
                 TvSetting("Despre", "AnimeRoTV", versionName, "Android TV · Native Experience", "about")
             )
             val quickActions = setOf("fluidMode", "speed", "idle", "ambient", "minutes", "ambientTheme", "ambientSound", "preview", "updateNow")
@@ -1166,6 +1171,10 @@ class SharedCatalogActivity : ComponentActivity() {
                         }
                         test.show()
                     }
+                    "subtitleHelp" -> { closeNativeSettings(); android.app.AlertDialog.Builder(this).setTitle("Subtitrări").setMessage("Alege subtitrările disponibile din playerul video. Limba și sincronizarea diferă în funcție de sursă.").setPositiveButton("OK", null).show() }
+                    "profiles" -> { closeNativeSettings(); webAction("document.getElementById('profileSwitch')?.click()") }
+                    "sync" -> { closeNativeSettings(); webAction("window.atvOpenSync?.()") }
+                    "customize" -> { closeNativeSettings(); webAction("window.atvOpenCatalogCustomization?.()") }
                     "firstLaunch" -> { closeNativeSettings(); if (!showFirstLaunch()) notifyNative("Închide playerul pentru a deschide ghidul.") }
                     "full" -> { closeNativeSettings(false); showNativeSettings() }
                     "close" -> closeNativeSettings()
@@ -1886,8 +1895,9 @@ class SharedCatalogActivity : ComponentActivity() {
               if(modal){new MutationObserver(queue).observe(modal,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});new MutationObserver(surfaceChanged).observe(modal,{attributes:true,attributeFilter:['class']})}
               if(profilePanel)new MutationObserver(surfaceChanged).observe(profilePanel,{attributes:true,attributeFilter:['hidden']});
               ['playing','pause','ended','emptied'].forEach(function(n){document.addEventListener(n,queue,true)});
+              window.atvOpenNativeSettings=function(){if(!port)return false;port.postMessage("settings-full");return true};
               var settings=document.querySelector('#homeCustomize details');
-              if(settings&&!document.getElementById('atvNativeSettings')){var button=document.createElement('button');button.id='atvNativeSettings';button.type='button';button.className='btn ghost';button.textContent='⚙ Setări rapide Android TV';button.onclick=function(){if(port)port.postMessage('settings');else alert('Apasă MENU pe telecomandă pentru setările Android TV.')};settings.appendChild(button)}
+              if(settings&&!document.getElementById('atvNativeSettings')){var button=document.createElement('button');button.id='atvNativeSettings';button.type='button';button.className='btn ghost';button.textContent='⚙ Setări Android TV';button.onclick=function(){if(port)port.postMessage('settings-full');else alert('Apasă MENU pe telecomandă pentru setările Android TV.')};settings.appendChild(button)}
             })();
         """.trimIndent()
         // TV-only enhancement. The site itself is not modified and video iframe controls retain their own focus.
