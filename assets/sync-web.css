@@ -1,0 +1,49 @@
+
+/* Website-only Sync dialog — TV layout and pairing protocol remain independent. */
+html:not(.atv-tv) #atvSyncDialog.sync-web{position:fixed;inset:0!important;margin:auto!important;width:min(560px,calc(100vw - 24px));max-width:calc(100vw - 24px);height:auto;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);padding:12px 14px 14px;border:1.5px solid #ee3956;border-radius:20px;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:radial-gradient(ellipse at 87% 6%,#621627 0%,transparent 47%),linear-gradient(155deg,#241017,#110e13 53%,#1b1017);box-shadow:0 12px 50px #000b;scroll-padding-top:56px;box-sizing:border-box}
+#atvSyncDialog.sync-web::backdrop{background:#070509a8;backdrop-filter:blur(5px)}
+#atvSyncDialog.sync-web .sync-content{position:static}
+#atvSyncDialog.sync-web .sync-top-actions{position:sticky;top:0;right:auto;z-index:10;display:flex;justify-content:space-between;align-items:center;margin:0 0 -12px;background:linear-gradient(90deg,#241017ed,#45131fea);border-radius:12px;min-height:44px;padding:0 2px}
+#atvSyncDialog.sync-web .sync-top-actions #atvSyncAbout{display:inline-flex;font-size:12px;min-height:36px;border:0;background:transparent;color:#e5bfc7}
+#atvSyncDialog.sync-web #atvSyncClose{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:9px;border:1.5px solid #ff4862;border-radius:50%;background:#39101c;color:white;flex:none}
+#atvSyncDialog.sync-web svg{width:24px;height:24px;flex-shrink:0;vertical-align:middle}
+#atvSyncDialog.sync-web header{text-align:left;margin:8px 0 0;position:relative;z-index:2}
+#atvSyncDialog.sync-web .sync-brand img{width:min(60%,228px);max-height:66px;margin:0 auto 10px;object-fit:contain}
+#atvSyncDialog.sync-web .sync-brand h2{font-size:clamp(23px,6.1vw,36px);line-height:1.1;letter-spacing:-.035em;margin:4px 0}
+#atvSyncDialog.sync-web .sync-brand h3{font-size:clamp(16px,4.1vw,23px);margin:5px 0}
+#atvSyncDialog.sync-web .sync-web-hero{position:relative;isolation:isolate;min-height:98px;padding:1px 29% 8px 0;overflow:hidden}
+#atvSyncDialog.sync-web .sync-web-oniko{position:absolute;right:-12px;bottom:0;width:38%;height:100%;object-fit:cover;object-position:center 25%;z-index:-1;opacity:.92;mask-image:linear-gradient(90deg,transparent,#000 22%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%)}
+#atvSyncDialog.sync-web .sync-intro{font-size:13px;text-align:left;line-height:1.4;margin:0 0 5px}
+#atvSyncDialog.sync-web .sync-intro br{display:none}
+#atvSyncDialog.sync-web #atvSyncProfile,#atvSyncDialog.sync-web #atvSyncStatus{text-align:left;font-size:12px;margin:3px 0;overflow-wrap:anywhere;line-height:1.35}
+#atvSyncDialog.sync-web #atvSyncStatus{font-weight:700;color:#ff879b}
+#atvSyncDialog.sync-web #atvSyncWebChoices{display:grid;gap:8px;margin:4px 0 0}
+#atvSyncDialog.sync-web #atvSyncWebGenerate,#atvSyncDialog.sync-web #atvSyncScan,#atvSyncDialog.sync-web #atvSyncCreate{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin:0;min-height:49px;box-sizing:border-box;border-radius:13px;font-size:15px;font-weight:800;line-height:1.2;padding:10px 12px}
+#atvSyncDialog.sync-web #atvSyncWebGenerate{background:linear-gradient(120deg,#40121d,#241219);border:1.5px solid #ff4964;box-shadow:0 0 12px #fb34513d}
+#atvSyncDialog.sync-web #atvSyncScan{background:#201820;border:1px solid #98505e}
+#atvSyncDialog.sync-web #atvSyncWebGenerate span:first-of-type,#atvSyncDialog.sync-web #atvSyncScan span:first-of-type,#atvSyncDialog.sync-web #atvSyncCreate span:first-of-type{flex:1;text-align:left}
+#atvSyncDialog.sync-web .sync-web-or{display:flex;align-items:center;gap:10px;justify-content:center;font-size:13px;font-weight:800;color:#eacbd2}
+#atvSyncDialog.sync-web .sync-web-or:before,#atvSyncDialog.sync-web .sync-web-or:after{content:'';height:1px;background:#98616e;flex:1}
+#atvSyncDialog.sync-web #atvSyncJoinPanel{background:linear-gradient(145deg,#2c1820,#171216);border:1px solid #80525e;border-radius:14px;padding:11px;margin:8px 0}
+#atvSyncDialog.sync-web #atvSyncJoinPanel h3{font-size:17px;margin:0 0 8px}
+#atvSyncDialog.sync-web .sync-web-join-line{display:flex;align-items:stretch;gap:8px}
+#atvSyncDialog.sync-web #atvSyncCode{width:0;min-width:0;flex:1;font-size:16px;border:1.5px solid #ff4964;background:#32151e;margin:0;padding:9px;min-height:46px;border-radius:10px}
+#atvSyncDialog.sync-web #atvSyncJoin{width:104px;flex:none;font-size:12px;font-weight:800;line-height:1.2;padding:6px;margin:0;background:linear-gradient(#fb3552,#b60c2e);border:1px solid #ff7387;border-radius:10px}
+#atvSyncDialog.sync-web .sync-web-expiry{text-align:center;color:#ff8b9c;font-size:12px;font-weight:750;margin:7px 0 0}
+#atvSyncDialog.sync-web .sync-web-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#atvSyncDialog.sync-web .sync-steps{grid-template-columns:1fr;padding:9px 10px;gap:8px;margin:8px 0;background:#21151ce8;border:1px solid #80525e}
+#atvSyncDialog.sync-web .sync-steps>div{font-size:12px;line-height:1.2;gap:9px}
+#atvSyncDialog.sync-web .sync-steps b{flex-basis:26px;height:26px;font-size:14px}
+#atvSyncDialog.sync-web .sync-primary-actions{margin:8px 0 0;gap:6px}
+#atvSyncDialog.sync-web #atvSyncCreate{background:linear-gradient(#fb3450,#b80728);border:1.5px solid #ff8296;box-shadow:0 0 10px #fd34564d}
+#atvSyncDialog.sync-web .atv-sync-muted{font-size:11px;line-height:1.35;margin:5px 0}
+#atvSyncDialog.sync-web #atvSyncCamera{padding:9px;background:#100d12;border:1px solid #774550;border-radius:12px;text-align:center}
+#atvSyncDialog.sync-web #atvSyncVideo{display:block;width:100%;max-height:230px;aspect-ratio:4/3;object-fit:cover;background:#070707;border-radius:9px}
+#atvSyncDialog.sync-web #atvSyncCameraStatus{font-size:12px}
+#atvSyncDialog.sync-web #atvSyncInviteBox.sync-live-code{grid-template-columns:minmax(0,1fr);justify-items:center;gap:7px}
+#atvSyncDialog.sync-web .sync-or:before,#atvSyncDialog.sync-web .sync-or:after{display:none}
+#atvSyncDialog.sync-web .sync-pin-card{width:100%;box-sizing:border-box;padding:10px}
+#atvSyncDialog.sync-web .sync-qr-frame{width:min(172px,65%);padding:8px}
+#atvSyncDialog.sync-web #atvSyncInviteCode{font-size:30px}
+#atvSyncDialog.sync-web button:focus:not(:focus-visible){outline:none;box-shadow:none}
+@media(max-width:350px){#atvSyncDialog.sync-web .sync-web-hero{padding-right:20%}#atvSyncDialog.sync-web .sync-web-oniko{opacity:.55}#atvSyncDialog.sync-web .sync-web-join-line{flex-wrap:wrap}#atvSyncDialog.sync-web #atvSyncCode{width:100%;flex:auto}#atvSyncDialog.sync-web #atvSyncJoin{width:100%;min-height:42px}}
