@@ -426,6 +426,28 @@ html:not(.atv-tv) .top nav a[aria-current="page"]::after{content:"";position:abs
 @media(min-width:681px) and (max-width:1180px){html:not(.atv-tv) .top nav{gap:12px}html:not(.atv-tv) .top nav a{white-space:nowrap;font-size:12px}html:not(.atv-tv) .top .atv-garland-header{display:none}html:not(.atv-tv) .top .search{flex:1;min-width:110px}}
 @media(max-width:680px){html:not(.atv-tv)[data-web-view="favorites"] #favgrid,html:not(.atv-tv)[data-web-view="catalog"] #grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}html:not(.atv-tv)[data-web-view="catalog"] #genres{padding-top:20px}.atv-web-footer-links{padding-top:12px}}
 </style>
+<style id="atv-sync-style">
+#atvSyncDialog{background:#16141c;color:#fff;border:1px solid #ff526966;border-radius:18px;padding:24px;width:min(620px,92vw);max-height:88vh;overflow:auto;box-shadow:0 20px 70px #000b;font:inherit}
+#atvSyncDialog::backdrop{background:#08080cbb;backdrop-filter:blur(4px)}
+#atvSyncDialog [hidden]{display:none!important}
+#atvSyncDialog header{display:flex;align-items:center;justify-content:space-between}
+#atvSyncDialog h2{font-size:clamp(28px,5vw,44px);margin:0;color:#fff}
+#atvSyncDialog header small{color:#ff5269;font-weight:800;letter-spacing:.14em}
+#atvSyncDialog p,#atvSyncDialog label{color:#d9d5de;font-size:14px;line-height:1.55}
+#atvSyncDialog button,#atvSyncDialog input:not([type=checkbox]){background:#292530;color:#fff;border:1px solid #ffffff35;border-radius:8px;padding:10px 13px;font:inherit;margin:5px 0;min-height:44px}
+#atvSyncDialog input:not([type=checkbox]){width:100%;box-sizing:border-box}
+#atvSyncDialog button:focus,#atvSyncDialog input:focus{outline:2px solid #ff657a;outline-offset:2px}
+#atvSyncDialog button:disabled{opacity:.45}
+#atvSyncDialog #atvSyncCreate,#atvSyncDialog #atvSyncJoin,#atvSyncDialog #atvSyncInvite{background:#b91b36;border-color:#ff657a}
+#atvSyncDialog .atv-sync-divider{height:1px;background:#ffffff20;margin:16px 0}
+#atvSyncDialog .atv-sync-check{display:flex;align-items:flex-start;gap:8px;margin:12px 0}
+#atvSyncDialog #atvSyncInviteBox,#atvSyncDialog #atvSyncConflict{background:#211c27;border:1px solid #ffffff22;padding:14px;border-radius:12px;margin:12px 0}
+#atvSyncInviteCode{font-size:clamp(15px,3vw,26px);font-family:monospace;color:#ff8a9b;overflow-wrap:anywhere;letter-spacing:1px}
+#atvSyncDevices>div{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #ffffff18;padding:8px 0}
+#atvSyncDialog .atv-sync-muted{font-size:12px;color:#aca6b3}
+#atvSyncOpen{margin-bottom:14px}
+html.atv-tv #atvSyncDialog{width:min(720px,88vw);font-size:17px}
+</style>
 </head>
 <body>
 <div id="atvStartup" class="atv-startup" tabindex="-1" role="dialog" aria-modal="true" aria-label="Introducere AnimeRoTv de Crăciun" hidden>
@@ -3627,6 +3649,36 @@ $('#profileHDFile').addEventListener('change',async e=>{
  }catch(_){profileMessage('Fișier incompatibil. Alege avatars-hd.webp (2560 × 2048) sau female-pack.webp (1280 × 800).')}
 });
 
+
+// AnimeRoTV Sync: only the explicitly selected profile can be linked.
+window.atvSyncBridge={
+ profile(){const p=profiles.find(x=>x.id===activeProfileId);return p?{id:p.id,name:p.name,kids:p.kids===true}:null;},
+ blocked(){return !!document.querySelector('#modal.open')||!$('#profiles').hidden;},
+ snapshot(id){
+  const p=profiles.find(x=>x.id===id);if(!p)throw Error('Profilul nu există.');
+  const read=(k,f)=>readLocal(profileKey(k,id),f);
+  return window.ATVSyncSchema.normalize({version:1,kids:p.kids===true,name:p.name,avatar:p.avatar,favorites:read(FAV_KEY,[]),marks:Object.keys(read(MARKS_KEY,{})||{}).filter(k=>readLocal(profileKey(MARKS_KEY,id),{})[k]===true),history:read(WATCH_KEY,[]),layout:cleanHomeLayout(read(HOME_LAYOUT_KEY,[])),prefs:cleanPlayerPrefs(read(PLAYER_PREFS_KEY,{})),speed:safePlayerSpeed(read(PLAYER_SPEED_KEY,1)),playSeconds:cleanSeconds(read(PLAY_STATS_KEY,0)),achievements:read(ACHIEVEMENT_KEY,[])});
+ },
+ apply(id,raw){
+  const x=window.ATVSyncSchema.normalize(raw),p=profiles.find(p=>p.id===id);
+  if(!p||id!==activeProfileId||this.blocked()||x.kids!==(p.kids===true)||!backupInt(x.avatar,0,PROFILE_AVATARS.length-1))throw Error('Profil indisponibil sau incompatibil.');
+  const old=readLocal(profileKey(WATCH_KEY,id),[]),byId=new Map(allKnownAnime().map(a=>[a.id,a]));
+  const permitted=n=>CURATED_IDS.has(n)&&ageAllowed(n);
+  const fav=x.favorites.filter(permitted),fm={};for(const n of fav){const a=byId.get(n);if(a)fm[n]=backupAnime(a,n);}
+  const history=x.history.filter(r=>permitted(r.id)).map(r=>{const same=old.find(o=>o.id===r.id&&o.season===r.season&&o.episode===r.episode),a=byId.get(r.id)||same?.anime||{id:r.id,title:{english:'Anime '+r.id}};return {...r,anime:backupAnime(a,r.id),source:same?.source||'',thumb:null,frame:null};}).filter(r=>r.anime);
+  const marks={};for(const m of x.marks)if(permitted(Number(m.split(':')[0])))marks[m]=true;
+  const entries=[[FAV_KEY,fav],[FAV_MEDIA_KEY,fm],[MARKS_KEY,marks],[WATCH_KEY,history],[HOME_LAYOUT_KEY,cleanHomeLayout(x.layout)],[PLAYER_PREFS_KEY,cleanPlayerPrefs(x.prefs)],[PLAYER_SPEED_KEY,safePlayerSpeed(x.speed)],[PLAY_STATS_KEY,cleanSeconds(x.playSeconds)],[ACHIEVEMENT_KEY,x.achievements]];
+  const oldProfiles=profiles,prev=entries.map(([key])=>{const k=profileKey(key,id);return [k,localStorage.getItem(k)];});
+  // A local recovery copy is mandatory before overwriting existing state.
+  const backupKey='atv-sync-recovery::'+id;
+  if(!writeLocal(backupKey,this.snapshot(id)))throw Error('Spațiu insuficient pentru copia de siguranță.');
+  try{for(const [key,value] of entries)if(!writeLocal(profileKey(key,id),value))throw Error('Spațiu insuficient.');if(!storeProfiles(profiles.map(v=>v.id===id?{...v,name:x.name,avatar:x.avatar}:v)))throw Error('Profilul nu a putut fi salvat.');}
+  catch(e){for(const [key,value] of prev){try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);}catch(_){}}profiles=oldProfiles;throw e;}
+  loadProfileData();updateProfileButton();render();
+ },
+ device(){return ATV_TV_MODE?'TV':matchMedia('(pointer:coarse)').matches?'Telefon':'Browser';}
+};
+
 updateProfileButton();
 let enteredProfile=false;try{enteredProfile=sessionStorage.getItem('animetvro-profile-entered')==='1'}catch(_){}
 if(!profiles.length||!enteredProfile)Promise.resolve(window.atvStartupDone).then(()=>showProfiles(true));
@@ -3819,4 +3871,5 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
 </script>
 <script>if(!document.documentElement.classList.contains('atv-tv'))setupWebStreaming();</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5547cd783df6476a9fb494f7a193c851"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="./assets/sync-schema.js?v=1"></script><script src="./assets/sync-client.js?v=1"></script>
 </body></html>

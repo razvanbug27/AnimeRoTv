@@ -346,7 +346,7 @@ class SharedCatalogActivity : ComponentActivity() {
                     return
                 }
                 browser.evaluateJavascript(
-                    "(function(){if(window.atvDismissScreensaver?.())return true;var p=document.querySelector('#atvStage.expanded');if(p){document.getElementById('atvExpand')?.click();return true}var m=document.getElementById('modal');if(m&&m.classList.contains('open')&&typeof closeModal==='function'){closeModal();return true}if(window.atvCloseSmartSearch?.())return true;return false})()"
+                    "(function(){if(window.atvDismissScreensaver?.())return true;var p=document.querySelector('#atvStage.expanded');if(p){document.getElementById('atvExpand')?.click();return true}var m=document.getElementById('modal');if(m&&m.classList.contains('open')&&typeof closeModal==='function'){closeModal();return true}if(window.atvSyncClose?.())return true;if(window.atvCloseSmartSearch?.())return true;return false})()"
                 ) { handled ->
                     if (handled != "true" && !isFinishing) {
                         if (browser.canGoBack()) browser.goBack() else confirmExit()
