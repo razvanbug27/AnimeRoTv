@@ -448,6 +448,60 @@ html:not(.atv-tv) .top nav a[aria-current="page"]::after{content:"";position:abs
 #atvSyncOpen{margin-bottom:14px}
 html.atv-tv #atvSyncDialog{width:min(720px,88vw);font-size:17px}
 </style>
+<style id="atv-sync-cinematic-v2">
+#atvSyncDialog{isolation:isolate;position:fixed;max-width:96vw;max-height:94vh;width:min(760px,94vw);padding:22px;background:radial-gradient(circle at 88% 8%,#601323 0%,transparent 42%),#111016;border:1px solid #ff526966;color:#fff;overflow:auto;box-sizing:border-box}
+#atvSyncDialog .sync-art,#atvSyncDialog .sync-moon,#atvSyncDialog .sync-pagoda{display:none;pointer-events:none}
+#atvSyncDialog .sync-content{position:relative;z-index:2;min-width:0}
+#atvSyncDialog header{display:block;position:relative;text-align:center;margin:0 0 7px}
+#atvSyncDialog .sync-brand img{display:block;width:min(55%,340px);max-height:100px;object-fit:contain;margin:0 auto 2px;mix-blend-mode:lighten}
+#atvSyncDialog .sync-brand h2{font-weight:900;font-size:clamp(25px,3.8vw,60px);letter-spacing:-.04em;line-height:1.04;margin:2px 0}
+#atvSyncDialog .sync-brand h2 em{font-style:normal;color:#ff304c}
+#atvSyncDialog .sync-brand h3{font-size:clamp(15px,1.8vw,27px);margin:7px 0 0;color:#fff;letter-spacing:-.025em}
+#atvSyncDialog .sync-top-actions{display:flex;align-items:center;gap:8px;justify-content:flex-end;position:absolute;top:0;right:0}
+#atvSyncDialog .sync-top-actions button{font-size:clamp(11px,1vw,17px);padding:6px 11px;min-height:36px;margin:0;background:#100b10d9}
+#atvSyncDialog .sync-intro{margin:6px auto 4px;line-height:1.3;text-align:center;color:#e8e1e6;font-size:clamp(12px,1.2vw,18px)}
+#atvSyncDialog #atvSyncProfile,#atvSyncDialog #atvSyncStatus{margin:4px 0;text-align:center;color:#f0d7dc;font-size:clamp(11px,1.1vw,16px);min-height:1em}
+#atvSyncDialog .sync-pair-grid{display:grid;grid-template-columns:minmax(0,.85fr) auto minmax(0,1.2fr);align-items:center;gap:clamp(12px,2.1vw,32px);background:transparent!important;border:0!important;padding:4px 0!important;margin:8px 0!important}
+#atvSyncDialog .sync-qr-frame{justify-self:center;display:grid;place-items:center;background:#350a15;border:2px solid #ff3d56;border-radius:22px;padding:12px;width:min(100%,255px);aspect-ratio:1;box-sizing:border-box;box-shadow:0 0 12px #fa2448,0 0 35px #fa24483e}
+#atvSyncDialog #atvSyncQR{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;width:100%;height:100%;border-radius:11px;background:#1a1117;color:#e9a1ae;text-align:center}
+#atvSyncDialog #atvSyncQR>span{font-size:clamp(48px,8vw,100px);line-height:1}
+#atvSyncDialog #atvSyncQR svg{display:block;width:100%;height:100%;background:#fff;border-radius:8px}
+#atvSyncDialog .sync-or{display:flex;align-items:center;justify-content:center;border:1px solid #9a5d6b;border-radius:30px;padding:6px 14px;font-weight:750;background:#170f15;color:#fff;position:relative}
+#atvSyncDialog .sync-or:before,#atvSyncDialog .sync-or:after{content:"";position:absolute;left:50%;height:clamp(30px,7vh,65px);width:1px;background:linear-gradient(transparent,#f33b58)}
+#atvSyncDialog .sync-or:before{bottom:calc(100% + 5px)}#atvSyncDialog .sync-or:after{top:calc(100% + 5px);transform:rotate(180deg)}
+#atvSyncDialog .sync-pin-card{border:1px solid #89646d;background:#100c11d9;border-radius:17px;padding:15px;text-align:center;min-width:0}
+#atvSyncDialog .sync-pin-card h3{font-size:clamp(16px,1.7vw,25px);margin:0 0 10px}
+#atvSyncDialog .sync-pin-line{display:flex;align-items:center;gap:9px}
+#atvSyncDialog #atvSyncInviteCode{flex:1;font-family:inherit;font-weight:900;letter-spacing:.04em;white-space:nowrap;line-height:1.15;display:block;font-size:clamp(23px,3.8vw,58px);color:#fff;border:2px solid #ff3856;border-radius:13px;background:#3d0c19;padding:8px 10px;box-shadow:0 0 13px #fa284a77;text-shadow:0 0 15px #fd264d}
+#atvSyncDialog #atvSyncCopy{font-size:24px;min-width:44px;background:#1e151b}
+#atvSyncDialog #atvSyncInviteTime{color:#ff627a;font-weight:750;margin:8px 0 0;font-size:clamp(12px,1.4vw,21px)}
+#atvSyncDialog #atvSyncLink{font-size:11px;min-height:28px;padding:4px 8px;margin:5px 0 0}
+#atvSyncDialog .sync-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px;background:#1c1219dc;border:1px solid #9a5e6a;border-radius:14px;margin:10px 0}
+#atvSyncDialog .sync-steps>div{display:flex;align-items:center;gap:10px;text-align:left;font-size:clamp(10px,1.15vw,18px);font-weight:720;line-height:1.18}
+#atvSyncDialog .sync-steps b{display:grid;place-items:center;flex:0 0 34px;height:34px;background:#c21532;border-radius:50%;border:1px solid #ff687d;font-size:20px}
+#atvSyncDialog .sync-steps small{font-size:.86em;font-weight:400;color:#d9c8ce}
+#atvSyncDialog .sync-primary-actions{display:flex;align-items:stretch;justify-content:center;gap:14px;flex-wrap:wrap;margin:8px 0}
+#atvSyncDialog .sync-primary-actions button{min-height:52px;padding:10px 18px;font-size:clamp(13px,1.4vw,21px);font-weight:800;border-radius:12px;border:1px solid #99767d;background:#221a21;color:white}
+#atvSyncDialog #atvSyncCreate,#atvSyncDialog #atvSyncInvite{background:linear-gradient(0deg,#c50c2c,#f2324e);border:2px solid #ff8394;box-shadow:0 0 15px #f2244899}
+#atvSyncDialog #atvSyncDeviceCount{color:#fff;background:#d51b39;border-radius:20px;display:inline-block;padding:2px 7px;font-size:12px;margin-left:4px}
+#atvSyncDialog #atvSyncJoinPanel,#atvSyncDialog #atvSyncApproval,#atvSyncDialog #atvSyncAboutBox,#atvSyncDialog #atvSyncDevicePanel,#atvSyncDialog #atvSyncJoinWait{background:#1b151eea;border:1px solid #ff526966;border-radius:14px;padding:12px;margin:10px 0}
+#atvSyncDialog #atvSyncVerify{font-size:32px;color:#ff8294;letter-spacing:.2em}
+#atvSyncDialog .atv-sync-muted{text-align:center;margin:6px 0;font-size:clamp(10px,.95vw,14px)}
+#atvSyncDialog button:focus-visible,#atvSyncDialog input:focus-visible{outline:3px solid #fff!important;outline-offset:3px!important;box-shadow:0 0 17px #ff5269!important}
+html.atv-tv #atvSyncDialog{inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:clamp(8px,2vh,20px) clamp(18px,3.6vw,65px) 20px 29vw!important;border:0!important;border-radius:0!important;overflow:auto;background:radial-gradient(circle at 90% 15%,#4c0a18 0%,transparent 32%),linear-gradient(110deg,#11060b,#0d090e 55%,#1c080e)}
+html.atv-tv #atvSyncDialog .sync-art{display:block;position:fixed;inset:0 auto 0 0;width:28vw;z-index:1;overflow:hidden}
+html.atv-tv #atvSyncDialog .sync-art img{height:100%;width:100%;object-fit:cover;object-position:center bottom;mask-image:linear-gradient(90deg,#000 86%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent 100%)}
+html.atv-tv #atvSyncDialog .sync-moon{display:block;position:fixed;right:4vw;top:7vh;width:18vw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 25%,#ffb1b8,#f35263 40%,#ae1633 70%);opacity:.60;box-shadow:0 0 75px #ff254c77;z-index:0}
+html.atv-tv #atvSyncDialog .sync-pagoda{display:block;position:fixed;right:0;top:10vh;width:18vw;color:#09070b;opacity:.72;z-index:1}
+html.atv-tv #atvSyncDialog .sync-content{max-width:1150px;margin:0 auto}
+html.atv-tv #atvSyncDialog .sync-brand img{width:clamp(195px,28vw,440px);max-height:15vh}
+html.atv-tv #atvSyncDialog .sync-qr-frame{width:min(100%,33vh,290px)}
+html.atv-tv #atvSyncDialog .sync-pair-grid{gap:clamp(12px,2vw,30px)}
+html.atv-tv #atvSyncDialog .sync-steps{padding:10px 12px;margin:10px 0 4px}
+html.atv-tv #atvSyncDialog .sync-top-actions{right:-1vw}
+@media(max-width:680px){html:not(.atv-tv) #atvSyncDialog{padding:14px;width:94vw}.sync-top-actions #atvSyncAbout{display:none}#atvSyncDialog .sync-brand img{width:52%;max-height:64px}#atvSyncDialog .sync-pair-grid{grid-template-columns:minmax(0,1fr);justify-items:center;gap:9px}#atvSyncDialog .sync-or:before,#atvSyncDialog .sync-or:after{display:none}#atvSyncDialog .sync-qr-frame{width:156px;padding:8px;border-radius:16px}#atvSyncDialog .sync-pin-card{width:100%;box-sizing:border-box;padding:10px}#atvSyncDialog .sync-steps{grid-template-columns:1fr;padding:8px;gap:6px}#atvSyncDialog .sync-steps b{flex-basis:26px;height:26px;font-size:15px}#atvSyncDialog .sync-primary-actions{flex-direction:column;gap:4px}#atvSyncDialog .sync-intro br{display:none}}
+@media(max-height:500px){html.atv-tv #atvSyncDialog .sync-brand img{max-height:11vh}html.atv-tv #atvSyncDialog .sync-brand h2{font-size:26px}html.atv-tv #atvSyncDialog .sync-brand h3{font-size:15px}html.atv-tv #atvSyncDialog .sync-steps{padding:6px;margin:5px 0}html.atv-tv #atvSyncDialog .sync-primary-actions button{min-height:38px;font-size:13px}html.atv-tv #atvSyncDialog .sync-qr-frame{padding:7px}}
+</style>
 </head>
 <body>
 <div id="atvStartup" class="atv-startup" tabindex="-1" role="dialog" aria-modal="true" aria-label="Introducere AnimeRoTv de Crăciun" hidden>
@@ -2420,13 +2474,14 @@ function setupTVLayout(){
  searchButton.onclick=()=>window.atvOpenSmartSearch?.(searchInput.value);
  addLink('tvAll','Catalog','▦','#catalog',()=>selectDiscovery('all'),links[1]);
  addLink('tvHistory','Continuă','◷','#continueWatching',e=>{if($('#continueWatching').hidden){e.preventDefault();$('#favorites').scrollIntoView({block:'start'});$('#libraryAll').focus({preventScroll:true})}},links[4]);
+ const syncLink=addLink('tvSync','Sync','↻','#homeCustomize',e=>{e.preventDefault();e.stopPropagation();window.atvOpenSync?.()});
  addLink('tvSettings','Setări','⚙','#homeCustomize',()=>{$('#homeCustomize details').open=true});
  nav.addEventListener('click',e=>{const link=e.target.closest('a');if(!link)return;if(link!==searchLink&&searchInput.value.trim())clearSearch();nav.querySelectorAll('a').forEach(x=>{x.classList.toggle('active',x===link);if(x===link)x.setAttribute('aria-current','location');else x.removeAttribute('aria-current')})});
  nav.querySelector('a.active')?.setAttribute('aria-current','location');
  // Four primary tabs, plus search and settings. Keep the existing shortcut IDs for Android.
  const secondary=[document.getElementById('tvAll'),document.getElementById('tvHistory'),document.getElementById('navReady')];
  secondary.forEach(link=>{link.classList.add('tv-secondary-link');link.tabIndex=-1});
- [links[0],links[1],links[2],links[4],searchLink,document.getElementById('tvSettings'),...secondary].forEach(link=>nav.append(link));
+ [links[0],links[1],links[2],links[4],searchLink,syncLink,document.getElementById('tvSettings'),...secondary].forEach(link=>nav.append(link));
  searchLink.lastChild.textContent='Căutare';
  profile.setAttribute('aria-label','Profiluri – schimbă profilul');
  if(ATV_NATIVE_RAIL){
@@ -2437,11 +2492,12 @@ function setupTVLayout(){
    series:'M3 7h18v13H3z M8 3l4 4 4-4 M8 11l6 3-6 3z',
    movie:'M3 8h18v12H3z M3 8l18-4-1-3L2 5z M8 4l3 3 M14 3l3 3',
    list:'M6 3h12v18l-6-4-6 4z',
+   sync:'M20 7v5h-5 M4 17v-5h5 M4 12a8 8 0 0 1 14-5l2 5 M20 12a8 8 0 0 1-14 5l-2-5',
    settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M10 2h4l1 3 3 1 3-1 2 4-2 2v3l2 2-2 4-3-1-3 1-1 2h-4l-1-2-3-1-3 1-2-4 2-2v-3L1 9l2-4 3 1 3-1z',
    history:'M12 7v5l4 2 M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',
    catalog:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'
   };
-  const map=[[links[0],'home'],[searchLink,'search'],[links[1],'series'],[links[2],'movie'],[links[4],'list'],[$('#tvSettings'),'settings'],[$('#tvHistory'),'history'],[$('#tvAll'),'catalog'],[$('#navReady'),'catalog']];
+  const map=[[links[0],'home'],[searchLink,'search'],[links[1],'series'],[links[2],'movie'],[links[4],'list'],[syncLink,'sync'],[$('#tvSettings'),'settings'],[$('#tvHistory'),'history'],[$('#tvAll'),'catalog'],[$('#navReady'),'catalog']];
   for(const [link,key] of map){
    const label=link.textContent.slice(link.querySelector('.tv-nav-icon')?.textContent.length||0).trim();
    const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('fill','none');icon.setAttribute('stroke','currentColor');icon.setAttribute('stroke-width','1.8');icon.setAttribute('stroke-linecap','round');icon.setAttribute('stroke-linejoin','round');icon.setAttribute('aria-hidden','true');icon.classList.add('tv-rail-icon');
@@ -2470,6 +2526,7 @@ function setupTVLayout(){
    if(key==='ArrowLeft')return true;
    if(key==='ArrowRight'){
     if(active===searchLink)return window.atvOpenSmartSearch?.()||false;
+    if(active===syncLink){window.atvOpenSync?.();return true;}
     return focus(returnFocus)||focus(contentTarget(currentRail()))||focus($('#heroDetails'));
    }
    return false;
@@ -3871,5 +3928,5 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
 </script>
 <script>if(!document.documentElement.classList.contains('atv-tv'))setupWebStreaming();</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5547cd783df6476a9fb494f7a193c851"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="./assets/sync-schema.js?v=1"></script><script src="./assets/sync-client.js?v=1"></script>
+<script src="./assets/sync-schema.js?v=1"></script><script src="./assets/sync-qr.js?v=2"></script><script src="./assets/sync-client.js?v=2"></script>
 </body></html>
