@@ -319,7 +319,7 @@ if [[ "${1:-}" == deploy ]]; then
     python3 -c 'import json,sys; from pathlib import Path; c=json.load(open(sys.argv[1])); assert c.get("projectId")=="anime-ro-tv" and c.get("apiKey") and c.get("appId"); keys=("apiKey","appId","projectId","authDomain","messagingSenderId","storageBucket","measurementId"); Path("public/assets/sync-firebase-config.json").write_text(json.dumps({k:c[k] for k in keys if k in c}))' "$sync_config_tmp" || echo "Public Firebase Sync config not available"
   fi
   rm -f "$sync_config_tmp"
-  test -s public/index.html && test -s public/tv.html && test -s public/tv.css
+  test -s public/index.html && test -s public/tv.html && test -s public/tv.css && test -s public/premium.css && test -s public/assets/web-aesthetic.css
   firebase deploy --config firebase-deploy.json --only hosting --project anime-ro-tv
   if [[ -f "$fma_zip" ]]; then
     # Check every public subtitle against the staged file and its CORS/MIME headers.

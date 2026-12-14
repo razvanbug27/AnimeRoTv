@@ -81,3 +81,7 @@ html:not(.atv-tv) #modal #atvEpisodes.episode-timeline>button{flex-basis:clamp(1
 html:not(.atv-tv) #modal .close{top:max(8px,env(safe-area-inset-top,0px))}
 }
 @media(prefers-reduced-motion:reduce){html:not(.atv-tv) :is(.atv-web-open,.atv-web-card .poster img,.hero-content,.hero-backdrop){animation:none!important;transition:none!important}}
+
+html:not(.atv-tv) #modal .atv-web-video-empty strong{font-size:clamp(17px,2.4vw,23px);line-height:1.3}
+html:not(.atv-tv) #modal .atv-web-video-empty p{white-space:normal;overflow-wrap:anywhere}
+html:not(.atv-tv) #modal .atv-web-video-empty{margin:auto;box-sizing:border-box}
