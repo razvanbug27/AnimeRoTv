@@ -113,6 +113,7 @@ class SharedCatalogActivity : ComponentActivity() {
     private var pipRequested = false
     private var exitDialog: android.app.Dialog? = null
     private var settingsPanel: ComposeView? = null
+    private var firstLaunchPanel: ComposeView? = null
     private var quickSettings = false
     private var updateChecking = false
     private var updateDownloading = false
@@ -326,6 +327,7 @@ class SharedCatalogActivity : ComponentActivity() {
         if (nativeProfilesEnabled) showNativeBoot()
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
+                if (firstLaunchPanel != null) { finishFirstLaunch(null); return }
                 if (ambientPanel != null) { hideAmbient(); return }
                 if (settingsPanel != null) { closeNativeSettings(); return }
                 if (nativeVisible) {
@@ -371,7 +373,7 @@ class SharedCatalogActivity : ComponentActivity() {
                 browser.loadUrl(if (isTv) tvPage else site)
             }
             introDone = true
-            if (bootPanel == null) browser.requestFocus()
+            if (!maybeShowFirstLaunch() && bootPanel == null) browser.requestFocus()
         }
     }
 
@@ -551,6 +553,10 @@ class SharedCatalogActivity : ComponentActivity() {
     override fun dispatchKeyEvent(event: KeyEvent): Boolean = dispatchRemoteEvent(normalizeRemote(event))
 
     private fun dispatchRemoteEvent(event: KeyEvent): Boolean {
+        if (firstLaunchPanel != null) {
+            if (event.keyCode == KeyEvent.KEYCODE_MENU || event.keyCode == KeyEvent.KEYCODE_SEARCH) return true
+            return super.dispatchKeyEvent(event)
+        }
         if (ambientWakeKey == event.keyCode) {
             if (event.action == KeyEvent.ACTION_UP) ambientWakeKey = -1
             return true
@@ -692,6 +698,7 @@ class SharedCatalogActivity : ComponentActivity() {
         releaseTvIntro()
         if (browserDead) return
         if (!introPreloaded) browser.loadUrl(tvPage)
+        if (maybeShowFirstLaunch()) return
         if (errorPanel.visibility == View.VISIBLE) { dismissNativeBoot(); errorPanel.getChildAt(1).requestFocus() }
         else if (nativeProfilesEnabled) showNativeBoot()
         else { browser.visibility = View.VISIBLE; browser.requestFocus() }
@@ -699,8 +706,56 @@ class SharedCatalogActivity : ComponentActivity() {
         if (canUsePage()) checkTvUpdate(false)
     }
 
+    private fun maybeShowFirstLaunch(): Boolean {
+        if (!isTv || nativePrefs.getBoolean("firstLaunchExperienceV1", false)) return false
+        return showFirstLaunch()
+    }
+
+    private fun showFirstLaunch(): Boolean {
+        if (!isTv || isFinishing || isDestroyed || firstLaunchPanel != null || introPlayer != null ||
+            directPlaying || externalPlayerOpen || fullscreenView != null || browserDead || errorPanel.visibility == View.VISIBLE) return false
+        hideAmbient(false)
+        root.removeCallbacks(ambientTimer)
+        dismissNativeBoot()
+        setCursorActive(false)
+        browser.visibility = View.INVISIBLE
+        nativeHome?.visibility = View.INVISIBLE
+        val panel = ComposeView(this)
+        firstLaunchPanel = panel
+        panel.setContent { NativeFirstLaunchScreen(initialMode = fluidMode(), onFinish = { finishFirstLaunch(it) }) }
+        root.addView(panel, FrameLayout.LayoutParams(-1, -1))
+        panel.bringToFront()
+        panel.requestFocus()
+        return true
+    }
+
+    private fun finishFirstLaunch(mode: String?) {
+        val panel = firstLaunchPanel ?: return
+        firstLaunchPanel = null
+        val edit = nativePrefs.edit().putBoolean("firstLaunchExperienceV1", true)
+        if (mode != null && mode in fluidModes) edit.putString("fluidMode", mode)
+        edit.apply()
+        root.removeView(panel)
+        panel.disposeComposition()
+        applyFluidMode()
+        if (browserDead || errorPanel.visibility == View.VISIBLE) {
+            if (errorPanel.visibility == View.VISIBLE) errorPanel.getChildAt(1).requestFocus()
+        } else if (nativeVisible) {
+            nativeHome?.visibility = View.VISIBLE
+            nativeHome?.requestFocus()
+            focusRevision.value++
+        } else {
+            // Profile scan restores the correct surface; never create or change profiles here.
+            browser.visibility = View.VISIBLE
+            browser.requestFocus()
+            if (nativeScanRunning) root.post { scanNativeHome() }
+        }
+        resetAmbientTimer()
+        if (canUsePage()) checkTvUpdate(false)
+    }
+
     private fun showNativeBoot() {
-        if (!nativeProfilesEnabled || nativeVisible || browserDead || errorPanel.visibility == View.VISIBLE) return
+        if (!nativeProfilesEnabled || firstLaunchPanel != null || nativeVisible || browserDead || errorPanel.visibility == View.VISIBLE) return
         browser.visibility = View.INVISIBLE
         val panel = bootPanel ?: LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -795,7 +850,8 @@ class SharedCatalogActivity : ComponentActivity() {
         hideNativeHome()
         setCursorActive(false)
         errorPanel.visibility = View.VISIBLE
-        errorPanel.getChildAt(1).requestFocus()
+        if (firstLaunchPanel != null) firstLaunchPanel?.bringToFront()
+        else errorPanel.getChildAt(1).requestFocus()
     }
 
     @Suppress("DEPRECATION")
@@ -856,6 +912,8 @@ class SharedCatalogActivity : ComponentActivity() {
         updateCenter = null
         updateInfoView = null
         stopNativeScan()
+        firstLaunchPanel?.let { root.removeView(it); it.disposeComposition() }
+        firstLaunchPanel = null
         dismissNativeBoot()
         nativeHome?.disposeComposition()
         nativeHome?.let { root.removeView(it) }
@@ -954,7 +1012,7 @@ class SharedCatalogActivity : ComponentActivity() {
         if (!::root.isInitialized) return
         root.removeCallbacks(ambientTimer)
         ambientGeneration++
-        if (isTv && introDone && canUsePage() && exitDialog?.isShowing != true && updateCenter?.isShowing != true &&
+        if (firstLaunchPanel == null && isTv && introDone && canUsePage() && exitDialog?.isShowing != true && updateCenter?.isShowing != true &&
             nativeProfiles.value == null && nativeDetail.value == null && settingsPanel == null && ambientPanel == null && bootPanel == null &&
             nativePrefs.getBoolean("ambient", true) && !directPlaying && !externalPlayerOpen && fullscreenView == null &&
             introPlayer == null && hasWindowFocus() && errorPanel.visibility != View.VISIBLE) {
@@ -963,7 +1021,7 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     private fun showAmbient(manual: Boolean) {
-        if (!isTv || !introDone || exitDialog?.isShowing == true || updateCenter?.isShowing == true || !canUsePage() || nativeProfiles.value != null || nativeDetail.value != null || settingsPanel != null || ambientPanel != null ||
+        if (firstLaunchPanel != null || !isTv || !introDone || exitDialog?.isShowing == true || updateCenter?.isShowing == true || !canUsePage() || nativeProfiles.value != null || nativeDetail.value != null || settingsPanel != null || ambientPanel != null ||
             directPlaying || externalPlayerOpen || fullscreenView != null || introPlayer != null || isFinishing || isDestroyed ||
             !hasWindowFocus() || (!manual && !nativePrefs.getBoolean("ambient", true))) return
         if (!nativeVisible) {
@@ -1037,7 +1095,7 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     private fun showNativeSettings(quick: Boolean = false) {
-        if (!isTv || isFinishing || isDestroyed || settingsPanel != null || introPlayer != null) return
+        if (!isTv || isFinishing || isDestroyed || firstLaunchPanel != null || settingsPanel != null || introPlayer != null) return
         hideAmbient(false)
         root.removeCallbacks(ambientTimer)
         val panel = ComposeView(this)
@@ -1073,7 +1131,8 @@ class SharedCatalogActivity : ComponentActivity() {
                 TvSetting("Sistem", "Diagnosticare", "Deschide", "Rețea, RAM și WebView", "diagnostics"),
                 TvSetting("Sistem", "Curăță cache-ul", "Deschide", "Păstrează profilurile și istoricul", "cache"),
                 TvSetting("Sistem", "Mini-player PiP", "Deschide", "Doar pentru video direct compatibil", "pip"),
-                TvSetting("Despre", "AnimeRoTV", versionName, "Android TV · Cinematic Experience", "about")
+                TvSetting("Despre", "Ghid de bun venit", "Deschide", "Revezi configurarea inițială și comenzile telecomenzii", "firstLaunch"),
+                TvSetting("Despre", "AnimeRoTV", versionName, "Android TV · Native Experience", "about")
             )
             val quickActions = setOf("fluidMode", "speed", "idle", "ambient", "minutes", "ambientTheme", "ambientSound", "preview", "updateNow")
             val navigationRows = if (canUsePage() && !externalPlayerOpen && !directPlaying && fullscreenView == null) listOf(
@@ -1107,6 +1166,7 @@ class SharedCatalogActivity : ComponentActivity() {
                         }
                         test.show()
                     }
+                    "firstLaunch" -> { closeNativeSettings(); if (!showFirstLaunch()) notifyNative("Închide playerul pentru a deschide ghidul.") }
                     "full" -> { closeNativeSettings(false); showNativeSettings() }
                     "close" -> closeNativeSettings()
                     "cinematicPreview" -> nativePrefs.edit().putBoolean("cinematicPreview", !preview).apply()
@@ -1406,14 +1466,14 @@ class SharedCatalogActivity : ComponentActivity() {
         root.removeCallbacks(nativeScan)
         if (!nativeScanRunning || isDestroyed || isFinishing) return
         root.postDelayed(nativeScan, if (nativeProfiles.value != null || bootPanel != null) 800L else if (bridgeReady) 4000L else 800L)
-        if (!nativeProfilesEnabled || !introDone || introPlayer != null || fullscreenView != null ||
+        if (firstLaunchPanel != null || !nativeProfilesEnabled || !introDone || introPlayer != null || fullscreenView != null ||
             pipRequested || browserDead || errorPanel.visibility == View.VISIBLE || !canUsePage() || nativeScanBusy || nativeProfileBusy || detailHandoff) return
         nativeScanBusy = true
         val generation = nativeGeneration
         browser.evaluateJavascript(PROFILE_ONLY_SNAPSHOT) { raw ->
             if (generation != nativeGeneration || !nativeScanRunning) return@evaluateJavascript
             nativeScanBusy = false
-            if (!nativeProfilesEnabled || !canUsePage() || fullscreenView != null || errorPanel.visibility == View.VISIBLE) return@evaluateJavascript
+            if (firstLaunchPanel != null || !nativeProfilesEnabled || !canUsePage() || fullscreenView != null || errorPanel.visibility == View.VISIBLE) return@evaluateJavascript
             val json = runCatching { JSONTokener(raw ?: "null").nextValue() as? String }.getOrNull()
             if (detailHandoff) return@evaluateJavascript
             if (json == null) return@evaluateJavascript
