@@ -13,6 +13,8 @@ on:
       - 'robots.txt'
       - 'sitemap.xml'
       - 'assets/**'
+      - 'scripts/stage-web-routes.cjs'
+      - 'scripts/web-routes.test.cjs'
       - 'subtitles/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -58,6 +60,13 @@ jobs:
               -c:a aac -b:a 96k -af apad -shortest -movflags +faststart assets/xmas-intro.mp4
             ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 assets/xmas-intro.mp4
           fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate and test direct web pages
+        run: |
+          node scripts/web-routes.test.cjs
+          node scripts/stage-web-routes.cjs .
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:

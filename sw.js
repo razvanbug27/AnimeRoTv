@@ -1,5 +1,5 @@
-const CACHE='animetvro-shell-v97';
-const SHELL=['./','./index.html','./tv.html','./tv.css?v=78','./premium.css?v=54','./assets/web-aesthetic.css?v=3','./manifest.webmanifest','./icon.svg','./animerotv-icon.webp','./assets/xmas-intro.mp3','./assets/animerotv-christmas-logo.svg','./assets/IMG_8379.gif'];
+const CACHE='animetvro-shell-v98';
+const SHELL=['./','./index.html','./tv.html','./tv.css?v=78','./premium.css?v=54','./assets/web-aesthetic.css?v=4','./assets/web-routes.js?v=1','./manifest.webmanifest','./icon.svg','./animerotv-icon.webp','./assets/xmas-intro.mp3','./assets/animerotv-christmas-logo.svg','./assets/IMG_8379.gif'];
 const inScope=url=>url.href.startsWith(self.registration.scope);
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(async cache=>{
@@ -17,6 +17,8 @@ self.addEventListener('fetch',event=>{
  if(req.headers.has('range')||/\.(mp4|mov|webm|mp3)$/i.test(url.pathname))return;
  const tvEntry=url.pathname===new URL('./tv.html',self.registration.scope).pathname;
  const indexEntry=url.pathname===new URL('./index.html',self.registration.scope).pathname||url.pathname===new URL('./',self.registration.scope).pathname;
+ const routeEntry=['anime','catalog','filme','disponibile','cautare','lista-mea','setari','profil','asistenta','radio','sync'].some(p=>url.pathname===new URL('./'+p+'.html',self.registration.scope).pathname);
+ if(routeEntry&&req.mode==='navigate'){event.respondWith((async()=>{try{return await fetch(req,{cache:'no-store'})}catch(_){return (await caches.match('./index.html',{cacheName:CACHE}))||Response.error()}})());return;}
  if(tvEntry||indexEntry){
   const key=tvEntry?'./tv.html':'./index.html';
   event.respondWith((async()=>{

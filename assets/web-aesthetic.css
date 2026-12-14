@@ -125,3 +125,11 @@ html:not(.atv-tv)[data-web-view=settings] #homeCustomize .home-shelf-option inpu
 html:not(.atv-tv)[data-web-view=settings] #homeCustomize .home-shelf-option button{min-width:44px;min-height:44px;padding:5px}
 @media(max-width:680px){html:not(.atv-tv)[data-web-view=settings] main>.atv-settings-hub,html:not(.atv-tv)[data-web-view=settings] main>.atv-settings-panel{width:calc(100% - 24px);padding:16px;margin:12px auto}html:not(.atv-tv) .atv-settings-profile{flex-wrap:wrap}html:not(.atv-tv) .atv-settings-profile .btn{width:100%}html:not(.atv-tv) .atv-settings-sync .btn{width:100%}html:not(.atv-tv) .atv-settings-nav a{font-size:12px;padding:9px 11px}html:not(.atv-tv) .atv-settings-row{gap:12px}html:not(.atv-tv) .atv-settings-row label strong{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html:not(.atv-tv) .atv-settings-switch:before{transition:none}}
+
+/* Direct web pages: profile, support and radio share the existing shell. */
+html:not(.atv-tv)[data-web-view="profile"] main>[data-web-section]:not([data-web-section="profile"]),
+html:not(.atv-tv)[data-web-view="support"] main>[data-web-section]:not([data-web-section="support"]),
+html:not(.atv-tv)[data-web-view="radio"] main>[data-web-section]:not([data-web-section="radio"]){display:none!important}
+html:not(.atv-tv)[data-web-view="profile"] main>.atv-settings-hub,html:not(.atv-tv)[data-web-view="profile"] main>.atv-settings-panel,html:not(.atv-tv)[data-web-view="support"] main>.atv-settings-panel{box-sizing:border-box;width:min(calc(100% - 32px),920px);margin:24px auto;padding:clamp(16px,4vw,32px);border:1px solid #ffffff17;border-radius:18px;background:#15151c}
+html:not(.atv-tv) .atv-profile-page-avatar{width:56px;height:56px;flex:0 0 56px;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:#3a1823}
+html:not(.atv-tv) .atv-profile-page-avatar>*{width:100%;height:100%;max-width:56px;max-height:56px}
