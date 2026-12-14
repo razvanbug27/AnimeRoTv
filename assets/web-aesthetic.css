@@ -138,3 +138,32 @@ html:not(.atv-tv) .atv-profile-page-avatar>*{width:100%;height:100%;max-width:56
 html:not(.atv-tv) #watchRow .watch-open small{white-space:normal;line-height:1.45;min-height:2.8em;display:block;color:#cbc6d1}
 html:not(.atv-tv) #watchRow .watch-open:focus-visible,html:not(.atv-tv) #watchRow .watch-remove:focus-visible{outline:2px solid #ff7789;outline-offset:3px}
 html:not(.atv-tv) #watchRow .watch-remove{min-width:44px;min-height:44px}
+
+/* Project Experience */
+.atv-feedback-box{margin:18px 0 0;padding:16px;border:1px solid #ffffff26;border-radius:12px;background:#1a1922}
+.atv-feedback-box h3{margin:0 0 8px;font-size:17px}
+.atv-feedback-box p{font-size:13px;line-height:1.55;color:#ddd9e4}
+.atv-feedback-box button{min-height:44px}
+.atv-report-text{display:block;width:100%;box-sizing:border-box;min-height:108px;resize:vertical;font:13px/1.45 monospace;background:#0d0d14;color:white;border:1px solid #96909f;border-radius:8px;padding:8px;margin-top:8px}
+.atv-recovery-panel{position:absolute;z-index:90;top:50%;left:50%;transform:translate(-50%,-50%);width:min(88%,460px);max-height:85%;overflow:auto;box-sizing:border-box;padding:16px;border:1px solid #ff7789;border-radius:14px;background:#14121bf5;color:#fff;text-align:center;box-shadow:0 12px 40px #0009}
+.atv-recovery-panel[hidden]{display:none!important}
+.atv-recovery-message{margin:0 0 12px;font-size:15px;line-height:1.45}
+.atv-recovery-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.atv-recovery-actions button{min-height:44px;white-space:normal}
+.atv-recovery-status{font-size:12px;margin:6px 0 0;line-height:1.4}
+.atv-recovery-status:empty{display:none}
+html.atv-high-contrast :is(.btn,.chip,.atv-settings-row,.atv-settings-panel,.poster,.atv-recovery-panel,.atv-feedback-box){border-color:#b9b9c9!important}
+html.atv-high-contrast :is(.muted,.atv-web-caption small,.atv-player-note,.atv-settings-row label small,.watch-open small,.atv-settings-heading p){color:#f4f4f8!important}
+html.atv-high-contrast :is(button,a,input,select,textarea):focus-visible{outline:3px solid #fff!important;outline-offset:3px!important}
+html.atv-large-text:not(.atv-tv) :is(.atv-web-caption strong,.watch-open strong,.atv-settings-row label strong,.atv-recovery-message,.atv-feedback-box p,.atv-player-note){font-size:17px!important}
+html.atv-large-text:not(.atv-tv) :is(.atv-web-caption small,.atv-settings-row label small,.watch-open small){font-size:14px!important}
+html.atv-large-text:not(.atv-tv) .atv-web-caption{height:auto;min-height:90px}
+html.atv-large-text:not(.atv-tv) .atv-web-card>.atv-quick-bookmark{bottom:98px}
+html.atv-reduce-motion *,html.atv-economy *{scroll-behavior:auto!important;animation-duration:0.01ms!important;transition-duration:0.01ms!important}
+html.atv-economy #heroTrailerLayer{display:none!important}
+html.atv-tv .atv-recovery-panel{width:min(60vw,680px);padding:24px}
+html.atv-tv .atv-recovery-message{font-size:clamp(20px,2.1vw,30px)}
+html.atv-tv .atv-recovery-actions button{min-height:54px;font-size:18px}
+html.atv-tv .atv-recovery-panel :is(button,textarea):focus{outline:3px solid #fff;outline-offset:3px}
+html.atv-tv #cinemaTvSettings{max-height:70vh;overflow-y:auto}
+@media(max-width:680px){.atv-recovery-panel{padding:10px;width:94%;max-height:94%}.atv-recovery-message{font-size:13px}.atv-recovery-actions button{min-height:40px;font-size:12px}}

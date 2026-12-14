@@ -15,7 +15,7 @@ const pages=Object.freeze({
  radio:{file:'radio.html',title:'Radio',group:'radio'},
  sync:{file:'sync.html',title:'AnimeRoTV Sync',group:'settings',private:true}
 });
-const anchors=Object.freeze({atvWebPlaybackSettings:'setari',profileStats:'profil',profileAchievements:'profil',serviceStatus:'asistenta',homeCustomize:'setari',colinde:'radio',genres:'catalog',continueWatching:'home',homeShelves:'home',atvRecentEpisodes:'home'});
+const anchors=Object.freeze({atvWebPlaybackSettings:'setari',atvWebAccessibility:'setari',profileStats:'profil',profileAchievements:'profil',serviceStatus:'asistenta',homeCustomize:'setari',colinde:'radio',genres:'catalog',continueWatching:'home',homeShelves:'home',atvRecentEpisodes:'home'});
 const aliases=Object.freeze({profiles:'profil'});
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 function pageFor(name){if(own(pages,name))return name;if(own(aliases,name))return aliases[name];if(own(anchors,name))return anchors[name];return /^atv-shelf-\d+$/.test(name)?'home':null;}
