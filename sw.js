@@ -1,5 +1,5 @@
-const CACHE='animetvro-shell-v93';
-const SHELL=['./','./index.html','./tv.html','./tv.css?v=78','./premium.css?v=54','./manifest.webmanifest','./icon.svg','./animerotv-icon.webp','./assets/xmas-intro.mp3','./assets/animerotv-christmas-logo.svg','./assets/IMG_8379.gif'];
+const CACHE='animetvro-shell-v94';
+const SHELL=['./','./index.html','./tv.html','./tv.css?v=78','./premium.css?v=54','./assets/web-aesthetic.css?v=1','./manifest.webmanifest','./icon.svg','./animerotv-icon.webp','./assets/xmas-intro.mp3','./assets/animerotv-christmas-logo.svg','./assets/IMG_8379.gif'];
 const inScope=url=>url.href.startsWith(self.registration.scope);
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(async cache=>{
@@ -13,7 +13,7 @@ self.addEventListener('fetch',event=>{
  const req=event.request,url=new URL(req.url);
  if(req.method!=='GET'||url.origin!==self.location.origin||!inScope(url))return;
  // Subtitle files must always be served from the network, not the offline shell.
- if(/\/subtitles\//.test(url.pathname))return;
+ if(/\/subtitles\//.test(url.pathname)||/\/__\/firebase\//.test(url.pathname)||/\/assets\/sync-firebase-config\.json$/.test(url.pathname)||/\/download\/?$/.test(url.pathname))return;
  if(req.headers.has('range')||/\.(mp4|mov|webm|mp3)$/i.test(url.pathname))return;
  const tvEntry=url.pathname===new URL('./tv.html',self.registration.scope).pathname;
  const indexEntry=url.pathname===new URL('./index.html',self.registration.scope).pathname||url.pathname===new URL('./',self.registration.scope).pathname;
@@ -24,5 +24,7 @@ self.addEventListener('fetch',event=>{
    catch(e){return (await caches.match(key,{cacheName:CACHE}))||Response.error()}
   })());return;
  }
- event.respondWith((async()=>{try{const response=await fetch(req);if(response.ok){const cache=await caches.open(CACHE);await cache.put(req,response.clone())}return response}catch(e){return (await caches.match(req,{cacheName:CACHE}))||Response.error()}})());
+ // Cache only small static UI resources, never arbitrary API responses or downloads.
+ if(!/\.(css|js|svg|webp|png|jpe?g|gif|woff2?|webmanifest)$/i.test(url.pathname))return;
+ event.respondWith((async()=>{try{const response=await fetch(req);if(response.ok&&response.type==='basic'){const length=Number(response.headers.get('content-length'));if(!Number.isFinite(length)||length<=2_000_000){const cache=await caches.open(CACHE);try{const body=await response.clone().blob();if(body.size<=2_000_000){await cache.put(req,response.clone());const keys=await cache.keys();const protectedURLs=new Set(SHELL.map(x=>new URL(x,self.registration.scope).href));const extras=keys.filter(k=>!protectedURLs.has(k.url));for(const key of extras.slice(0,Math.max(0,extras.length-80)))await cache.delete(key);}}catch(_){}}}return response}catch(e){return (await caches.match(req,{cacheName:CACHE}))||Response.error()}})());
 });

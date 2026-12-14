@@ -1,0 +1,83 @@
+/* Project Aesthetic — website only; APK/TV selectors are deliberately excluded. */
+html:not(.atv-tv){--atv-web-bg:#09090d;--atv-web-panel:#17171e;--atv-web-accent:#e92d47;--atv-web-muted:#b8b5c1;--atv-web-border:#ffffff1a;--atv-web-radius:15px;color-scheme:dark;scroll-padding-top:90px}
+html:not(.atv-tv) body{background:var(--atv-web-bg);color:#f7f6f9}
+html:not(.atv-tv) .top{background:#0d0d12f5;border-bottom:1px solid var(--atv-web-border)}
+html:not(.atv-tv) .top nav a{transition:color .15s ease}
+html:not(.atv-tv) .top nav a[aria-current=page]{color:#fff}
+html:not(.atv-tv) :is(.btn,.chip,.atv-web-open,.atv-quick-bookmark,.bottom-nav a):focus-visible{outline:2px solid #ff7789;outline-offset:3px}
+html:not(.atv-tv) #home.hero{height:clamp(440px,72svh,740px);min-height:0;background:#101016;overflow:hidden}
+html:not(.atv-tv) #home.hero .hero-backdrop{background-position:center 25%;filter:none}
+html:not(.atv-tv) #home.hero:after{background:linear-gradient(90deg,#09090df5 0%,#09090dc0 30%,#09090d35 68%,transparent 100%),linear-gradient(0deg,#09090d 0%,#09090d00 52%)}
+html:not(.atv-tv) #home .hero-content{max-width:min(660px,78vw)}
+html:not(.atv-tv) #home #heroTitle{font-size:clamp(34px,5.6vw,78px);line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
+html:not(.atv-tv) #home #heroTitle .atv-title-logo{max-width:min(100%,570px);max-height:clamp(70px,18vh,180px);object-fit:contain;object-position:left center}
+html:not(.atv-tv) #home .hero-kicker{color:#e3dee6;font-size:10px;letter-spacing:.14em}
+html:not(.atv-tv) #home .hero-content p{color:#dfdce5;line-height:1.6;max-width:530px}
+html:not(.atv-tv) #home #heroDetails{background:var(--atv-web-accent);border-color:#ff6579;box-shadow:none}
+html:not(.atv-tv) #home .hero-controls{gap:9px}
+html:not(.atv-tv) #home .hero-dot[aria-current=true]{background:#ff5269}
+html:not(.atv-tv) #atvWebCollections{padding-top:10px;padding-bottom:14px}
+html:not(.atv-tv) #atvWebCollections a{background:#18171e;border-color:var(--atv-web-border)}
+html:not(.atv-tv) #homeShelves .home-shelf{padding-top:clamp(19px,2.4vw,36px);padding-bottom:clamp(19px,2.4vw,36px)}
+html:not(.atv-tv) #homeShelves .section-head h2,html:not(.atv-tv) #continueWatching h2{font-size:clamp(20px,2vw,28px);font-weight:760;letter-spacing:-.025em}
+html:not(.atv-tv) .atv-web-card .poster{aspect-ratio:2/3;height:auto;border-radius:var(--atv-web-radius);background:linear-gradient(145deg,#27232e,#14141b);border:1px solid var(--atv-web-border);outline:none;isolation:isolate}
+html:not(.atv-tv) .atv-web-card .poster img{width:100%;height:100%;object-fit:cover;filter:none;transition:transform .2s ease}
+html:not(.atv-tv) .atv-web-card .atv-web-open{border-radius:var(--atv-web-radius)}
+html:not(.atv-tv) .atv-web-card .atv-web-caption{box-sizing:border-box;min-height:76px;height:76px;gap:3px;padding:9px 3px 4px}
+html:not(.atv-tv) .atv-web-caption strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;line-height:1.25;font-size:clamp(13px,1vw,15px)}
+html:not(.atv-tv) .atv-web-caption small{font-size:11px;color:var(--atv-web-muted)}
+html:not(.atv-tv) .atv-web-caption .atv-web-availability{font-size:10px;color:#c0bbc8}
+html:not(.atv-tv) .atv-web-card>.atv-quick-bookmark{bottom:83px;top:auto;right:8px;width:42px;height:42px;border-radius:11px;box-shadow:none;border:1px solid #ffffff30;background:#101016e8}
+html:not(.atv-tv) .atv-web-card .atv-card-age{font-size:10px;padding:4px 6px;border-radius:5px}
+html:not(.atv-tv) .atv-web-card .poster-rating{font-size:11px;border-radius:5px}
+html:not(.atv-tv) .atv-web-card .atv-new-badge{left:auto;right:8px;top:8px;font-size:9px;letter-spacing:.03em}
+html:not(.atv-tv) .atv-rank-item .atv-rank-number{color:#bc263b;-webkit-text-stroke:1px #ff7080;text-shadow:none;padding-bottom:78px}
+html:not(.atv-tv) .atv-shelf-expanded .shelf-row{row-gap:20px}
+html:not(.atv-tv) .atv-web-more-shelves{display:flex;justify-content:center;padding:12px 5vw 30px}
+html:not(.atv-tv) .atv-web-more-shelves button{min-height:44px;background:var(--atv-web-panel);color:#fff;border:1px solid var(--atv-web-border);border-radius:12px;padding:10px 24px;font:inherit;font-weight:650;cursor:pointer}
+html:not(.atv-tv) #modal .dialog{background:var(--atv-web-bg);overscroll-behavior:contain}
+html:not(.atv-tv) #modal .cinema-showcase .cinema-showcase-nav{display:none}
+html:not(.atv-tv) #modal .close{position:sticky;top:10px;z-index:25;margin-left:auto;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#14141ce8;border:1px solid #ffffff35;color:white}
+html:not(.atv-tv) #modal .cinema-showcase .cinema-hero{min-height:clamp(370px,54vh,590px);border-radius:0;overflow:hidden}
+html:not(.atv-tv) #modal .cinema-hero-art{filter:none}
+html:not(.atv-tv) #modal .cinema-copy{max-width:min(650px,86%);padding-bottom:clamp(16px,3vw,42px)}
+html:not(.atv-tv) #modal #detailDescription{color:#e1dfe6;line-height:1.6}
+html:not(.atv-tv) #modal .cinema-actions .btn{min-height:44px;border-radius:11px}
+html:not(.atv-tv) #modal .cinema-meta span{border-radius:6px}
+html:not(.atv-tv) #modal .episode-timeline-head{gap:12px;flex-wrap:wrap}
+html:not(.atv-tv) #modal #atvSeason{min-height:44px;background:#1a1920;border:1px solid var(--atv-web-border);border-radius:9px;color:white}
+html:not(.atv-tv) #modal #atvEpisodes.episode-timeline>button{border-radius:12px;overflow:hidden;background:#17171e;border:1px solid var(--atv-web-border);box-shadow:none}
+html:not(.atv-tv) #modal #atvEpisodes.episode-timeline>button.active{border:2px solid #ff5269}
+html:not(.atv-tv) #modal #atvEpisodes .episode-caption{padding:9px 10px}
+html:not(.atv-tv) #modal #atvEpisodes .episode-caption strong{line-height:1.35;white-space:normal}
+html:not(.atv-tv) #modal .episode-art .atv-series-art-label{position:absolute;right:6px;bottom:7px;max-width:calc(100% - 12px);padding:3px 6px;border-radius:4px;background:#0a0a11d9;color:#fff;font-size:9px;line-height:1.2}
+html:not(.atv-tv) :is(#empty,#favempty,.atv-player-note){border-radius:12px;color:#c3bfcb}
+html:not(.atv-tv) #modal .atv-screen:has(.atv-web-video-empty){background:#111119}
+html:not(.atv-tv) .atv-web-video-empty{max-width:360px;padding:24px;text-align:center;color:#ddd9e4}
+html:not(.atv-tv) .atv-web-video-empty strong{display:block;color:white;font-size:19px;margin-bottom:8px}
+html:not(.atv-tv) .atv-web-video-empty p{margin:0;line-height:1.5;font-size:13px}
+@media(hover:hover) and (pointer:fine){html:not(.atv-tv) .atv-web-open:hover .poster img{transform:scale(1.025)}}
+@media(max-width:680px){
+html:not(.atv-tv){scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+html:not(.atv-tv) .top{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));gap:8px}
+html:not(.atv-tv) #home.hero{height:clamp(400px,66svh,590px);padding-bottom:68px}
+html:not(.atv-tv) #home.hero:after{background:linear-gradient(0deg,#09090d 0%,#09090df2 22%,#09090d84 53%,#09090d08 95%)}
+html:not(.atv-tv) #home .hero-content{max-width:100%}
+html:not(.atv-tv) #home #heroTitle{font-size:clamp(30px,8.2vw,48px)}
+html:not(.atv-tv) #home .hero-content p{font-size:13px;line-height:1.5}
+html:not(.atv-tv) #home .hero-content .actions .btn{min-height:44px}
+html:not(.atv-tv) .home-shelf .atv-web-card{flex-basis:40%}
+html:not(.atv-tv) .atv-web-card .poster{border-radius:11px}
+html:not(.atv-tv) .atv-web-card>.atv-quick-bookmark{width:44px;height:44px}
+html:not(.atv-tv) .bottom-nav{box-sizing:border-box;height:auto;min-height:calc(66px + env(safe-area-inset-bottom,0px));padding:6px max(7px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(7px,env(safe-area-inset-left,0px));background:#111118f5;border-top:1px solid #ffffff1a;backdrop-filter:none;gap:3px}
+html:not(.atv-tv) .bottom-nav a{flex:1;min-width:0;min-height:51px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;font-size:10px;white-space:nowrap;border-radius:11px;color:#bdb9c6}
+html:not(.atv-tv) .bottom-nav a.active{background:#3a1823;color:#ff6479}
+html:not(.atv-tv) .bottom-nav b{width:24px;height:24px;display:grid;place-items:center}
+html:not(.atv-tv) .bottom-nav b svg{width:23px;height:23px}
+html:not(.atv-tv) .footer{margin-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+html:not(.atv-tv) #modal .cinema-showcase .cinema-hero{min-height:390px}
+html:not(.atv-tv) #modal .cinema-copy{max-width:100%}
+html:not(.atv-tv) #modal #atvEpisodes.episode-timeline>button{flex-basis:clamp(145px,44vw,200px)}
+html:not(.atv-tv) #modal .close{top:max(8px,env(safe-area-inset-top,0px))}
+}
+@media(prefers-reduced-motion:reduce){html:not(.atv-tv) :is(.atv-web-open,.atv-web-card .poster img,.hero-content,.hero-backdrop){animation:none!important;transition:none!important}}
