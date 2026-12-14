@@ -1,0 +1,46 @@
+name: Publish Android TV 3.5.0
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/publish-tv-350.yml"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: publish-tv-350
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download successful 3.5.0 APK
+        uses: actions/download-artifact@v4
+        with:
+          name: ANIME-RO-APK
+          run-id: 49385349334
+          github-token: ${{ github.token }}
+          path: apk
+      - name: Verify and publish official release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          test -s apk/app-debug.apk
+          aapt="$(find "${ANDROID_HOME:?}/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          test -x "$aapt"
+          badging="$("$aapt" dump badging apk/app-debug.apk)"
+          printf '%s\n' "$badging" | grep -F "package: name='ro.animero.tv' versionCode='29' versionName='3.5.0'"
+          sha256sum apk/app-debug.apk
+          if gh release view v3.5.0 >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite the published APK."
+            exit 1
+          fi
+          gh release create v3.5.0 apk/app-debug.apk --target c816dfc89617afe72dcf878fb00b33e58c651f8c --title "AnimeRoTV 3.5.0 - Native Experience" --notes "Settings 2.0, ghid de bun venit, Project Fluid si compatibilitate extinsa pentru telecomanda. APK debug compilat cu succes; testarea pe televizor fizic nu este confirmata. Actualizarea peste o versiune instalata necesita aceeasi semnatura Android." --latest
+          gh release view v3.5.0 --json tagName,isDraft,isPrerelease,assets,url
