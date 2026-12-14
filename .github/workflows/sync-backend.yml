@@ -6,6 +6,7 @@ on:
       - 'sync-backend/**'
       - 'assets/sync-client.js'
       - 'assets/sync-schema.js'
+      - 'assets/sync-local-transfer.js'
       - '.github/workflows/sync-backend.yml'
   workflow_dispatch:
     inputs:
@@ -35,6 +36,8 @@ jobs:
       - run: |
           cmp assets/sync-schema.js sync-backend/functions/schema.cjs
           node --check assets/sync-client.js
+          node --check assets/sync-local-transfer.js
+          node sync-backend/local-transfer.test.cjs
           node --check sync-backend/functions/index.js
           npm test --prefix sync-backend/functions
       - name: Test full pairing in isolated emulators
