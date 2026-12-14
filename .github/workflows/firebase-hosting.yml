@@ -44,6 +44,65 @@ jobs:
         with:
           workload_identity_provider: projects/113460753539/locations/global/workloadIdentityPools/animerotv-github/providers/github
           service_account: github-deploy@anime-ro-tv.iam.gserviceaccount.com
+      - name: Sync setup — register missing Web app using existing permissions
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[sync-register-web]')
+        env:
+          SYNC_WEB_APP_ID: ${{ vars.SYNC_WEB_APP_ID }}
+        run: |
+          set -euo pipefail
+          if node sync-backend/export-web-config.cjs /tmp/atv-sync-public.json; then
+            echo "Sync setup: Web config already available; no app created."
+          elif [ -n "${SYNC_WEB_APP_ID:-}" ]; then
+            echo "::warning::Configured app could not be read; refusing to create a duplicate."
+          else
+            # Only register an app after a successful listing confirms zero Web apps.
+            # Do not log CLI JSON, credentials, or configuration fields.
+            if firebase apps:list WEB --project anime-ro-tv --json --non-interactive > /tmp/atv-web-apps.json 2>/tmp/atv-web-apps.err; then
+              count="$(node -e 'const r=require("/tmp/atv-web-apps.json");if(r.status!=="success")process.exit(2);const a=Array.isArray(r.result)?r.result:r.result?.apps??r.result?.webApps;if(!Array.isArray(a))process.exit(2);console.log(a.length)')" || count=unknown
+              if [ "$count" = 0 ]; then
+                if firebase apps:create WEB "AnimeRoTV Sync" --project anime-ro-tv --json --non-interactive > /tmp/atv-web-create.json 2>/tmp/atv-web-create.err; then
+                  echo "Sync setup: Web app registration succeeded."
+                  appid="$(node -e 'const r=require("/tmp/atv-web-create.json");const id=r.result?.appId??r.result?.app?.appId??"";if(/^1:\\d+:web:[a-f0-9]+$/i.test(id))process.stdout.write(id)')"
+                  if [ -n "$appid" ]; then echo "SYNC_WEB_APP_ID=$appid" >> "$GITHUB_ENV"; fi
+                  SYNC_WEB_APP_ID="$appid" node sync-backend/export-web-config.cjs /tmp/atv-sync-public.json || echo "::warning::Web SDK configuration is not available yet."
+                else
+                  node -e 'try{const r=require("/tmp/atv-web-create.json");const msg=String(r.error??"");console.log("Sync setup: registration refused or failed ("+(/permission|403|denied/i.test(msg)?"permission denied":/billing/i.test(msg)?"billing prerequisite":"CLI error")+").")}catch{console.log("Sync setup: registration failed; CLI returned no valid JSON.")}'
+                  echo "::warning::The Hosting deployment identity cannot complete Web app registration."
+                fi
+              else
+                echo "Sync setup: existing app count $count; no app created."
+              fi
+            else
+              echo "::warning::Cannot list Firebase Web apps; no app created."
+            fi
+          fi
+          rm -f /tmp/atv-web-apps.json /tmp/atv-web-apps.err /tmp/atv-web-create.json /tmp/atv-web-create.err /tmp/atv-sync-public.json
+      - name: Sync setup — read-only production checks
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[sync-register-web]')
+        run: |
+          set -euo pipefail
+          # Never change billing, IAM, authentication settings, database rules or resources.
+          if command -v gcloud >/dev/null 2>&1; then
+            if token="$(gcloud auth print-access-token 2>/dev/null)"; then
+              echo "::add-mask::$token"
+              for kind in auth firestore functions; do
+                case "$kind" in
+                  auth) url='https://identitytoolkit.googleapis.com/admin/v2/projects/anime-ro-tv/config';;
+                  firestore) url='https://firestore.googleapis.com/v1/projects/anime-ro-tv/databases';;
+                  functions) url='https://cloudfunctions.googleapis.com/v2/projects/anime-ro-tv/locations/europe-west1/functions/syncProfile';;
+                esac
+                status="$(curl -sS --max-time 15 -o "/tmp/atv-$kind.json" -w '%{http_code}' -H "Authorization: Bearer $token" "$url")" || status=000
+                echo "Sync setup: $kind read check HTTP $status"
+                if [ "$status" = 200 ]; then
+                  KIND="$kind" node -e 'const k=process.env.KIND,r=require("/tmp/atv-"+k+".json");if(k==="auth")console.log("Sync setup: anonymous authentication "+(r.signIn?.anonymous?.enabled===true?"enabled":"not enabled"));if(k==="firestore")console.log("Sync setup: database count "+(r.databases?.length??0));if(k==="functions")console.log("Sync setup: function state "+(r.state??"unknown"));'
+                fi
+                rm -f "/tmp/atv-$kind.json"
+              done
+              unset token
+            else
+              echo "::warning::Existing identity cannot obtain a token for read-only checks."
+            fi
+          fi
       - name: Publish only website files
         env:
           SYNC_WEB_APP_ID: ${{ vars.SYNC_WEB_APP_ID }}
