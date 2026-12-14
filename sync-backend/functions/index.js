@@ -58,31 +58,17 @@ exports.syncProfile=onCall({region:'europe-west1',maxInstances:3,timeoutSeconds:
   return db.runTransaction(async tx=>{
    const rr=invites.doc('req_'+d.requestId),r=(await tx.get(rr)).data();
    if(!r||r.uid!==uid||r.expiresAt.toMillis()<=now())fail('not-found','Cerere expirată sau respinsă.');
-   const ir=invites.doc(r.inviteKey),v=(await tx.get(ir)).data(),gr=groups.doc(r.groupId),g=(await tx.get(gr)).data();
+   const gr=groups.doc(r.groupId),g=(await tx.get(gr)).data();
+   if(r.completed){if(!g||g.kids!==r.kids||!Object.hasOwn(g.members||{},uid))fail('permission-denied','Dispozitiv deconectat.');return result(r.groupId,g);}
+   const ir=invites.doc(r.inviteKey),v=(await tx.get(ir)).data();
    if(!v||!g||v.pending!==d.requestId||g.activeInvite!==r.inviteKey||g.kids!==r.kids)fail('not-found','Cerere expirată sau respinsă.');
    if(!r.approved)return {waiting:true};
    if(!Object.hasOwn(g.members,uid)&&Object.keys(g.members).length>=8)fail('resource-exhausted','Limita de dispozitive a fost atinsă.');
    tx.update(gr,{members:{...g.members,[uid]:{label:r.label,joinedAt:now()}},activeInvite:null});
-   tx.delete(rr);tx.delete(ir);return result(r.groupId,g);
+   tx.update(rr,{completed:true,expiresAt:Timestamp.fromMillis(now()+300000)});tx.delete(ir);return result(r.groupId,g);
   });
  }
- if(action==='join'){
-  await throttle(uid,'join',8,300000);
-  const code=typeof d.code==='string'?d.code.replace(/[\s-]/g,'').toLowerCase():'';
-  if(!/^[a-f0-9]{24}$/.test(code)||typeof d.kids!=='boolean')fail('invalid-argument','Cod invalid.');
-  const ir=invites.doc(digest(code));
-  return db.runTransaction(async tx=>{
-   const invite=await tx.get(ir),v=invite.data();
-   if(!v||v.version===2||v.expiresAt.toMillis()<=now()||!idOK(v.groupId))fail('not-found','Cod expirat sau utilizat.');
-   const gr=groups.doc(v.groupId),doc=await tx.get(gr);
-   if(!doc.exists)fail('not-found','Cod expirat sau utilizat.');
-   const g=doc.data();
-   if(g.kids!==d.kids)fail('failed-precondition','Profilurile trebuie să aibă același tip Kids.');
-   if(!Object.hasOwn(g.members,uid)&&Object.keys(g.members).length>=8)fail('resource-exhausted','Limita de dispozitive a fost atinsă.');
-   if(!Object.hasOwn(g.members,uid))tx.update(gr,{members:{...g.members,[uid]:{label:label(d.label),joinedAt:now()}}});
-   tx.delete(ir);return result(v.groupId,g);
-  });
- }
+ if(action==='join'||action==='invite')fail('failed-precondition','Actualizează aplicația pentru asocierea cu confirmare.');
  if(!idOK(d.groupId))fail('invalid-argument','Grup invalid.');
  const gr=groups.doc(d.groupId);
  if(action==='invite2'){
@@ -115,12 +101,6 @@ exports.syncProfile=onCall({region:'europe-west1',maxInstances:3,timeoutSeconds:
    else{tx.delete(rr);tx.update(ir,{pending:null});}
    return {ok:true};
   });
- }
- if(action==='invite'){
-  await throttle(uid,'invite',8,300000);
-  const code=randomBytes(12).toString('hex'),expiresAt=Timestamp.fromMillis(now()+300000),ir=invites.doc(digest(code));
-  await db.runTransaction(async tx=>{const g=readGroup(await tx.get(gr),uid,true);tx.create(ir,{groupId:d.groupId,expiresAt,issuer:g.owner});});
-  return {code,expiresAt:expiresAt.toMillis()};
  }
  if(action==='pull'||action==='devices'){
   const g=readGroup(await gr.get(),uid);
