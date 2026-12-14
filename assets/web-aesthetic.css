@@ -133,3 +133,8 @@ html:not(.atv-tv)[data-web-view="radio"] main>[data-web-section]:not([data-web-s
 html:not(.atv-tv)[data-web-view="profile"] main>.atv-settings-hub,html:not(.atv-tv)[data-web-view="profile"] main>.atv-settings-panel,html:not(.atv-tv)[data-web-view="support"] main>.atv-settings-panel{box-sizing:border-box;width:min(calc(100% - 32px),920px);margin:24px auto;padding:clamp(16px,4vw,32px);border:1px solid #ffffff17;border-radius:18px;background:#15151c}
 html:not(.atv-tv) .atv-profile-page-avatar{width:56px;height:56px;flex:0 0 56px;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:#3a1823}
 html:not(.atv-tv) .atv-profile-page-avatar>*{width:100%;height:100%;max-width:56px;max-height:56px}
+
+/* Readable progress and keyboard focus without moving the browsing position. */
+html:not(.atv-tv) #watchRow .watch-open small{white-space:normal;line-height:1.45;min-height:2.8em;display:block;color:#cbc6d1}
+html:not(.atv-tv) #watchRow .watch-open:focus-visible,html:not(.atv-tv) #watchRow .watch-remove:focus-visible{outline:2px solid #ff7789;outline-offset:3px}
+html:not(.atv-tv) #watchRow .watch-remove{min-width:44px;min-height:44px}
