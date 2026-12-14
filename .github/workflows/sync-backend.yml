@@ -67,3 +67,8 @@ jobs:
       - name: Deploy only the Sync callable (no billing or rules changes)
         working-directory: sync-backend
         run: firebase deploy --project anime-ro-tv --config firebase.json --only functions:syncProfile --non-interactive
+      - name: Verify live callable rejects unauthenticated requests
+        run: |
+          set -euo pipefail
+          curl --silent --show-error --retry 3 --max-time 25 -H 'Content-Type: application/json' --data '{"data":{"action":"ping"}}' https://europe-west1-anime-ro-tv.cloudfunctions.net/syncProfile -o /tmp/sync-probe.json
+          node -e 'const r=require("/tmp/sync-probe.json");if(r.error?.status!=="UNAUTHENTICATED")throw Error("Live callable not verified");console.log("Live callable reached; unauthenticated requests rejected.")'

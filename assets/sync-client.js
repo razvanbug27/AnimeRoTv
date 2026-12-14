@@ -2,7 +2,7 @@
 'use strict';
 const bridge=window.atvSyncBridge,schema=window.ATVSyncSchema;if(!bridge||!schema)return;
 const KEY='atv-sync-links-v1',ORIGIN='https://anime-ro-tv.web.app';
-let apiPromise=null,authUid=null,busy=false,conflict=null,notice='',timer=null,invite=null,pendingJoin=null,ownerPending=null,pollBusy=false,deviceCount=0;
+let apiPromise=null,authUid=null,pollDone=null,busy=false,conflict=null,notice='',timer=null,invite=null,pendingJoin=null,ownerPending=null,pollBusy=false,deviceCount=0;
 function links(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(_){return {};}}
 function current(){return bridge.profile();}
 function link(id){return links()[id]||null;}
@@ -15,7 +15,7 @@ async function api(){
   if(!window.isSecureContext||!crypto.subtle)throw Error('Sync necesită o conexiune HTTPS.');
   let cfg=null;
   for(const url of [ORIGIN+'/assets/sync-firebase-config.json',ORIGIN+'/__/firebase/init.json']){try{const response=await fetch(url,{cache:'no-store'});if(!response.ok)continue;const candidate=await response.json();if(candidate.projectId==='anime-ro-tv'&&candidate.apiKey&&candidate.appId){cfg=candidate;break;}}catch(_){}}
-  if(!cfg)throw Error('Configurarea publică Firebase nu este disponibilă. Sync nu a fost activat.');
+  if(!cfg)throw Error('Sync nu este încă activ pe server. Lipsește configurația Firebase Web. Profilul local rămâne intact.');
   const base='https://www.gstatic.com/firebasejs/11.10.0/';
   let app,auth,functions;try{[app,auth,functions]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-functions.js')]);}catch(_){throw Error('Bibliotecile Firebase nu pot fi încărcate. Verifică internetul și compatibilitatea browserului.');}
   const instance=app.getApps().find(x=>x.name==='atv-sync')||app.initializeApp(cfg,'atv-sync');
@@ -59,6 +59,7 @@ if(webUI){
  join.querySelector('label[for="atvSyncCode"]').classList.add('sync-web-sr');
  join.after(steps);
  el('atvSyncShowJoin').hidden=true;
+ field.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!el('atvSyncJoin').disabled)el('atvSyncJoin').click();}});
  el('atvSyncWebGenerate').onclick=()=>el('atvSyncCreate').click();
  el('atvSyncScan').onclick=()=>startCamera();el('atvSyncStopCamera').onclick=stopCamera;
  el('atvSyncCopy').innerHTML=ico('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>');
@@ -89,7 +90,7 @@ function refresh(){
  el('atvSyncApprove').disabled=busy||!approve||!el('atvSyncApproveConsent').checked;
  el('atvSyncStatus').textContent=notice||(l?'Conectat · actualizare automată cât timp aplicația este deschisă.':'Sync este opțional.');
 }
-async function run(fn){if(busy||pollBusy)return;const previous=document.activeElement;busy=true;status('Se comunică cu serviciul Sync…');refresh();try{await fn();}catch(e){status(explain(e));}finally{busy=false;refresh();if(!webUI&&dialog.open&&(document.activeElement===document.body||document.activeElement===dialog||!dialog.contains(document.activeElement))){const target=previous?.isConnected&&!previous.disabled&&previous.getClientRects().length?previous:el('atvSyncClose');target.focus({preventScroll:true});}}}
+async function run(fn){if(busy)return;const previous=document.activeElement;busy=true;status('Se comunică cu serviciul Sync…');refresh();try{if(pollDone)await pollDone;await fn();}catch(e){status(explain(e));}finally{busy=false;refresh();if(!webUI&&dialog.open&&(document.activeElement===document.body||document.activeElement===dialog||!dialog.contains(document.activeElement))){const target=previous?.isConnected&&!previous.disabled&&previous.getClientRects().length?previous:el('atvSyncClose');target.focus({preventScroll:true});}}}
 function requireProfile(){const p=current();if(!p||bridge.blocked())throw Error('Închide playerul sau selectorul de profiluri înainte de sincronizare.');return p;}
 function still(p){if(current()?.id!==p.id||bridge.blocked())throw Error('Profilul s-a schimbat. Reîncearcă.');}
 async function save(p,g){const baseline=await hash(bridge.snapshot(p.id));setLink(p.id,{groupId:g.groupId,revision:g.revision,baseline,owner:g.owner===authUid});}
@@ -120,7 +121,7 @@ async function pollPairing(){
  const p=current(),l=p&&link(p.id);if(!p)return;
  const request=pendingJoin?.profileId===p.id?pendingJoin:null,code=invite?.profileId===p.id&&invite.expiresAt>Date.now()?invite:null;
  if(!request&&!(l?.owner&&code))return;
- pollBusy=true;
+ pollBusy=true;let releasePoll;pollDone=new Promise(resolve=>{releasePoll=resolve;});
  try{
   if(request){
    if(request.expiresAt<=Date.now()){pendingJoin=null;status('Cererea a expirat. Generează un cod nou.');return;}
@@ -137,7 +138,7 @@ async function pollPairing(){
    else{if(ownerPending?.id!==g.pending?.id)el('atvSyncApproveConsent').checked=false;ownerPending=g.pending||null;}
   }
  }catch(e){if(request&&/not-found|permission-denied/.test(String(e?.code))){pendingJoin=null;status('Cererea a expirat sau a fost respinsă.');}else status(explain(e));}
- finally{pollBusy=false;refresh();}
+ finally{pollBusy=false;pollDone=null;releasePoll();refresh();}
 }
 async function copy(value){try{await navigator.clipboard.writeText(value);status('Copiat. Trimite doar către propriul dispozitiv.');}catch(_){status('Copiere indisponibilă. Introdu codul afișat.');}}
 el('atvSyncCopy').onclick=()=>{if(invite&&invite.expiresAt>Date.now())copy(invite.pin);};
@@ -147,7 +148,7 @@ for(const [id,cloud] of [['atvSyncKeepLocal',false],['atvSyncKeepCloud',true]])e
 el('atvSyncDisconnect').onclick=()=>run(async()=>{const p=requireProfile(),l=link(p.id);if(!l)return;if(!el('atvSyncDisconnectConsent').checked)throw Error('Bifează confirmarea deconectării.');try{await call(l.owner?'delete':'leave',{groupId:l.groupId});}catch(e){if(!/permission-denied|not-found/.test(String(e?.code)))throw e;}setLink(p.id,null);invite=null;ownerPending=null;deviceCount=0;conflict=null;el('atvSyncDisconnectConsent').checked=false;status('Sync deconectat. Datele locale au rămas intacte.');});
 el('atvSyncRecovery').onclick=()=>run(async()=>{const p=requireProfile();if(link(p.id))throw Error('Deconectează Sync înainte de restaurare.');if(!el('atvSyncConsent').checked)throw Error('Bifează confirmarea înlocuirii datelor locale.');const saved=JSON.parse(localStorage.getItem('atv-sync-recovery::'+p.id)||'null');if(!saved)throw Error('Nu există o copie locală.');bridge.apply(p.id,saved);status('Copia locală a fost restaurată.');});
 let pendingCode='';try{const m=/^#sync=([a-f0-9]{24})$/i.exec(location.hash);if(m){pendingCode=m[1];history.replaceState(null,'',location.pathname+location.search+'#home');}}catch(_){}
-function open(){notice='';const p=current();if(pendingJoin&&pendingJoin.profileId!==p?.id){pendingJoin=null;el('atvSyncConsent').checked=false;el('atvSyncCode').value='';}if(invite&&invite.profileId!==p?.id){invite=null;ownerPending=null;deviceCount=0;}refresh();if(!dialog.open){if(webUI)el('atvSyncClose').setAttribute('autofocus','');dialog.showModal();if(webUI){dialog.scrollTop=0;el('atvSyncClose').focus({preventScroll:true});}}if(pendingCode){el('atvSyncJoinPanel').hidden=false;el('atvSyncShowJoin').setAttribute('aria-expanded','true');el('atvSyncCode').value=pendingCode;pendingCode='';}if(p&&link(p.id)){const l=link(p.id);if(!webUI&&l.owner&&!pendingJoin&&!el('atvSyncCode').value&&(!invite||invite.expiresAt<=Date.now()))el('atvSyncInvite').click();else sync(true);}if(!webUI){const l=p&&link(p.id),target=l?(l.owner&&!busy?el('atvSyncInvite'):el('atvSyncClose')):el('atvSyncJoinPanel').hidden?el('atvSyncCreate'):el('atvSyncCode');(target.disabled?el('atvSyncClose'):target).focus({preventScroll:true});}else if(el('atvSyncCode').value)el('atvSyncConsent').closest('label').hidden=false;}
+function open(){notice='';const p=current();if(pendingJoin&&pendingJoin.profileId!==p?.id){pendingJoin=null;el('atvSyncConsent').checked=false;el('atvSyncCode').value='';}if(invite&&invite.profileId!==p?.id){invite=null;ownerPending=null;deviceCount=0;}refresh();if(!dialog.open){if(webUI)el('atvSyncClose').setAttribute('autofocus','');dialog.showModal();if(webUI){dialog.scrollTop=0;el('atvSyncClose').focus({preventScroll:true});}}if(pendingCode&&p&&link(p.id)){pendingCode='';status('Acest profil este deja conectat la Sync. Selectează un profil local neasociat pentru un cod nou.');}if(pendingCode){el('atvSyncConsent').checked=false;el('atvSyncJoinPanel').hidden=false;el('atvSyncShowJoin').setAttribute('aria-expanded','true');el('atvSyncCode').value=pendingCode;pendingCode='';}if(p&&link(p.id)){const l=link(p.id);if(!webUI&&l.owner&&!pendingJoin&&(!invite||invite.expiresAt<=Date.now()))el('atvSyncInvite').click();else sync(true);}if(!webUI){const l=p&&link(p.id),target=l?(l.owner&&!busy?el('atvSyncInvite'):el('atvSyncClose')):el('atvSyncJoinPanel').hidden?el('atvSyncCreate'):el('atvSyncCode');(target.disabled?el('atvSyncClose'):target).focus({preventScroll:true});}else if(el('atvSyncCode').value)el('atvSyncConsent').closest('label').hidden=false;}
 window.atvOpenSync=open;
 for(const [button,panel] of [['atvSyncAbout','atvSyncAboutBox'],['atvSyncShowJoin','atvSyncJoinPanel'],['atvSyncShowDevices','atvSyncDevicePanel']])el(button).onclick=()=>{const target=el(panel);target.hidden=!target.hidden;el(button).setAttribute('aria-expanded',String(!target.hidden));if(!target.hidden&&panel==='atvSyncDevicePanel')sync(true);};
 el('atvSyncClose').onclick=()=>{stopCamera();dialog.close();};
