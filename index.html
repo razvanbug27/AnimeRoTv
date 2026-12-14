@@ -334,6 +334,19 @@ html body #modal .cinema-showcase .cinema-actions #cinemaFavorite[aria-pressed=t
 html body #modal .cinema-showcase .cinema-actions #cinemaFavorite:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 16px #f2384b}
 @media(max-width:680px){.atv-quick-bookmark{width:44px;height:44px;flex-basis:44px}}
 </style>
+<style id="atv-curated-shelves-style">
+#atvListToast[hidden]{display:none!important}
+#atvListToast{position:fixed;z-index:2000;right:clamp(12px,3vw,48px);bottom:clamp(78px,5vh,110px);max-width:min(86vw,580px);display:flex;align-items:center;gap:12px;padding:12px 17px;border-radius:12px;border:1px solid #ff5269;background:#24151fee;color:#fff;box-shadow:0 6px 25px #0008;font-size:clamp(13px,1.3vw,20px);pointer-events:none}
+#atvListToast .atv-bookmark-icon{color:#ff5269}
+html.atv-tv #atvListToast{bottom:4vh}
+#homeShelves .atv-personal-episode{flex:0 0 clamp(175px,24vw,310px);min-width:0;text-align:left;border:1px solid #ffffff25;border-radius:10px;padding:0 0 9px;background:#1a171e;color:#fff;overflow:hidden}
+#homeShelves .atv-personal-episode .atv-recent-art{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;background:#2e2230}
+#homeShelves .atv-personal-episode .atv-recent-art img{width:100%;height:100%;object-fit:cover}
+#homeShelves .atv-personal-episode .atv-recent-art>span{position:absolute;bottom:7px;left:8px;background:#0a090ddd;padding:4px 8px;border-radius:5px;color:#fff}
+#homeShelves .atv-personal-episode strong,#homeShelves .atv-personal-episode small{display:block;margin:7px 10px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#homeShelves .atv-personal-episode small{color:#ffb1bf;font-size:11px}
+#homeShelves .atv-personal-episode:focus-visible,html.atv-tv #homeShelves .atv-personal-episode:focus{outline:2px solid #ff657a!important;outline-offset:2px}
+</style>
 </head>
 <body>
 <div id="atvStartup" class="atv-startup" tabindex="-1" role="dialog" aria-modal="true" aria-label="Introducere AnimeRoTv de Crăciun" hidden>
@@ -1762,11 +1775,11 @@ const PLAYER_PREFS_KEY='animetvro-play-prefs-v1',PLAY_STATS_KEY='animetvro-play-
 let playerPrefs={autoplay:false,shortcuts:true,smartEnding:true},playSeconds=0;
 function cleanPlayerPrefs(v){return {autoplay:typeof v?.autoplay==='boolean'?v.autoplay:ATV_TV_MODE,shortcuts:v?.shortcuts!==false,smartEnding:v?.smartEnding!==false}}
 function cleanSeconds(v){return Number.isFinite(v)?Math.max(0,Math.min(315576000,v)):0}
-const HOME_SHELF_NAMES=['Adăugate recent','Recomandate pentru tine','Top 10 AnimeRoTv','Filme anime','Cu surse configurate','Populare acum','Acțiune și aventură','Fantasy și supranatural','Comedie și romantism','Cele mai apreciate','Cele mai scurte'];
+const HOME_SHELF_NAMES=['Episoade noi pentru tine','Selecția săptămânii','De vizionat în weekend','Adăugate recent','Recomandate pentru tine','Top 10 AnimeRoTv','Filme anime','Cu surse configurate','Populare acum','Acțiune și aventură','Fantasy și supranatural','Comedie și romantism','Cele mai apreciate','Cele mai scurte'];
 let homeLayout=[],preferredPlayerSpeed=1;
 function cleanHomeLayout(input){
  const list=[],seen=new Set();if(Array.isArray(input))for(const r of input){if(!r||!HOME_SHELF_NAMES.includes(r.name)||seen.has(r.name))continue;seen.add(r.name);list.push({name:r.name,visible:r.visible!==false})}
- for(const name of HOME_SHELF_NAMES)if(!seen.has(name)){const item={name,visible:true};if(name==='Adăugate recent')list.unshift(item);else if(name==='Top 10 AnimeRoTv'){const pos=list.findIndex(x=>x.name==='Adăugate recent');list.splice(pos+1,0,item)}else list.push(item)}if(ATV_TV_MODE){const old=['Adăugate recent','Top 10 AnimeRoTv','Recomandate pentru tine','Filme anime','Cu surse configurate','Populare acum','Acțiune și aventură','Fantasy și supranatural','Comedie și romantism','Cele mai apreciate','Cele mai scurte'];const defaults=!Array.isArray(input)||!input.length||(list.every(r=>r.visible)&&list.map(r=>r.name).join('|')===old.join('|'));if(defaults){const priority=['Populare acum','Filme anime'];return [...priority.map(name=>list.find(r=>r.name===name)).filter(Boolean),...list.filter(r=>!priority.includes(r.name))]}}return list;
+ for(const name of HOME_SHELF_NAMES)if(!seen.has(name)){const item={name,visible:true};if(name==='Adăugate recent')list.unshift(item);else if(name==='Top 10 AnimeRoTv'){const pos=list.findIndex(x=>x.name==='Adăugate recent');list.splice(pos+1,0,item)}else list.push(item)}if(ATV_TV_MODE){const old=['Adăugate recent','Top 10 AnimeRoTv','Recomandate pentru tine','Filme anime','Cu surse configurate','Populare acum','Acțiune și aventură','Fantasy și supranatural','Comedie și romantism','Cele mai apreciate','Cele mai scurte'];const defaults=!Array.isArray(input)||!input.length||(list.every(r=>r.visible)&&list.map(r=>r.name).join('|')===old.join('|'));if(defaults){const priority=['Episoade noi pentru tine','Selecția săptămânii','De vizionat în weekend','Populare acum','Filme anime'];return [...priority.map(name=>list.find(r=>r.name===name)).filter(Boolean),...list.filter(r=>!priority.includes(r.name))]}}return list;
 }
 function safePlayerSpeed(v){return [0.75,1,1.25,1.5,2].includes(v)?v:1}
 const MARKS_KEY='animetvro-episode-marks-v1',FAV_MEDIA_KEY='animetvro-favorite-media-v1';
@@ -1997,7 +2010,7 @@ function renderSimilarAnime(current){
 }
 function markKey(id,s,e){return id+':'+s+':'+e}
 function episodeWatched(id,s,e){return episodeMarks[markKey(id,s,e)]===true}
-function markEpisode(id,s,e,on){const key=markKey(id,s,e);if(on)episodeMarks[key]=true;else delete episodeMarks[key];writeLocal(profileKey(MARKS_KEY),episodeMarks);renderProfileStats()}
+function markEpisode(id,s,e,on){const key=markKey(id,s,e);if(on)episodeMarks[key]=true;else delete episodeMarks[key];writeLocal(profileKey(MARKS_KEY),episodeMarks);renderProfileStats();renderHomeShelves()}
 function hasMarks(id){return Object.keys(episodeMarks).some(k=>k.startsWith(id+':')&&episodeMarks[k]===true)}
 function libraryFilter(a){return libraryMode==='all'||(libraryMode==='following'&&Number(a.nextAiringEpisode?.airingAt)>Date.now()/1000)||(libraryMode==='watched'&&hasMarks(a.id))}
 
@@ -2073,14 +2086,51 @@ function filterDiscovery(items,availability,order,counts,genreFilter,term,format
  return list;
 }
 // Dates are optional; undated catalog additions follow their insertion order.
-let recentSourceIds=[],atvRecentEpisodeItems=[],atvNewIds=new Set();
+let recentSourceIds=[],atvRecentEpisodeItems=[],atvNewIds=new Set(),atvDatedEpisodes=[],atvSourceCoverage=new Map();
 function atvUpdateRecent(direct,embed){
- recentSourceIds=recentAvailableIds(direct,embed);atvNewIds=new Set();atvRecentEpisodeItems=[];
+ recentSourceIds=recentAvailableIds(direct,embed);atvNewIds=new Set();atvRecentEpisodeItems=[];atvDatedEpisodes=[];atvSourceCoverage=new Map();
  const now=Date.now(),byId=new Map(embed.filter(Boolean).map(a=>[Number(a.id),a]));
  for(const id of recentSourceIds){const item=byId.get(id);const time=Date.parse(item?.addedAt||'');if(Number.isFinite(time)&&time<=now&&now-time<=14*86400000)atvNewIds.add(id);
   const entries=[...atvEntries({id},direct),...atvEmbedData({id},item?[item]:[]).entries];const ep=entries.sort((a,b)=>b.season-a.season||b.number-a.number)[0];if(ep)atvRecentEpisodeItems.push({id,season:ep.season,number:ep.number,thumb:ep.thumb});
+  const raw=new Map((item?.episoade||[]).map(e=>[(Number(e.sezon)||1)+':'+e.nr,e]));
+  const unique=new Map();
+  for(const entry of entries){
+   const key=entry.season+':'+entry.number,meta=raw.get(key);
+   const exact=Date.parse(entry.addedAt||meta?.addedAt||'');
+   const batch=entry.kind==='embed'&&Number.isFinite(time)?time:NaN;
+   const stamp=Number.isFinite(exact)?exact:batch;
+   const old=unique.get(key);
+   if(!old||Number.isFinite(stamp)&&(!Number.isFinite(old.stamp)||stamp>old.stamp))unique.set(key,{id,season:entry.season,number:entry.number,thumb:entry.thumb||old?.thumb,stamp,batch:!Number.isFinite(exact)});
+  }
+  atvSourceCoverage.set(id,{total:unique.size,firstSeason:[...unique.values()].filter(e=>e.season===1).length,complete:item?.completed===true});
+  atvDatedEpisodes.push(...[...unique.values()].filter(e=>Number.isFinite(e.stamp)&&e.stamp<=now&&now-e.stamp<=14*86400000));
  }
 }
+function atvPersonalNewEpisodes(all,now=Date.now()){
+ const eligible=new Map(all.filter(a=>a.format!=='MOVIE'&&(favorites.includes(a.id)||watchHistory.some(w=>w.id===a.id))).map(a=>[a.id,a]));
+ const used=new Set(),out=[];
+ for(const e of [...atvDatedEpisodes].sort((a,b)=>b.stamp-a.stamp||a.id-b.id||a.season-b.season||a.number-b.number)){
+  if(!eligible.has(e.id)||used.has(e.id)||e.stamp>now||now-e.stamp>14*86400000||episodeWatched(e.id,e.season,e.number))continue;
+  const last=watchHistory.find(w=>w.id===e.id);
+  if(last&&(e.season<last.season||e.season===last.season&&e.number<last.episode))continue;
+  used.add(e.id);out.push({...e,anime:eligible.get(e.id)});
+ }
+ return out.slice(0,12);
+}
+// Fixed editorial pools, rotated on Mondays, with an available-catalog fallback.
+const ATV_WEEKLY_SELECTIONS=[[21234,130003,20954,101347,99088,597],[101922,21507,585,110349,153930,19],[113415,21459,20555,101705,170206,759],[11061,5114,142494,1689,30276,119675]];
+function atvWeekIndex(now=Date.now()){return Math.floor((now-Date.UTC(2026,0,5))/604800000);}
+function atvWeeklySelection(all,now=Date.now()){
+ const available=all.filter(a=>(atvSourceCoverage.get(a.id)?.total||0)>0);
+ const index=((atvWeekIndex(now)%ATV_WEEKLY_SELECTIONS.length)+ATV_WEEKLY_SELECTIONS.length)%ATV_WEEKLY_SELECTIONS.length;
+ const byId=new Map(available.map(a=>[a.id,a])),chosen=ATV_WEEKLY_SELECTIONS[index].map(id=>byId.get(id)).filter(Boolean);
+ const rest=available.filter(a=>!chosen.some(x=>x.id===a.id)).sort((a,b)=>(b.averageScore||0)-(a.averageScore||0)||a.id-b.id);
+ return [...chosen,...rest].slice(0,8);
+}
+function atvWeekendSelection(all){
+ return all.filter(a=>{const c=atvSourceCoverage.get(a.id);return c&&c.total>0&&(a.format==='MOVIE'||(Number.isInteger(a.episodes)&&a.episodes>0&&a.episodes<=13&&c.firstSeason>=a.episodes&&(c.complete||a.status==='FINISHED')));}).sort((a,b)=>Number(b.format==='MOVIE')-Number(a.format==='MOVIE')||(a.episodes||1)-(b.episodes||1)||(b.averageScore||0)-(a.averageScore||0)).slice(0,12);
+}
+function atvPersonalEpisodeCard(e){const a=e.anime,t=escapeHTML(titleOf(a)),image=atvSafeURL(e.thumb)||atvSafeURL(a.bannerImage)||atvSafeURL(a.coverImage?.large);return '<button type="button" class="atv-recent-episode atv-personal-episode" onclick="openDetails('+a.id+',{season:'+e.season+',episode:'+e.number+'})"><span class="atv-recent-art">'+(image?'<img loading="lazy" decoding="async" src="'+escapeHTML(image)+'" alt="">':'')+'<span>S'+e.season+' · E'+e.number+'</span></span><strong>'+t+'</strong><small>'+(e.batch?'Adăugat în catalog':'Episod adăugat')+' · '+new Date(e.stamp).toLocaleDateString('ro-RO',{day:'numeric',month:'short'})+'</small></button>';}
 function atvRecentBadge(id){return atvNewIds.has(id)?'<span class="atv-new-badge">NOU</span>':''}
 function atvRecommendations(items){const weights=new Map(),byId=new Map(items.map(a=>[a.id,a]));for(const id of new Set([...favorites,...watchHistory.map(r=>r.id)])){for(const g of byId.get(id)?.genres||[])weights.set(g,(weights.get(g)||0)+1)}if(!weights.size)return [];return items.filter(a=>!favorites.includes(a.id)&&!watchHistory.some(r=>r.id===a.id)).map(a=>({a,score:(a.genres||[]).reduce((n,g)=>n+(weights.get(g)||0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||(b.a.averageScore||0)-(a.a.averageScore||0)).slice(0,12).map(x=>x.a)}
 function recentAvailableIds(direct,embed){
@@ -2437,13 +2487,19 @@ function renderHomeShelves(){
  const all=curatedAnime(homeAnime.length?homeAnime:fallback);
  const byId=new Map(all.map(a=>[a.id,a]));
  const ranked=all.filter(a=>Number.isFinite(a.popularity)&&a.popularity>0).sort((a,b)=>b.popularity-a.popularity||a.id-b.id).slice(0,10);
- const shelves=[['Top 10 AnimeRoTv',ranked],['Adăugate recent',recentSourceIds.map(id=>byId.get(id)).filter(Boolean).slice(0,12)],['Recomandate pentru tine',atvRecommendations(all)],['Filme anime',all.filter(a=>a.format==='MOVIE')],['Cu surse configurate',sourceCounts===null?[]:all.filter(a=>(sourceCounts.get(a.id)||0)>0)],['Cele mai scurte',all.filter(a=>a.format!=='MOVIE').sort((a,b)=>a.episodes-b.episodes).slice(0,6)],['Populare acum',ATV_TV_MODE?[...all].sort((a,b)=>(b.popularity||0)-(a.popularity||0)).slice(0,15):all.slice(0,15)],['Acțiune și aventură',all.filter(a=>(a.genres||[]).some(g=>g==='Action'||g==='Adventure')).slice(0,15)],['Fantasy și supranatural',all.filter(a=>(a.genres||[]).some(g=>g==='Fantasy'||g==='Supernatural')).slice(0,15)],['Comedie și romantism',all.filter(a=>(a.genres||[]).some(g=>g==='Comedy'||g==='Romance')).slice(0,15)],['Cele mai apreciate',[...all].filter(a=>a.averageScore).sort((a,b)=>b.averageScore-a.averageScore).slice(0,12)]];
+ const shelves=[['Episoade noi pentru tine',atvPersonalNewEpisodes(all)],['Selecția săptămânii',atvWeeklySelection(all)],['De vizionat în weekend',atvWeekendSelection(all)],['Top 10 AnimeRoTv',ranked],['Adăugate recent',recentSourceIds.map(id=>byId.get(id)).filter(Boolean).slice(0,12)],['Recomandate pentru tine',atvRecommendations(all)],['Filme anime',all.filter(a=>a.format==='MOVIE')],['Cu surse configurate',sourceCounts===null?[]:all.filter(a=>(sourceCounts.get(a.id)||0)>0)],['Cele mai scurte',all.filter(a=>a.format!=='MOVIE').sort((a,b)=>a.episodes-b.episodes).slice(0,6)],['Populare acum',ATV_TV_MODE?[...all].sort((a,b)=>(b.popularity||0)-(a.popularity||0)).slice(0,15):all.slice(0,15)],['Acțiune și aventură',all.filter(a=>(a.genres||[]).some(g=>g==='Action'||g==='Adventure')).slice(0,15)],['Fantasy și supranatural',all.filter(a=>(a.genres||[]).some(g=>g==='Fantasy'||g==='Supernatural')).slice(0,15)],['Comedie și romantism',all.filter(a=>(a.genres||[]).some(g=>g==='Comedy'||g==='Romance')).slice(0,15)],['Cele mai apreciate',[...all].filter(a=>a.averageScore).sort((a,b)=>b.averageScore-a.averageScore).slice(0,12)]];
  const positions=new Map(Array.from(root.querySelectorAll('.home-shelf')).map(el=>[el.querySelector('h2')?.textContent,el.querySelector('.shelf-row')?.scrollLeft||0]));const ordered=homeLayout.filter(x=>x.visible).map(x=>shelves.find(y=>y[0]===x.name)).filter(Boolean);
- const markup=ordered.filter(([title,items])=>items.length>0||title==='Adăugate recent'||title==='Top 10 AnimeRoTv').map(([title,items])=>{const rank=title==='Top 10 AnimeRoTv';const content=items.length?(rank?items.map((a,i)=>'<div class="atv-rank-item"><span class="atv-rank-number" aria-hidden="true">'+(i+1)+'</span>'+card(a,true)+'</div>').join(''):items.map(a=>card(a,true)).join('')):'<p class="muted">'+(rank?'Datele de popularitate AniList nu sunt disponibile momentan.':sourceCounts===null?'Se verifică titlurile disponibile…':'Anime-urile noi cu episoade disponibile vor apărea aici.')+'</p>';return '<section class="content home-shelf'+(ATV_TV_MODE&&title==='Filme anime'?' tv-movie-shelf':'')+'"><div class="section-head"><h2>'+escapeHTML(title)+'</h2><div class="shelf-tools"><button type="button" class="shelf-arrow" aria-label="Anterior">‹</button><button type="button" class="shelf-arrow" aria-label="Următor">›</button></div></div>'+(rank?'<p class="atv-rank-caption">După popularitatea pe AniList · din catalogul profilului</p>':'')+'<div class="shelf-row'+(rank?' atv-top-row':'')+'">'+content+'</div></section>'}).join('');
+ const markup=ordered.filter(([title,items])=>items.length>0||title==='Adăugate recent'||title==='Top 10 AnimeRoTv'||title==='Episoade noi pentru tine').map(([title,items])=>{const rank=title==='Top 10 AnimeRoTv',personal=title==='Episoade noi pentru tine';const content=items.length?(personal?items.map(atvPersonalEpisodeCard).join(''):rank?items.map((a,i)=>'<div class="atv-rank-item"><span class="atv-rank-number" aria-hidden="true">'+(i+1)+'</span>'+card(a,true)+'</div>').join(''):items.map(a=>card(a,true)).join('')):'<p class="muted">'+(personal?'Nu ai episoade noi datate din lista ta sau istoricul de vizionare.':rank?'Datele de popularitate AniList nu sunt disponibile momentan.':sourceCounts===null?'Se verifică titlurile disponibile…':'Anime-urile noi cu episoade disponibile vor apărea aici.')+'</p>';return '<section class="content home-shelf'+(ATV_TV_MODE&&title==='Filme anime'?' tv-movie-shelf':'')+'"><div class="section-head"><h2>'+escapeHTML(title)+'</h2><div class="shelf-tools"><button type="button" class="shelf-arrow" aria-label="Anterior">‹</button><button type="button" class="shelf-arrow" aria-label="Următor">›</button></div></div>'+(rank?'<p class="atv-rank-caption">După popularitatea pe AniList · din catalogul profilului</p>':personal?'<p class="atv-rank-caption">Din lista ta și istoricul tău · ultimele 14 zile</p>':title==='Selecția săptămânii'?'<p class="atv-rank-caption">Selecție rotativă din catalog · se actualizează lunea</p>':title==='De vizionat în weekend'?'<p class="atv-rank-caption">Filme și seriale scurte cu episoade disponibile</p>':'')+'<div class="shelf-row'+(rank?' atv-top-row':'')+'">'+content+'</div></section>'}).join('');
  if(!atvSetMarkup(root,markup))return;
  root.querySelectorAll('.home-shelf').forEach((section,i)=>{const row=section.querySelector('.shelf-row'),buttons=section.querySelectorAll('.shelf-arrow');row.scrollLeft=positions.get(section.querySelector('h2')?.textContent)||0;buttons[0].onclick=()=>row.scrollBy({left:-row.clientWidth*.85,behavior:'smooth'});buttons[1].onclick=()=>row.scrollBy({left:row.clientWidth*.85,behavior:'smooth'})});tvRestoreCardFocus(tvFocusState);
 }
-function toggleFavorite(id){if(!CURATED_IDS.has(id)||!ageAllowed(id))return;const active=document.activeElement,webBookmark=active?.matches('.atv-quick-bookmark')?active:null,webArea=webBookmark?.closest('.shelf-row,.grid'),webAreaId=webArea?.id,webShelf=webArea?.closest('.home-shelf')?.querySelector('h2')?.textContent;const exists=favorites.includes(id);if(exists){favorites=favorites.filter(x=>x!==id);delete favoriteMedia[id]}else{const a=allKnownAnime().find(x=>x.id===id);favorites=[...favorites,id];if(a)favoriteMedia[id]={id:a.id,idMal:a.idMal,title:a.title,synonyms:a.synonyms,description:a.description,coverImage:a.coverImage,bannerImage:a.bannerImage,genres:a.genres,episodes:a.episodes,seasonYear:a.seasonYear,averageScore:a.averageScore,nextAiringEpisode:a.nextAiringEpisode,trailer:a.trailer}}writeLocal(profileKey(FAV_KEY),favorites);writeLocal(profileKey(FAV_MEDIA_KEY),favoriteMedia);render();if(webBookmark&&!webBookmark.isConnected){const row=webAreaId?document.getElementById(webAreaId):[...document.querySelectorAll('.home-shelf')].find(x=>x.querySelector('h2')?.textContent===webShelf)?.querySelector('.shelf-row');const target=row?.querySelector('[data-list-id="'+id+'"]')||row?.querySelector('.atv-quick-bookmark')||(webAreaId==='favgrid'?$('#libraryAll'):null);target?.focus({preventScroll:true});}}
+let atvListToastTimer;
+function atvListFeedback(id,saved){
+ let toast=document.getElementById('atvListToast');
+ if(!toast){toast=document.createElement('div');toast.id='atvListToast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.append(toast);}
+ const title=allKnownAnime().find(a=>a.id===id);toast.replaceChildren();const icon=document.createElement('span');icon.innerHTML=atvBookmarkIcon(saved);const msg=document.createElement('span');msg.textContent=(saved?'Adăugat în lista mea':'Eliminat din lista mea')+(title?' · '+titleOf(title):'');toast.append(icon,msg);toast.hidden=false;clearTimeout(atvListToastTimer);atvListToastTimer=setTimeout(()=>{toast.hidden=true;},2400);
+}
+function toggleFavorite(id){if(!CURATED_IDS.has(id)||!ageAllowed(id))return;const active=document.activeElement,webBookmark=active?.matches('.atv-quick-bookmark')?active:null,webArea=webBookmark?.closest('.shelf-row,.grid'),webAreaId=webArea?.id,webShelf=webArea?.closest('.home-shelf')?.querySelector('h2')?.textContent;const exists=favorites.includes(id);if(exists){favorites=favorites.filter(x=>x!==id);delete favoriteMedia[id]}else{const a=allKnownAnime().find(x=>x.id===id);favorites=[...favorites,id];if(a)favoriteMedia[id]={id:a.id,idMal:a.idMal,title:a.title,synonyms:a.synonyms,description:a.description,coverImage:a.coverImage,bannerImage:a.bannerImage,genres:a.genres,episodes:a.episodes,seasonYear:a.seasonYear,averageScore:a.averageScore,nextAiringEpisode:a.nextAiringEpisode,trailer:a.trailer}}writeLocal(profileKey(FAV_KEY),favorites);writeLocal(profileKey(FAV_MEDIA_KEY),favoriteMedia);render();atvListFeedback(id,!exists);if(webBookmark&&!webBookmark.isConnected){const row=webAreaId?document.getElementById(webAreaId):[...document.querySelectorAll('.home-shelf')].find(x=>x.querySelector('h2')?.textContent===webShelf)?.querySelector('.shelf-row');const target=row?.querySelector('[data-list-id="'+id+'"]')||row?.querySelector('.atv-quick-bookmark')||(webAreaId==='favgrid'?$('#libraryAll'):null);target?.focus({preventScroll:true});}}
 
 /* Configurare: adăugați numai videoclipuri autorizate. Cheile sunt ID-uri AniList.
 Exemplu: 123: [{number:1,kind:'mp4',url:'https://example.com/episode.mp4'}] */
