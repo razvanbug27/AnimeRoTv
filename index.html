@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#100609">
 <script>(function(){var p=new URLSearchParams(location.search);if(p.get("mode")==="tv"||(p.get("mode")!=="web"&&/Android TV|Google TV|AFT[A-Z0-9]|SMART-TV|HbbTV|Web0S|BRAVIA/i.test(navigator.userAgent)))document.documentElement.classList.add("atv-tv")})();</script>
-<link rel="stylesheet" href="./tv.css?v=74">
+<link rel="stylesheet" href="./tv.css?v=75">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./animerotv-icon.webp" type="image/webp" sizes="192x192">
 <link rel="apple-touch-icon" href="./animerotv-icon.webp" sizes="192x192">
@@ -2071,10 +2071,11 @@ function tvRememberCardFocus(root=document){
 function tvRestoreCardFocus(state){
  if(!state||state.el.isConnected||!$('#profiles').hidden||$('#modal').classList.contains('open'))return;
  const row=state.area?document.getElementById(state.area):[...document.querySelectorAll('.home-shelf')].find(x=>x.querySelector('h2')?.textContent===state.shelf)?.querySelector('.shelf-row');
- if(!row||row.closest('[hidden]'))return;
+ if(!row||row.closest('[hidden]')){if(document.activeElement===document.body){const fallback=$('.top nav a.active')||$('#heroDetails');if(fallback?.getClientRects().length)fallback.focus({preventScroll:true})}return;}
  const cards=[...row.querySelectorAll('.tv-catalog-card')],same=cards.find(x=>x.dataset.tvAnime===state.id);
  const target=(same||cards[Math.min(Math.max(0,state.index),cards.length-1)])?.querySelector(same&&state.list?'.tv-card-list':'.tv-card-main')||(state.area==='favgrid'?$('#libraryAll'):null);
  if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'})}
+ else if(!document.activeElement||document.activeElement===document.body){const fallback=$('#heroDetails')||$('.top nav a.active')||$('.top nav a');if(fallback?.getClientRects().length)fallback.focus({preventScroll:true})}
 }
 // TV shelves: one primary focus target per title, with predictable row movement.
 function tvCardDirectional(active,key){
@@ -3339,7 +3340,7 @@ function closeModal(){disposeATVPlayback();if(document.querySelector('#atvStage.
 let searchTimer;$('#search').addEventListener('input',e=>{if(ATV_TV_MODE&&!search.trim()&&e.target.value.trim()){resetCatalogExtras();catalogAvailability='all';catalogFormat='all';catalogOrder='default';genre='ALL';$('#catalogAvailability').value='all';$('#catalogFormat').value='all';$('#catalogOrder').value='default';$('#catalogGenre').value='ALL';document.querySelectorAll('#filters [data-genre]').forEach(x=>x.classList.toggle('active',x.dataset.genre==='ALL'))}search=e.target.value;clearTimeout(searchTimer);if(ATV_TV_MODE)render();else {renderSearchSuggestions();searchTimer=setTimeout(render,100)}});
 $('#search').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(searchTimer);render();rememberSearch(search);$('#catalog').scrollIntoView({block:'start',behavior:'smooth'})}});
 
-let tvLastRepeat=0;
+let tvLastRepeat=0,tvLastDirection="";
 function directionalCandidate(origin,items,key){
  const horizontal=key==='ArrowLeft'||key==='ArrowRight',sign=key==='ArrowLeft'||key==='ArrowUp'?-1:1;
  const ox=origin.left+origin.width/2,oy=origin.top+origin.height/2;let winner=null,best=Infinity;
@@ -3406,8 +3407,8 @@ document.addEventListener('keydown',e=>{
  if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
  const active=document.activeElement;if(active?.matches('input,textarea,video,audio,iframe,[contenteditable=true]')&&!((ATV_TV_MODE&&active?.matches('input[type=checkbox]'))))return;
  if(active?.matches('select')&&!(ATV_TV_MODE&&active.closest('#modal.open')&&['ArrowUp','ArrowDown'].includes(e.key)))return;
- const scope=!$('#profiles').hidden?$('#profiles'):$('#modal').classList.contains('open')&&!isMiniPlayer()?($('#atvStage.expanded')||$('#modal')):document;
- if(ATV_TV_MODE&&scope===document){const now=performance.now();if(e.repeat&&now-tvLastRepeat<100){e.preventDefault();return}tvLastRepeat=now}
+ const scope=ATV_TV_MODE&&document.querySelector('dialog[open]')?document.querySelector('dialog[open]'):!$('#profiles').hidden?$('#profiles'):$('#modal').classList.contains('open')&&!isMiniPlayer()?($('#atvStage.expanded')||$('#modal')):document;
+ if(ATV_TV_MODE&&scope===document){const now=performance.now(),gap=document.documentElement.classList.contains('atv-fluid-performance')?95:65;if(e.repeat&&e.key===tvLastDirection&&now-tvLastRepeat<gap){e.preventDefault();return}tvLastRepeat=now;tvLastDirection=e.key}
  if(ATV_TV_MODE&&scope===document){
   const rail=$('.top nav'),railLinks=[...rail.querySelectorAll('a')].filter(n=>n.getClientRects().length&&(!n.classList.contains('tv-secondary-link')||n===active));
   if(active===document.body||active===document.documentElement||active?.matches('.top .logo')){e.preventDefault();if(ATV_NATIVE_RAIL&&e.key==='ArrowRight')$('#heroDetails')?.focus({preventScroll:true});else (rail.querySelector('a.active:not(.tv-secondary-link)')||railLinks[0])?.focus({preventScroll:true});return}
@@ -3900,16 +3901,16 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
  if(!document.documentElement.classList.contains('atv-tv'))return;
  const root=document.documentElement;
  const key='animetvro-tv-preferences-v2';
- const defaults={lite:true,saver:true};let pref=defaults;try{pref={...defaults,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(_){}
+ const defaults={lite:true,saver:true,fluid:'adaptive'};let pref=defaults;try{pref={...defaults,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(_){}let nativeFluid=null;
  const nav=document.querySelector('.top nav'),settings=document.querySelector('#homeCustomize details');
  const panel=document.createElement('div');panel.className='tv-options';
- panel.innerHTML='<h3>Setări TV ❄️</h3><button type="button" class="btn ghost" id="tvLite"></button><button type="button" class="btn ghost" id="tvSaver"></button><button type="button" class="btn ghost" id="tvPreviewSaver">Pornește screensaverul</button><p>Modul de performanță reduce animațiile de focus. Ninsoarea și ghirlandele animate sunt dezactivate permanent pe TV. Screensaverul pornește după 3 minute în meniu.</p>';
+ panel.innerHTML='<h3>Setări TV ❄️</h3><button type="button" class="btn ghost" id="tvLite"></button><button type="button" class="btn ghost" id="tvSaver"></button><button type="button" class="btn ghost" id="tvPreviewSaver">Pornește screensaverul</button><p>Project Fluid adaptează animațiile și navigarea la televizor. În APK, modul se alege din Setări rapide Android TV. Screensaverul pornește după 3 minute în meniu.</p>';
  settings?.append(panel);
  const lite=panel.querySelector('#tvLite'),saver=panel.querySelector('#tvSaver'),preview=panel.querySelector('#tvPreviewSaver');
  const screen=document.createElement('section');screen.id='tvChristmasSaver';screen.hidden=true;screen.tabIndex=-1;screen.setAttribute('role','dialog');screen.setAttribute('aria-label','Screensaver AnimeRoTv');
  screen.innerHTML='<div class="tv-saver-content"><img src="./assets/tv-christmas-banner.webp" alt="AnimeRoTv"><time></time><p>Sărbători fericite! ❄️</p><small>Apasă orice buton pentru a reveni</small></div>';document.body.append(screen);
  let previous=null,last=Date.now(),clock=null,position=0,nativeAmbient=false;
- function apply(){root.classList.toggle('atv-tv-lite',pref.lite===true);lite.textContent='Mod performanță: '+(pref.lite?'Activat':'Dezactivat');lite.setAttribute('aria-pressed',String(!!pref.lite));saver.textContent='Screensaver: '+(pref.saver?'Activat':'Dezactivat');saver.setAttribute('aria-pressed',String(!!pref.saver));try{localStorage.setItem(key,JSON.stringify(pref))}catch(_){}}
+ function apply(){const requested=nativeFluid||pref.fluid;const mode=['performance','adaptive','smooth'].includes(requested)?requested:'adaptive';const low=(navigator.deviceMemory||4)<=2||navigator.connection?.saveData===true;const effective=mode==='adaptive'&&low?'performance':mode;root.classList.toggle('atv-tv-lite',effective==='performance');for(const m of ['performance','adaptive','smooth'])root.classList.toggle('atv-fluid-'+m,m===effective);lite.textContent='Project Fluid: '+({performance:'Performanță',adaptive:'Adaptiv',smooth:'Ultra Smooth'}[mode]);lite.removeAttribute('aria-pressed');lite.disabled=!!nativeFluid;saver.textContent='Screensaver: '+(pref.saver?'Activat':'Dezactivat');saver.setAttribute('aria-pressed',String(!!pref.saver));try{localStorage.setItem(key,JSON.stringify(pref))}catch(_){}}
  function allowed(){return !document.hidden&&document.querySelector('#profiles').hidden&&document.querySelector('#atvStartup').hidden&&!document.querySelector('#modal.open')&&![...document.querySelectorAll('audio,video')].some(x=>!x.paused&&!x.ended)&&!document.querySelector('#musicToggle.playing')}
  function update(){const now=new Date();screen.querySelector('time').textContent=now.toLocaleTimeString('ro-RO',{hour:'2-digit',minute:'2-digit'});const pos=[[0,0],[-13,-9],[13,9],[9,-12],[-9,12]][position++%5];screen.querySelector('.tv-saver-content').style.transform='translate('+pos[0]+'vw,'+pos[1]+'vh)'}
  function show(){if(!screen.hidden||!allowed())return;previous=document.activeElement;screen.hidden=false;root.classList.add('atv-tv-idle');screen.focus({preventScroll:true});update();clock=setInterval(update,30000)}
@@ -3920,7 +3921,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
  for(const type of ['keydown','pointerdown','touchstart'])document.addEventListener(type,wake,{capture:true,passive:false});
  document.addEventListener('visibilitychange',()=>{dismiss();last=Date.now()});
  setInterval(()=>{if(!allowed()){last=Date.now();dismiss();return}if(!nativeAmbient&&pref.saver&&Date.now()-last>=180000)show()},1000);
- lite.onclick=()=>{pref.lite=!pref.lite;apply()};saver.onclick=()=>{pref.saver=!pref.saver;apply()};preview.onclick=show;apply();
+ window.atvSetFluidMode=mode=>{if(['performance','adaptive','smooth'].includes(mode)){nativeFluid=mode;apply();}};lite.onclick=()=>{const modes=['adaptive','performance','smooth'];pref.fluid=modes[(modes.indexOf(pref.fluid)+1)%modes.length];pref.lite=pref.fluid==='performance';apply()};saver.onclick=()=>{pref.saver=!pref.saver;apply()};preview.onclick=show;apply();
  // Search and profile are moved to the fixed TV top bar by setupTVLayout.
  // Move existing secondary controls after the shelves on TV only.
  const shelves=document.getElementById('homeShelves'),radio=document.getElementById('colinde'),custom=document.getElementById('homeCustomize');if(shelves&&radio&&custom)shelves.after(radio,custom);

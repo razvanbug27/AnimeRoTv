@@ -127,6 +127,9 @@ class SharedCatalogActivity : ComponentActivity() {
     private var updateLastAttempt = 0L
     private val remoteActions = listOf("Catalog", "Lista mea", "Anime Ambient", "Setări rapide", "Setări complete", "Caută", "Dezactivat")
     private var heldOk: KeyEvent? = null
+    private var lastRemoteActivity = 0L
+    private var lastRemoteKey = "Nicio comandă în această sesiune"
+    private val fluidModes = listOf("Adaptiv", "Performanță", "Ultra Smooth")
     private var ambientPanel: ComposeView? = null
     private var ambientWakeKey = -1
     private val settingRevision = mutableStateOf(0)
@@ -218,6 +221,7 @@ class SharedCatalogActivity : ComponentActivity() {
                 override fun onPageFinished(view: WebView, url: String) {
                     if (isTv && isSite(Uri.parse(url)) && errorPanel.visibility != View.VISIBLE) {
                         view.evaluateJavascript(TV_NAV, null)
+                        applyFluidMode()
                         if (nativeProfilesEnabled) view.evaluateJavascript(PROFILE_PRESENTATION) {
                             if (nativeScanRunning) root.post { scanNativeHome() }
                         }
@@ -520,7 +524,33 @@ class SharedCatalogActivity : ComponentActivity() {
         cursorLayer?.invalidate()
     }
 
-    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+    private fun fluidMode(): String = nativePrefs.getString("fluidMode", "Adaptiv")?.takeIf { it in fluidModes } ?: "Adaptiv"
+
+    private fun applyFluidMode() {
+        val mode = fluidMode()
+        val lowRam = (getSystemService(ACTIVITY_SERVICE) as ActivityManager).isLowRamDevice
+        val effective = when (mode) {
+            "Performanță" -> "performance"
+            "Ultra Smooth" -> "smooth"
+            else -> if (lowRam) "performance" else "adaptive"
+        }
+        webAction("window.atvSetFluidMode?.(" + JSONObject.quote(effective) + ")")
+    }
+
+    private fun normalizeRemote(event: KeyEvent): KeyEvent {
+        if (!isTv || event.action == KeyEvent.ACTION_MULTIPLE || event.isCtrlPressed || event.isAltPressed || event.isMetaPressed) return event
+        val key = when (event.keyCode) {
+            KeyEvent.KEYCODE_BUTTON_A -> KeyEvent.KEYCODE_DPAD_CENTER
+            KeyEvent.KEYCODE_BUTTON_B -> KeyEvent.KEYCODE_BACK
+            else -> return event
+        }
+        return KeyEvent(event.downTime, event.eventTime, event.action, key, event.repeatCount,
+            event.metaState, event.deviceId, event.scanCode, event.flags, event.source)
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean = dispatchRemoteEvent(normalizeRemote(event))
+
+    private fun dispatchRemoteEvent(event: KeyEvent): Boolean {
         if (ambientWakeKey == event.keyCode) {
             if (event.action == KeyEvent.ACTION_UP) ambientWakeKey = -1
             return true
@@ -530,7 +560,14 @@ class SharedCatalogActivity : ComponentActivity() {
             hideAmbient()
             return true
         }
-        if (event.action == KeyEvent.ACTION_DOWN) resetAmbientTimer()
+        if (event.action == KeyEvent.ACTION_DOWN) {
+            if (isTv && event.repeatCount == 0) lastRemoteKey = KeyEvent.keyCodeToString(event.keyCode)
+            val now = SystemClock.uptimeMillis()
+            if (event.repeatCount == 0 || now - lastRemoteActivity >= 500L) {
+                lastRemoteActivity = now
+                resetAmbientTimer()
+            }
+        }
         if (isTv && settingsPanel != null && event.keyCode == KeyEvent.KEYCODE_MENU) {
             if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) closeNativeSettings()
             return true
@@ -910,7 +947,7 @@ class SharedCatalogActivity : ComponentActivity() {
         super.onWindowFocusChanged(hasFocus)
         if (!::root.isInitialized || !::errorPanel.isInitialized) return
         if (hasFocus) resetAmbientTimer()
-        else { ambientGeneration++; root.removeCallbacks(ambientTimer) }
+        else { heldOk = null; ambientWakeKey = -1; ambientGeneration++; root.removeCallbacks(ambientTimer) }
     }
 
     private fun resetAmbientTimer() {
@@ -1019,6 +1056,8 @@ class SharedCatalogActivity : ComponentActivity() {
             val preview = nativePrefs.getBoolean("cinematicPreview", true)
             val autoUpdate = nativePrefs.getBoolean("autoUpdate", true)
             val rows = listOf(
+                TvSetting("Project Fluid", "Mod de performanță", fluidMode(), "Adaptiv, Performanță sau Ultra Smooth", "fluidMode"),
+                TvSetting("Project Fluid", "Test telecomandă", "Deschide", "Verifică butoanele primite de Android", "remoteTest"),
                 TvSetting("Navigare", "Viteză cursor", listOf("Lent", "Normal", "Rapid")[(speed - 1).coerceIn(0, 2)], "Pentru playerul extern", "speed"),
                 TvSetting("Navigare", "Ascundere cursor", idle.toString() + " sec", "Timp de inactivitate", "idle"),
                 TvSetting("Anime Ambient 2.0", "Pornire automată", if (ambient) "Activată" else "Dezactivată", "Numai în meniu, nu în player", "ambient"),
@@ -1036,7 +1075,7 @@ class SharedCatalogActivity : ComponentActivity() {
                 TvSetting("Sistem", "Mini-player PiP", "Deschide", "Doar pentru video direct compatibil", "pip"),
                 TvSetting("Despre", "AnimeRoTV", versionName, "Android TV · Cinematic Experience", "about")
             )
-            val quickActions = setOf("speed", "idle", "ambient", "minutes", "ambientTheme", "ambientSound", "preview", "updateNow")
+            val quickActions = setOf("fluidMode", "speed", "idle", "ambient", "minutes", "ambientTheme", "ambientSound", "preview", "updateNow")
             val navigationRows = if (canUsePage() && !externalPlayerOpen && !directPlaying && fullscreenView == null) listOf(
                 TvSetting("Navigare rapidă", "Catalog", "›", "Toate animeurile", "goCatalog"),
                 TvSetting("Navigare rapidă", "Lista mea", "›", "Favoritele profilului", "goFavorites"),
@@ -1046,6 +1085,28 @@ class SharedCatalogActivity : ComponentActivity() {
             val quickRows = navigationRows + rows.filter { it.action in quickActions } + listOf(TvSetting("General", "Toate setările", "›", "Configurare completă", "full"), TvSetting("General", "Închide", "×", "Revino la ecranul curent", "close"))
             val onAction: (String) -> Unit = { action ->
                 when (action) {
+                    "fluidMode" -> {
+                        val next = fluidModes[(fluidModes.indexOf(fluidMode()) + 1) % fluidModes.size]
+                        nativePrefs.edit().putString("fluidMode", next).apply()
+                        applyFluidMode()
+                    }
+                    "remoteTest" -> {
+                        val previous = lastRemoteKey
+                        closeNativeSettings()
+                        val test = android.app.AlertDialog.Builder(this).setTitle("Project Fluid • Test telecomandă")
+                            .setMessage("Apasă săgețile, OK sau tastele multimedia. BACK închide testul.\n\nUltima comandă: " + previous)
+                            .setNegativeButton("Închide", null).create()
+                        test.setOnKeyListener { _, key, event ->
+                            if (key == KeyEvent.KEYCODE_BACK || key == KeyEvent.KEYCODE_ESCAPE ||
+                                key == KeyEvent.KEYCODE_VOLUME_UP || key == KeyEvent.KEYCODE_VOLUME_DOWN ||
+                                key == KeyEvent.KEYCODE_VOLUME_MUTE || key == KeyEvent.KEYCODE_POWER) false
+                            else {
+                                if (event.action == KeyEvent.ACTION_DOWN) test.setMessage("Comandă: " + KeyEvent.keyCodeToString(key) + "\nRepetare: " + event.repeatCount + "\nBACK pentru închidere.")
+                                true
+                            }
+                        }
+                        test.show()
+                    }
                     "full" -> { closeNativeSettings(false); showNativeSettings() }
                     "close" -> closeNativeSettings()
                     "cinematicPreview" -> nativePrefs.edit().putBoolean("cinematicPreview", !preview).apply()
@@ -1407,7 +1468,7 @@ class SharedCatalogActivity : ComponentActivity() {
         panel.animate().cancel()
         panel.alpha = 1f
         panel.visibility = View.VISIBLE
-        if (nativePrefs.getBoolean("cinematicTransitions", true)) {
+        if (fluidMode() != "Performanță" && nativePrefs.getBoolean("cinematicTransitions", true) && !(fluidMode() == "Adaptiv" && (getSystemService(ACTIVITY_SERVICE) as ActivityManager).isLowRamDevice)) {
             panel.alpha = .84f
             panel.animate().alpha(1f).setDuration(150L).start()
         }

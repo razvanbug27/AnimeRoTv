@@ -516,3 +516,17 @@ html.atv-tv.atv-native-rail #atvStage.expanded #atvExternalNext:not([hidden]){ba
 html.atv-tv.atv-native-rail #atvStage.expanded .cinema-overlay{background:linear-gradient(transparent,#090911e8);padding-bottom:clamp(18px,4vh,48px)}
 html.atv-tv.atv-native-rail #atvStage.expanded .cinema-transport button{border-radius:8px;min-height:clamp(35px,5.4vh,64px)}
 @media(max-height:500px){html.atv-tv.atv-native-rail #modal:not(.atv-expanded) .cinema-hero{min-height:180px;padding-block:12px}html.atv-tv.atv-native-rail #modal .cinema-copy p{-webkit-line-clamp:2;margin:4px 0 8px}html.atv-tv.atv-native-rail #modal .cinema-detail .atv-episodes button{min-height:54px}}
+
+/* Project Fluid: keep the current layout and stable D-pad geometry. */
+html.atv-tv.atv-fluid-performance *,html.atv-tv.atv-fluid-performance *::before,html.atv-tv.atv-fluid-performance *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.atv-tv.atv-fluid-performance .card,html.atv-tv.atv-fluid-performance .watch-item{transform:none!important;filter:none!important;box-shadow:none!important}
+html.atv-tv.atv-fluid-adaptive .tv-card-main,html.atv-tv.atv-fluid-smooth .tv-card-main{transition:background-color 90ms ease!important}
+html.atv-tv.atv-fluid-smooth .tv-card-main:focus-visible,html.atv-tv.atv-fluid-adaptive .tv-card-main:focus-visible{outline:3px solid #fff!important;outline-offset:2px!important}
+html.atv-tv.atv-fluid-smooth .tv-card-main:focus-visible .poster,html.atv-tv.atv-fluid-adaptive .tv-card-main:focus-visible .poster{outline:2px solid #ff4058;outline-offset:-2px}
+html.atv-tv.atv-fluid-performance :focus-visible{outline:3px solid #fff!important}
+@media(prefers-reduced-motion:reduce){html.atv-tv.atv-fluid-smooth *,html.atv-tv.atv-fluid-adaptive *{transition:none!important;animation:none!important}}
+
+/* Ultra Smooth animates only compositor-friendly opacity; the focus ring remains immediate. */
+html.atv-tv.atv-fluid-smooth .tv-card-main .tv-card-play-mark{transition:opacity 140ms ease!important}
+html.atv-tv.atv-fluid-smooth .tv-card-main:focus-visible .tv-card-play-mark{opacity:1}
+@media(prefers-reduced-motion:reduce){html.atv-tv.atv-fluid-smooth .tv-card-main .tv-card-play-mark{transition:none!important}}
