@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#100609">
 <script>(function(){var p=new URLSearchParams(location.search);if(p.get("mode")==="tv"||(p.get("mode")!=="web"&&/Android TV|Google TV|AFT[A-Z0-9]|SMART-TV|HbbTV|Web0S|BRAVIA/i.test(navigator.userAgent)))document.documentElement.classList.add("atv-tv")})();</script>
-<link rel="stylesheet" href="./tv.css?v=77">
+<link rel="stylesheet" href="./tv.css?v=78">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./animerotv-icon.webp" type="image/webp" sizes="192x192">
 <link rel="apple-touch-icon" href="./animerotv-icon.webp" sizes="192x192">
@@ -447,6 +447,25 @@ html:not(.atv-tv) .top nav a[aria-current="page"]::after{content:"";position:abs
 #atvSyncDialog .atv-sync-muted{font-size:12px;color:#aca6b3}
 #atvSyncOpen{margin-bottom:14px}
 html.atv-tv #atvSyncDialog{width:min(720px,88vw);font-size:17px}
+
+/* TV Sync: reserve safe areas for real remotes, keep the close button and PIN in view. */
+html.atv-tv #atvSyncDialog{padding:clamp(10px,2.4vh,24px) 4vw 4vh 25vw!important;box-sizing:border-box}
+html.atv-tv #atvSyncDialog .sync-art{width:24vw;inset:2vh auto 2vh 0}
+html.atv-tv #atvSyncDialog .sync-art img{object-fit:contain;object-position:center center;opacity:1;filter:none;image-rendering:auto;mask-image:none;-webkit-mask-image:none}
+html.atv-tv #atvSyncDialog .sync-content header{padding:0 45px;min-height:44px}
+html.atv-tv #atvSyncDialog .sync-top-actions{position:sticky;top:0;right:0;z-index:5;float:right;margin-top:-3px}
+html.atv-tv #atvSyncDialog .sync-brand img{max-height:10vh}
+html.atv-tv #atvSyncDialog .sync-brand h2{font-size:clamp(24px,3vw,45px)}
+html.atv-tv #atvSyncDialog .sync-qr-frame{width:min(100%,27vh,245px);padding:8px;box-shadow:none}
+html.atv-tv #atvSyncDialog .sync-steps{padding:6px 9px;margin:6px 0}
+html.atv-tv #atvSyncDialog .sync-steps b{flex-basis:26px;height:26px;font-size:15px}
+html.atv-tv #atvSyncDialog .sync-primary-actions{gap:8px;margin:4px 0}
+html.atv-tv #atvSyncDialog .sync-primary-actions button{min-height:40px;padding:8px 12px}
+html.atv-tv #atvSyncDialog #atvSyncStatus{overflow-wrap:anywhere;line-height:1.25}
+html.atv-tv #atvSyncDialog #atvSyncInviteCode{font-size:clamp(23px,3vw,48px)}
+html.atv-tv #atvSyncDialog .sync-moon{opacity:.35}
+html.atv-tv #atvSyncDialog .sync-pagoda{opacity:.45}
+
 </style>
 <style id="atv-sync-cinematic-v2">
 #atvSyncDialog{isolation:isolate;position:fixed;max-width:96vw;max-height:94vh;width:min(760px,94vw);padding:22px;background:radial-gradient(circle at 88% 8%,#601323 0%,transparent 42%),#111016;border:1px solid #ff526966;color:#fff;overflow:auto;box-sizing:border-box}

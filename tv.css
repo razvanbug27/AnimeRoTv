@@ -534,20 +534,3 @@ html.atv-tv.atv-fluid-smooth .tv-card-main:focus-visible .tv-card-play-mark{opac
 /* Android APK only: video catalog, no web radio or decorative music toggle. */
 html.atv-apk-video-only #colinde,html.atv-apk-video-only #musicToggle,html.atv-apk-video-only a[href='#colinde']{display:none!important}
 
-/* TV Sync: reserve safe areas for real remotes, keep the close button and PIN in view. */
-html.atv-tv #atvSyncDialog{padding:clamp(10px,2.4vh,24px) 4vw 4vh 25vw!important;box-sizing:border-box}
-html.atv-tv #atvSyncDialog .sync-art{width:24vw;inset:2vh auto 2vh 0}
-html.atv-tv #atvSyncDialog .sync-art img{object-fit:contain;object-position:center center;opacity:1;filter:none;image-rendering:auto;mask-image:none;-webkit-mask-image:none}
-html.atv-tv #atvSyncDialog .sync-content header{padding:0 45px;min-height:44px}
-html.atv-tv #atvSyncDialog .sync-top-actions{position:sticky;top:0;right:0;z-index:5;float:right;margin-top:-3px}
-html.atv-tv #atvSyncDialog .sync-brand img{max-height:10vh}
-html.atv-tv #atvSyncDialog .sync-brand h2{font-size:clamp(24px,3vw,45px)}
-html.atv-tv #atvSyncDialog .sync-qr-frame{width:min(100%,27vh,245px);padding:8px;box-shadow:none}
-html.atv-tv #atvSyncDialog .sync-steps{padding:6px 9px;margin:6px 0}
-html.atv-tv #atvSyncDialog .sync-steps b{flex-basis:26px;height:26px;font-size:15px}
-html.atv-tv #atvSyncDialog .sync-primary-actions{gap:8px;margin:4px 0}
-html.atv-tv #atvSyncDialog .sync-primary-actions button{min-height:40px;padding:8px 12px}
-html.atv-tv #atvSyncDialog #atvSyncStatus{overflow-wrap:anywhere;line-height:1.25}
-html.atv-tv #atvSyncDialog #atvSyncInviteCode{font-size:clamp(23px,3vw,48px)}
-html.atv-tv #atvSyncDialog .sync-moon{opacity:.35}
-html.atv-tv #atvSyncDialog .sync-pagoda{opacity:.45}
