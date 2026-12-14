@@ -15,6 +15,7 @@ on:
       - 'assets/**'
       - 'subtitles/**'
       - 'prep.sh'
+      - 'sync-backend/export-web-config.cjs'
       - '.github/workflows/firebase-hosting.yml'
   workflow_dispatch:
 permissions:
@@ -44,6 +45,8 @@ jobs:
           workload_identity_provider: projects/113460753539/locations/global/workloadIdentityPools/animerotv-github/providers/github
           service_account: github-deploy@anime-ro-tv.iam.gserviceaccount.com
       - name: Publish only website files
+        env:
+          SYNC_WEB_APP_ID: ${{ vars.SYNC_WEB_APP_ID }}
         run: bash prep.sh deploy
       - name: Verify published website
         run: |
