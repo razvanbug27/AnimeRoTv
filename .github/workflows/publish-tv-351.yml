@@ -1,0 +1,55 @@
+name: Publish Android TV 3.5.1
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/publish-tv-351.yml"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: publish-tv-351
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Require successful final APK build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          test "$(gh run view 49393944541 --json headSha --jq .headSha)" = "10cf33e932c61e78920fe1624c9c52157cabaf34"
+          gh run watch 49393944541 --exit-status --interval 5
+      - name: Download compiled APK
+        uses: actions/download-artifact@v4
+        with:
+          name: ANIME-RO-APK
+          run-id: 49393944541
+          github-token: ${{ github.token }}
+          path: apk
+      - name: Validate version and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          test -s apk/app-debug.apk
+          aapt="$(find "${ANDROID_HOME:?}/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          test -x "$aapt"
+          badging="$("$aapt" dump badging apk/app-debug.apk)"
+          printf '%s\n' "$badging" | grep -F "package: name='ro.animero.tv' versionCode='30' versionName='3.5.1'"
+          sha256sum apk/app-debug.apk
+          if gh release view v3.5.1 >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite the published APK."
+            exit 1
+          fi
+          gh release create v3.5.1 apk/app-debug.apk --target 10cf33e932c61e78920fe1624c9c52157cabaf34 --title "AnimeRoTV 3.5.1 - Native Settings" --notes "Setari native accesibile din meniul APK, interfata Oniko, radio dezactivat numai in APK si corectii de interfata Sync. Sincronizarea cloud necesita configurarea Firebase; asocierea intre dispozitive nu este confirmata. APK debug; actualizarea peste o versiune instalata necesita aceeasi semnatura." --latest
+          gh release view v3.5.1 --json tagName,isDraft,isPrerelease,assets,url
