@@ -109,9 +109,10 @@ class SharedCatalogActivity : ComponentActivity() {
     private var introPreloaded = false
     private var nativePort: WebMessagePort? = null
     private var bridgeReady = false
-    private var directPlaying = false
     private var directMediaOpen = false
     private val handledMediaKeys = mutableSetOf<Pair<Int, Int>>()
+    private val handledColorKeys = mutableSetOf<Pair<Int, Int>>()
+    private val colorActions = listOf("Dezactivat", "Catalog", "Lista mea", "Caută", "Setări rapide", "Setări complete")
     private var lastMediaSeek = 0L
     private var pipRequested = false
     private var exitDialog: android.app.Dialog? = null
@@ -213,9 +214,9 @@ class SharedCatalogActivity : ComponentActivity() {
                     nativeGeneration++
                     nativeScanBusy = false
                     externalPlayerOpen = false
-                    directPlaying = false
                     directMediaOpen = false
                     handledMediaKeys.clear()
+                    handledColorKeys.clear()
                     closeNativePort()
                     setCursorActive(false)
                     if (isSite(Uri.parse(url))) {
@@ -576,13 +577,58 @@ class SharedCatalogActivity : ComponentActivity() {
         KeyEvent.KEYCODE_BACK, KeyEvent.KEYCODE_ESCAPE -> "Înapoi"
         KeyEvent.KEYCODE_MENU -> "Meniu / cursor"
         KeyEvent.KEYCODE_SEARCH -> "Căutare"
-        KeyEvent.KEYCODE_PROG_RED -> "Roșu (disponibil pentru configurare)"
-        KeyEvent.KEYCODE_PROG_GREEN -> "Verde (disponibil pentru configurare)"
-        KeyEvent.KEYCODE_PROG_YELLOW -> "Galben (disponibil pentru configurare)"
-        KeyEvent.KEYCODE_PROG_BLUE -> "Albastru (disponibil pentru configurare)"
+        KeyEvent.KEYCODE_PROG_RED -> "Roșu: " + colorShortcut("red")
+        KeyEvent.KEYCODE_PROG_GREEN -> "Verde: " + colorShortcut("green")
+        KeyEvent.KEYCODE_PROG_YELLOW -> "Galben: " + colorShortcut("yellow")
+        KeyEvent.KEYCODE_PROG_BLUE -> "Albastru: " + colorShortcut("blue")
         in KeyEvent.KEYCODE_0..KeyEvent.KEYCODE_9 -> "Cifră " + (key - KeyEvent.KEYCODE_0)
         in KeyEvent.KEYCODE_NUMPAD_0..KeyEvent.KEYCODE_NUMPAD_9 -> "Cifră " + (key - KeyEvent.KEYCODE_NUMPAD_0)
         else -> "Sistem / fără asociere"
+    }
+
+    private fun colorKey(key: Int): String? = when (key) {
+        KeyEvent.KEYCODE_PROG_RED -> "red"
+        KeyEvent.KEYCODE_PROG_GREEN -> "green"
+        KeyEvent.KEYCODE_PROG_YELLOW -> "yellow"
+        KeyEvent.KEYCODE_PROG_BLUE -> "blue"
+        else -> null
+    }
+
+    private fun colorShortcut(color: String): String =
+        nativePrefs.getString("remoteColor_" + color, "Dezactivat")?.takeIf { it in colorActions } ?: "Dezactivat"
+
+    private fun colorContext(): Boolean = canUseCursor() && !nativeVisible && settingsPanel == null &&
+        ambientPanel == null && firstLaunchPanel == null && bootPanel == null && nativeProfiles.value == null &&
+        nativeDetail.value == null && !directMediaOpen && !externalPlayerOpen && fullscreenView == null &&
+        exitDialog?.isShowing != true && updateCenter?.isShowing != true
+
+    private fun dispatchColorShortcut(event: KeyEvent): Boolean {
+        val color = colorKey(event.keyCode) ?: return false
+        val identity = event.deviceId to event.keyCode
+        if (event.action == KeyEvent.ACTION_DOWN) {
+            if (identity in handledColorKeys) return true
+            if (event.repeatCount != 0 || !colorContext() || colorShortcut(color) == "Dezactivat") return false
+            handledColorKeys.add(identity)
+            return true
+        }
+        if (event.action != KeyEvent.ACTION_UP || !handledColorKeys.remove(identity)) return false
+        if (event.isCanceled || !colorContext()) return true
+        val action = colorShortcut(color)
+        // Do not navigate away from profiles, details, search, or an active dialog.
+        browser.evaluateJavascript("(function(){return !document.querySelector('#modal.open,#profiles:not([hidden]),dialog[open],#atvRemoteTest:not([hidden])')&&!(document.activeElement&&document.activeElement.matches('input,textarea,select,[contenteditable=true]'))})()") { allowed ->
+            if (allowed == "true" && colorContext()) {
+                when (action) {
+                    "Setări rapide" -> showNativeSettings(true)
+                    "Setări complete" -> showNativeSettings(false)
+                    "Caută" -> webAction("window.atvOpenSmartSearch?.()")
+                    "Catalog", "Lista mea" -> {
+                        val selector = if (action == "Catalog") "#tvAll" else ".top nav a[href='#favorites']"
+                        webAction("(function(){var a=document.querySelector(" + JSONObject.quote(selector) + ");if(a){a.click();a.focus({preventScroll:true})}})()")
+                    }
+                }
+            }
+        }
+        return true
     }
 
     private fun remoteDiagnostic(raw: KeyEvent): String {
@@ -658,7 +704,7 @@ class SharedCatalogActivity : ComponentActivity() {
                 resetAmbientTimer()
             }
         }
-        if (dispatchDirectMedia(event)) return true
+        if (dispatchDirectMedia(event) || dispatchColorShortcut(event)) return true
         if (isTv && settingsPanel != null && event.keyCode == KeyEvent.KEYCODE_MENU) {
             if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) closeNativeSettings()
             return true
@@ -1043,13 +1089,11 @@ class SharedCatalogActivity : ComponentActivity() {
                             "external" -> {
                                 bridgeReady = true
                                 if (!externalPlayerOpen) { externalPlayerOpen = true; if (canUseCursor()) setCursorActive(true) }
-                                directPlaying = false
                                 directMediaOpen = false
                             }
                             "playing", "paused", "idle" -> {
                                 bridgeReady = true
                                 if (externalPlayerOpen) { externalPlayerOpen = false; setCursorActive(false) }
-                                directPlaying = message.data == "playing"
                                 directMediaOpen = message.data != "idle"
                             }
                             "settings" -> if (canUseCursor() && !externalPlayerOpen && !directMediaOpen && fullscreenView == null) showNativeSettings(true)
@@ -1094,7 +1138,7 @@ class SharedCatalogActivity : ComponentActivity() {
         super.onWindowFocusChanged(hasFocus)
         if (!::root.isInitialized || !::errorPanel.isInitialized) return
         if (hasFocus) resetAmbientTimer()
-        else { heldOk = null; handledMediaKeys.clear(); ambientWakeKey = -1; ambientGeneration++; root.removeCallbacks(ambientTimer) }
+        else { heldOk = null; handledMediaKeys.clear(); handledColorKeys.clear(); ambientWakeKey = -1; ambientGeneration++; root.removeCallbacks(ambientTimer) }
     }
 
     private fun resetAmbientTimer() {
@@ -1222,7 +1266,11 @@ class SharedCatalogActivity : ComponentActivity() {
                 TvSetting("Actualizări", "Verificare automată", if (autoUpdate) "Activată" else "Dezactivată", "O dată pe zi, din GitHub Releases", "autoUpdate"),
                 TvSetting("Actualizări", "Update Center", "Deschide", "Versiune instalată, ultima versiune oficială și noutăți", "updateNow"),
                 TvSetting("Telecomandă", "Test telecomandă", "Deschide", "Verifică butoanele primite de Android", "remoteTest"),
-                TvSetting("Telecomandă", "Scurtături", "Ajutor", "Funcționează fără taste colorate", "remoteHelp"),
+                TvSetting("Telecomandă", "Scurtături", "Ajutor", "Funcționează și fără taste colorate", "remoteHelp"),
+                TvSetting("Telecomandă", "Tasta roșie", colorShortcut("red"), "OK schimbă asocierea pentru catalog", "color_red"),
+                TvSetting("Telecomandă", "Tasta verde", colorShortcut("green"), "OK schimbă asocierea pentru catalog", "color_green"),
+                TvSetting("Telecomandă", "Tasta galbenă", colorShortcut("yellow"), "OK schimbă asocierea pentru catalog", "color_yellow"),
+                TvSetting("Telecomandă", "Tasta albastră", colorShortcut("blue"), "OK schimbă asocierea pentru catalog", "color_blue"),
                 TvSetting("Sistem", "Diagnosticare", "Deschide", "Rețea, RAM și WebView", "diagnostics"),
                 TvSetting("Sistem", "Curăță cache-ul", "Deschide", "Păstrează profilurile și istoricul", "cache"),
                 TvSetting("Despre", "AnimeRoTV", versionName, "Android TV · Native Experience", "about")
@@ -1273,6 +1321,11 @@ class SharedCatalogActivity : ComponentActivity() {
                     "updateNow" -> { closeNativeSettings(); showUpdateCenter() }
                     "remoteHelp" -> { closeNativeSettings(); android.app.AlertDialog.Builder(this).setTitle("Scurtături telecomandă").setMessage("OK: deschide selecția. MENU scurt (dacă există): setări rapide; MENU lung: setări complete. Setările rapide sunt accesibile și din secțiunea Setări a interfeței clasice. SEARCH: căutare vocală. În player, MENU păstrează controlul cursorului.").setPositiveButton("OK", null).show() }
                     "remoteLongOk" -> { val next = (remoteActions.indexOf(remoteShortcut()) + 1) % remoteActions.size; nativePrefs.edit().putString("remoteLongOk", remoteActions[next]).apply() }
+                    "color_red", "color_green", "color_yellow", "color_blue" -> {
+                        val color = action.removePrefix("color_")
+                        val next = colorActions[(colorActions.indexOf(colorShortcut(color)) + 1) % colorActions.size]
+                        nativePrefs.edit().putString("remoteColor_" + color, next).apply()
+                    }
                     "goCatalog", "goFavorites", "goSearch", "goHistory" -> {
                         val selector = when (action) { "goCatalog" -> "#tvAll"; "goFavorites" -> ".top nav a[href='#favorites']"; "goSearch" -> "#tvSearch"; else -> "#tvHistory" }
                         closeNativeSettings()
@@ -1477,7 +1530,7 @@ class SharedCatalogActivity : ComponentActivity() {
     }
 
     private fun startVoiceSearch() {
-        if (!canUsePage() || externalPlayerOpen || directPlaying) { notifyNative("Închide playerul pentru a căuta."); return }
+        if (!canUsePage() || externalPlayerOpen || directMediaOpen) { notifyNative("Închide playerul pentru a căuta."); return }
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             putExtra(RecognizerIntent.EXTRA_LANGUAGE, "ro-RO")
