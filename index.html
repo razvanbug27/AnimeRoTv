@@ -3075,6 +3075,17 @@ function smartEndingCreditsStart(marker,duration){
  const start=marker?.start;
  return Number.isFinite(start)&&Number.isFinite(duration)&&duration>0&&start>=Math.max(0,duration-180)&&start<duration-1?start:null;
 }
+// Use the duration of this actual video, never a generic anime runtime.
+function smartEndingWindow(marker,duration,position){
+ if(!Number.isFinite(duration)||duration<=20||!Number.isFinite(position)||position<0||position>duration)return null;
+ if(duration-position<=10)return 'tail';
+ const credits=smartEndingCreditsStart(marker,duration);
+ return credits!==null&&position>=credits?'credits':null;
+}
+function smartEndingRemaining(mode,duration,position,startedAt){
+ const seconds=mode==='tail'?duration-position:10-Math.max(0,position-startedAt);
+ return Number.isFinite(seconds)?Math.max(0,Math.min(10,Math.ceil(seconds))):10;
+}
 function validIntroRange(value,duration){
  if(!value||!Number.isFinite(value.start)||!Number.isFinite(value.end)||!Number.isFinite(duration)||duration<=0||value.start<0||value.end<=value.start||value.end>=duration)return null;
  return {start:value.start,end:value.end};
@@ -3326,9 +3337,9 @@ function initATVPlayer(a,resume=null){
   const statsTimer=setInterval(tick,1000);el.addEventListener('pause',flushStats);el.addEventListener('ended',flushStats);
   const keys=event=>{if(!current()||isMiniPlayer()||!playerPrefs.shortcuts||event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||event.target?.closest?.('input,textarea,select,button,a,[contenteditable=true]'))return;switch(event.key.toLowerCase()){case 'k':pause.click();break;case 'j':seekBy(-10);break;case 'l':seekBy(10);break;case 'm':el.muted=!el.muted;break;case 'f':expand.click();break;default:return}event.preventDefault();reveal()};
   document.addEventListener('keydown',keys);
-  let nextTimer=null,nextCard=null,endingDismissed=false,endingShown=false;
+  let nextTimer=null,nextCard=null,endingDismissed=false,endingShown=false,endingOnComplete=null;
   const playingSeason=season,playingEpisode=episode;
-  function cancelNext(){clearInterval(nextTimer);nextTimer=null;removeEndingCard(nextCard);nextCard=null}
+  function cancelNext(){clearInterval(nextTimer);nextTimer=null;endingOnComplete=null;removeEndingCard(nextCard);nextCard=null}
   function selectEndingTarget(target){if(target.season!==season)selectSeason(target.season);if(episode!==target.number)selectEpisode(target.number)}
   function advance(target,automatic=false){
    if(!current()||playerProfile!==activeProfileId)return;
@@ -3337,11 +3348,12 @@ function initATVPlayer(a,resume=null){
    if(!el.ended){const marker=smartEndingCreditsStart(e.outro||e.credits,el.duration);if(marker!==null&&el.currentTime>=marker){markEpisode(a.id,playingSeason,playingEpisode,true)}}
    cancelNext();startEndingTarget(target,source);
   }
-  function showEnding(fromCredits=false){
+  function showEnding(mode='ended'){
+   const beforeEnd=mode!=='ended';
    if(demo||e.kind==='youtube'||!current()||playerProfile!==activeProfileId||!playerPrefs.smartEnding||endingDismissed||endingShown||document.hidden||isMiniPlayer())return;
-   if(fromCredits&&el.paused)return;
+   if(beforeEnd&&(el.paused||el.seeking))return;
    const target=nextEndingEpisode(playingSeason,playingEpisode,seasonList,numbers);
-   if(fromCredits&&!target)return;
+   if(beforeEnd&&!target)return;
    endingShown=true;cancelNext();
    const sameLanguage=target&&endingSource(target,e);
    const pool=curatedAnime(homeAnime.length?homeAnime:fallback).filter(x=>x.id!==a.id&&(sourceCounts?.get(x.id)||0)>0);
@@ -3354,21 +3366,35 @@ function initATVPlayer(a,resume=null){
    if(tvSettings&&!tvSettings.hidden){tvSettings.hidden=true;settings.setAttribute('aria-expanded','false')}
    if(ATV_TV_MODE)(target||similar?ui.primary:ui.dismiss).focus({preventScroll:true});
    if(!automatic){ui.status.hidden=false;ui.status.textContent=target?(sameLanguage?'Redare manuală':'Alege sursa următorului episod.'):'Alege ce vrei să urmărești în continuare.';return}
-   let left=10;ui.ring.hidden=false;
+   const startedAt=el.currentTime,startedClock=performance.now();let left=beforeEnd?Math.max(1,smartEndingRemaining(mode,el.duration,el.currentTime,startedAt)):10;ui.ring.hidden=false;
    const renderCountdown=()=>{ui.headline.textContent='Episodul următor începe în '+left;ui.number.textContent=String(left);ui.ring.style.setProperty('--remaining',(left*10)+'%')};renderCountdown();
+   // Only the confirmed media-ended event may auto-advance a video with no credits marker.
+   if(beforeEnd)endingOnComplete=()=>advance(target,true);
    nextTimer=setInterval(()=>{
     if(!current()||playerProfile!==activeProfileId||document.hidden||isMiniPlayer()||!playerPrefs.smartEnding){endingDismissed=true;cancelNext();return}
-    if(!playerPrefs.autoplay){clearInterval(nextTimer);nextTimer=null;ui.ring.hidden=true;ui.headline.textContent='Episodul următor';ui.status.hidden=false;ui.status.textContent='Redare manuală';return}
-    if(fromCredits&&!el.ended&&(el.paused||el.seeking))return;
-    if(--left<=0)advance(target,true);else renderCountdown();
-   },1000);
+    if(!playerPrefs.autoplay){clearInterval(nextTimer);nextTimer=null;endingOnComplete=null;ui.ring.hidden=true;ui.headline.textContent='Episodul următor';ui.status.hidden=false;ui.status.textContent='Redare manuală';return}
+    if(beforeEnd){
+     if(el.paused||el.seeking||el.ended)return;
+     left=smartEndingRemaining(mode,el.duration,el.currentTime,startedAt);
+     if(mode==='credits'&&left<=0){advance(target,true);return}
+     left=Math.max(1,left);
+    }else{
+     left=Math.max(0,Math.ceil(10-(performance.now()-startedClock)/1000));
+     if(left<=0){advance(target,true);return}
+    }
+    renderCountdown();
+   },250);
   }
-  el.addEventListener('timeupdate',()=>{const marker=smartEndingCreditsStart(e.outro||e.credits,el.duration);if(marker!==null&&el.currentTime>=marker&&!el.seeking)showEnding(true)});
-  el.addEventListener('seeking',()=>{if(nextCard&&!el.ended){endingDismissed=true;cancelNext()}});
-  el.addEventListener('play',()=>{if(nextCard&&el.currentTime<1){cancelNext();endingDismissed=false;endingShown=false}});
+  el.addEventListener('timeupdate',()=>{
+   if(el.seeking||el.paused||el.ended)return;
+   const mode=smartEndingWindow(e.outro||e.credits,el.duration,el.currentTime);
+   if(mode)showEnding(mode);
+  });
+  el.addEventListener('seeking',()=>{if(nextCard&&!el.ended){cancelNext();endingShown=false}});
+  el.addEventListener('play',()=>{if(el.currentTime<1){cancelNext();endingDismissed=false;endingShown=false}});
   const onEndingVisibility=()=>{if(document.hidden&&nextCard){endingDismissed=true;cancelNext()}};
   document.addEventListener('visibilitychange',onEndingVisibility);
-  el.addEventListener('ended',()=>{if(demo||!current())return;if(playerPrefs.smartEnding){showEnding(false);return}if(playerPrefs.autoplay&&!document.hidden&&!isMiniPlayer()){const target=nextEndingEpisode(playingSeason,playingEpisode,seasonList,numbers);if(target&&smartEndingDirect(entries,target,e.language)){selectEndingTarget(target);const index=activeSources.findIndex(x=>x.kind!=='embed'&&atvLanguage(x.language)===atvLanguage(e.language));if(index>=0){sourceSelect.value=String(index);play(activeSources[index],'EP. '+episode)}}}});
+  el.addEventListener('ended',()=>{if(demo||!current())return;if(playerPrefs.smartEnding){if(endingOnComplete){endingOnComplete();return}showEnding('ended');return}if(playerPrefs.autoplay&&!document.hidden&&!isMiniPlayer()){const target=nextEndingEpisode(playingSeason,playingEpisode,seasonList,numbers);if(target&&smartEndingDirect(entries,target,e.language)){selectEndingTarget(target);const index=activeSources.findIndex(x=>x.kind!=='embed'&&atvLanguage(x.language)===atvLanguage(e.language));if(index>=0){sourceSelect.value=String(index);play(activeSources[index],'EP. '+episode)}}}});
   const previousCleanup=atvDisposePlayback;atvDisposePlayback=()=>{cancelNext();document.removeEventListener('visibilitychange',onEndingVisibility);clearInterval(statsTimer);flushStats();document.removeEventListener('keydown',keys);clearTimeout(hideTimer);tvClearControls();tvSettings?.remove();settings.removeAttribute('aria-expanded');settings.removeAttribute('aria-controls');overlay.hidden=true;overlay.onpointermove=null;overlay.onfocusin=null;overlay.onfocusout=null;previousCleanup?.()};
   overlay.hidden=false;el.controls=false;if(ATV_TV_MODE)el.tabIndex=-1;refreshCinema();reveal();
   quality.onchange=()=>{if(current()&&hls)hls.currentLevel=Number(quality.value)};
