@@ -454,39 +454,60 @@ class SharedCatalogActivity : ComponentActivity() {
 
     private inner class TvCursorView : View(this@SharedCatalogActivity) {
         private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        private val arrow = Path()
+        private val leftHorn = Path().apply {
+            moveTo(-0.88f, -0.37f)
+            cubicTo(-1.30f, -0.88f, -1.11f, -1.54f, -0.50f, -1.86f)
+            cubicTo(-0.82f, -1.35f, -0.78f, -1.08f, -0.36f, -0.92f)
+            close()
+        }
         init {
             isClickable = false
             isFocusable = false
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-            // Keep the pointer on the default hardware-accelerated view layer.
         }
         override fun onDraw(canvas: Canvas) {
             super.onDraw(canvas)
             val d = resources.displayMetrics.density
-            val size = (width * .023f).coerceIn(24f * d, 42f * d)
+            val radius = (width * .0095f).coerceIn(11f * d, 19f * d)
             canvas.save()
+            // The centre dot is the exact click hotspot, not the horns.
             canvas.translate(cursorX, cursorY)
-            arrow.reset()
-            arrow.moveTo(0f, 0f)
-            arrow.lineTo(size * .20f, size)
-            arrow.lineTo(size * .44f, size * .72f)
-            arrow.lineTo(size * .69f, size * 1.08f)
-            arrow.lineTo(size * .87f, size * .96f)
-            arrow.lineTo(size * .61f, size * .60f)
-            arrow.lineTo(size, size * .53f)
-            arrow.close()
-            paint.color = Color.WHITE
+            canvas.scale(radius, radius)
             paint.style = Paint.Style.FILL
-            canvas.drawPath(arrow, paint)
-            paint.color = Color.BLACK
+            paint.color = 0x16ff203c
+            canvas.drawCircle(0f, 0f, 1.45f, paint)
+            paint.color = 0x30ff203c
+            canvas.drawCircle(0f, 0f, 1.22f, paint)
+            fun horn() {
+                paint.style = Paint.Style.FILL
+                paint.color = 0xffe91c38.toInt()
+                canvas.drawPath(leftHorn, paint)
+                paint.style = Paint.Style.STROKE
+                paint.strokeWidth = .10f
+                paint.strokeJoin = Paint.Join.ROUND
+                paint.color = 0xff320c18.toInt()
+                canvas.drawPath(leftHorn, paint)
+            }
+            horn()
+            canvas.save()
+            canvas.scale(-1f, 1f)
+            horn()
+            canvas.restore()
             paint.style = Paint.Style.STROKE
-            paint.strokeWidth = 2f * d
-            canvas.drawPath(arrow, paint)
+            paint.strokeWidth = .25f
+            paint.color = 0xbaff203c.toInt()
+            canvas.drawCircle(0f, 0f, 1.04f, paint)
+            paint.strokeWidth = .12f
+            paint.color = Color.WHITE
+            canvas.drawCircle(0f, 0f, 1f, paint)
             paint.style = Paint.Style.FILL
+            paint.color = 0xbbf51e3d.toInt()
+            canvas.drawCircle(0f, 0f, .34f, paint)
+            paint.color = Color.WHITE
+            canvas.drawCircle(0f, 0f, .23f, paint)
             canvas.restore()
 
-            val hint = "CURSOR  •  Săgeți: mișcare  •  OK: click  •  Back: ieșire"
+            val hint = "ONIKO CURSOR  •  Săgeți: mișcare  •  OK: click  •  Back: ieșire"
             paint.textSize = 14f * d
             val pad = 12f * d
             val baseline = 33f * d

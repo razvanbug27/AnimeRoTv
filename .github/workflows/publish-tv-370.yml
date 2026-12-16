@@ -1,0 +1,54 @@
+name: Publish Android TV 3.7.0
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/publish-tv-370.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-tv-370
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check remote commands
+        run: |
+          node --check assets/tv-remote.js
+          node scripts/tv-remote.test.cjs
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: 8.7
+      - name: Build APK
+        run: gradle --no-daemon assembleDebug
+      - name: Verify package and version
+        run: |
+          set -euo pipefail
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          test -s "$apk"
+          aapt="$(find "${ANDROID_HOME:?}/build-tools" -type f -name aapt | sort -V | tail -n 1)"
+          "$aapt" dump badging "$apk" | grep -F "package: name='ro.animero.tv' versionCode='32' versionName='3.7.0'"
+          sha256sum "$apk"
+      - name: Publish new release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if gh release view v3.7.0 >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite."
+            exit 1
+          fi
+          gh release create v3.7.0 app/build/outputs/apk/debug/app-debug.apk --target "${GITHUB_SHA}" --title "AnimeRoTV 3.7.0 - Smart Ending & Oniko Cursor" --notes "Oniko Precision Dot: cursor TV nativ cu coarne rosii, punct central precis si ascundere automata existenta. Smart Ending foloseste website-ul publicat: card cinematic, ultimele 10 secunde pe video direct, integrare evenimente BingeAPI, confirmare manuala FileSun si Vidmoly. Functionarea pe TV fizic si evenimentele live BingeAPI necesita verificare. APK debug: instalarea peste versiunea existenta necesita aceeasi semnatura; nu dezinstala aplicatia inainte de verificarea datelor." --latest
+          gh release view v3.7.0 --json tagName,isDraft,isPrerelease,assets,url
