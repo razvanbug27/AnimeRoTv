@@ -155,6 +155,8 @@
         }
         function handleBack() {
             if(closeDiagnostic())return true;
+            var ending=doc.querySelector('#modal.open [data-atv-ending-dismiss]');
+            if(ending){ending.click();return true;}
             if(doc.querySelector('#profiles:not([hidden])'))return false;
             if(typeof win.atvSyncClose==='function'&&win.atvSyncClose())return true;
             if(typeof win.atvCloseSmartSearch==='function'&&win.atvCloseSmartSearch())return true;
