@@ -1,0 +1,35 @@
+name: Smart TV checks
+on:
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'index.html'
+      - 'assets/tv-remote.js'
+      - 'scripts/tv-remote.test.cjs'
+      - '.github/workflows/smart-tv-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check JavaScript
+        run: |
+          node --check assets/tv-remote.js
+          node scripts/tv-remote.test.cjs
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: 8.7
+      - name: Compile Android APK
+        run: gradle --no-daemon assembleDebug
+      - uses: actions/upload-artifact@v7
+        with:
+          name: AnimeRoTV-SmartTV-test-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
