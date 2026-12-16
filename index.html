@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#100609">
 <script>(function(){var p=new URLSearchParams(location.search);if(p.get("mode")==="tv"||(p.get("mode")!=="web"&&/Android TV|Google TV|AFT[A-Z0-9]|SMART-TV|HbbTV|Web0S|BRAVIA/i.test(navigator.userAgent)))document.documentElement.classList.add("atv-tv")})();</script>
-<link rel="stylesheet" href="./tv.css?v=78">
+<link rel="stylesheet" href="./tv.css?v=79">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./animerotv-icon.webp" type="image/webp" sizes="192x192">
 <link rel="apple-touch-icon" href="./animerotv-icon.webp" sizes="192x192">
@@ -152,6 +152,24 @@ html.atv-garland-ready .top .search input,html.atv-garland-ready .top .search in
 .smart-ending-actions .btn{min-height:34px;padding:7px 11px;font-size:12px;border-radius:6px}
 .smart-ending-actions .btn:focus-visible{outline:3px solid white;outline-offset:3px}
 @media(max-width:600px){.smart-ending-card{grid-template-columns:1fr;gap:5px;padding:10px;bottom:15%;width:min(360px,94%)}.smart-ending-art{display:none}.smart-ending-copy{gap:4px}.smart-ending-actions .btn{font-size:11px}}
+#atvStage.smart-ending-open .atv-screen-wrap:before{content:"";position:absolute;inset:0;z-index:14;background:linear-gradient(90deg,transparent 15%,#07070b66 70%,#07070ba0);pointer-events:none}
+#atvStage .smart-ending-card{grid-template-columns:minmax(0,34%) minmax(0,1fr);grid-template-areas:"art copy" "actions actions";align-items:center;gap:14px;background:linear-gradient(125deg,#24232cf7,#101117fa);border:1px solid #ffffff50;border-radius:16px;box-shadow:0 12px 40px #000b;z-index:16}
+#atvStage .smart-ending-art{grid-area:art;aspect-ratio:16/9;min-height:0;position:relative}
+#atvStage .smart-ending-art img{height:100%;width:100%;object-fit:cover}
+#atvStage .smart-ending-art:after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#fff;text-shadow:0 2px 9px #000;font-size:clamp(20px,3vw,44px);pointer-events:none}
+#atvStage .smart-ending-copy{grid-area:copy;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px}
+#atvStage .smart-ending-text{min-width:0;display:grid;gap:5px}
+#atvStage .smart-ending-count{--remaining:100%;width:clamp(44px,6vw,88px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:conic-gradient(#ff233d var(--remaining),#484957 0);padding:5px;flex-shrink:0}
+#atvStage .smart-ending-count[hidden]{display:none}
+#atvStage .smart-ending-count span{width:100%;height:100%;border-radius:50%;background:#15151c;display:grid;place-items:center;font-size:clamp(20px,2.4vw,36px);font-weight:750;font-variant-numeric:tabular-nums}
+#atvStage .smart-ending-actions{grid-area:actions;display:flex;flex-wrap:nowrap;gap:12px}
+#atvStage .smart-ending-actions .btn{flex:1;min-width:0;border-radius:8px;margin:0;font-weight:700}
+#atvStage .smart-ending-actions .primary{background:linear-gradient(#ef344b,#9d1027);color:white;border:1px solid #ff7789}
+#atvStage .smart-ending-actions .ghost{background:#292c38;color:#e5e5ea;border:1px solid #ffffff30}
+#atvStage .smart-ending-actions .btn:focus{outline:2px solid #ff6679!important;outline-offset:3px!important;box-shadow:0 0 15px #ff274b70}
+html.atv-tv #atvStage .smart-ending-card{width:min(860px,54vw);bottom:15%;right:4%;padding:clamp(14px,1.5vw,26px)}
+html.atv-tv #atvStage .smart-ending-actions .btn{min-height:clamp(42px,5vh,70px)}
+@media(max-width:600px){html:not(.atv-tv) #atvStage .smart-ending-card{grid-template-columns:1fr;grid-template-areas:"copy" "actions";gap:8px}html:not(.atv-tv) #atvStage .smart-ending-art{display:none}}
 </style>
 <style id="atv-episode-timeline-style">
 #cinemaEpisodePanel{min-width:0}
@@ -3185,8 +3203,42 @@ function initATVPlayer(a,resume=null){
  function nativeOnly(on){stage.querySelector('.atv-stage-bar').style.display='';autoplayBox.closest('.atv-play-prefs').style.display=on?'none':'';if(on){if(!ATV_TV_MODE)exitExpanded();$('#modal').classList.remove('theater-mode');theater.setAttribute('aria-pressed','false');theater.textContent='Mod cinema';setHint('')}}
  function empty(message){clearRecovery();externalNext.hidden=true;tvClearControls();nativeOnly(false);if(isMiniPlayer())restoreMiniPlayer(false);disposeATVPlayback();get('atvMinimize').hidden=true;get('cinemaOverlay').hidden=true;get('atvDirectControls').hidden=true;setHint('');screen.replaceChildren();playButton.hidden=playButton.disabled;if(!message){preview.hidden=false;return}const wrap=document.createElement('div');wrap.className='atv-empty';const symbol=document.createElement('strong');if(ATV_TV_MODE){symbol.textContent='▷';wrap.append(symbol,document.createTextNode(message));}else{wrap.classList.add('atv-web-video-empty');wrap.setAttribute('role','status');symbol.textContent='Redare indisponibilă';const detail=document.createElement('p');detail.textContent=message;wrap.append(symbol,detail);}screen.append(wrap);preview.hidden=false}
  function stop(){empty('')}
+ // The overlay is owned by AnimeRoTV, not by the embedded provider.
+ let openExternalEnding=null;
+ function removeEndingCard(card){if(card)card.remove();stage.classList.remove('smart-ending-open')}
+ function mountEndingCard({image,title,detail,primaryLabel,dismissLabel='✕ Anulează',onPrimary,onDismiss}){
+  const card=document.createElement('section');card.className='tv-next-card smart-ending-card';card.setAttribute('role','region');card.setAttribute('aria-label','Episodul următor');
+  const art=document.createElement('div');art.className='smart-ending-art';
+  if(image){const img=document.createElement('img');img.src=image;img.alt='';img.onerror=()=>img.remove();art.append(img)}
+  const copy=document.createElement('div');copy.className='smart-ending-copy';
+  const ring=document.createElement('div');ring.className='smart-ending-count';ring.hidden=true;ring.setAttribute('aria-hidden','true');
+  const number=document.createElement('span');ring.append(number);
+  const words=document.createElement('div');words.className='smart-ending-text';
+  const headline=document.createElement('strong');headline.textContent=title;
+  const sub=document.createElement('span');sub.className='smart-ending-detail';sub.textContent=detail;
+  const status=document.createElement('p');status.className='smart-ending-status';status.setAttribute('role','status');status.hidden=true;
+  words.append(headline,sub,status);copy.append(ring,words);
+  const actions=document.createElement('div');actions.className='smart-ending-actions';
+  const primary=document.createElement('button');primary.type='button';primary.className='btn primary';primary.textContent=primaryLabel;primary.onclick=onPrimary;
+  const dismiss=document.createElement('button');dismiss.type='button';dismiss.className='btn ghost';dismiss.textContent=dismissLabel;dismiss.dataset.atvEndingDismiss='';dismiss.onclick=onDismiss;
+  if(onPrimary)actions.append(primary);actions.append(dismiss);
+  card.append(art,copy,actions);stage.querySelector('.atv-screen-wrap').append(card);stage.classList.add('smart-ending-open');stage.classList.remove('tv-controls-hidden');
+  return {card,primary,dismiss,headline,ring,number,status};
+ }
+ function endingImage(target,source){const meta=target&&catalogEpisodes.find(x=>x.season===target.season&&x.number===target.number);return atvSafeURL(meta?.thumb)||atvSafeURL(source?.thumb)||atvSafeURL(a.bannerImage||a.coverImage?.extraLarge||a.coverImage?.large)}
+ function endingSource(target,previous){if(!target)return null;const matches=atvSortSources(entries.filter(x=>(Number(x.season)||1)===target.season&&x.number===target.number&&atvLanguage(x.language)===atvLanguage(previous.language)&&['mp4','webm','hls','embed'].includes(x.kind)));return matches.find(x=>x.kind===previous.kind&&x.label===previous.label)||matches.find(x=>x.kind===previous.kind)||matches[0]||null}
+ function startEndingTarget(target,source){
+  if(playerProfile!==activeProfileId)return;
+  if(!source)exitExpanded();
+  if(target.season!==season)selectSeason(target.season);if(episode!==target.number)selectEpisode(target.number);
+  // Preserve the language filter; restore a matching source if available.
+  let index=source?activeSources.findIndex(x=>x.kind===source.kind&&x.url===source.url):-1;
+  if(source&&index<0&&languageSelect.value!=='all'){updateSources('all');index=activeSources.findIndex(x=>x.kind===source.kind&&x.url===source.url)}
+  if(index>=0){sourceSelect.value=String(index);if(ATV_TV_MODE&&stage.classList.contains('expanded'))tvGoPlayer();else play(activeSources[index],'EP. '+episode)}
+  else{exitExpanded();note.textContent=activeSources.length?'Selectează sursa pentru episodul următor.':'Episodul următor nu este disponibil momentan.';if(ATV_TV_MODE)tvFocus(tvJump)||tvFocus(grid.querySelector('button.active'));else grid.querySelector('button.active')?.focus({preventScroll:true})}
+ }
  function play(e,label,demo=false){
-  if(!e)return;clearRecovery();externalNext.hidden=true;tvClearControls();nativeOnly(!!isFileSun(e));disposeATVPlayback();screen.replaceChildren();get('atvMinimize').hidden=true;get('cinemaOverlay').hidden=true;get('atvDirectControls').hidden=true;
+  if(!e)return;openExternalEnding=null;clearRecovery();externalNext.hidden=true;tvClearControls();nativeOnly(!!isFileSun(e));disposeATVPlayback();screen.replaceChildren();get('atvMinimize').hidden=true;get('cinemaOverlay').hidden=true;get('atvDirectControls').hidden=true;
   if(e.kind==='embed'){
    const url=atvValidEmbed(e.url);if(!url){empty('Sursă video indisponibilă.');return}
    const frame=document.createElement('iframe');frame.src=url;frame.title='AnimeRoTv Player';frame.allowFullscreen=true;
@@ -3195,7 +3247,19 @@ function initATVPlayer(a,resume=null){
    frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');
    frame.style.cssText='display:block;width:100%;height:100%;border:0';
    if(ATV_TV_MODE)frame.tabIndex=-1;
-   screen.append(frame);externalNext.hidden=demo||!playerPrefs.smartEnding||!nextEndingEpisode(season,episode,seasonList,numbers);if(ATV_TV_MODE){atvDisposePlayback=()=>{tvClearControls();frame.remove()};if(stage.classList.contains('expanded')){stage.classList.add('tv-controls-hidden');stage.focus({preventScroll:true})}}if(!demo)rememberWatch(a,season,episode,e);playButton.hidden=true;preview.hidden=true;status.textContent=label;note.textContent='Player extern. Redarea depinde de furnizor.';setHint('Dacă redarea eșuează, poți reîncărca playerul. Dacă eroarea persistă, folosește o sursă video autorizată compatibilă. ');const retry=document.createElement('button');retry.type='button';retry.className='btn ghost';retry.textContent='↻ Reîncarcă playerul';retry.onclick=()=>{if(screen.contains(frame))play(e,label,demo)};hint.append(retry);if(!demo&&activeSources.length>1){const nextServer=document.createElement('button');nextServer.type='button';nextServer.className='btn ghost';nextServer.textContent='Încearcă alt server';nextServer.onclick=()=>{if(screen.contains(frame))altServer.click()};hint.append(nextServer)}return;
+   screen.append(frame);externalNext.hidden=demo||!playerPrefs.smartEnding||!nextEndingEpisode(season,episode,seasonList,numbers);
+   const externalSeason=season,externalEpisode=episode;let externalCard=null;
+   const closeExternal=()=>{if(externalCard){removeEndingCard(externalCard.card);externalCard=null}if(frame.isConnected){stage.atvShowControls?.();if(ATV_TV_MODE&&!externalNext.hidden)externalNext.focus({preventScroll:true})}};
+   openExternalEnding=()=>{
+    if(demo||!frame.isConnected||!screen.contains(frame)||playerProfile!==activeProfileId||!playerPrefs.smartEnding||externalCard)return;
+    const target=nextEndingEpisode(externalSeason,externalEpisode,seasonList,numbers);if(!target)return;
+    const source=endingSource(target,e);
+    externalCard=mountEndingCard({image:endingImage(target,source),title:'Episodul următor',detail:titleOf(a)+' · Sezonul '+target.season+' · '+episodeTitle(target.number,target.season),primaryLabel:source?'▶ Redă acum':'Alege sursa',onPrimary:()=>{closeExternal();startEndingTarget(target,source)},onDismiss:closeExternal});
+    externalCard.status.hidden=false;externalCard.status.textContent='Confirmă trecerea la episodul următor.';
+    if(ATV_TV_MODE)externalCard.dismiss.focus({preventScroll:true});
+   };
+   atvDisposePlayback=()=>{if(externalCard){removeEndingCard(externalCard.card);externalCard=null}openExternalEnding=null;tvClearControls();frame.remove()};
+   if(ATV_TV_MODE&&stage.classList.contains('expanded')){stage.classList.add('tv-controls-hidden');stage.focus({preventScroll:true})}if(!demo)rememberWatch(a,season,episode,e);playButton.hidden=true;preview.hidden=true;status.textContent=label;note.textContent='Player extern. Redarea depinde de furnizor.';setHint('Dacă redarea eșuează, poți reîncărca playerul. Dacă eroarea persistă, folosește o sursă video autorizată compatibilă. ');const retry=document.createElement('button');retry.type='button';retry.className='btn ghost';retry.textContent='↻ Reîncarcă playerul';retry.onclick=()=>{if(screen.contains(frame))play(e,label,demo)};hint.append(retry);if(!demo&&activeSources.length>1){const nextServer=document.createElement('button');nextServer.type='button';nextServer.className='btn ghost';nextServer.textContent='Încearcă alt server';nextServer.onclick=()=>{if(screen.contains(frame))altServer.click()};hint.append(nextServer)}return;
   }
   setHint('');const el=document.createElement('video');el.controls=!ATV_TV_MODE;el.playsInline=true;el.preload=ATV_TV_MODE?'auto':'metadata';if(ATV_TV_MODE)el.autoplay=true;
   const sub=atvSafeURL(e.subtitles);if(sub){el.crossOrigin='anonymous';const track=document.createElement('track');track.kind='subtitles';track.srclang='ro';track.label='Română';track.src=sub;el.append(track)}
@@ -3263,18 +3327,14 @@ function initATVPlayer(a,resume=null){
   document.addEventListener('keydown',keys);
   let nextTimer=null,nextCard=null,endingDismissed=false,endingShown=false;
   const playingSeason=season,playingEpisode=episode;
-  function cancelNext(){clearInterval(nextTimer);nextTimer=null;nextCard?.remove();nextCard=null}
+  function cancelNext(){clearInterval(nextTimer);nextTimer=null;removeEndingCard(nextCard);nextCard=null}
   function selectEndingTarget(target){if(target.season!==season)selectSeason(target.season);if(episode!==target.number)selectEpisode(target.number)}
   function advance(target,automatic=false){
    if(!current()||playerProfile!==activeProfileId)return;
-   const source=smartEndingDirect(entries,target,e.language);
+   const source=endingSource(target,e);
    if(automatic&&(!source||!playerPrefs.autoplay||!playerPrefs.smartEnding||document.hidden||isMiniPlayer())){cancelNext();return}
    if(!el.ended){const marker=smartEndingCreditsStart(e.outro||e.credits,el.duration);if(marker!==null&&el.currentTime>=marker){markEpisode(a.id,playingSeason,playingEpisode,true)}}
-   cancelNext();if(!source)exitExpanded();
-   selectEndingTarget(target);
-   const index=source?activeSources.findIndex(x=>x.kind===source.kind&&x.url===source.url):-1;
-   if(index>=0){sourceSelect.value=String(index);if(ATV_TV_MODE&&stage.classList.contains('expanded'))tvGoPlayer();else play(activeSources[index],'EP. '+episode)}
-   else{exitExpanded();note.textContent=activeSources.length?'Selectează sursa pentru episodul următor.':'Episodul următor nu este disponibil momentan.';if(ATV_TV_MODE)tvFocus(tvJump)||tvFocus(grid.querySelector('button.active'));else grid.querySelector('button.active')?.focus({preventScroll:true})}
+   cancelNext();startEndingTarget(target,source);
   }
   function showEnding(fromCredits=false){
    if(demo||e.kind==='youtube'||!current()||playerProfile!==activeProfileId||!playerPrefs.smartEnding||endingDismissed||endingShown||document.hidden||isMiniPlayer())return;
@@ -3282,39 +3342,22 @@ function initATVPlayer(a,resume=null){
    const target=nextEndingEpisode(playingSeason,playingEpisode,seasonList,numbers);
    if(fromCredits&&!target)return;
    endingShown=true;cancelNext();
-   const sameLanguage=target&&smartEndingDirect(entries,target,e.language);
-   const meta=target&&catalogEpisodes.find(x=>x.season===target.season&&x.number===target.number);
-   const matching=target&&entries.find(x=>(Number(x.season)||1)===target.season&&x.number===target.number&&atvLanguage(x.language)===atvLanguage(e.language));
+   const sameLanguage=target&&endingSource(target,e);
    const pool=curatedAnime(homeAnime.length?homeAnime:fallback).filter(x=>x.id!==a.id&&(sourceCounts?.get(x.id)||0)>0);
    const similar=!target?pool.sort((x,y)=>(y.genres||[]).filter(g=>(a.genres||[]).includes(g)).length-(x.genres||[]).filter(g=>(a.genres||[]).includes(g)).length||(y.averageScore||0)-(x.averageScore||0))[0]:null;
-   nextCard=document.createElement('section');nextCard.className='tv-next-card smart-ending-card';nextCard.setAttribute('role','region');nextCard.setAttribute('aria-label','Smart Ending');
-   const art=document.createElement('div');art.className='smart-ending-art';
-   const image=target?(atvSafeURL(meta?.thumb)||atvSafeURL(matching?.thumb)||atvSafeURL(a.bannerImage||a.coverImage?.extraLarge||a.coverImage?.large)):atvSafeURL(similar?.bannerImage||similar?.coverImage?.extraLarge||a.bannerImage||a.coverImage?.large);
-   if(image){const img=document.createElement('img');img.src=image;img.alt='';img.onerror=()=>img.remove();art.append(img)}
-   const copy=document.createElement('div');copy.className='smart-ending-copy';
-   const kicker=document.createElement('small');kicker.className='smart-ending-kicker';kicker.textContent=target?'SMART ENDING · URMEAZĂ':'SMART ENDING · FINAL';
-   const title=document.createElement('strong');title.textContent=target?titleOf(a):similar?titleOf(similar):'Vizionare încheiată';
-   const detail=document.createElement('span');detail.className='smart-ending-detail';detail.textContent=target?'Sezonul '+target.season+' · '+episodeTitle(target.number,target.season):similar?'Recomandare din catalog':'Ai ajuns la finalul listei disponibile.';
-   const label=document.createElement('p');label.className='smart-ending-status';label.setAttribute('role','status');
-   const progress=document.createElement('div');progress.className='smart-ending-progress';const bar=document.createElement('span');progress.append(bar);progress.hidden=true;
-   const actions=document.createElement('div');actions.className='smart-ending-actions';
-   const primary=document.createElement('button');primary.type='button';primary.className='btn primary';primary.textContent=target?(sameLanguage?'▶ Următorul episod':'Alege sursa'):'Vezi detalii';
-   const dismiss=document.createElement('button');dismiss.type='button';dismiss.className='btn ghost';dismiss.textContent=fromCredits?'Urmărește genericul':'Închide';
+   const image=target?endingImage(target,sameLanguage):atvSafeURL(similar?.bannerImage||similar?.coverImage?.extraLarge||a.bannerImage||a.coverImage?.large);
    function closeEnding(){endingDismissed=true;cancelNext();reveal();pause.focus({preventScroll:true})}
-   dismiss.onclick=closeEnding;
-   primary.onclick=()=>{if(target){advance(target);return}if(similar&&current()){cancelNext();exitExpanded();openDetails(similar.id)}};
-   if(target||similar)actions.append(primary);actions.append(dismiss);
-   copy.append(kicker,title,detail,label,progress,actions);nextCard.append(art,copy);
-   stage.querySelector('.atv-screen-wrap').append(nextCard);overlay.classList.remove('dimmed');stage.classList.remove('tv-controls-hidden');
-   if(tvSettings&&!tvSettings.hidden){tvSettings.hidden=true;settings.setAttribute('aria-expanded','false')}
-   if(ATV_TV_MODE)dismiss.focus({preventScroll:true});
    const automatic=!!sameLanguage&&playerPrefs.autoplay;
-   if(!automatic){label.textContent=target?(sameLanguage?'Redare manuală':'Alege sursa următorului episod.'):'Alege ce vrei să urmărești în continuare.';return}
-   let left=10;progress.hidden=false;
-   const renderCountdown=()=>{label.textContent='Redare în '+left+' secunde';bar.style.width=(left*10)+'%'};renderCountdown();
+   const ui=mountEndingCard({image,title:target?'Episodul următor':similar?'Recomandare':'Vizionare încheiată',detail:target?titleOf(a)+' · Sezonul '+target.season+' · '+episodeTitle(target.number,target.season):similar?titleOf(similar):'Ai ajuns la finalul listei disponibile.',primaryLabel:target?(sameLanguage?'▶ Redă acum':'Alege sursa'):'Vezi detalii',onPrimary:target?()=>advance(target):similar?()=>{if(current()){cancelNext();exitExpanded();openDetails(similar.id)}}:null,onDismiss:closeEnding});
+   nextCard=ui.card;overlay.classList.remove('dimmed');
+   if(tvSettings&&!tvSettings.hidden){tvSettings.hidden=true;settings.setAttribute('aria-expanded','false')}
+   if(ATV_TV_MODE)(target||similar?ui.primary:ui.dismiss).focus({preventScroll:true});
+   if(!automatic){ui.status.hidden=false;ui.status.textContent=target?(sameLanguage?'Redare manuală':'Alege sursa următorului episod.'):'Alege ce vrei să urmărești în continuare.';return}
+   let left=10;ui.ring.hidden=false;
+   const renderCountdown=()=>{ui.headline.textContent='Episodul următor începe în '+left;ui.number.textContent=String(left);ui.ring.style.setProperty('--remaining',(left*10)+'%')};renderCountdown();
    nextTimer=setInterval(()=>{
     if(!current()||playerProfile!==activeProfileId||document.hidden||isMiniPlayer()||!playerPrefs.smartEnding){endingDismissed=true;cancelNext();return}
-    if(!playerPrefs.autoplay){clearInterval(nextTimer);nextTimer=null;progress.hidden=true;label.textContent='Redare manuală';return}
+    if(!playerPrefs.autoplay){clearInterval(nextTimer);nextTimer=null;ui.ring.hidden=true;ui.headline.textContent='Episodul următor';ui.status.hidden=false;ui.status.textContent='Redare manuală';return}
     if(fromCredits&&!el.ended&&(el.paused||el.seeking))return;
     if(--left<=0)advance(target,true);else renderCountdown();
    },1000);
@@ -3404,13 +3447,7 @@ function initATVPlayer(a,resume=null){
  languageSelect.onchange=()=>updateSources(languageSelect.value);
  altServer.onclick=()=>{if(activeSources.length<2)return;sourceSelect.value=String((Number(sourceSelect.value)+1)%activeSources.length);get('atvPlay').click()};
  function selectSeason(s,last=false){season=s;seasonSelect.value=String(s);const seasonMeta=get('showcaseSeasonMeta');if(seasonMeta&&a.format!=='MOVIE')seasonMeta.textContent='Sezonul '+s;get('cinemaSeasons').querySelectorAll('button').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(seasonList[i]===s)));episodeNumbers=numbers(s);episodeSelect.replaceChildren();episodeNumbers.forEach(n=>option(episodeSelect,n,episodeTitle(n,s)));episodeSelect.disabled=!episodeNumbers.length;if(!episodeNumbers.length)option(episodeSelect,'','Necunoscut');page=0;selectEpisode(last?episodeNumbers.at(-1)||0:episodeNumbers[0]||0)}
- externalNext.onclick=()=>{
-  if(!screen.querySelector('iframe')||!playerPrefs.smartEnding)return;
-  const target=nextEndingEpisode(season,episode,seasonList,numbers);if(!target)return;
-  exitExpanded();if(target.season!==season)selectSeason(target.season);if(episode!==target.number)selectEpisode(target.number);
-  note.textContent=activeSources.length?'Selectează sursa pentru episodul următor.':'Episodul următor nu are încă o sursă.';
-  if(ATV_TV_MODE)tvFocus(tvJump)||tvFocus(grid.querySelector('button.active'));else grid.querySelector('button.active')?.focus({preventScroll:true});
- };
+ externalNext.onclick=()=>openExternalEnding?.();
  function move(delta){const i=episodeNumbers.indexOf(episode),j=i+delta;if(j>=0&&j<episodeNumbers.length){selectEpisode(episodeNumbers[j]);return}const next=seasonList[seasonList.indexOf(season)+delta];if(next!==undefined)selectSeason(next,delta<0)}
  seasonSelect.onchange=()=>selectSeason(Number(seasonSelect.value));episodeSelect.onchange=()=>selectEpisode(Number(episodeSelect.value));sourceSelect.onchange=()=>{const source=activeSources[Number(sourceSelect.value)];if(!source)return;if(ATV_TV_MODE){syncSourceButton();tvGoPlayer();return}play(source,'EP. '+episode)};
  get('cinemaHeroPlay').onclick=()=>{if(ATV_TV_MODE){tvGoPlayer();return}if(!isBinge(activeSources[Number(sourceSelect.value)])||!screen.querySelector('iframe'))get('atvPlay').click();if(!stage.classList.contains('expanded'))stage.scrollIntoView({block:'start',behavior:'smooth'})};
@@ -3465,6 +3502,7 @@ document.addEventListener('keydown',e=>{
  if(!ATV_TV_MODE||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter',' '].includes(e.key))return;
  const stage=document.querySelector('#modal.open #atvStage.expanded');if(!stage)return;
  const active=document.activeElement,frame=stage.querySelector('iframe'),video=stage.querySelector('video');
+ const endingButtons=[...stage.querySelectorAll('.smart-ending-card button:not(:disabled)')].filter(n=>n.getClientRects().length);if(endingButtons.length){if(['Enter',' '].includes(e.key)&&endingButtons.includes(active))return;e.preventDefault();e.stopImmediatePropagation();const i=endingButtons.indexOf(active),step=['ArrowLeft','ArrowUp'].includes(e.key)?-1:1;endingButtons[i<0?0:Math.max(0,Math.min(endingButtons.length-1,i+step))].focus({preventScroll:true});return;}
  const recovery=stage.querySelector('.atv-recovery-panel:not([hidden])');if(recovery){const controls=[...recovery.querySelectorAll('button:not(:disabled),textarea')].filter(n=>n.getClientRects().length&&!n.closest('[hidden]'));if(!controls.length)return;if(['Enter',' '].includes(e.key)){if(controls.includes(active))return;e.preventDefault();e.stopImmediatePropagation();controls[0].focus({preventScroll:true});return;}e.preventDefault();e.stopImmediatePropagation();const i=controls.indexOf(active),step=['ArrowLeft','ArrowUp'].includes(e.key)?-1:1;controls[i<0?0:(i+step+controls.length)%controls.length].focus({preventScroll:true});return;}
  if(active!==frame&&stage.classList.contains('tv-controls-hidden')){
   e.preventDefault();e.stopImmediatePropagation();stage.atvShowControls?.();
@@ -3564,7 +3602,7 @@ $('#clearSearchHistory').onclick=()=>{recentSearches=[];removeLocal(profileKey(S
 $('#librarySort').onchange=e=>{librarySort=e.target.value;writeLocal(profileKey(LIBRARY_SORT_KEY),librarySort);render()};
 
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-genre]');if(!b)return;genre=b.dataset.genre;document.querySelectorAll('#filters [data-genre]').forEach(x=>x.classList.toggle('active',x===b));render()});
-$('#refresh').addEventListener('click',()=>{atvCatalogPromise=null;atvEmbedPromise=null;refreshSourceCounts();loadAnime(search,true)});document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(window.atvCloseSmartSearch?.())return;const expanded=document.querySelector('#atvStage.expanded');if(expanded){document.getElementById('atvExpand')?.click();return}closeModal()}});
+$('#refresh').addEventListener('click',()=>{atvCatalogPromise=null;atvEmbedPromise=null;refreshSourceCounts();loadAnime(search,true)});document.addEventListener('keydown',e=>{if(e.key==='Escape'){const ending=document.querySelector('#modal.open [data-atv-ending-dismiss]');if(ending){ending.click();e.preventDefault();return}if(window.atvCloseSmartSearch?.())return;const expanded=document.querySelector('#atvStage.expanded');if(expanded){document.getElementById('atvExpand')?.click();return}closeModal()}});
 
 
 
@@ -4048,5 +4086,5 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
 <script src="./assets/web-routes.js?v=2"></script>
 <script>if(!document.documentElement.classList.contains('atv-tv'))setupWebStreaming();</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5547cd783df6476a9fb494f7a193c851"}'></script><!-- End Cloudflare Web Analytics -->
-<link rel="stylesheet" href="./assets/sync-web.css?v=4"><script src="./assets/sync-schema.js?v=1"></script><script src="./assets/sync-qr.js?v=2"></script><script src="./assets/sync-local-transfer.js?v=1"></script><script src="./assets/sync-client.js?v=8"></script><script src="./assets/tv-remote.js?v=1"></script>
+<link rel="stylesheet" href="./assets/sync-web.css?v=4"><script src="./assets/sync-schema.js?v=1"></script><script src="./assets/sync-qr.js?v=2"></script><script src="./assets/sync-local-transfer.js?v=1"></script><script src="./assets/sync-client.js?v=8"></script><script src="./assets/tv-remote.js?v=2"></script>
 </body></html>
