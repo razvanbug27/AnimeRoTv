@@ -110,6 +110,9 @@ class SharedCatalogActivity : ComponentActivity() {
     private var nativePort: WebMessagePort? = null
     private var bridgeReady = false
     private var directPlaying = false
+    private var directMediaOpen = false
+    private val handledMediaKeys = mutableSetOf<Pair<Int, Int>>()
+    private var lastMediaSeek = 0L
     private var pipRequested = false
     private var exitDialog: android.app.Dialog? = null
     private var settingsPanel: ComposeView? = null
@@ -211,6 +214,8 @@ class SharedCatalogActivity : ComponentActivity() {
                     nativeScanBusy = false
                     externalPlayerOpen = false
                     directPlaying = false
+                    directMediaOpen = false
+                    handledMediaKeys.clear()
                     closeNativePort()
                     setCursorActive(false)
                     if (isSite(Uri.parse(url))) {
@@ -352,7 +357,7 @@ class SharedCatalogActivity : ComponentActivity() {
                     return
                 }
                 browser.evaluateJavascript(
-                    "(function(){if(window.atvDismissScreensaver?.())return true;var p=document.querySelector('#atvStage.expanded');if(p){document.getElementById('atvExpand')?.click();return true}var m=document.getElementById('modal');if(m&&m.classList.contains('open')&&typeof closeModal==='function'){closeModal();return true}if(window.atvSyncClose?.())return true;if(window.atvCloseSmartSearch?.())return true;return false})()"
+                    "(function(){if(window.atvDismissScreensaver?.())return true;if(window.atvHandleRemoteBack?.())return true;var opts=document.querySelector('#cinemaTvSettings:not([hidden])');if(opts){document.getElementById('cinemaSettings')?.click();return true}var p=document.querySelector('#atvStage.expanded');if(p){document.getElementById('atvExpand')?.click();return true}var m=document.getElementById('modal');if(m&&m.classList.contains('open')&&typeof closeModal==='function'){closeModal();return true}if(window.atvSyncClose?.())return true;if(window.atvCloseSmartSearch?.())return true;return false})()"
                 ) { handled ->
                     if (handled != "true" && !isFinishing) {
                         if (browser.canGoBack()) browser.goBack() else confirmExit()
@@ -550,7 +555,87 @@ class SharedCatalogActivity : ComponentActivity() {
             event.metaState, event.deviceId, event.scanCode, event.flags, event.source)
     }
 
-    override fun dispatchKeyEvent(event: KeyEvent): Boolean = dispatchRemoteEvent(normalizeRemote(event))
+    private fun mediaRemoteAction(key: Int): String? = when (key) {
+        KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE -> "toggle"
+        KeyEvent.KEYCODE_MEDIA_PLAY -> "play"
+        KeyEvent.KEYCODE_MEDIA_PAUSE -> "pause"
+        KeyEvent.KEYCODE_MEDIA_STOP -> "stop"
+        KeyEvent.KEYCODE_MEDIA_FAST_FORWARD, KeyEvent.KEYCODE_MEDIA_SKIP_FORWARD -> "forward"
+        KeyEvent.KEYCODE_MEDIA_REWIND, KeyEvent.KEYCODE_MEDIA_SKIP_BACKWARD -> "rewind"
+        KeyEvent.KEYCODE_MEDIA_NEXT -> "next"
+        KeyEvent.KEYCODE_MEDIA_PREVIOUS -> "previous"
+        else -> null
+    }
+
+    private fun remoteCommand(key: Int): String = mediaRemoteAction(key) ?: when (key) {
+        KeyEvent.KEYCODE_DPAD_UP -> "Sus"
+        KeyEvent.KEYCODE_DPAD_DOWN -> "Jos"
+        KeyEvent.KEYCODE_DPAD_LEFT -> "Stânga"
+        KeyEvent.KEYCODE_DPAD_RIGHT -> "Dreapta"
+        KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> "OK"
+        KeyEvent.KEYCODE_BACK, KeyEvent.KEYCODE_ESCAPE -> "Înapoi"
+        KeyEvent.KEYCODE_MENU -> "Meniu / cursor"
+        KeyEvent.KEYCODE_SEARCH -> "Căutare"
+        KeyEvent.KEYCODE_PROG_RED -> "Roșu (disponibil pentru configurare)"
+        KeyEvent.KEYCODE_PROG_GREEN -> "Verde (disponibil pentru configurare)"
+        KeyEvent.KEYCODE_PROG_YELLOW -> "Galben (disponibil pentru configurare)"
+        KeyEvent.KEYCODE_PROG_BLUE -> "Albastru (disponibil pentru configurare)"
+        in KeyEvent.KEYCODE_0..KeyEvent.KEYCODE_9 -> "Cifră " + (key - KeyEvent.KEYCODE_0)
+        in KeyEvent.KEYCODE_NUMPAD_0..KeyEvent.KEYCODE_NUMPAD_9 -> "Cifră " + (key - KeyEvent.KEYCODE_NUMPAD_0)
+        else -> "Sistem / fără asociere"
+    }
+
+    private fun remoteDiagnostic(raw: KeyEvent): String {
+        val mapped = normalizeRemote(raw)
+        val state = when {
+            settingsPanel != null -> "Setări"
+            fullscreenView != null || externalPlayerOpen -> "Player extern / cursor: " + cursorActive
+            directMediaOpen -> "Player video direct"
+            nativeVisible -> "Interfață nativă"
+            else -> "Catalog WebView"
+        }
+        return "Platformă: Android TV / Google TV • API " + Build.VERSION.SDK_INT +
+            "\nDispozitiv: " + (raw.device?.name ?: "necunoscut") +
+            "\nKey: " + KeyEvent.keyCodeToString(raw.keyCode) +
+            " (" + raw.keyCode + ") • Scan: " + raw.scanCode +
+            "\nAcțiune: " + (if (raw.action == KeyEvent.ACTION_DOWN) "DOWN" else if (raw.action == KeyEvent.ACTION_UP) "UP" else "MULTIPLE") +
+            " • Repetări: " + raw.repeatCount +
+            "\nComandă asociată: " + remoteCommand(mapped.keyCode) +
+            "\nCod normalizat: " + KeyEvent.keyCodeToString(mapped.keyCode) +
+            "\nSursă: 0x" + raw.source.toString(16) +
+            "\nStare: " + state
+    }
+
+    // Only the first-party expanded HTML5 player receives native media commands.
+    // The web handler checks its live DOM again; third-party frames are never inspected.
+    private fun dispatchDirectMedia(event: KeyEvent): Boolean {
+        val action = mediaRemoteAction(event.keyCode) ?: return false
+        val identity = event.deviceId to event.keyCode
+        if (event.action == KeyEvent.ACTION_UP && handledMediaKeys.remove(identity)) return true
+        if (event.action != KeyEvent.ACTION_DOWN || event.isCanceled || !isTv ||
+            !directMediaOpen || externalPlayerOpen || fullscreenView != null ||
+            settingsPanel != null || ambientPanel != null || firstLaunchPanel != null ||
+            bootPanel != null || introPlayer != null || nativeVisible || !canUseCursor()) return false
+        handledMediaKeys.add(identity)
+        val seek = action == "forward" || action == "rewind"
+        val now = SystemClock.uptimeMillis()
+        if (event.repeatCount > 0 && (!seek || now - lastMediaSeek < 250L)) return true
+        if (seek) lastMediaSeek = now
+        webAction("(function(){var action=" + JSONObject.quote(action) +
+            ";if(typeof window.atvHandleRemoteMedia==='function'){window.atvHandleRemoteMedia(action);return}" +
+            "var s=document.querySelector('#modal.open #atvStage.expanded'),v=s&&s.querySelector('#atvScreen video');if(!v||s.querySelector('iframe'))return;" +
+            "var click=function(id){var b=document.getElementById(id);if(b&&!b.disabled)b.click()};s.atvShowControls?.();" +
+            "switch(action){case 'play':v.play().catch(function(){});break;case 'pause':v.pause();break;case 'toggle':if(v.paused)v.play().catch(function(){});else v.pause();break;" +
+            "case 'forward':click('atvForward10');break;case 'rewind':click('atvBack10');break;case 'stop':click('atvExpand');break;" +
+            "case 'next':case 'previous':var b=document.getElementById(action==='next'?'atvNext':'atvPrev');if(b&&!b.disabled){b.click();click('atvPlay')}break}})()")
+        return true
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (isTv && event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) lastRemoteKey = remoteDiagnostic(event)
+        val normalized = normalizeRemote(event)
+        return dispatchRemoteEvent(normalized)
+    }
 
     private fun dispatchRemoteEvent(event: KeyEvent): Boolean {
         if (firstLaunchPanel != null) {
@@ -567,13 +652,13 @@ class SharedCatalogActivity : ComponentActivity() {
             return true
         }
         if (event.action == KeyEvent.ACTION_DOWN) {
-            if (isTv && event.repeatCount == 0) lastRemoteKey = KeyEvent.keyCodeToString(event.keyCode)
             val now = SystemClock.uptimeMillis()
             if (event.repeatCount == 0 || now - lastRemoteActivity >= 500L) {
                 lastRemoteActivity = now
                 resetAmbientTimer()
             }
         }
+        if (dispatchDirectMedia(event)) return true
         if (isTv && settingsPanel != null && event.keyCode == KeyEvent.KEYCODE_MENU) {
             if (event.action == KeyEvent.ACTION_UP && !event.isCanceled) closeNativeSettings()
             return true
@@ -713,7 +798,7 @@ class SharedCatalogActivity : ComponentActivity() {
 
     private fun showFirstLaunch(): Boolean {
         if (!isTv || isFinishing || isDestroyed || firstLaunchPanel != null || introPlayer != null ||
-            directPlaying || externalPlayerOpen || fullscreenView != null || browserDead || errorPanel.visibility == View.VISIBLE) return false
+            directMediaOpen || externalPlayerOpen || fullscreenView != null || browserDead || errorPanel.visibility == View.VISIBLE) return false
         hideAmbient(false)
         root.removeCallbacks(ambientTimer)
         dismissNativeBoot()
@@ -937,6 +1022,7 @@ class SharedCatalogActivity : ComponentActivity() {
     // A message port is delivered only to the allowlisted top-level origin, not to embedded players.
     private fun closeNativePort() {
         bridgeReady = false
+        directMediaOpen = false
         nativePort?.let { runCatching { it.close() } }
         nativePort = null
     }
@@ -958,21 +1044,23 @@ class SharedCatalogActivity : ComponentActivity() {
                                 bridgeReady = true
                                 if (!externalPlayerOpen) { externalPlayerOpen = true; if (canUseCursor()) setCursorActive(true) }
                                 directPlaying = false
+                                directMediaOpen = false
                             }
-                            "playing", "idle" -> {
+                            "playing", "paused", "idle" -> {
                                 bridgeReady = true
                                 if (externalPlayerOpen) { externalPlayerOpen = false; setCursorActive(false) }
                                 directPlaying = message.data == "playing"
+                                directMediaOpen = message.data != "idle"
                             }
-                            "settings" -> if (canUseCursor() && !externalPlayerOpen && !directPlaying && fullscreenView == null) showNativeSettings(true)
-                            "settings-full" -> if (canUseCursor() && !externalPlayerOpen && !directPlaying && fullscreenView == null) showNativeSettings(false)
+                            "settings" -> if (canUseCursor() && !externalPlayerOpen && !directMediaOpen && fullscreenView == null) showNativeSettings(true)
+                            "settings-full" -> if (canUseCursor() && !externalPlayerOpen && !directMediaOpen && fullscreenView == null) showNativeSettings(false)
                             "surface" -> { if (ambientPanel != null) hideAmbient(false); resetAmbientTimer(); if (nativeScanRunning) root.post { scanNativeHome() } }
                         }
                         if (introPlayer == null && fullscreenView == null) {
-                            if (directPlaying || externalPlayerOpen || ambientPanel != null) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                            if (directMediaOpen || externalPlayerOpen || ambientPanel != null) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                             else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                         }
-                        if (directPlaying || externalPlayerOpen) { hideAmbient(false); root.removeCallbacks(ambientTimer) }
+                        if (directMediaOpen || externalPlayerOpen) { hideAmbient(false); root.removeCallbacks(ambientTimer) }
                         else if (message.data == "idle") resetAmbientTimer()
                     }
                 })
@@ -1006,7 +1094,7 @@ class SharedCatalogActivity : ComponentActivity() {
         super.onWindowFocusChanged(hasFocus)
         if (!::root.isInitialized || !::errorPanel.isInitialized) return
         if (hasFocus) resetAmbientTimer()
-        else { heldOk = null; ambientWakeKey = -1; ambientGeneration++; root.removeCallbacks(ambientTimer) }
+        else { heldOk = null; handledMediaKeys.clear(); ambientWakeKey = -1; ambientGeneration++; root.removeCallbacks(ambientTimer) }
     }
 
     private fun resetAmbientTimer() {
@@ -1015,7 +1103,7 @@ class SharedCatalogActivity : ComponentActivity() {
         ambientGeneration++
         if (firstLaunchPanel == null && isTv && introDone && canUsePage() && exitDialog?.isShowing != true && updateCenter?.isShowing != true &&
             nativeProfiles.value == null && nativeDetail.value == null && settingsPanel == null && ambientPanel == null && bootPanel == null &&
-            nativePrefs.getBoolean("ambient", true) && !directPlaying && !externalPlayerOpen && fullscreenView == null &&
+            nativePrefs.getBoolean("ambient", true) && !directMediaOpen && !externalPlayerOpen && fullscreenView == null &&
             introPlayer == null && hasWindowFocus() && errorPanel.visibility != View.VISIBLE) {
             root.postDelayed(ambientTimer, nativePrefs.getInt("ambientMinutes", 3).coerceIn(1, 30) * 60000L)
         }
@@ -1023,13 +1111,13 @@ class SharedCatalogActivity : ComponentActivity() {
 
     private fun showAmbient(manual: Boolean) {
         if (firstLaunchPanel != null || !isTv || !introDone || exitDialog?.isShowing == true || updateCenter?.isShowing == true || !canUsePage() || nativeProfiles.value != null || nativeDetail.value != null || settingsPanel != null || ambientPanel != null ||
-            directPlaying || externalPlayerOpen || fullscreenView != null || introPlayer != null || isFinishing || isDestroyed ||
+            directMediaOpen || externalPlayerOpen || fullscreenView != null || introPlayer != null || isFinishing || isDestroyed ||
             !hasWindowFocus() || (!manual && !nativePrefs.getBoolean("ambient", true))) return
         if (!nativeVisible) {
             val generation = ambientGeneration
             browser.evaluateJavascript("(function(){return !document.hidden&&!!document.querySelector('#profiles[hidden]')&&!!document.querySelector('#atvStartup[hidden]')&&!document.querySelector('#modal.open,#atvConnectMenu[open],#musicToggle.playing')&&!Array.from(document.querySelectorAll('audio,video')).some(function(x){return !x.paused&&!x.ended})})()") { allowed ->
                 if (generation != ambientGeneration) return@evaluateJavascript
-                if (allowed == "true" && canUsePage() && settingsPanel == null && ambientPanel == null && exitDialog?.isShowing != true && updateCenter?.isShowing != true && !directPlaying && !externalPlayerOpen && fullscreenView == null && introPlayer == null && hasWindowFocus() && (manual || nativePrefs.getBoolean("ambient", true))) {
+                if (allowed == "true" && canUsePage() && settingsPanel == null && ambientPanel == null && exitDialog?.isShowing != true && updateCenter?.isShowing != true && !directMediaOpen && !externalPlayerOpen && fullscreenView == null && introPlayer == null && hasWindowFocus() && (manual || nativePrefs.getBoolean("ambient", true))) {
                     webAction("window.atvDismissScreensaver?.()")
                     mountAmbient()
                 } else if (manual) notifyNative("Deschide meniul principal pentru Anime Ambient.")
@@ -1059,7 +1147,7 @@ class SharedCatalogActivity : ComponentActivity() {
     private fun hideAmbient(restore: Boolean = true) {
         val panel = ambientPanel ?: return
         ambientPanel = null
-        if (!directPlaying && !externalPlayerOpen && fullscreenView == null && introPlayer == null) window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        if (!directMediaOpen && !externalPlayerOpen && fullscreenView == null && introPlayer == null) window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         root.removeView(panel)
         panel.disposeComposition()
         if (restore) {
@@ -1082,7 +1170,7 @@ class SharedCatalogActivity : ComponentActivity() {
         }
     }
 
-    private fun shortcutContext(): Boolean = isTv && nativeVisible && settingsPanel == null && ambientPanel == null && nativeProfiles.value == null && nativeDetail.value == null && nativePage.value != "Caută" && !directPlaying && !externalPlayerOpen && fullscreenView == null && introPlayer == null
+    private fun shortcutContext(): Boolean = isTv && nativeVisible && settingsPanel == null && ambientPanel == null && nativeProfiles.value == null && nativeDetail.value == null && nativePage.value != "Caută" && !directMediaOpen && !externalPlayerOpen && fullscreenView == null && introPlayer == null
 
     private fun remoteShortcut(): String = nativePrefs.getString("remoteLongOk", "Setări rapide") ?: "Setări rapide"
 
@@ -1140,7 +1228,7 @@ class SharedCatalogActivity : ComponentActivity() {
                 TvSetting("Despre", "AnimeRoTV", versionName, "Android TV · Native Experience", "about")
             )
             val quickActions = setOf("fluidMode", "speed", "idle", "ambient", "minutes", "ambientTheme", "ambientSound", "preview", "updateNow")
-            val navigationRows = if (canUsePage() && !externalPlayerOpen && !directPlaying && fullscreenView == null) listOf(
+            val navigationRows = if (canUsePage() && !externalPlayerOpen && !directMediaOpen && fullscreenView == null) listOf(
                 TvSetting("Navigare rapidă", "Catalog", "›", "Toate animeurile", "goCatalog"),
                 TvSetting("Navigare rapidă", "Lista mea", "›", "Favoritele profilului", "goFavorites"),
                 TvSetting("Navigare rapidă", "Caută", "›", "Căutare după titlu", "goSearch"),
@@ -1157,15 +1245,15 @@ class SharedCatalogActivity : ComponentActivity() {
                     "remoteTest" -> {
                         val previous = lastRemoteKey
                         closeNativeSettings()
-                        val test = android.app.AlertDialog.Builder(this).setTitle("Project Fluid • Test telecomandă")
+                        val test = android.app.AlertDialog.Builder(this).setTitle("AnimeRoTV • Diagnostic telecomandă")
                             .setMessage("Apasă săgețile, OK sau tastele multimedia. BACK închide testul.\n\nUltima comandă: " + previous)
                             .setNegativeButton("Închide", null).create()
                         test.setOnKeyListener { _, key, event ->
                             if (key == KeyEvent.KEYCODE_BACK || key == KeyEvent.KEYCODE_ESCAPE ||
-                                key == KeyEvent.KEYCODE_VOLUME_UP || key == KeyEvent.KEYCODE_VOLUME_DOWN ||
+                                key == KeyEvent.KEYCODE_HOME || key == KeyEvent.KEYCODE_VOLUME_UP || key == KeyEvent.KEYCODE_VOLUME_DOWN ||
                                 key == KeyEvent.KEYCODE_VOLUME_MUTE || key == KeyEvent.KEYCODE_POWER) false
                             else {
-                                if (event.action == KeyEvent.ACTION_DOWN) test.setMessage("Comandă: " + KeyEvent.keyCodeToString(key) + "\nRepetare: " + event.repeatCount + "\nBACK pentru închidere.")
+                                if (event.action == KeyEvent.ACTION_DOWN || event.action == KeyEvent.ACTION_UP) test.setMessage(remoteDiagnostic(event) + "\nBACK pentru închidere.")
                                 true
                             }
                         }
@@ -1887,7 +1975,7 @@ class SharedCatalogActivity : ComponentActivity() {
             (function(){
               if(window.__atvNativeBridgeV2)return;window.__atvNativeBridgeV2=true;
               var port=null,last='',queued=false;
-              function send(){queued=false;if(!port)return;var s=document.querySelector('#modal.open #atvStage.expanded'),v=s&&s.querySelector('video');var state=s&&s.querySelector('iframe')?'external':v&&!v.paused&&!v.ended?'playing':'idle';if(state!==last){last=state;port.postMessage(state)}}
+              function send(){queued=false;if(!port)return;var s=document.querySelector('#modal.open #atvStage.expanded'),v=s&&s.querySelector('video');var state=s&&s.querySelector('iframe')?'external':v?(!v.paused&&!v.ended?'playing':'paused'):'idle';if(state!==last){last=state;port.postMessage(state)}}
               function queue(){if(!queued){queued=true;requestAnimationFrame(send)}}
               window.addEventListener('message',function(e){if(e.data!=='atv-native-port-v2'||!e.ports||!e.ports[0])return;if(e.origin&&e.origin!=='null'&&e.origin!==location.origin)return;port=e.ports[0];window.atvSetNativeAmbient?.(true);last='';send();surface='';surfaceChanged()});
               var modal=document.getElementById('modal'),profilePanel=document.getElementById('profiles'),surface='';
