@@ -161,6 +161,7 @@ html.atv-garland-ready .top .search input,html.atv-garland-ready .top .search in
 #atvStage .smart-ending-text{min-width:0;display:grid;gap:5px}
 #atvStage .smart-ending-count{--remaining:100%;width:clamp(44px,6vw,88px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:conic-gradient(#ff233d var(--remaining),#484957 0);padding:5px;flex-shrink:0}
 #atvStage .smart-ending-count[hidden]{display:none}
+#atvStage .smart-ending-count[hidden]+.smart-ending-text{grid-column:1/-1}
 #atvStage .smart-ending-count span{width:100%;height:100%;border-radius:50%;background:#15151c;display:grid;place-items:center;font-size:clamp(20px,2.4vw,36px);font-weight:750;font-variant-numeric:tabular-nums}
 #atvStage .smart-ending-actions{grid-area:actions;display:flex;flex-wrap:nowrap;gap:12px}
 #atvStage .smart-ending-actions .btn{flex:1;min-width:0;border-radius:8px;margin:0;font-weight:700}
