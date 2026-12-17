@@ -11860,5 +11860,1858 @@
       }
     ],
     "completed": true
+  },
+  {
+    "id": 223,
+    "titlu": "Dragon Ball (1986)",
+    "format": "TV",
+    "descriere": "Goku pornește cu Bulma în căutarea celor șapte bile magice. Împreună îl pot chema pe dragonul Shenron, care le va îndeplini o dorință.",
+    "genuri": [
+      "Action",
+      "Adventure",
+      "Comedy",
+      "Fantasy",
+      "Sci-Fi"
+    ],
+    "addedAt": "2026-12-17",
+    "completed": true,
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Episodul 1",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/1?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep01-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 2,
+        "sezon": 1,
+        "titlu": "Episodul 2",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/2?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep02-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 3,
+        "sezon": 1,
+        "titlu": "Episodul 3",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/3?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep03-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 4,
+        "sezon": 1,
+        "titlu": "Episodul 4",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/4?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep04-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 5,
+        "sezon": 1,
+        "titlu": "Episodul 5",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/5?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep05-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 6,
+        "sezon": 1,
+        "titlu": "Episodul 6",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/6?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep06-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 7,
+        "sezon": 1,
+        "titlu": "Episodul 7",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/7?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep07-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 8,
+        "sezon": 1,
+        "titlu": "Episodul 8",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/8?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep08-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 9,
+        "sezon": 1,
+        "titlu": "Episodul 9",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/9?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep09-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 10,
+        "sezon": 1,
+        "titlu": "Episodul 10",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/10?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep10-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 11,
+        "sezon": 1,
+        "titlu": "Episodul 11",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/11?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep11-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 12,
+        "sezon": 1,
+        "titlu": "Episodul 12",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/12?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep12-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 13,
+        "sezon": 1,
+        "titlu": "Episodul 13",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/13?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep13-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 14,
+        "sezon": 1,
+        "titlu": "Episodul 14",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/14?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep14-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 15,
+        "sezon": 1,
+        "titlu": "Episodul 15",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/15?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep15-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 16,
+        "sezon": 1,
+        "titlu": "Episodul 16",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/16?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep16-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 17,
+        "sezon": 1,
+        "titlu": "Episodul 17",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/17?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep17-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 18,
+        "sezon": 1,
+        "titlu": "Episodul 18",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/18?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep18-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 19,
+        "sezon": 1,
+        "titlu": "Episodul 19",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/19?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep19-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 20,
+        "sezon": 1,
+        "titlu": "Episodul 20",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/20?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep20-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 21,
+        "sezon": 1,
+        "titlu": "Episodul 21",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/21?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep21-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 22,
+        "sezon": 1,
+        "titlu": "Episodul 22",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/22?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep22-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 23,
+        "sezon": 1,
+        "titlu": "Episodul 23",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/23?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep23-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 24,
+        "sezon": 1,
+        "titlu": "Episodul 24",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/24?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep24-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 25,
+        "sezon": 1,
+        "titlu": "Episodul 25",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/25?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep25-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 26,
+        "sezon": 1,
+        "titlu": "Episodul 26",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/26?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep26-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 27,
+        "sezon": 1,
+        "titlu": "Episodul 27",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/27?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep27-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 28,
+        "sezon": 1,
+        "titlu": "Episodul 28",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/28?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep28-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 29,
+        "sezon": 1,
+        "titlu": "Episodul 29",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/29?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep29-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 30,
+        "sezon": 1,
+        "titlu": "Episodul 30",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/30?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep30-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 31,
+        "sezon": 1,
+        "titlu": "Episodul 31",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/31?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep31-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 32,
+        "sezon": 1,
+        "titlu": "Episodul 32",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/32?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep32-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 33,
+        "sezon": 1,
+        "titlu": "Episodul 33",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/33?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep33-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 34,
+        "sezon": 1,
+        "titlu": "Episodul 34",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/34?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep34-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 35,
+        "sezon": 1,
+        "titlu": "Episodul 35",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/35?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep35-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 36,
+        "sezon": 1,
+        "titlu": "Episodul 36",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/36?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep36-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 37,
+        "sezon": 1,
+        "titlu": "Episodul 37",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/37?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep37-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 38,
+        "sezon": 1,
+        "titlu": "Episodul 38",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/38?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep38-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 39,
+        "sezon": 1,
+        "titlu": "Episodul 39",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/39?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep39-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 40,
+        "sezon": 1,
+        "titlu": "Episodul 40",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/40?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep40-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 41,
+        "sezon": 1,
+        "titlu": "Episodul 41",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/41?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep41-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 42,
+        "sezon": 1,
+        "titlu": "Episodul 42",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/42?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep42-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 43,
+        "sezon": 1,
+        "titlu": "Episodul 43",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/43?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep43-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 44,
+        "sezon": 1,
+        "titlu": "Episodul 44",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/44?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep44-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 45,
+        "sezon": 1,
+        "titlu": "Episodul 45",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/45?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep45-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 46,
+        "sezon": 1,
+        "titlu": "Episodul 46",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/46?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep46-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 47,
+        "sezon": 1,
+        "titlu": "Episodul 47",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/47?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep47-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 48,
+        "sezon": 1,
+        "titlu": "Episodul 48",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/48?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep48-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 49,
+        "sezon": 1,
+        "titlu": "Episodul 49",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/49?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep49-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 50,
+        "sezon": 1,
+        "titlu": "Episodul 50",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/50?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep50-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 51,
+        "sezon": 1,
+        "titlu": "Episodul 51",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/51?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep51-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 52,
+        "sezon": 1,
+        "titlu": "Episodul 52",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/52?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep52-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 53,
+        "sezon": 1,
+        "titlu": "Episodul 53",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/53?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep53-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 54,
+        "sezon": 1,
+        "titlu": "Episodul 54",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/54?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep54-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 55,
+        "sezon": 1,
+        "titlu": "Episodul 55",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/55?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep55-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 56,
+        "sezon": 1,
+        "titlu": "Episodul 56",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/56?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep56-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 57,
+        "sezon": 1,
+        "titlu": "Episodul 57",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/57?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep57-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 58,
+        "sezon": 1,
+        "titlu": "Episodul 58",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/58?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep58-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 59,
+        "sezon": 1,
+        "titlu": "Episodul 59",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/59?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep59-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 60,
+        "sezon": 1,
+        "titlu": "Episodul 60",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/60?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep60-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 61,
+        "sezon": 1,
+        "titlu": "Episodul 61",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/61?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep61-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 62,
+        "sezon": 1,
+        "titlu": "Episodul 62",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/62?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep62-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 63,
+        "sezon": 1,
+        "titlu": "Episodul 63",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/63?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep63-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 64,
+        "sezon": 1,
+        "titlu": "Episodul 64",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/64?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep64-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 65,
+        "sezon": 1,
+        "titlu": "Episodul 65",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/65?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep65-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 66,
+        "sezon": 1,
+        "titlu": "Episodul 66",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/66?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep66-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 67,
+        "sezon": 1,
+        "titlu": "Episodul 67",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/67?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep67-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 68,
+        "sezon": 1,
+        "titlu": "Episodul 68",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/68?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep68-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 69,
+        "sezon": 1,
+        "titlu": "Episodul 69",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/69?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep69-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 70,
+        "sezon": 1,
+        "titlu": "Episodul 70",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/70?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep70-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 71,
+        "sezon": 1,
+        "titlu": "Episodul 71",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/71?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep71-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 72,
+        "sezon": 1,
+        "titlu": "Episodul 72",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/72?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep72-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 73,
+        "sezon": 1,
+        "titlu": "Episodul 73",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/73?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep73-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 74,
+        "sezon": 1,
+        "titlu": "Episodul 74",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/74?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep74-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 75,
+        "sezon": 1,
+        "titlu": "Episodul 75",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/75?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep75-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 76,
+        "sezon": 1,
+        "titlu": "Episodul 76",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/76?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep76-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 77,
+        "sezon": 1,
+        "titlu": "Episodul 77",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/77?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep77-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 78,
+        "sezon": 1,
+        "titlu": "Episodul 78",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/78?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep78-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 79,
+        "sezon": 1,
+        "titlu": "Episodul 79",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/79?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep79-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 80,
+        "sezon": 1,
+        "titlu": "Episodul 80",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/80?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep80-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 81,
+        "sezon": 1,
+        "titlu": "Episodul 81",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/81?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep81-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 82,
+        "sezon": 1,
+        "titlu": "Episodul 82",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/82?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep82-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 83,
+        "sezon": 1,
+        "titlu": "Episodul 83",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/83?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep83-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 84,
+        "sezon": 1,
+        "titlu": "Episodul 84",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/84?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep84-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 85,
+        "sezon": 1,
+        "titlu": "Episodul 85",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/85?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep85-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 86,
+        "sezon": 1,
+        "titlu": "Episodul 86",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/86?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep86-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 87,
+        "sezon": 1,
+        "titlu": "Episodul 87",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/87?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep87-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 88,
+        "sezon": 1,
+        "titlu": "Episodul 88",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/88?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep88-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 89,
+        "sezon": 1,
+        "titlu": "Episodul 89",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/89?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep89-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 90,
+        "sezon": 1,
+        "titlu": "Episodul 90",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/90?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep90-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 91,
+        "sezon": 1,
+        "titlu": "Episodul 91",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/91?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep91-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 92,
+        "sezon": 1,
+        "titlu": "Episodul 92",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/92?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep92-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 93,
+        "sezon": 1,
+        "titlu": "Episodul 93",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/93?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep93-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 94,
+        "sezon": 1,
+        "titlu": "Episodul 94",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/94?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep94-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 95,
+        "sezon": 1,
+        "titlu": "Episodul 95",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/95?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep95-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 96,
+        "sezon": 1,
+        "titlu": "Episodul 96",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/96?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep96-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 97,
+        "sezon": 1,
+        "titlu": "Episodul 97",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/97?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep97-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 98,
+        "sezon": 1,
+        "titlu": "Episodul 98",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/98?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep98-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 99,
+        "sezon": 1,
+        "titlu": "Episodul 99",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/99?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep99-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 100,
+        "sezon": 1,
+        "titlu": "Episodul 100",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/100?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep100-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 101,
+        "sezon": 1,
+        "titlu": "Episodul 101",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/101?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep101-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 102,
+        "sezon": 1,
+        "titlu": "Episodul 102",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/102?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep102-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 103,
+        "sezon": 1,
+        "titlu": "Episodul 103",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/103?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep103-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 104,
+        "sezon": 1,
+        "titlu": "Episodul 104",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/104?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep104-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 105,
+        "sezon": 1,
+        "titlu": "Episodul 105",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/105?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep105-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 106,
+        "sezon": 1,
+        "titlu": "Episodul 106",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/106?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep106-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 107,
+        "sezon": 1,
+        "titlu": "Episodul 107",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/107?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep107-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 108,
+        "sezon": 1,
+        "titlu": "Episodul 108",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/108?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep108-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 109,
+        "sezon": 1,
+        "titlu": "Episodul 109",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/109?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep109-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 110,
+        "sezon": 1,
+        "titlu": "Episodul 110",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/110?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep110-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 111,
+        "sezon": 1,
+        "titlu": "Episodul 111",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/111?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep111-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 112,
+        "sezon": 1,
+        "titlu": "Episodul 112",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/112?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep112-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 113,
+        "sezon": 1,
+        "titlu": "Episodul 113",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/113?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep113-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 114,
+        "sezon": 1,
+        "titlu": "Episodul 114",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/114?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep114-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 115,
+        "sezon": 1,
+        "titlu": "Episodul 115",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/115?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep115-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 116,
+        "sezon": 1,
+        "titlu": "Episodul 116",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/116?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep116-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 117,
+        "sezon": 1,
+        "titlu": "Episodul 117",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/117?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep117-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 118,
+        "sezon": 1,
+        "titlu": "Episodul 118",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/118?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep118-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 119,
+        "sezon": 1,
+        "titlu": "Episodul 119",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/119?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep119-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 120,
+        "sezon": 1,
+        "titlu": "Episodul 120",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/120?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep120-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 121,
+        "sezon": 1,
+        "titlu": "Episodul 121",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/121?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep121-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 122,
+        "sezon": 1,
+        "titlu": "Episodul 122",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/122?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep122-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 123,
+        "sezon": 1,
+        "titlu": "Episodul 123",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/123?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep123-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 124,
+        "sezon": 1,
+        "titlu": "Episodul 124",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/124?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep124-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 125,
+        "sezon": 1,
+        "titlu": "Episodul 125",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/125?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep125-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 126,
+        "sezon": 1,
+        "titlu": "Episodul 126",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/126?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep126-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 127,
+        "sezon": 1,
+        "titlu": "Episodul 127",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/127?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep127-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 128,
+        "sezon": 1,
+        "titlu": "Episodul 128",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/128?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep128-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 129,
+        "sezon": 1,
+        "titlu": "Episodul 129",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/129?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep129-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 130,
+        "sezon": 1,
+        "titlu": "Episodul 130",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/130?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep130-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 131,
+        "sezon": 1,
+        "titlu": "Episodul 131",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/131?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep131-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 132,
+        "sezon": 1,
+        "titlu": "Episodul 132",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/132?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep132-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 133,
+        "sezon": 1,
+        "titlu": "Episodul 133",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/133?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep133-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 134,
+        "sezon": 1,
+        "titlu": "Episodul 134",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/134?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep134-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 135,
+        "sezon": 1,
+        "titlu": "Episodul 135",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/135?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep135-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 136,
+        "sezon": 1,
+        "titlu": "Episodul 136",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/136?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep136-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 137,
+        "sezon": 1,
+        "titlu": "Episodul 137",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/137?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep137-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 138,
+        "sezon": 1,
+        "titlu": "Episodul 138",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/138?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep138-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 139,
+        "sezon": 1,
+        "titlu": "Episodul 139",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/139?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep139-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 140,
+        "sezon": 1,
+        "titlu": "Episodul 140",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/140?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep140-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 141,
+        "sezon": 1,
+        "titlu": "Episodul 141",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/141?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep141-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 142,
+        "sezon": 1,
+        "titlu": "Episodul 142",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/142?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep142-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 143,
+        "sezon": 1,
+        "titlu": "Episodul 143",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/143?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep143-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 144,
+        "sezon": 1,
+        "titlu": "Episodul 144",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/144?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep144-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 145,
+        "sezon": 1,
+        "titlu": "Episodul 145",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/145?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep145-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 146,
+        "sezon": 1,
+        "titlu": "Episodul 146",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/146?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep146-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 147,
+        "sezon": 1,
+        "titlu": "Episodul 147",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/147?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep147-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 148,
+        "sezon": 1,
+        "titlu": "Episodul 148",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/148?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep148-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 149,
+        "sezon": 1,
+        "titlu": "Episodul 149",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/149?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep149-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 150,
+        "sezon": 1,
+        "titlu": "Episodul 150",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/150?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep150-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 151,
+        "sezon": 1,
+        "titlu": "Episodul 151",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/151?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep151-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 152,
+        "sezon": 1,
+        "titlu": "Episodul 152",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/152?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep152-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      },
+      {
+        "nr": 153,
+        "sezon": 1,
+        "titlu": "Episodul 153",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/12609/1/153?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F12609%2Fseason-1%2Fep153-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,93,82,94,88,91,92",
+            "limba": "ro"
+          }
+        ]
+      }
+    ]
   }
 ]

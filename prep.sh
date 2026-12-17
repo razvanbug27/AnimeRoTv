@@ -6,6 +6,8 @@ mkdir -p public
 cp -r index.html tv.html tv.css premium.css anime.json video-sources.json manifest.webmanifest sw.js icon.svg animerotv-icon.webp robots.txt sitemap.xml sitemap.txt googleb421855ada6b6390.html googleb85cd770f0dd3f43.html assets subtitles public/
 node scripts/web-routes.test.cjs
 node scripts/stage-web-routes.cjs public
+python3 scripts/stage_dragon_ball.py
+node scripts/dragon-ball.test.cjs
 # Accept the prepared archive as a single upload; publish only validated WebVTT files.
 fma_zip="subtitles/AnimeRoTV-FMA-subtitles.zip"
 if [[ -f "$fma_zip" ]]; then
@@ -320,6 +322,7 @@ if [[ "${1:-}" == deploy ]]; then
   node sync-backend/export-web-config.cjs public/assets/sync-firebase-config.json || echo "Sync setup still required; no credentials or guessed config published."
   test -s public/index.html && test -s public/tv.html && test -s public/tv.css && test -s public/premium.css && test -s public/assets/web-aesthetic.css
   firebase deploy --config firebase-deploy.json --only hosting --project anime-ro-tv
+  python3 scripts/stage_dragon_ball.py --verify-live
   if [[ -f "$fma_zip" ]]; then
     # Check every public subtitle against the staged file and its CORS/MIME headers.
     tmp="$(mktemp -d)"
