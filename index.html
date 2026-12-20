@@ -2669,7 +2669,7 @@ function setupWebSettings(){
  const access=document.createElement('section');access.id='atvWebAccessibility';access.className='content atv-settings-panel';access.innerHTML='<header><h2>Accesibilitate și performanță</h2><p>Preferințe salvate pe acest dispozitiv, independente de profil.</p></header>';
  const accessStatus=document.createElement('p');accessStatus.setAttribute('role','status');for(const [key,title,desc] of [['largeText','Text mai mare','Mărește textele principale și comenzile.'],['contrast','Contrast ridicat','Contururi și texte mai ușor de distins.'],['reduceMotion','Mișcare redusă','Reduce animațiile și rotația automată.'],['economy','Mod economic','Oprește trailerele automate și efectele decorative.']]){const row=document.createElement('div');row.className='atv-settings-row';const label=document.createElement('label'),strong=document.createElement('strong'),small=document.createElement('small'),input=document.createElement('input');input.type='checkbox';input.className='atv-settings-switch';input.id='atvExperience-'+key;input.checked=atvExperience[key];label.htmlFor=input.id;strong.textContent=title;small.textContent=desc;label.append(strong,small);row.append(label,input);access.append(row);input.onchange=()=>{const ok=atvSetExperience(key,input.checked);if(!ok)input.checked=atvExperience[key];accessStatus.textContent=ok?'Preferințe aplicate pe dispozitiv.':'Preferința nu a fost salvată.';};}access.append(accessStatus);custom.before(access);
  // Keep the existing radio player unchanged, after settings and diagnostics.
- const radio=$('#colinde');if(radio)$('#homeShelves')?.after(radio);
+ const radio=$('#colinde');if(radio)$('#continueWatching')?.after(radio);
  for(const section of [custom,stats,service])section.classList.add('atv-settings-panel');
  const summary=custom.querySelector('summary');if(summary)summary.textContent='Personalizarea paginii principale';
  const prefs=[['atvSettingsAutoplay','autoplay'],['atvSettingsEnding','smartEnding'],['atvSettingsShortcuts','shortcuts']];
@@ -2708,7 +2708,7 @@ function setupWebRoutes(){
  function focusTop(){window.scrollTo({top:0,behavior:'auto'});}
  function setView(name,{reset=true,scroll=true}={}){
   const group=groupFor(name);if(!group)return false;
-  root.dataset.webView=group;root.dataset.webRoute=name;const page=routes.pages[routes.pageFor(name)];document.title=page.title+' | AnimeRoTV';if(group!=='home')syncHeroTrailer();if(group!=='catalog'&&search.trim()){search='';$('#search').value='';render();}if(group==='settings'){window.atvRefreshWebSettings?.();if(name==='homeCustomize')$('#homeCustomize details').open=true;}if(group==='profile')window.atvRefreshProfilePage?.();
+  root.dataset.webView=group;root.dataset.webRoute=name;const holiday=document.getElementById('colinde');if(holiday){holiday.dataset.webSection=group==='home'?'home':'radio';}const page=routes.pages[routes.pageFor(name)];document.title=page.title+' | AnimeRoTV';if(group!=='home')syncHeroTrailer();if(group!=='catalog'&&search.trim()){search='';$('#search').value='';render();}if(group==='settings'){window.atvRefreshWebSettings?.();if(name==='homeCustomize')$('#homeCustomize details').open=true;}if(group==='profile')window.atvRefreshProfilePage?.();
   if(reset){
    if(name==='seriale')selectDiscovery('all','TV');
    else if(name==='filme')selectDiscovery('all','MOVIE');
@@ -4117,7 +4117,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
  window.atvSetFluidMode=mode=>{if(['performance','adaptive','smooth'].includes(mode)){nativeFluid=mode;apply();}};lite.onclick=()=>{const modes=['adaptive','performance','smooth'];pref.fluid=modes[(modes.indexOf(pref.fluid)+1)%modes.length];pref.lite=pref.fluid==='performance';apply()};saver.onclick=()=>{pref.saver=!pref.saver;apply()};preview.onclick=show;apply();
  // Search and profile are moved to the fixed TV top bar by setupTVLayout.
  // Move existing secondary controls after the shelves on TV only.
- const shelves=document.getElementById('homeShelves'),radio=document.getElementById('colinde'),custom=document.getElementById('homeCustomize');if(shelves&&radio&&custom){if(ATV_NATIVE_RAIL)shelves.after(custom);else shelves.after(radio,custom);}
+ const shelves=document.getElementById('homeShelves'),radio=document.getElementById('colinde'),custom=document.getElementById('homeCustomize');if(shelves&&radio&&custom){if(ATV_NATIVE_RAIL)shelves.after(custom);else if(document.documentElement.dataset.webView){shelves.after(custom);document.getElementById('continueWatching')?.after(radio);}else shelves.after(radio,custom);}
 })();
 </script>
 <script src="./assets/web-routes.js?v=2"></script>
