@@ -1,4 +1,4 @@
-/* Static, transparent holiday artwork; never intercept navigation. */
+/* Holiday artwork; never intercept navigation. */
 html:not(.atv-tv) #homeShelves .home-shelf{position:relative;padding-top:clamp(88px,14vw,132px)}
 html:not(.atv-tv) #homeShelves .home-shelf::before{content:"";position:absolute;top:7px;left:2%;width:96%;height:clamp(70px,12vw,112px);background:url('./fir-garland.webp') center/100% 100% no-repeat;pointer-events:none;user-select:none}
 html:not(.atv-tv) :is(.home-shelf,#continueWatching,#catalog,#favorites) .section-head{position:relative}
@@ -16,3 +16,14 @@ html:not(.atv-tv) :is(.home-shelf,#continueWatching,#catalog,#favorites) .sectio
 html:not(.atv-tv) :is(.home-shelf,#continueWatching,#catalog,#favorites) .section-head::after{right:-17px;width:17px}
 }
 @media print{html:not(.atv-tv) #homeShelves .home-shelf::before,html:not(.atv-tv) .section-head::before,html:not(.atv-tv) .section-head::after,html:not(.atv-tv) .bottom-nav::before,html:not(.atv-tv) #colinde::before,html:not(.atv-tv) #colinde::after{display:none!important}}
+
+/* Show the full motion range (rows 169–245) inside the existing slots. */
+@media screen and (prefers-reduced-motion: no-preference){
+  html:not(.atv-tv,.atv-reduce-motion,.atv-economy) #homeShelves .home-shelf::before,
+  html:not(.atv-tv,.atv-reduce-motion,.atv-economy) .bottom-nav::before{
+    background-image:url('./fir-garland-lights.gif');
+    background-size:100% 510.47%;
+    background-position:center 46.46%;
+    mix-blend-mode:screen;
+  }
+}
