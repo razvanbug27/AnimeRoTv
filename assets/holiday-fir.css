@@ -1,12 +1,12 @@
 /* Static, transparent holiday artwork; never intercept navigation. */
-html:not(.atv-tv) #homeShelves .home-shelf{position:relative;padding-top:clamp(64px,11vw,102px)}
-html:not(.atv-tv) #homeShelves .home-shelf::before{content:"";position:absolute;top:10px;left:5%;width:90%;height:clamp(40px,8vw,72px);background:url('./fir-garland.webp') center/100% 100% no-repeat;pointer-events:none;user-select:none}
+html:not(.atv-tv) #homeShelves .home-shelf{position:relative;padding-top:clamp(88px,14vw,132px)}
+html:not(.atv-tv) #homeShelves .home-shelf::before{content:"";position:absolute;top:7px;left:2%;width:96%;height:clamp(70px,12vw,112px);background:url('./fir-garland.webp') center/100% 100% no-repeat;pointer-events:none;user-select:none}
 html:not(.atv-tv) :is(.home-shelf,#continueWatching,#catalog,#favorites) .section-head{position:relative}
 html:not(.atv-tv) :is(.home-shelf,#continueWatching,#catalog,#favorites) .section-head::before,
 html:not(.atv-tv) :is(.home-shelf,#continueWatching,#catalog,#favorites) .section-head::after{content:"";position:absolute;top:-8px;width:26px;height:26px;background:url('./fir-sprig.webp') center/contain no-repeat;pointer-events:none;user-select:none}
 html:not(.atv-tv) :is(.home-shelf,#continueWatching,#catalog,#favorites) .section-head::before{left:-28px;transform:rotate(-55deg)}
 html:not(.atv-tv) :is(.home-shelf,#continueWatching,#catalog,#favorites) .section-head::after{right:-28px;transform:scaleX(-1) rotate(-55deg)}
-html:not(.atv-tv) .bottom-nav::before{content:"";position:absolute;bottom:100%;left:0;right:0;height:18px;background:url('./fir-garland.webp') center/100% 100% no-repeat;pointer-events:none;user-select:none}
+html:not(.atv-tv) .bottom-nav::before{content:"";position:absolute;bottom:100%;left:0;right:0;height:clamp(27px,4vw,40px);background:url('./fir-garland.webp') center/100% 100% no-repeat;pointer-events:none;user-select:none}
 html:not(.atv-tv) #colinde{position:relative}
 html:not(.atv-tv) #colinde::before,html:not(.atv-tv) #colinde::after{content:"";position:absolute;top:40px;width:35px;height:24px;background:url('./fir-sprig.webp') center/contain no-repeat;pointer-events:none}
 html:not(.atv-tv) #colinde::before{left:0;transform:rotate(-40deg)}
