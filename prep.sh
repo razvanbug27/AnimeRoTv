@@ -9,6 +9,32 @@ node scripts/stage-web-routes.cjs public
 python3 scripts/stage_dragon_ball.py
 node scripts/dragon-ball.test.cjs
 # Accept the prepared archive as a single upload; publish only validated WebVTT files.
+sd_zip="subtitles/www.subs.ro_sakamoto-days-sezonul-1-2025.zip"
+if [[ -f "$sd_zip" ]]; then
+  python3 - "$sd_zip" <<'PY'
+import re, sys, zipfile, pathlib, html
+out = pathlib.Path('public/subtitles/sakamoto-days/season-1')
+out.mkdir(parents=True, exist_ok=True)
+with zipfile.ZipFile(sys.argv[1]) as archive:
+    for ep in range(1,23):
+        options = [n for n in archive.namelist() if f'S01E{ep:02d}.' in n and n.endswith('-VARYG.srt')]
+        name = min(options, key=lambda n: ('REPACK' not in n, 'MULTi' in n, n))
+        data = archive.read(name).decode('utf-8-sig').replace('\r','')
+        data = html.unescape(re.sub(r'<[^>\n]*>|\{\\[^}]*\}', '', data))
+        cues = []
+        for block in re.split(r'\n[ \t]*\n+', data.strip()):
+            lines = block.strip().splitlines()
+            if len(lines)<2 or ' --> ' not in lines[1]:
+                raise ValueError(name)
+            if ''.join(lines[2:]).strip():
+                cues.append(str(len(cues)+1)+'\n'+'\n'.join(lines[1:]))
+        if not cues:
+            raise ValueError(name)
+        (out / f'ep{ep:02d}-ro-plain.srt').write_text('\n\n'.join(cues)+'\n', encoding='utf-8')
+PY
+  rm -f "public/$sd_zip"
+fi
+
 fma_zip="subtitles/AnimeRoTV-FMA-subtitles.zip"
 if [[ -f "$fma_zip" ]]; then
   python3 - "$fma_zip" <<'PY'
@@ -316,7 +342,7 @@ fi
 echo "Website files staged in public/"
 if [[ "${1:-}" == deploy ]]; then
   # Use an explicit config so a mistyped local public directory cannot deploy a placeholder.
-  printf '%s\n' '{"hosting":{"public":"public","ignore":["firebase.json","**/.*","**/node_modules/**"],"headers":[{"source":"/subtitles/12609/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/5114/*.vtt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/vtt; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/19/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/19/*.vtt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/vtt; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/5114/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30276/season-3/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30276/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/95479/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/11061/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/assets/sync-firebase-config.json","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Cache-Control","value":"no-store"},{"key":"Content-Type","value":"application/json; charset=utf-8"}]}],"redirects":[{"source":"/download","destination":"https://github.com/razvanbug27/AnimeRoTv/releases/latest/download/app-debug.apk","type":302},{"source":"/download/","destination":"https://github.com/razvanbug27/AnimeRoTv/releases/latest/download/app-debug.apk","type":302}]}}' > firebase-deploy.json
+  printf '%s\n' '{"hosting":{"public":"public","ignore":["firebase.json","**/.*","**/node_modules/**"],"headers":[{"source":"/subtitles/sakamoto-days/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/12609/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/5114/*.vtt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/vtt; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/19/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/19/*.vtt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/vtt; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/5114/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30276/season-3/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30276/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/95479/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/11061/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/assets/sync-firebase-config.json","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Cache-Control","value":"no-store"},{"key":"Content-Type","value":"application/json; charset=utf-8"}]}],"redirects":[{"source":"/download","destination":"https://github.com/razvanbug27/AnimeRoTv/releases/latest/download/app-debug.apk","type":302},{"source":"/download/","destination":"https://github.com/razvanbug27/AnimeRoTv/releases/latest/download/app-debug.apk","type":302}]}}' > firebase-deploy.json
   # Resolve the registered public Web SDK configuration using the existing authenticated CLI.
   # Hosting remains independent: a missing Sync setup cannot break unrelated website publishing.
   node sync-backend/export-web-config.cjs public/assets/sync-firebase-config.json || echo "Sync setup still required; no credentials or guessed config published."
