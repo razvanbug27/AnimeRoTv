@@ -170,3 +170,29 @@ html.atv-tv #cinemaTvSettings{max-height:70vh;overflow-y:auto}
 
 .atv-recovery-panel button:disabled{opacity:.55;cursor:default}
 .atv-recovery-panel button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+
+/* Christmas corner photography — web only, transparent, never intercepts clicks. */
+html:not(.atv-tv) #modal .cinema-showcase-nav{position:relative}
+html:not(.atv-tv):not(.atv-economy) :is(body>.top,#modal .cinema-showcase-nav)::before,
+html:not(.atv-tv):not(.atv-economy) :is(body>.top,#modal .cinema-showcase-nav)::after{
+  content:"";
+  position:absolute;
+  top:-5px;
+  width:clamp(196px,26vw,420px);
+  aspect-ratio:3/1;
+  background:url("./christmas-fir-corner.webp") left top/100% 100% no-repeat;
+  pointer-events:none;
+  user-select:none;
+  z-index:4;
+}
+html:not(.atv-tv):not(.atv-economy) :is(body>.top,#modal .cinema-showcase-nav)::before{left:-12px}
+html:not(.atv-tv):not(.atv-economy) :is(body>.top,#modal .cinema-showcase-nav)::after{right:-12px;transform:scaleX(-1)}
+@media(max-width:680px){
+  html:not(.atv-tv):not(.atv-economy) :is(body>.top,#modal .cinema-showcase-nav)::before,
+  html:not(.atv-tv):not(.atv-economy) :is(body>.top,#modal .cinema-showcase-nav)::after{
+    width:clamp(145px,44vw,245px);
+    top:-3px;
+  }
+}
+html.atv-economy .atv-garland,html.atv-reduce-motion .atv-garland{display:none!important}

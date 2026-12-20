@@ -2668,7 +2668,7 @@ function setupWebSettings(){
  custom.before(play);
  const access=document.createElement('section');access.id='atvWebAccessibility';access.className='content atv-settings-panel';access.innerHTML='<header><h2>Accesibilitate și performanță</h2><p>Preferințe salvate pe acest dispozitiv, independente de profil.</p></header>';
  const accessStatus=document.createElement('p');accessStatus.setAttribute('role','status');for(const [key,title,desc] of [['largeText','Text mai mare','Mărește textele principale și comenzile.'],['contrast','Contrast ridicat','Contururi și texte mai ușor de distins.'],['reduceMotion','Mișcare redusă','Reduce animațiile și rotația automată.'],['economy','Mod economic','Oprește trailerele automate și efectele decorative.']]){const row=document.createElement('div');row.className='atv-settings-row';const label=document.createElement('label'),strong=document.createElement('strong'),small=document.createElement('small'),input=document.createElement('input');input.type='checkbox';input.className='atv-settings-switch';input.id='atvExperience-'+key;input.checked=atvExperience[key];label.htmlFor=input.id;strong.textContent=title;small.textContent=desc;label.append(strong,small);row.append(label,input);access.append(row);input.onchange=()=>{const ok=atvSetExperience(key,input.checked);if(!ok)input.checked=atvExperience[key];accessStatus.textContent=ok?'Preferințe aplicate pe dispozitiv.':'Preferința nu a fost salvată.';};}access.append(accessStatus);custom.before(access);
- // Keep the existing radio player unchanged, after settings and diagnostics.
+ // Keep the Christmas radio on the home page after Continue Watching.
  const radio=$('#colinde');if(radio)$('#continueWatching')?.after(radio);
  for(const section of [custom,stats,service])section.classList.add('atv-settings-panel');
  const summary=custom.querySelector('summary');if(summary)summary.textContent='Personalizarea paginii principale';
@@ -3941,7 +3941,7 @@ loadAnime();refreshSourceCounts();
 @media(max-width:850px){.api-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.api-tile img{height:190px}}
 @media(max-width:520px){.api-section{padding:20px 17px}.api-grid{gap:10px}.api-tile img{height:165px}.trace-result{grid-template-columns:1fr}.api-heading h2{font-size:18px}}
 </style>
-<link rel="stylesheet" href="./assets/web-aesthetic.css?v=7">
+<link rel="stylesheet" href="./assets/web-aesthetic.css?v=8">
 
 <section class="api-section" id="discover">
  <div class="api-heading"><div><h2>Mai multe universuri anime</h2><p>Mai multe titluri, cu postere și informații despre fiecare anime.</p></div></div>
