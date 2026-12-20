@@ -1010,6 +1010,23 @@ html:not(.atv-tv) #catalog .catalog-quick button:focus-visible,html:not(.atv-tv)
 .achievement-tile small{display:block;font-size:11px;color:#bfb9c6;line-height:1.4}
 .achievement-tile .achievement-status{margin-top:8px;color:#f794a2}
 .achievement-tile:not(.is-earned) .achievement-status{color:#9994a1}
+
+/* Profile achievements: visible progress and optional filters (web only). */
+#achievementFilters[hidden],#achievementOverview[hidden]{display:none!important}
+html:not(.atv-tv) #achievementOverview{display:block;width:100%;height:8px;margin:12px 0}
+html:not(.atv-tv) #achievementFilters{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0}
+html:not(.atv-tv) #achievementFilters .chip{flex:0 1 auto;min-height:36px;font-size:12px;padding:7px 12px}
+html:not(.atv-tv) #achievementFilters .chip.active{background:#622238;color:#fff;border-color:#ef5776}
+html:not(.atv-tv) .achievement-tile{display:flex;flex-direction:column}
+html:not(.atv-tv) .achievement-tile .achievement-progress-row{display:flex;align-items:center;gap:7px;padding-top:12px;margin-top:auto;min-width:0}
+html:not(.atv-tv) .achievement-progress-row span{color:#d7c6d0;font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap;flex-shrink:0}
+html:not(.atv-tv) .achievement-progress{appearance:none;-webkit-appearance:none;display:block;width:100%;height:6px;min-width:0;flex:1;background:#35303b;border:0;border-radius:20px;overflow:hidden;accent-color:#f05e79}
+html:not(.atv-tv) .achievement-progress::-webkit-progress-bar{background:#35303b;border-radius:20px}
+html:not(.atv-tv) .achievement-progress::-webkit-progress-value{background:linear-gradient(90deg,#c73659,#ff8499);border-radius:20px}
+html:not(.atv-tv) .achievement-progress::-moz-progress-bar{background:#ef5776;border-radius:20px}
+html:not(.atv-tv) .achievement-empty{grid-column:1/-1;padding:12px}
+@media(max-width:350px){html:not(.atv-tv) #achievementFilters .chip{font-size:11px;padding-inline:9px}html:not(.atv-tv) .achievement-tile{padding:10px}}
+
 #achievementToast{position:fixed;z-index:9999;right:16px;bottom:calc(88px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px);width:310px;background:#201621;border:1px solid #f36a7a;border-radius:16px;padding:12px;box-shadow:0 10px 40px #0008}
 #achievementToast[hidden],#profileAchievementsLink[hidden]{display:none!important}
 #achievementToast button{margin-left:auto;background:none;border:0;color:#fff;font-size:20px;align-self:start;cursor:pointer}
@@ -1043,7 +1060,7 @@ html:not(.atv-tv) #catalog .catalog-quick button:focus-visible,html:not(.atv-tv)
 
 <section class="content" id="catalog"><div class="section-head"><div><h2>Catalog anime</h2><p>Seriale și filme anime. Explorează catalogul după gen, format și disponibilitate.</p></div><button class="link-button" id="refresh">Reîncarcă ↻</button></div><div class="catalog-quick" id="catalogQuick" role="group" aria-label="Navigare rapidă în catalog"><button type="button" data-mode="all" aria-pressed="true">Toate</button><button type="button" data-mode="MOVIE" aria-pressed="false">Filme anime</button><button type="button" data-mode="TV" aria-pressed="false">Seriale anime</button><button type="button" data-mode="year" aria-pressed="false">Noutăți</button><button type="button" data-mode="popular" aria-pressed="false">Populare</button></div><div class="discovery-controls"><label>Format <select id="catalogFormat"><option value="all">Toate formatele</option><option value="TV">Seriale</option><option value="MOVIE">Filme</option></select></label><label>Disponibilitate <select id="catalogAvailability"><option value="all">Toate titlurile</option><option value="configured">Cu surse configurate</option><option value="pending">Fără surse configurate</option></select></label><label>Sortare <select id="catalogOrder"><option value="default">Selecția noastră</option><option value="score">Cele mai apreciate</option><option value="year">Cele mai noi</option><option value="title">A–Z</option><option value="short">Cele mai scurte</option><option value="popular">Populare pe AniList</option></select></label><label>Gen <select id="catalogGenre"><option value="ALL">Toate genurile</option></select></label><label>An <select id="catalogYear"><option value="all">Toți anii</option></select></label><label>Notă minimă <select id="catalogScore"><option value="0">Orice notă</option><option value="70">7+</option><option value="80">8+</option><option value="90">9+</option></select></label><button type="button" id="catalogReset" class="link-button">Resetează filtrele</button><span id="catalogResultCount" role="status"></span></div><div id="recentSearches" class="recent-searches" hidden><div class="section-head"><strong>Căutări recente</strong><button type="button" class="link-button" id="clearSearchHistory">Șterge istoricul</button></div><div id="recentSearchItems"></div></div><div class="grid" id="grid" aria-busy="true"><div class="atv-skeleton" aria-hidden="true"></div><div class="atv-skeleton" aria-hidden="true"></div><div class="atv-skeleton" aria-hidden="true"></div><div class="atv-skeleton" aria-hidden="true"></div><div class="atv-skeleton" aria-hidden="true"></div><div class="atv-skeleton" aria-hidden="true"></div><span class="atv-sr-only">Se încarcă anime-urile...</span></div><div class="atv-load-more" id="atvLoadMore" hidden><button type="button" class="btn ghost" id="atvMoreButton">Afișează mai multe</button></div><div class="empty" id="empty" hidden>Nu am găsit rezultate. Încearcă altă căutare.</div></section>
 <section class="content" id="favorites"><div class="section-head"><div><h2>Lista mea</h2><p>Anime-urile salvate de tine pe acest dispozitiv.</p></div></div><div class="library-tools"><button class="chip active" id="libraryAll" type="button">Toate favoritele</button><button class="chip" id="libraryFollowing" type="button">Episoade noi anunțate</button><button class="chip" id="libraryWatched" type="button">Cu episoade vizionate</button></div><div class="library-sort-row"><label for="librarySort">Sortează lista:</label><select id="librarySort"><option value="recent">Adăugate recent</option><option value="title">Titlu A–Z</option><option value="title-desc">Titlu Z–A</option><option value="score">Cele mai apreciate</option><option value="year">Cele mai noi</option><option value="watched">Vizionate recent</option></select></div><div class="grid" id="favgrid"></div><div class="empty" id="favempty">Nu ai salvat încă niciun anime. Apasă semnul de carte de sub un poster.</div></section>
-<section class="content" id="profileStats"><div class="section-head"><div><h2>Statisticile profilului</h2><p>Date locale. Timpul este măsurat numai pentru videoclipurile directe, începând cu această versiune.</p></div></div><div class="stats-grid" id="statsSummary"></div><button type="button" class="link-button" id="resetPlaybackStats">Resetează timpul măsurat</button><div id="profileAchievements"><div class="achievement-heading"><div><h3>Realizările tale</h3><p id="achievementSummary">Insigne locale pentru profilul tău.</p></div></div><div id="achievementGrid"></div></div></section><section class="content" id="serviceStatus"><div class="section-head"><div><h2>Starea serviciilor</h2><p>Verificare la cerere, de pe dispozitivul tău. Nu testează redarea video.</p></div><button type="button" class="link-button" id="checkServices">Verifică ↻</button></div><div id="serviceResults" class="service-results" aria-live="polite">Apasă Verifică pentru a testa conexiunile.</div><div class="atv-feedback-box"><h3>Raportează o problemă</h3><p>Generează un raport tehnic pe care îl poți trimite echipei. Nu include nume, istoric, adrese video sau identificatori. Nu se trimite nimic automat.</p><button type="button" class="btn ghost" id="atvFeedbackCopy">Copiază raportul tehnic</button><p id="atvFeedbackStatus" role="status"></p></div></section>
+<section class="content" id="profileStats"><div class="section-head"><div><h2>Statisticile profilului</h2><p>Date locale. Timpul este măsurat numai pentru videoclipurile directe, începând cu această versiune.</p></div></div><div class="stats-grid" id="statsSummary"></div><button type="button" class="link-button" id="resetPlaybackStats">Resetează timpul măsurat</button><div id="profileAchievements"><div class="achievement-heading"><div><h3>Realizările tale</h3><p id="achievementSummary">Insigne locale pentru profilul tău.</p></div></div><progress id="achievementOverview" class="achievement-progress" aria-label="Progresul total al realizărilor" max="1" value="0" hidden></progress><div id="achievementFilters" role="group" aria-label="Filtre pentru realizări" hidden><button type="button" class="chip active" data-achievement-filter="all" aria-pressed="true">Toate</button><button type="button" class="chip" data-achievement-filter="earned" aria-pressed="false">Deblocate</button><button type="button" class="chip" data-achievement-filter="locked" aria-pressed="false">În lucru</button></div><div id="achievementGrid"></div></div></section><section class="content" id="serviceStatus"><div class="section-head"><div><h2>Starea serviciilor</h2><p>Verificare la cerere, de pe dispozitivul tău. Nu testează redarea video.</p></div><button type="button" class="link-button" id="checkServices">Verifică ↻</button></div><div id="serviceResults" class="service-results" aria-live="polite">Apasă Verifică pentru a testa conexiunile.</div><div class="atv-feedback-box"><h3>Raportează o problemă</h3><p>Generează un raport tehnic pe care îl poți trimite echipei. Nu include nume, istoric, adrese video sau identificatori. Nu se trimite nimic automat.</p><button type="button" class="btn ghost" id="atvFeedbackCopy">Copiază raportul tehnic</button><p id="atvFeedbackStatus" role="status"></p></div></section>
 </main>
 <footer class="footer"><span>© 2026 ANIMETVRO · Creat pentru comunitatea anime din România.</span><span>Descoperă universul anime în limba română. ANIMETVRO nu găzduiește episoade video.</span><span><a href="https://taizen.moe/" target="_blank" rel="noopener noreferrer">Data from Taizen</a> · Logo-urile aparțin titularilor de drepturi.</span></footer>
 <nav class="bottom-nav" aria-label="Navigare mobilă"><a class="active" href="#home"><b aria-hidden="true">⌂</b>Acasă</a><a href="#catalog"><b class="catalog-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false"><rect x="1.5" y="1.5" width="21" height="21" rx="4" stroke="currentColor" stroke-width="1.65"/><g fill="currentColor"><rect x="5.25" y="5.25" width="3" height="3" rx=".7"/><rect x="5.25" y="10.5" width="3" height="3" rx=".7"/><rect x="5.25" y="15.75" width="3" height="3" rx=".7"/><path d="M9.75 6h9v1.5h-9zM9.75 11.25h9v1.5h-9zM9.75 16.5h9V18h-9z"/></g></svg></b>Catalog</a><a href="#favorites"><b aria-hidden="true">♡</b>Lista mea</a><a href="#profiles" id="profileNav"><span class="profile-nav-icon" aria-hidden="true"><span class="profile-nav-placeholder"></span></span>Profil</a><a href="#atvConnectMenu" id="atvConnectOpen" aria-haspopup="dialog" aria-controls="atvConnectMenu"><b aria-hidden="true">☰</b>Mai multe</a></nav>
@@ -2182,28 +2199,69 @@ function renderRecentSearches(){
 
 
 const ACHIEVEMENT_KEY='animetvro-achievements-v1';
+// Stable IDs keep already unlocked and synced achievements compatible.
 const achievementDefs=[
- ['welcome','🌸','Bun venit!','Creează un profil.',p=>p],
- ['first-favorite','♡','Prima alegere','Salvează un anime în Lista mea.',(p,f)=>f>=1],
- ['collection','📚','Colecționar','Salvează 5 animeuri în Lista mea.',(p,f)=>f>=5],
- ['first-mark','✓','Primul episod','Marchează un episod ca vizionat.',(p,f,m)=>m>=1],
- ['diverse','✦','Explorator','Marchează episoade din 3 titluri diferite.',(p,f,m,d)=>d>=3],
- ['curated','🏅','Colecție personală','Salvează 3 titluri și marchează un episod.',(p,f,m)=>f>=3&&m>=1]
+ ['welcome','🌸','Bun venit!','Creează un profil.',x=>1,1],
+ ['first-favorite','♡','Prima alegere','Salvează un anime în Lista mea.',x=>x.favorites,1],
+ ['collection','📚','Colecționar','Salvează 5 animeuri în Lista mea.',x=>x.favorites,5],
+ ['first-mark','✓','Primul episod','Marchează un episod ca vizionat.',x=>x.marked,1],
+ ['diverse','✦','Explorator','Marchează episoade din 3 titluri diferite.',x=>x.distinct,3],
+ ['curated','🏅','Colecție personală','Salvează 3 titluri și marchează un episod.',x=>Math.min(x.favorites,3)+Math.min(x.marked,1),4],
+ ['library-ten','📖','Biblioteca mea','Salvează 10 titluri în Lista mea.',x=>x.favorites,10],
+ ['library-fifteen','💎','Colecție de aur','Salvează 15 titluri în Lista mea.',x=>x.favorites,15],
+ ['genre-three','🎨','Gusturi variate','Adună în Lista mea titluri din 3 genuri diferite.',x=>x.genres,3],
+ ['genre-five','🌈','Universuri diverse','Adună în Lista mea titluri din 5 genuri diferite.',x=>x.genres,5],
+ ['movie-fan','🎬','Cinefil','Salvează 2 filme anime în Lista mea.',x=>x.movies,2],
+ ['series-fan','📺','Pasionat de seriale','Salvează 3 seriale anime în Lista mea.',x=>x.series,3],
+ ['mixed-library','🎞️','De toate','Salvează cel puțin un film și un serial anime.',x=>Number(x.movies>0)+Number(x.series>0),2],
+ ['classic-pick','🏛️','O bijuterie clasică','Salvează un titlu lansat înainte de 2010.',x=>x.classics,1],
+ ['modern-pick','✨','Descoperiri moderne','Salvează un titlu lansat din 2020 încoace.',x=>x.modern,1],
+ ['decade-traveler','🧭','Călător prin timp','Adună titluri din 3 decenii diferite în Lista mea.',x=>x.decades,3],
+ ['watchlist-organized','🗂️','Progres organizat','Marchează câte un episod din 2 titluri favorite.',x=>x.markedFavorites,2],
+ ['home-personal','🏠','Acasă, ca la tine','Personalizează ordinea sau vizibilitatea categoriilor de pe Acasă.',x=>Number(x.customHome),1],
+ ['library-sorted','🔖','Totul în ordine','Alege altă sortare pentru Lista mea.',x=>Number(x.customSort),1],
+ ['avatar-personal','🎭','Stil personal','Alege un avatar diferit de cel implicit.',x=>Number(x.customAvatar),1]
 ];
-let achievementProfile=null,achievementTimer=null,achievementSignature='';
-function renderAchievements(){
- const root=$('#achievementGrid'),summary=$('#achievementSummary');if(!root||!summary)return;
- const id=activeProfileId,profile=profiles.some(p=>p.id===id);if(!profile){root.replaceChildren();summary.textContent='Alege un profil pentru a vedea realizările.';achievementProfile=null;achievementSignature='';return}
- const prior=readLocal(profileKey(ACHIEVEMENT_KEY,id),[]),earned=new Set(Array.isArray(prior)?prior.filter(k=>achievementDefs.some(d=>d[0]===k)):[]);
- const marked=Object.keys(episodeMarks||{}).filter(k=>episodeMarks[k]===true&&/^\d+:\d+:\d+$/.test(k));const distinct=new Set(marked.map(k=>k.split(':')[0])).size;
- const unlocked=achievementDefs.filter(d=>!earned.has(d[0])&&d[4](profile,favorites.length,marked.length,distinct));unlocked.forEach(d=>earned.add(d[0]));
- if(unlocked.length)writeLocal(profileKey(ACHIEVEMENT_KEY,id),[...earned]);
- if(achievementProfile!==id){$('#achievementToast').hidden=true;clearTimeout(achievementTimer)}
- else if(unlocked.length&&!ATV_TV_MODE&&$('#profiles').hidden){const toast=$('#achievementToast');$('#achievementToastText').textContent=unlocked.map(d=>d[2]).join(' · ');toast.hidden=false;clearTimeout(achievementTimer);achievementTimer=setTimeout(()=>toast.hidden=true,5500)}
- achievementProfile=id;const signature=id+':'+[...earned].sort().join(',');if(signature===achievementSignature)return;achievementSignature=signature;
- summary.textContent=earned.size+' / '+achievementDefs.length+' insigne deblocate · salvate pe acest dispozitiv';
- root.replaceChildren();for(const d of achievementDefs){const tile=document.createElement('article');tile.className='achievement-tile'+(earned.has(d[0])?' is-earned':'');const icon=document.createElement('span');icon.className='achievement-icon';icon.textContent=d[1];icon.setAttribute('aria-hidden','true');const title=document.createElement('strong');title.textContent=d[2];const desc=document.createElement('small');desc.textContent=d[3];const status=document.createElement('small');status.className='achievement-status';status.textContent=earned.has(d[0])?'✓ Deblocată':'○ Nedeblocată';tile.append(icon,title,desc,status);root.append(tile)}
+function achievementMetrics(profile,favoriteIds,markMap,media,layout,defaultLayout,sort){
+ const saved=new Set(favoriteIds),marked=Object.keys(markMap||{}).filter(k=>markMap[k]===true&&/^\d+:\d+:\d+$/.test(k)),distinctIds=new Set(marked.map(k=>Number(k.split(':')[0])));
+ const selected=[...new Map(media.filter(a=>a&&saved.has(a.id)).map(a=>[a.id,a])).values()];
+ const years=selected.map(a=>a.seasonYear).filter(y=>Number.isInteger(y)&&y>=1900&&y<=2200);
+ const genres=new Set(selected.flatMap(a=>Array.isArray(a.genres)?a.genres.filter(g=>typeof g==='string'&&g.trim()):[]));
+ return {favorites:saved.size,marked:marked.length,distinct:distinctIds.size,genres:genres.size,movies:selected.filter(a=>a.format==='MOVIE').length,series:selected.filter(a=>['TV','TV_SHORT','ONA','OVA'].includes(a.format)).length,classics:years.filter(y=>y<2010).length,modern:years.filter(y=>y>=2020).length,decades:new Set(years.map(y=>Math.floor(y/10))).size,markedFavorites:[...distinctIds].filter(id=>saved.has(id)).length,customHome:JSON.stringify(layout)!==JSON.stringify(defaultLayout),customSort:sort!=='recent',customAvatar:Number.isInteger(profile.avatar)&&profile.avatar!==0};
 }
+let achievementProfile=null,achievementTimer=null,achievementSignature='',achievementFilter='all';
+function renderAchievements(){
+ const root=$('#achievementGrid'),summary=$('#achievementSummary'),controls=$('#achievementFilters'),totalProgress=$('#achievementOverview');if(!root||!summary)return;
+ const id=activeProfileId,profile=profiles.find(p=>p.id===id);if(!profile){root.replaceChildren();summary.textContent='Alege un profil pentru a vedea realizările.';if(controls)controls.hidden=true;if(totalProgress)totalProgress.hidden=true;achievementProfile=null;achievementSignature='';return}
+ if(achievementProfile!==id){achievementFilter='all';$('#achievementToast').hidden=true;clearTimeout(achievementTimer)}
+ const prior=readLocal(profileKey(ACHIEVEMENT_KEY,id),[]),earned=new Set(Array.isArray(prior)?prior.filter(k=>achievementDefs.some(d=>d[0]===k)):[]);
+ const defs=ATV_TV_MODE?achievementDefs.slice(0,6):achievementDefs;
+ const metrics=achievementMetrics(profile,favorites,episodeMarks,[...Object.values(favoriteMedia||{}),...fallback,...homeAnime,...anime],homeLayout,cleanHomeLayout([]),librarySort);
+ const progress=new Map(defs.map(d=>[d[0],Math.max(0,Math.min(d[5],d[4](metrics)))]));
+ const unlocked=defs.filter(d=>!earned.has(d[0])&&progress.get(d[0])>=d[5]);unlocked.forEach(d=>earned.add(d[0]));
+ if(unlocked.length)writeLocal(profileKey(ACHIEVEMENT_KEY,id),[...earned]);
+ if(achievementProfile===id&&unlocked.length&&!ATV_TV_MODE&&$('#profiles').hidden){const toast=$('#achievementToast');$('#achievementToastText').textContent=unlocked.map(d=>d[2]).join(' · ');toast.hidden=false;clearTimeout(achievementTimer);achievementTimer=setTimeout(()=>toast.hidden=true,5500)}
+ achievementProfile=id;
+ const count=defs.filter(d=>earned.has(d[0])).length,filter=ATV_TV_MODE?'all':achievementFilter;
+ const signature=JSON.stringify([id,[...earned].sort(),[...progress],filter]);if(signature===achievementSignature)return;achievementSignature=signature;
+ summary.textContent=count+' / '+defs.length+' insigne deblocate · salvate pe acest dispozitiv';
+ if(controls){controls.hidden=ATV_TV_MODE;for(const btn of controls.querySelectorAll('button')){const active=btn.dataset.achievementFilter===filter;btn.setAttribute('aria-pressed',String(active));btn.classList.toggle('active',active)}}
+ if(totalProgress){totalProgress.hidden=ATV_TV_MODE;totalProgress.max=defs.length;totalProgress.value=count}
+ root.replaceChildren();
+ const visible=defs.filter(d=>filter==='all'||(filter==='earned'?earned.has(d[0]):!earned.has(d[0])));
+ if(!visible.length){const empty=document.createElement('p');empty.className='achievement-empty';empty.textContent=filter==='earned'?'Nu ai încă insigne deblocate.':'Ai deblocat toate realizările!';root.append(empty);return}
+ for(const d of visible){
+  const done=earned.has(d[0]),tile=document.createElement('article');tile.className='achievement-tile'+(done?' is-earned':'');
+  const icon=document.createElement('span');icon.className='achievement-icon';icon.textContent=d[1];icon.setAttribute('aria-hidden','true');
+  const title=document.createElement('strong');title.textContent=d[2];
+  const desc=document.createElement('small');desc.textContent=d[3];
+  const status=document.createElement('small');status.className='achievement-status';status.textContent=done?'✓ Deblocată':'○ Nedeblocată';
+  tile.append(icon,title,desc);
+  if(!ATV_TV_MODE){const row=document.createElement('div');row.className='achievement-progress-row';const bar=document.createElement('progress');bar.className='achievement-progress';bar.max=d[5];bar.value=done?d[5]:progress.get(d[0]);bar.setAttribute('aria-label','Progres: '+d[2]);const value=document.createElement('span');value.textContent=bar.value+' / '+bar.max;row.append(bar,value);tile.append(row)}
+  tile.append(status);root.append(tile);
+ }
+}
+$('#achievementFilters')?.addEventListener('click',e=>{const btn=e.target.closest('button[data-achievement-filter]');if(!btn||!['all','earned','locked'].includes(btn.dataset.achievementFilter))return;achievementFilter=btn.dataset.achievementFilter;renderAchievements()});
 $('#achievementToastClose').onclick=()=>{$('#achievementToast').hidden=true;clearTimeout(achievementTimer)};
 $('#connectAchievements').onclick=()=>{$('#atvConnectMenu').close()};
 $('#profileAchievementsLink').onclick=()=>{hideProfiles();if(window.atvWebNavigate)window.atvWebNavigate('profileAchievements');else $('#profileAchievements').scrollIntoView({block:'start'});};
@@ -2628,7 +2686,7 @@ function renderHomeSettings(){
   root.append(row);
  }
 }
-function saveHomeLayout(){writeLocal(profileKey(HOME_LAYOUT_KEY),homeLayout)}
+function saveHomeLayout(){writeLocal(profileKey(HOME_LAYOUT_KEY),homeLayout);if(!ATV_TV_MODE)renderAchievements()}
 $('#resetHomeShelves').onclick=()=>{homeLayout=cleanHomeLayout([]);saveHomeLayout();renderHomeShelves()};
 
 const atvWebExpanded=new Set();
