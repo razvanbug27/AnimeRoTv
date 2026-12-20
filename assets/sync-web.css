@@ -8,11 +8,11 @@ html:not(.atv-tv) #atvSyncDialog.sync-web{position:fixed;inset:0!important;margi
 #atvSyncDialog.sync-web #atvSyncClose{display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:9px;border:1.5px solid #ff4862;border-radius:50%;background:#39101c;color:white;flex:none}
 #atvSyncDialog.sync-web svg{width:24px;height:24px;flex-shrink:0;vertical-align:middle}
 #atvSyncDialog.sync-web header{text-align:left;margin:8px 0 0;position:relative;z-index:2}
-#atvSyncDialog.sync-web .sync-brand img{width:min(60%,228px);max-height:66px;margin:0 auto 10px;object-fit:contain}
+#atvSyncDialog.sync-web .sync-brand img{width:min(65%,264px);height:auto;max-height:82px;margin:0 auto 10px;object-fit:contain;mix-blend-mode:normal;image-rendering:auto}
 #atvSyncDialog.sync-web .sync-brand h2{font-size:clamp(23px,6.1vw,36px);line-height:1.1;letter-spacing:-.035em;margin:4px 0}
 #atvSyncDialog.sync-web .sync-brand h3{font-size:clamp(16px,4.1vw,23px);margin:5px 0}
-#atvSyncDialog.sync-web .sync-web-hero{position:relative;isolation:isolate;min-height:98px;padding:1px 29% 8px 0;overflow:hidden}
-#atvSyncDialog.sync-web .sync-web-oniko{position:absolute;right:-12px;bottom:0;width:38%;height:100%;object-fit:cover;object-position:center 25%;z-index:-1;opacity:.92;mask-image:linear-gradient(90deg,transparent,#000 22%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%)}
+#atvSyncDialog.sync-web .sync-web-hero{position:relative;isolation:isolate;min-height:117px;padding:1px 38% 8px 0;overflow:hidden}
+#atvSyncDialog.sync-web .sync-web-oniko{position:absolute;right:0;bottom:0;width:36%;height:100%;object-fit:cover;object-position:center top;z-index:-1;opacity:1;image-rendering:auto;mask-image:linear-gradient(to bottom,#000 88%,transparent);-webkit-mask-image:linear-gradient(to bottom,#000 88%,transparent)}
 #atvSyncDialog.sync-web .sync-intro{font-size:13px;text-align:left;line-height:1.4;margin:0 0 5px}
 #atvSyncDialog.sync-web .sync-intro br{display:none}
 #atvSyncDialog.sync-web #atvSyncProfile,#atvSyncDialog.sync-web #atvSyncStatus{text-align:left;font-size:12px;margin:3px 0;overflow-wrap:anywhere;line-height:1.35}
@@ -46,7 +46,7 @@ html:not(.atv-tv) #atvSyncDialog.sync-web{position:fixed;inset:0!important;margi
 #atvSyncDialog.sync-web .sync-qr-frame{width:min(172px,65%);padding:8px}
 #atvSyncDialog.sync-web #atvSyncInviteCode{font-size:30px}
 #atvSyncDialog.sync-web button:focus:not(:focus-visible){outline:none;box-shadow:none}
-@media(max-width:350px){#atvSyncDialog.sync-web .sync-web-hero{padding-right:20%}#atvSyncDialog.sync-web .sync-web-oniko{opacity:.55}#atvSyncDialog.sync-web .sync-web-join-line{flex-wrap:wrap}#atvSyncDialog.sync-web #atvSyncCode{width:100%;flex:auto}#atvSyncDialog.sync-web #atvSyncJoin{width:100%;min-height:42px}}
+@media(max-width:350px){#atvSyncDialog.sync-web .sync-web-hero{padding-right:36%}#atvSyncDialog.sync-web .sync-web-oniko{width:34%;opacity:1}#atvSyncDialog.sync-web .sync-web-join-line{flex-wrap:wrap}#atvSyncDialog.sync-web #atvSyncCode{width:100%;flex:auto}#atvSyncDialog.sync-web #atvSyncJoin{width:100%;min-height:42px}}
 
 /* Manual encrypted transfer works independently from cloud pairing. */
 #atvSyncDialog .atv-local-transfer{position:relative;box-sizing:border-box;margin:10px 0;padding:12px;border:1px solid #a34a60;border-radius:12px;background:#1f151d;color:#fff;text-align:left;overflow-wrap:anywhere}

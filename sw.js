@@ -1,5 +1,5 @@
-const CACHE='animetvro-shell-v107';
-const SHELL=['./','./index.html','./tv.html','./tv.css?v=78','./premium.css?v=54','./assets/web-aesthetic.css?v=8','./assets/web-routes.js?v=2','./assets/sync-schema.js?v=1','./assets/sync-qr.js?v=2','./assets/sync-local-transfer.js?v=1','./assets/sync-client.js?v=10','./assets/sync-web.css?v=4','./manifest.webmanifest','./icon.svg','./animerotv-icon.webp','./assets/xmas-intro.mp3','./assets/animerotv-christmas-logo.svg','./assets/IMG_8379.gif','./assets/christmas-fir-corner.webp'];
+const CACHE='animetvro-shell-v108';
+const SHELL=['./','./index.html','./tv.html','./tv.css?v=78','./premium.css?v=54','./assets/web-aesthetic.css?v=8','./assets/web-routes.js?v=2','./assets/sync-schema.js?v=1','./assets/sync-qr.js?v=2','./assets/sync-local-transfer.js?v=1','./assets/sync-client.js?v=11','./assets/sync-web.css?v=5','./manifest.webmanifest','./icon.svg','./animerotv-icon.webp','./assets/xmas-intro.mp3','./assets/animerotv-christmas-logo.svg','./assets/IMG_8379.gif','./assets/christmas-fir-corner.webp','./assets/sync-logo-hd.png','./assets/sync-oniko-hd.png'];
 const inScope=url=>url.href.startsWith(self.registration.scope);
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(async cache=>{
