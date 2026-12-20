@@ -9,6 +9,96 @@ function link(id){return links()[id]||null;}
 function setLink(id,value){const l=links();if(value)l[id]=value;else delete l[id];localStorage.setItem(KEY,JSON.stringify(l));}
 async function hash(value){const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(schema.normalize(value))));return Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');}
 function codeFormat(s){return String(s||'').replace(/[\s-]/g,'').toLowerCase();}
+function realtimeSync(db, sdk, uid){
+ const ref=path=>sdk.ref(db,path);
+ const get=async path=>(await sdk.get(ref(path))).val();
+ const patch=changes=>sdk.update(ref(''),changes);
+ const fail=(code,message)=>{throw Object.assign(Error(message),{code})};
+ const digits=()=>String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
+ const hex=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),n=>n.toString(16).padStart(2,'0')).join('');
+ const denied=e=>/permission.denied/i.test(String(e.code)+' '+e.message);
+ const unpack=(groupId,r)=>({groupId,owner:r.owner,revision:r.state.rev,snapshot:schema.normalize(JSON.parse(r.state.body))});
+ let issued,joining;
+ const clean=i=>({['tickets/'+i.pin]:null,['tickets/'+i.code]:null});
+ async function dispatch(action,d={}){
+  const id=d.groupId,path='rooms/'+id;
+  if(action==='ping')return {version:2};
+  if(action==='create'){
+   const groupId=uid+'_'+hex();
+   await sdk.set(ref('rooms/'+groupId),{owner:uid,label:String(d.label).slice(0,64),state:{rev:1,body:JSON.stringify(schema.normalize(d.snapshot))}});
+   return {groupId,owner:uid,revision:1};
+  }
+  if(action==='invite2'){
+   if(issued&&issued.expiresAt>Date.now())await patch(clean(issued));
+   issued=null;
+   for(let n=0;n<4;n++){
+    const pin=digits(),code=hex(),expiresAt=Date.now()+285000;
+    const ticket={route:{owner:uid,group:id,until:expiresAt}};
+    try{await patch({['tickets/'+pin]:ticket,['tickets/'+code]:ticket})}
+    catch(e){if(n<3&&denied(e))continue;throw e}
+    issued={pin,code,expiresAt,id};return {pin,code,expiresAt};
+   }
+  }
+  if(action==='requestJoin'){
+   const key='tickets/'+d.code,route=await get(key+'/route');
+   if(!route||route.owner===uid||route.until<=Date.now()||typeof route.group!=='string'||!/^\w+_[a-f0-9]{24}$/.test(route.group)||!route.group.startsWith(route.owner+'_'))fail('not-found','Cod invalid');
+   const verify=digits(),requestId=hex();
+   await sdk.set(ref(key+'/ask'),{uid,verify,label:String(d.label).slice(0,64),kids:!!d.kids});
+   joining={key,route,requestId,kids:!!d.kids};return {requestId,verify,expiresAt:route.until};
+  }
+  if(action==='pending2'||action==='approve2'){
+   const i=issued;if(!i||i.id!==id||i.expiresAt<=Date.now())return {active:false};
+   for(const c of [i.pin,i.code]){
+    const ask=await get('tickets/'+c+'/ask');if(!ask)continue;
+    const requestId=c+':'+ask.uid+':'+ask.verify;
+    if(action==='pending2')return {active:true,pending:{...ask,id:requestId}};
+    if(d.requestId!==requestId)continue;
+    const changes=clean(i);
+    if(d.approve){
+     const r=await get(path);
+     if(ask.verify!==d.verify||Date.now()>=i.expiresAt)fail('not-found','Cod expirat');
+     if(unpack(id,r).snapshot.kids!==ask.kids)throw Error('Alege același tip de profil pe ambele dispozitive.');
+     if(Object.keys(r.members||{}).length>=7)throw Error('Maximum 8 dispozitive.');
+     changes[path+'/members/'+ask.uid]=ask.label;
+    }
+    await patch(changes);issued=null;return {};
+   }
+   if(action==='approve2')fail('not-found','Cerere expirată');
+   return {active:true};
+  }
+  if(action==='finishJoin'){
+   const j=joining;if(!j||j.requestId!==d.requestId||Date.now()>=j.route.until)fail('not-found','Cod expirat');
+   let r;
+   try{r=await get('rooms/'+j.route.group)}catch(e){if(!denied(e))throw e}
+   if(!r){
+    try{if(await get(j.key+'/ask'))return {waiting:true}}catch(e){if(!denied(e))throw e}
+    r=await get('rooms/'+j.route.group);
+   }
+   const result=unpack(j.route.group,r);
+   if(result.snapshot.kids!==j.kids||r.owner!==j.route.owner)fail('permission-denied','Profil incompatibil');
+   joining=null;return result;
+  }
+  if(action==='pull')return unpack(id,await get(path));
+  if(action==='push'){
+   const revision=d.revision+1;
+   try{await sdk.set(ref(path+'/state'),{rev:revision,body:JSON.stringify(schema.normalize(d.snapshot))})}
+   catch(e){if(denied(e)&&(await get(path+'/state/rev'))!==d.revision)fail('aborted','Conflict');throw e}
+   return {revision};
+  }
+  if(action==='devices'){
+   const r=await get(path);
+   return {owner:r.owner===uid,devices:Object.entries({...r.members,[r.owner]:r.label}).map(([id,label])=>({id,label,current:id===uid,owner:id===r.owner}))};
+  }
+  if(action==='revoke'||action==='leave')return sdk.remove(ref(path+'/members/'+(action==='leave'?uid:d.deviceId)));
+  if(action==='delete'){
+   const changes={[path]:null};
+   if(issued?.id===id&&issued.expiresAt>Date.now())Object.assign(changes,clean(issued));
+   await patch(changes);issued=null;return;
+  }
+  throw Error('Operație Sync necunoscută');
+ }
+ return async(action,d)=>{try{return await dispatch(action,d)}catch(e){if(denied(e))fail('permission-denied','Acces refuzat');throw e}};
+}
 async function api(){
  if(apiPromise)return apiPromise;
  apiPromise=(async()=>{
@@ -17,18 +107,17 @@ async function api(){
   for(const url of [ORIGIN+'/assets/sync-firebase-config.json',ORIGIN+'/__/firebase/init.json']){try{const response=await fetch(url,{cache:'no-store'});if(!response.ok)continue;const candidate=await response.json();if(candidate.projectId==='anime-ro-tv'&&candidate.apiKey&&candidate.appId){cfg=candidate;break;}}catch(_){}}
   if(!cfg)throw Error('Sync cloud nu este configurat. Poți folosi transferul manual criptat de mai jos. Profilul local rămâne intact.');
   const base='https://www.gstatic.com/firebasejs/11.10.0/';
-  let app,auth,functions;try{[app,auth,functions]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-functions.js')]);}catch(_){throw Error('Bibliotecile Firebase nu pot fi încărcate. Verifică internetul și compatibilitatea browserului.');}
+  let app,auth,database;try{[app,auth,database]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-database.js')]);}catch(_){throw Error('Bibliotecile Firebase nu pot fi încărcate. Verifică internetul și compatibilitatea browserului.');}
   const instance=app.getApps().find(x=>x.name==='atv-sync')||app.initializeApp(cfg,'atv-sync');
   const authentication=auth.getAuth(instance);await auth.setPersistence(authentication,auth.browserLocalPersistence);await authentication.authStateReady();
   if(!authentication.currentUser)await auth.signInAnonymously(authentication);if(!authentication.currentUser)throw Error('Autentificarea anonimă nu a reușit.');
   authUid=authentication.currentUser.uid;
-  const call=functions.httpsCallable(functions.getFunctions(instance,'europe-west1'),'syncProfile',{timeout:20000});
-  return async (action,data={})=>(await call({action,...data})).data;
+  return realtimeSync(database.getDatabase(instance,'https://anime-ro-tv-default-rtdb.europe-west1.firebasedatabase.app'),database,authUid);
  })().catch(e=>{apiPromise=null;throw e;});
  return apiPromise;
 }
 async function call(action,data){return (await api())(action,data);}
-function explain(e){const c=String(e?.code||'');if(e instanceof TypeError||/failed to fetch|load failed|networkerror/i.test(String(e?.message||'')))return 'Serviciul Sync nu poate fi contactat. Verifică internetul și activarea backendului Firebase. Datele locale nu au fost modificate.';if(c.includes('operation-not-allowed')||c.includes('configuration-not-found'))return 'Autentificarea anonimă Firebase nu este activată. Datele locale rămân intacte.';if(c.includes('unavailable')||c.includes('internal')||c.includes('network-request-failed')||c.includes('deadline-exceeded'))return 'Backendul Sync nu răspunde. Verifică conexiunea și publicarea funcției cloud. Datele locale rămân intacte.';if(c.includes('permission-denied')||c.includes('not-found'))return 'Cod expirat, grup indisponibil sau dispozitiv deconectat. Verifică asocierea.';if(c.includes('resource-exhausted'))return 'Prea multe încercări. Încearcă mai târziu.';if(c.includes('aborted'))return 'Există o versiune mai nouă. Verifică sincronizarea.';return String(e?.message||'Sincronizarea nu a reușit.').slice(0,180);}
+function explain(e){const c=String(e?.code||'');if(e instanceof TypeError||/failed to fetch|load failed|networkerror/i.test(String(e?.message||'')))return 'Serviciul Sync nu poate fi contactat. Verifică internetul și activarea backendului Firebase. Datele locale nu au fost modificate.';if(c.includes('operation-not-allowed')||c.includes('configuration-not-found'))return 'Autentificarea anonimă Firebase nu este activată. Datele locale rămân intacte.';if(c.includes('unavailable')||c.includes('internal')||c.includes('network-request-failed')||c.includes('deadline-exceeded'))return 'Backendul Sync nu răspunde. Verifică conexiunea și accesul la baza de date. Datele locale rămân intacte.';if(c.includes('permission-denied')||c.includes('not-found'))return 'Cod expirat, grup indisponibil sau dispozitiv deconectat. Verifică asocierea.';if(c.includes('resource-exhausted'))return 'Prea multe încercări. Încearcă mai târziu.';if(c.includes('aborted'))return 'Există o versiune mai nouă. Verifică sincronizarea.';return String(e?.message||'Sincronizarea nu a reușit.').slice(0,180);}
 const dialog=document.createElement('dialog');dialog.id='atvSyncDialog';dialog.setAttribute('aria-labelledby','atvSyncTitle');
 dialog.innerHTML="<div class=\"sync-art\" aria-hidden=\"true\"><img src=\"./assets/sync-oniko.webp\" alt=\"\"></div><div class=\"sync-moon\" aria-hidden=\"true\"></div><div class=\"sync-pagoda\" aria-hidden=\"true\"><svg viewBox=\"0 0 220 260\" fill=\"currentColor\"><path d=\"M108 0h4v28l13 8h-30l13-8zM110 32L78 62 37 78h146l-41-16zM70 79h80v28H70zM110 97L56 132 10 149h200l-46-17zM46 150h128v39H46zM110 170L44 212 0 228h220l-44-16zM28 229h164v31H28z\"/></svg></div><div class=\"sync-content\"><header><div class=\"sync-brand\"><img src=\"./assets/sync-logo.webp\" alt=\"AnimeRoTV Filme și Seriale\"><h2 id=\"atvSyncTitle\">↻ AnimeRoTV <em>Sync</em></h2><h3>Conectează-ți dispozitivele</h3></div><div class=\"sync-top-actions\"><button type=\"button\" id=\"atvSyncAbout\" aria-expanded=\"false\">ⓘ Despre Sync</button><button type=\"button\" id=\"atvSyncClose\" aria-label=\"Închide\">×</button></div></header><p class=\"sync-intro\">Urmărește-ți profilul, lista, progresul și preferințele pe toate dispozitivele tale,<br> fără e-mail și fără parolă.</p><p id=\"atvSyncProfile\"></p><p id=\"atvSyncStatus\" role=\"status\" aria-live=\"polite\"></p><div id=\"atvSyncAboutBox\" hidden><p>Sync este opțional și conectează doar profilul selectat. Datele sunt stocate în cloud numai după activare. Codurile expiră după 5 minute. Asociază numai propriile dispozitive și verifică numărul de confirmare înainte de a aproba accesul. Progresul exact depinde de player.</p></div><div id=\"atvSyncInviteBox\" class=\"sync-pair-grid\"><div class=\"sync-qr-frame\"><div id=\"atvSyncQR\" aria-label=\"Cod QR\"><span>⌗</span><small>Generează codul QR</small></div></div><span class=\"sync-or\">sau</span><div class=\"sync-pin-card\"><h3>Cod de asociere</h3><div class=\"sync-pin-line\"><strong id=\"atvSyncInviteCode\">— — —</strong><button id=\"atvSyncCopy\" type=\"button\" aria-label=\"Copiază codul\">▢</button></div><p id=\"atvSyncInviteTime\">Cod valabil 5 minute</p><button id=\"atvSyncLink\" type=\"button\">Copiază linkul</button></div></div><div class=\"sync-steps\"><div><b>1</b><span>Deschide AnimeRoTV<br><small>pe celălalt dispozitiv.</small></span></div><div><b>2</b><span>Scanează codul QR<br><small>sau introdu codul.</small></span></div><div><b>3</b><span>Verifică numărul<br><small>și confirmă asocierea.</small></span></div></div><div id=\"atvSyncUnlinked\"><div class=\"sync-primary-actions\"><button type=\"button\" id=\"atvSyncCreate\">⛓ Activează Sync și generează cod</button><button type=\"button\" id=\"atvSyncShowJoin\" aria-expanded=\"false\">Am deja un cod</button></div><p class=\"atv-sync-muted\">Activarea salvează datele profilului selectat în cloud.</p><div id=\"atvSyncJoinPanel\" hidden><label for=\"atvSyncCode\">Cod numeric (6 cifre) sau codul din link</label><input id=\"atvSyncCode\" autocomplete=\"off\" autocapitalize=\"off\" spellcheck=\"false\" maxlength=\"35\" placeholder=\"Codul de pe celălalt dispozitiv\"><label class=\"atv-sync-check\"><input id=\"atvSyncConsent\" type=\"checkbox\"> Accept să înlocuiesc datele profilului local cu profilul asociat. Se păstrează o copie locală.</label><button type=\"button\" id=\"atvSyncJoin\">Asociază dispozitivul</button><button type=\"button\" id=\"atvSyncRecovery\">Restabilește copia locală</button><div id=\"atvSyncJoinWait\" hidden><p>Compară acest număr cu cel de pe dispozitivul principal:</p><strong id=\"atvSyncVerify\"></strong><p>Așteaptă aprobarea proprietarului.</p><button type=\"button\" id=\"atvSyncCancelJoin\">Anulează cererea locală</button></div></div></div><div id=\"atvSyncLinked\" hidden><div class=\"sync-primary-actions\"><button type=\"button\" id=\"atvSyncInvite\">⛓ Asociază un dispozitiv nou</button><button type=\"button\" id=\"atvSyncShowDevices\" aria-expanded=\"false\">▣ Dispozitive conectate <span id=\"atvSyncDeviceCount\">—</span></button></div><div id=\"atvSyncApproval\" hidden><h3>Cerere de asociere</h3><p id=\"atvSyncApprovalText\"></p><label class=\"atv-sync-check\"><input type=\"checkbox\" id=\"atvSyncApproveConsent\"> Am comparat codul cu dispozitivul meu și numerele coincid.</label><button type=\"button\" id=\"atvSyncApprove\">Confirmă conectarea</button><button type=\"button\" id=\"atvSyncReject\">Respinge</button></div><div id=\"atvSyncConflict\" hidden><p>Ambele dispozitive au modificări. Alege ce versiune păstrezi.</p><button type=\"button\" id=\"atvSyncKeepLocal\">Păstrează acest dispozitiv</button><button type=\"button\" id=\"atvSyncKeepCloud\">Păstrează cloud-ul</button></div><div id=\"atvSyncDevicePanel\" hidden><h3>Dispozitive asociate</h3><div id=\"atvSyncDevices\"></div><button type=\"button\" id=\"atvSyncNow\">Sincronizează acum</button><label class=\"atv-sync-check\"><input type=\"checkbox\" id=\"atvSyncDisconnectConsent\"> Confirm deconectarea. Datele locale rămân pe dispozitiv.</label><button type=\"button\" id=\"atvSyncDisconnect\">Deconectează</button></div></div><p class=\"atv-sync-muted\">Nu distribui codurile public. Progresul exact este disponibil numai pentru playerele care îl măsoară.</p></div>";
 document.body.append(dialog);
