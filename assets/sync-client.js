@@ -12,7 +12,7 @@ function codeFormat(s){return String(s||'').replace(/[\s-]/g,'').toLowerCase();}
 function realtimeSync(db, sdk, uid){
  const ref=path=>sdk.ref(db,path);
  const get=async path=>(await sdk.get(ref(path))).val();
- const patch=changes=>sdk.update(ref(''),changes);
+ const patch=changes=>sdk.update(sdk.ref(db),changes);
  const fail=(code,message)=>{throw Object.assign(Error(message),{code})};
  const digits=()=>String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
  const hex=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),n=>n.toString(16).padStart(2,'0')).join('');
