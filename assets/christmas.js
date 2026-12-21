@@ -15,11 +15,11 @@ const active=d=>Number.isInteger(d)&&d>=0&&d<calendar.length;
 const tasks=(d,kids)=>active(d)?['gift',...calendar[d].split(' ').map(x=>
  kids&&['discord','tiktok'].includes(x)?'profile':x)]:[];
 const gifts=[
- ['🎅','Căciula Moșului',10,'hat'],['❄️','Coroana de Gheață',30,'ice'],
- ['🦌','Renul de Aur',50,'deer'],['🎁','Cadoul Misterios 2026',70,'box'],
- ['🌟','Steaua Polară',90,'star'],['🔴','Globul Regal',120,'ruby'],
- ['🚂','Christmas Express',150,'train'],['🎄','Christmas OG 2026',10,'og'],
- ['👑','Christmas Legend 2026',210,'legend']
+ ['Căciula Moșului',10,'hat'],['Coroana de Gheață',30,'ice'],
+ ['Renul de Aur',50,'deer'],['Cadoul Misterios 2026',70,'box'],
+ ['Steaua Polară',90,'star'],['Globul Regal',120,'ruby'],
+ ['Christmas Express',150,'train'],['Christmas OG 2026',10,'og'],
+ ['Christmas Legend 2026',210,'legend']
 ];
 const orbs=[
  ['Rubin','❄',10,66,34,'#eb223e'],['Aur','✦',20,74,44,'#e89421'],
@@ -46,7 +46,7 @@ function state(ids){
  const points=days.reduce((a,m)=>a+10*((m&1)+((m>>1)&1)+(m>>2)),0);
  const unlocked=orbs.filter(o=>points>=o[2]).length;
  placed&=(1<<unlocked)-1;
- const owned=gifts.map((g,i)=>points>=g[2]&&(i!==7||og)&&(i!==8||legend));
+ const owned=gifts.map((g,i)=>points>=g[1]&&(i!==7||og)&&(i!==8||legend));
  return {days,points,placed,unlocked,owned,og,legend,wear:owned[wear]?wear:-1};
 }
 function tokens(s){
@@ -133,7 +133,7 @@ function update(action,index){
   say('Progresul nu a putut fi salvat. Verifică spațiul de stocare.');return;
  }
  refresh();
- const gain=gifts.filter((g,i)=>next.owned[i]&&!s.owned[i]).map(g=>g[1]);
+ const gain=gifts.filter((g,i)=>next.owned[i]&&!s.owned[i]).map(g=>g[0]);
  const message=[next.points>s.points?'+10 puncte':'',...gain,
   next.unlocked>s.unlocked?'Decorațiune nouă • '+orbs[next.unlocked-1][0]:''].filter(Boolean).join(' · ');
  if(message){
@@ -169,8 +169,7 @@ function clock(){
 function pin(el,s){
  if(!el)return;
  const g=gifts[s.wear];
- if(g){el.dataset.x26=g[3];el.dataset.x26Icon=g[0];}
- else{delete el.dataset.x26;delete el.dataset.x26Icon;}
+ if(g)el.dataset.x26=g[2];else delete el.dataset.x26;
 }
 function refresh(){
  const p=player(),d=today();
@@ -178,11 +177,9 @@ function refresh(){
  if(owner!==p?.id){owner=p?.id;openSocial='';}
  const s=state(p?read(p.id):[]),g=gifts[s.wear];
  profileLink.textContent='🎄 Crăciun 2026 · '+s.owned.filter(Boolean).length+'/9';
- pin(document.querySelector('#atvWebProfile .atv-profile-page-avatar'),s);
- pin(document.getElementById('profileSwitch'),s);
- pin(document.querySelector('#profileNav .profile-nav-icon'),s);
+ for(const avatar of document.querySelectorAll('#profileSwitch .profile-avatar,#profileNav .profile-avatar,#atvWebProfile .profile-avatar,#atvSettingsAvatar .profile-avatar'))pin(avatar,s);
  const badge=document.getElementById('atvProfilePageType');
- if(badge&&p)badge.textContent=(p.kids?'Profil Kids':'Profil local')+(g?' · '+g[0]+' '+g[1]:'');
+ if(badge&&p)badge.textContent=(p.kids?'Profil Kids':'Profil local')+(g?' · '+g[0]:'');
  if(view()!=='christmas'){signature='';if(page.firstChild)page.replaceChildren();return;}
  if(!p){signature='';page.innerHTML='<button data-profile>Alege un profil</button>';return;}
  const sig=JSON.stringify([d,p.id,p.name,p.kids,tokens(s),openSocial]);
@@ -222,14 +219,14 @@ function refresh(){
  ${live?`<div class="x26-heading"><h2>❄ Misiuni de iarnă</h2><span>${d===20?'Se încheie':'Misiuni noi'} în <time></time></span></div>
  <div class="x26-tasks">${taskHTML}</div>`:''}
  <div class="x26-heading" id="x26-collection" tabindex="-1"><h2>Cadourile mele</h2><span>${s.owned.filter(Boolean).length} / 9 deblocate</span></div>
- <div class="x26-rewards">${gifts.map(([icon,name,pts,type],i)=>{
+ <div class="x26-rewards">${gifts.map(([name,pts,type],i)=>{
  const title=i===7?'Profil creat înainte de 21 dec. și o misiune':i===8?'210 puncte și bradul complet':pts+' puncte';
- return '<button id="pin'+i+'" data-wear="'+i+'" aria-pressed="'+(s.wear===i)+'" '+(s.owned[i]?'':'disabled')+'><span class="x26-medal '+type+'">'+icon+'</span><b>'+name+'</b><small>'+(s.owned[i]?(s.wear===i?'✓ Pe profil · Scoate':'Afișează pe profil'):title)+'</small></button>';
+ return '<button id="pin'+i+'" data-wear="'+i+'" aria-pressed="'+(s.wear===i)+'" '+(s.owned[i]?'':'disabled')+'><span class="x26-medal" aria-hidden="true" data-x26="'+type+'"></span><b>'+name+'</b><small>'+(s.owned[i]?(s.wear===i?'✓ Pe profil · Scoate':'Afișează pe profil'):title)+'</small></button>';
  }).join('')}</div>
  <div class="x26-share"><div><h3>Amintire de Crăciun</h3><p>Cardul pentru Discord conține numele profilului, punctele și insigna aleasă. Tu decizi unde îl distribui.</p></div>
  <button id="x26-download" data-card ${s.points?'':'disabled'}>Descarcă PNG</button></div>
  <p class="x26-note">Progresul se păstrează pe acest profil după 10 ianuarie. Folosește <a href="./sync.html" data-sync data-atv-route="sync">Sync</a> sau un backup înainte să ștergi datele browserului.</p>`;
- document.getElementById('x26-name').textContent=(g?g[0]+' ':'')+p.name+' ›';
+ document.getElementById('x26-name').textContent=p.name+' ›';
  clock();
  if(was)document.getElementById(was)?.focus({preventScroll:true});
 }
@@ -256,7 +253,7 @@ async function card(){
   ctx.strokeStyle='#ffdf985e';ctx.lineWidth=2;ctx.strokeRect(25,25,1150,678);
   function line(text,y,size,color='#fff'){ctx.fillStyle=color;ctx.font='bold '+size+'px sans-serif';ctx.fillText(text,78,y,540);}
   line('AnimeRoTv',120,40,'#ff4964');line('CRĂCIUN  •  2026',178,25,'#ffdf95');
-  line(p.name,316,68);line(badge?badge[1]:'Bradul meu de Crăciun',389,43,'#ffdf95');
+  line(p.name,316,68);line(badge?badge[0]:'Bradul meu de Crăciun',389,43,'#ffdf95');
   line(s.points+' puncte  •  '+s.unlocked+'/8 decorațiuni',464,28);
   line('anime-ro-tv.web.app',638,24,'#f2d9cb');
   const a=document.createElement('a');a.download='AnimeRoTv-Craciun-2026.png';a.href=canvas.toDataURL();a.click();

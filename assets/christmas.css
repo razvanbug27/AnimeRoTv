@@ -67,23 +67,42 @@ html:not(.atv-tv) .bottom-nav .x26-nav b{font-size:21px;line-height:1}
 #craciun .x26-note a{text-decoration:underline;color:var(--pink)}
 .x26-share button{flex-shrink:0}
 .x26-share button:disabled{opacity:.55}
-[data-x26]{position:relative}
-[data-x26]::after{content:attr(data-x26-icon);position:absolute;right:-4px;top:-6px;font-size:16px;line-height:1.15;z-index:3;pointer-events:none;filter:drop-shadow(0 1px 4px #000)}
-[data-x26=hat]::after{content:'';width:30px;height:26px;transform:rotate(15deg);background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 36'%3E%3Cpath fill='%23c50929' d='M4 27Q10 -15 38 14L32 16Q25 12 30 27Z'/%3E%3Cpath fill='%23ff4657' d='M5 26Q13 1 24 6Q15 7 12 25Z'/%3E%3Crect x='1' y='22' width='32' height='10' rx='5' fill='white'/%3E%3Ccircle cx='36' cy='15' r='6' fill='white'/%3E%3C/svg%3E")}
-.profile-nav-icon[data-x26]{border-radius:50%}
-.profile-nav-icon[data-x26=hat]::after{width:21px;height:19px}
-#profiles .profile-avatar[data-x26]::after,.atv-profile-page-avatar[data-x26]::after{right:7%;top:6%}
-#profiles .profile-avatar[data-x26]::after{font-size:24px}
-#profiles .profile-avatar[data-x26=hat]::after{width:45%;height:39%}
-#craciun .x26-scene,#craciun .x26-heading,#craciun .x26-slots button{scroll-margin:100px 0}
-:is([data-x26=og],[data-x26=legend],[data-x26=ice]){outline:2px solid #febc51;outline-offset:1px;box-shadow:0 0 11px #ff5263;animation:x26-frame 2.6s ease infinite alternate}
-[data-x26=ice]{outline-color:#a1e8ff}
-[data-x26=train]::after{animation:x26-ride 2.4s ease infinite alternate}
-[data-x26=box]::after{animation:x26-gift 1.5s ease infinite alternate}
+/* Nine equal cells, in the same order as the rewards. */
+[data-x26=hat]{--x26-cell:0.0%}
+[data-x26=ice]{--x26-cell:12.5%}
+[data-x26=deer]{--x26-cell:25.0%}
+[data-x26=box]{--x26-cell:37.5%}
+[data-x26=star]{--x26-cell:50.0%}
+[data-x26=ruby]{--x26-cell:62.5%}
+[data-x26=train]{--x26-cell:75.0%}
+[data-x26=og]{--x26-cell:87.5%}
+[data-x26=legend]{--x26-cell:100.0%}
+
+[data-x26]::after{content:"";position:absolute;pointer-events:none;z-index:3;background:url("./christmas-accessories.svg") var(--x26-cell) center/900% 100% no-repeat;filter:drop-shadow(0 1px 1.5px #14071b99)}
+.x26-medal{position:relative}
+.x26-medal::after{inset:10%}
+html:not(.atv-tv) :is(.atv-profile-page-avatar,#atvSettingsAvatar):has([data-x26]){overflow:visible;background:transparent}
+.profile-avatar[data-x26]{overflow:visible!important;border-radius:50%!important;isolation:isolate}
+.profile-avatar[data-x26]>.anime-portrait{border-radius:inherit}
+.profile-avatar[data-x26]::after{width:41%;height:41%;right:-8%;bottom:-5%}
+.profile-avatar[data-x26=hat]::after{width:74%;height:74%;top:-43%;right:-5%;transform:rotate(21deg)}
+.profile-avatar[data-x26=ice]::after{width:78%;height:78%;top:-53%;right:11%}
+.profile-avatar:is([data-x26=og],[data-x26=legend],[data-x26=ice])::before{content:"";position:absolute;inset:-7%;border-radius:50%;border:clamp(1.5px,.14vw,3px) solid #ffd873;box-shadow:0 0 6px #ff8248aa;pointer-events:none;animation:x26-frame 2.6s ease infinite alternate}
+.profile-avatar[data-x26=ice]::before{border-color:#9eedff;box-shadow:0 0 6px #77caff}
+.profile-avatar[data-x26=legend]::before{outline:1px solid #ff4160;outline-offset:1px}
+html:not(.atv-tv) .atv-settings-profile:has([data-x26=hat],[data-x26=ice]){padding-top:32px}
+html:not(.atv-tv) #profiles .profile-card:has([data-x26]):focus-visible{outline:none}
+html:not(.atv-tv) #profiles .profile-card:focus-visible .profile-avatar[data-x26]{outline:2px solid white;outline-offset:5px}
+#profiles #profileGrid:has([data-x26=hat],[data-x26=ice]){padding-top:clamp(25px,8vw,48px);row-gap:65px}
+:is(#profileSwitch,#profileNav) .profile-avatar[data-x26]::after{width:50%;height:50%;bottom:-6%;right:-10%}
+:is(#profileSwitch,#profileNav) .profile-avatar[data-x26=hat]::after{width:63%;height:63%;top:-32%;right:0}
+:is(#profileSwitch,#profileNav) .profile-avatar[data-x26=ice]::after{width:64%;height:64%;top:-37%;right:18%}
+.profile-avatar[data-x26=train]::after{animation:x26-ride 2.4s ease infinite alternate}
+.profile-avatar[data-x26=box]::after{animation:x26-gift 1.5s ease infinite alternate}
 @keyframes x26-arrive{from{opacity:0;transform:translate(-50%,-100%) scale(.6)}}
 @keyframes x26-glow{0%,100%{opacity:0}32%{opacity:.9}}
-@keyframes x26-frame{to{box-shadow:0 0 18px #ffbe6e;outline-color:#fff}}
-@keyframes x26-ride{to{transform:translateX(-18px)}}
+@keyframes x26-frame{to{box-shadow:0 0 9px #fff3cc;border-color:#fff}}
+@keyframes x26-ride{to{transform:translateX(-15%)}}
 @keyframes x26-gift{to{transform:rotate(-12deg) scale(1.25)}}
 @media(min-width:951px){.x26-layout{min-height:min(38vw,580px)}}
 @media(max-width:1100px){.x26-layout{grid-template-columns:1.65fr 1fr}.x26-panel{gap:9px}.x26-head{padding-left:5%}}
@@ -116,8 +135,8 @@ html:not(.atv-tv) .bottom-nav .x26-nav b{font-size:21px;line-height:1}
  .x26-share{display:block}
  #craciun .x26-share button{margin-top:14px;width:100%}
 }
-@media(prefers-reduced-motion:reduce){#craciun *,[data-x26],[data-x26]::after{animation:none!important}}
-html:is(.atv-reduce-motion,.atv-economy) :is(#craciun *,[data-x26],[data-x26]::after){animation:none!important}
+@media(prefers-reduced-motion:reduce){#craciun *,[data-x26],[data-x26]::before,[data-x26]::after{animation:none!important}}
+html:is(.atv-reduce-motion,.atv-economy) :is(#craciun *,[data-x26],[data-x26]::before,[data-x26]::after){animation:none!important}
 
 @media(min-width:681px) and (max-width:980px){
  html:not(.atv-tv) .top:has(.x26-nav){padding-inline:12px;gap:10px}

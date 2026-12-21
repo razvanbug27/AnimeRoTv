@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="100" viewBox="0 0 900 100" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="gold" x2=".35" y2="1"><stop stop-color="#ffed92"/><stop offset=".35" stop-color="#fff5c3"/><stop offset=".58" stop-color="#ffa722"/><stop offset=".83" stop-color="#ffdf64"/><stop offset="1" stop-color="#bb560a"/></linearGradient>
+  <linearGradient id="ice" x2=".25" y2="1"><stop stop-color="white"/><stop offset=".55" stop-color="#86eeff"/><stop offset=".8" stop-color="#388bea"/><stop offset="1" stop-color="#aaffff"/></linearGradient>
+  <radialGradient id="red" cx=".32" cy=".2" r=".82"><stop stop-color="#ff8281"/><stop offset=".38" stop-color="#fb1e39"/><stop offset="1" stop-color="#920020"/></radialGradient>
+  <linearGradient id="fur" x2="0" y2="1"><stop stop-color="white"/><stop offset=".6" stop-color="#fffaff"/><stop offset="1" stop-color="#a4c4e5"/></linearGradient>
+  <g id="coin"><circle cx="50" cy="50" r="46" stroke="url(#gold)" stroke-width="7" fill="#510f22"/><circle cx="50" cy="50" r="39" fill="url(#red)"/></g>
+  <path id="antler" d="M37 45Q14 32 23 14M21 25L12 21M28 34L34 20" fill="none" stroke="url(#gold)" stroke-width="7"/>
+  <path id="star" d="M50 3L64 32 97 38 73 60 79 94 50 78 21 94 27 60 3 38 36 32Z"/>
+ </defs>
+ <!-- Hat -->
+ <g stroke="#83112a" stroke-width="2">
+  <path d="M9 67Q13 27 39 15Q64 2 88 43L77 50Q68 39 59 39L73 68Z" fill="url(#red)"/>
+  <path d="M17 51Q29 19 52 18Q34 25 29 47Z" fill="#ff7f77" stroke="none"/>
+  <path d="M11 60Q36 53 69 60C84 61 81 86 68 84Q39 80 13 85C0 86 -1 64 11 60Z" fill="url(#fur)" stroke="#ffe8df"/>
+  <circle cx="84" cy="48" r="14" fill="url(#fur)" stroke="#fff"/>
+ </g>
+ <!-- Ice crown -->
+ <g transform="translate(100)" fill="url(#ice)" stroke="#efffff" stroke-width="3">
+  <path d="M5 32L26 48 24 22 40 40 50 7 60 40 76 22 74 48 95 32 84 78Q50 69 16 78Z"/>
+  <path d="M15 81Q50 72 85 81" fill="none" stroke-width="7"/>
+  <path d="M50 32L62 52 50 70 38 52Z" fill="#1856bd"/><path d="M50 36L59 52H41Z" fill="#72ffff" stroke="none"/>
+ </g>
+ <g transform="translate(200)">
+  <use href="#coin"/><use href="#antler"/><use href="#antler" transform="translate(100) scale(-1 1)"/>
+  <path d="M33 44L14 38Q16 54 32 55Q33 78 50 83Q67 78 68 55Q84 54 86 38L67 44Q50 31 33 44" fill="url(#gold)"/>
+  <circle cx="41" cy="55" r="4"/><circle cx="59" cy="55" r="4"/><ellipse cx="50" cy="70" rx="8" ry="6" fill="#c10c28"/>
+ </g>
+ <g transform="translate(300)">
+  <path d="M50 35C-4 35 21 -20 50 29C79 -20 104 35 50 35Z" fill="none" stroke="url(#gold)" stroke-width="9"/>
+  <rect x="13" y="34" width="74" height="58" rx="6" fill="url(#red)" stroke="#ffe67e" stroke-width="4"/>
+  <rect x="5" y="29" width="90" height="20" rx="5" fill="#fc173c" stroke="#fff4c0" stroke-width="3"/>
+  <path d="M42 28H58V94H42Z" fill="url(#gold)"/>
+ </g>
+ <g transform="translate(400)">
+  <use href="#star" fill="url(#gold)" stroke="#fff0b0" stroke-width="3"/>
+  <path d="M50 4V53L5 38 36 33ZM50 53L77 91 50 77 22 92Z" fill="#fff3ac"/>
+  <path d="M50 28L56 46 73 52 56 58 50 76 44 58 27 52 44 46Z" fill="#fff"/>
+ </g>
+ <g transform="translate(500)">
+  <circle cx="50" cy="15" r="10" stroke="#ffdc70" stroke-width="5" fill="none"/>
+  <rect x="34" y="14" width="32" height="18" rx="4" fill="url(#gold)"/>
+  <circle cx="50" cy="59" r="38" fill="url(#red)" stroke="#ffdc70" stroke-width="4"/>
+  <path d="M50 32L57 52 77 59 57 66 50 86 43 66 23 59 43 52Z" fill="url(#gold)"/>
+ </g>
+ <g transform="translate(600)" stroke="url(#gold)" stroke-width="5">
+  <path d="M17 52V22H34V52M7 21H41" fill="#9d123a"/>
+  <path d="M8 77V43H50V14H88V77ZM43 12H95" fill="url(#red)"/>
+  <path fill="#a5faff" d="M59 24H78V45H59Z"/>
+  <circle cx="24" cy="79" r="12" fill="#161c39"/><circle cx="68" cy="75" r="19" fill="#171833"/><circle cx="68" cy="75" r="5" fill="#ffffcd"/>
+ </g>
+ <g transform="translate(700)">
+  <use href="#coin"/>
+  <path d="M45 51C45 22 18 22 18 51S45 80 45 51ZM80 38C75 23 55 25 55 51S80 81 80 61V53H72" stroke="#fff5bc" stroke-width="9" fill="none"/>
+ </g>
+ <g transform="translate(800)">
+  <use href="#coin"/>
+  <path d="M14 34L35 48 50 21 65 48 86 34 76 71H24Z" fill="url(#gold)" stroke="#fff5c5" stroke-width="3"/>
+  <path d="M50 42L58 53 50 64 42 53Z" fill="url(#red)"/>
+ </g>
+</svg>
