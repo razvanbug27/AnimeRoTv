@@ -630,9 +630,9 @@ body.atv-intro-open>header,body.atv-intro-open>main,body.atv-intro-open>footer,b
 // Play once per full page opening, never on internal navigation.
 window.atvStartupDone=new Promise(resolve=>{
  const overlay=document.getElementById('atvStartup'),hint=document.getElementById('introSoundHint');
- if(!overlay||matchMedia('(prefers-reduced-motion: reduce)').matches||(document.documentElement.classList.contains('atv-tv')&&new URLSearchParams(location.search).get('nativeIntro')==='1')){resolve();return}
+ if(!overlay||(document.documentElement.classList.contains('atv-tv')&&new URLSearchParams(location.search).get('nativeIntro')==='1')){resolve();return}
  const v=document.createElement('video');
- let done=false,timer,attempt=0;
+ let done=false,timer;
  function finish(){
   if(done)return;
   done=true;clearTimeout(timer);v.pause();v.remove();overlay.hidden=true;
@@ -640,34 +640,31 @@ window.atvStartupDone=new Promise(resolve=>{
   overlay.removeEventListener('click',gesture);document.removeEventListener('keydown',onKey,true);resolve();
  }
  function arm(ms){clearTimeout(timer);timer=setTimeout(finish,ms)}
- async function play(muted){
+ function gesture(){
   if(done)return;
-  const token=++attempt;v.muted=muted;
-  try{await v.play();if(!done&&token===attempt){hint.textContent='Atinge pentru sunet';hint.hidden=!muted}}
-  catch(e){
-   if(done||token!==attempt)return;
-   if(!muted)return play(true);
-   hint.textContent='Atinge pentru a porni intro-ul';hint.hidden=false;arm(15000);
-  }
+  if(v.paused){v.play().catch(()=>{});return}
+  v.muted=false;hint.hidden=true;
  }
- function gesture(){if(v.muted||v.paused)play(false)}
  function onKey(e){
-  e.stopImmediatePropagation();
   if(e.key==='Escape'){e.preventDefault();finish()}
   else if(e.key==='Enter'||e.key===' '){e.preventDefault();gesture()}
-  else if(e.key==='Tab'||e.key.startsWith('Arrow'))e.preventDefault();
  }
- overlay.hidden=false;document.body.classList.add('atv-intro-open');overlay.focus({preventScroll:true});
+ overlay.hidden=false;document.body.classList.add('atv-intro-open');
  overlay.addEventListener('click',gesture);document.addEventListener('keydown',onKey,true);
- hint.style.zIndex='8';hint.hidden=true;
- v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
+ hint.style.zIndex='8';hint.textContent='Atinge pentru sunet';hint.hidden=true;
+ v.playsInline=true;v.setAttribute('playsinline','');
+ v.autoplay=true;v.setAttribute('autoplay','');
+ v.defaultMuted=true;v.muted=true;v.setAttribute('muted','');
+ v.preload='auto';
  v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:7';
  v.setAttribute('aria-label','Introducere AnimeRoTv de Crăciun');
  v.addEventListener('ended',finish,{once:true});
  v.addEventListener('error',finish,{once:true});
- v.addEventListener('playing',()=>{if(!done)arm(20000)});
- overlay.append(v);v.src='./assets/AnimeRoTv-Intro-Craciun-fara-watermark.mov?v=20261221';
- arm(15000);play(false);
+ v.addEventListener('playing',()=>{if(!done){hint.hidden=false;arm(20000)}});
+ overlay.append(v);
+ v.src='./assets/AnimeRoTv-Intro-Craciun-fara-watermark.mov?v=autoplay2';
+ arm(16000);
+ v.play().catch(()=>{if(!done){hint.textContent='Atinge pentru a porni intro-ul';hint.hidden=false;arm(6000)}});
 });
 </script>
 <canvas class="xmas-snow" id="xmasSnow" aria-hidden="true"></canvas>
