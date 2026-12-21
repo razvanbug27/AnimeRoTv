@@ -236,12 +236,16 @@ function refresh(){
 }
 async function card(){
  const p=player();if(!p)return;
+ const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const preview=ios?window.open('','_blank'):null;
+ if(preview){preview.document.title='Amintire de Crăciun';preview.document.body.style.cssText='background:#100818;color:white;font:16px sans-serif;text-align:center;padding:24px';preview.document.body.textContent='Se pregătește imaginea…';}
+
  const s=state(read(p.id)),badge=gifts[s.wear];
- if(!s.points)return;
+ if(!s.points){if(preview)preview.close();return;}
  const image=new Image();image.src='./assets/christmas-2026.webp';
  try{
   await image.decode();
-  if(p.id!==activeProfileId)return;
+  if(p.id!==activeProfileId){if(preview)preview.close();return;}
   const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=728;
   const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0,1200,728);
   const shade=ctx.createLinearGradient(0,0,850,0);
@@ -260,8 +264,20 @@ async function card(){
   line(p.name,316,68);line(badge?badge[0]:'Bradul meu de Crăciun',389,43,'#ffdf95');
   line(s.points+' puncte  •  '+s.unlocked+'/8 decorațiuni',464,28);
   line('anime-ro-tv.web.app',638,24,'#f2d9cb');
-  const a=document.createElement('a');a.download='AnimeRoTv-Craciun-2026.png';a.href=canvas.toDataURL();a.click();
- }catch{say('Cardul nu s-a putut salva. Reîncearcă după reîncărcarea paginii.');}
+  const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('PNG')), 'image/png'));
+  const url=URL.createObjectURL(blob);
+  if(ios&&preview){
+   preview.document.body.textContent='';
+   const note=preview.document.createElement('p');note.textContent='Ține apăsat pe imagine și alege „Salvează în Poze” sau folosește Partajare → Salvează în Fișiere.';
+   const img=preview.document.createElement('img');img.src=url;img.alt='Amintire de Crăciun AnimeRoTv';img.style.cssText='display:block;width:100%;max-width:900px;height:auto;margin:20px auto;border-radius:12px';
+   preview.document.body.append(note,img);
+   preview.addEventListener('pagehide',()=>URL.revokeObjectURL(url),{once:true});
+  }else{
+   const a=document.createElement('a');a.download='AnimeRoTv-Craciun-2026.png';a.href=url;document.body.append(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),60000);
+   if(ios) say('Dacă descărcarea nu apare, deschide pagina în Safari și încearcă din nou.');
+  }
+ }catch{if(preview)preview.close();say('Cardul nu s-a putut salva. Reîncearcă după reîncărcarea paginii.');}
 }
 page.addEventListener('click',e=>{
  const a=e.target.closest('a,button');
