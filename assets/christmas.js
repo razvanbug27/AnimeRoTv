@@ -82,7 +82,14 @@ const profileLink=document.createElement('a');
 profileLink.href=ATVWebRoutes.href('craciun');
 profileLink.dataset.atvRoute='craciun';
 document.querySelector('#atvWebProfile .atv-settings-nav').prepend(profileLink);
-const navs=[...document.querySelectorAll('.top nav a[data-atv-route="home"],.bottom-nav a[data-atv-route="home"]')].map(link=>[link,link.innerHTML]);
+const navs=[...document.querySelectorAll('.top nav a[data-atv-route="home"],.bottom-nav a[data-atv-route="home"]')].map(home=>{
+ const event=document.createElement('a');
+ event.dataset.atvRoute='craciun';
+ event.href=ATVWebRoutes.href('craciun');
+ event.className='x26-nav';
+ event.innerHTML='<b aria-hidden="true">🎄</b> Crăciun';
+ return {home,event};
+});
 const signs={
  gift:['🎁','Deschide cadoul zilei','Deschide cadoul'],
  save:['♡','Salvează un anime în Lista mea','Alege un anime','catalog'],
@@ -103,15 +110,12 @@ let currentDay,signature='',openSocial='',owner=null;
 const view=()=>document.documentElement.dataset.webView;
 function navigation(d){
  const festive=active(d);
- for(const [a,old] of navs){
-  const mobile=!!a.closest('.bottom-nav');
-  const route=festive?'craciun':'home';
-  a.dataset.atvRoute=route;a.href=ATVWebRoutes.href(route);
-  a.innerHTML=festive?'<b aria-hidden="true">🎄</b> '+(mobile?'Crăciun':'<span>Event</span> Crăciun'):old;
-  a.classList.toggle('x26-nav',festive);
-  const selected=view()===(festive?'christmas':'home');
-  a.classList.toggle('active',selected);
-  if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ for(const {home,event} of navs){
+  if(!festive){event.remove();continue;}
+  if(!event.isConnected)home.after(event);
+  const selected=view()==='christmas';
+  event.classList.toggle('active',selected);
+  if(selected)event.setAttribute('aria-current','page');else event.removeAttribute('aria-current');
  }
 }
 function say(message){

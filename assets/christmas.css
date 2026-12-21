@@ -142,7 +142,7 @@ html:is(.atv-reduce-motion,.atv-economy) :is(#craciun *,[data-x26],[data-x26]::b
  html:not(.atv-tv) .top:has(.x26-nav){padding-inline:12px;gap:10px}
  html:not(.atv-tv) .top:has(.x26-nav) .logo{min-width:80px;max-width:140px}
  html:not(.atv-tv) .top:has(.x26-nav) nav{gap:9px}
- html:not(.atv-tv) .top:has(.x26-nav) .profile-name,html:not(.atv-tv) .top .x26-nav span{display:none}
+ html:not(.atv-tv) .top:has(.x26-nav) .profile-name{display:none}
  html:not(.atv-tv) .top:has(.x26-nav) .profile-switch{padding:3px;flex-shrink:0}
  html:not(.atv-tv) .top:has(.x26-nav) .search{min-width:88px}
 }
@@ -151,4 +151,14 @@ html:is(.atv-reduce-motion,.atv-economy) :is(#craciun *,[data-x26],[data-x26]::b
 }
 @media(max-width:640px){
  .x26-panel .x26-slots,.x26-panel>small{order:1}
+}
+
+@media(max-width:680px){
+ html:not(.atv-tv) body .bottom-nav:has(.x26-nav){display:grid;grid-template-columns:1fr 1.12fr 1.08fr 1.17fr .9fr 1.25fr;column-gap:0}
+ html:not(.atv-tv) body .bottom-nav:has(.x26-nav) a{font-size:clamp(9px,2.6vw,11px);padding-inline:0}
+}
+@media(min-width:681px) and (max-width:780px){
+ html:not(.atv-tv) .top:has(.x26-nav) nav{gap:7px}
+ html:not(.atv-tv) .top:has(.x26-nav) nav a{font-size:11px}
+ html:not(.atv-tv) .top:has(.x26-nav){gap:6px;padding-inline:8px}
 }
