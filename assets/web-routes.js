@@ -2,6 +2,7 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.ATVWebRoutes=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
 'use strict';
 const pages=Object.freeze({
+ craciun:{file:'craciun.html',title:'Crăciun 2026',group:'christmas',private:true},
  home:{file:'index.html',title:'Acasă',group:'home'},
  catalog:{file:'catalog.html',title:'Catalog anime',group:'catalog'},
  seriale:{file:'anime.html',title:'Seriale anime',group:'catalog'},

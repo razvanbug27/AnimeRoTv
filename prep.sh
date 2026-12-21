@@ -5,6 +5,7 @@ cd "$(dirname "$0")"
 mkdir -p public
 cp -r index.html tv.html tv.css premium.css anime.json video-sources.json manifest.webmanifest sw.js icon.svg animerotv-icon.webp robots.txt sitemap.xml sitemap.txt googleb421855ada6b6390.html googleb85cd770f0dd3f43.html assets subtitles public/
 node scripts/web-routes.test.cjs
+node scripts/christmas.test.cjs
 node scripts/stage-web-routes.cjs public
 python3 scripts/stage_dragon_ball.py
 node scripts/dragon-ball.test.cjs

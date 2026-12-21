@@ -1,5 +1,5 @@
-const CACHE='animetvro-shell-v112';
-const SHELL=['./assets/holiday-fir.css?v=3','./assets/fir-red-silver.webp','./assets/fir-garland.webp','./assets/fir-sprig.webp','./','./index.html','./tv.html','./tv.css?v=78','./premium.css?v=54','./assets/web-aesthetic.css?v=8','./assets/web-routes.js?v=2','./assets/sync-schema.js?v=1','./assets/sync-qr.js?v=2','./assets/sync-local-transfer.js?v=1','./assets/sync-client.js?v=11','./assets/sync-web.css?v=5','./manifest.webmanifest','./icon.svg','./animerotv-icon.webp','./assets/xmas-intro.mp3','./assets/animerotv-christmas-logo.svg','./assets/IMG_8379.gif','./assets/christmas-fir-corner.webp','./assets/sync-logo-hd.png','./assets/sync-oniko-hd.png'];
+const CACHE='animetvro-shell-v113';
+const SHELL=['./assets/holiday-fir.css?v=3','./assets/fir-red-silver.webp','./assets/fir-garland.webp','./assets/fir-sprig.webp','./','./index.html','./tv.html','./tv.css?v=78','./premium.css?v=54','./assets/web-aesthetic.css?v=8','./assets/web-routes.js?v=3','./assets/christmas.js?v=1','./assets/christmas.css?v=1','./assets/christmas-2026.webp','./assets/sync-schema.js?v=1','./assets/sync-qr.js?v=2','./assets/sync-local-transfer.js?v=1','./assets/sync-client.js?v=11','./assets/sync-web.css?v=5','./manifest.webmanifest','./icon.svg','./animerotv-icon.webp','./assets/xmas-intro.mp3','./assets/animerotv-christmas-logo.svg','./assets/IMG_8379.gif','./assets/christmas-fir-corner.webp','./assets/sync-logo-hd.png','./assets/sync-oniko-hd.png'];
 const inScope=url=>url.href.startsWith(self.registration.scope);
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(async cache=>{
@@ -17,7 +17,7 @@ self.addEventListener('fetch',event=>{
  if(req.headers.has('range')||/\.(mp4|mov|webm|mp3)$/i.test(url.pathname))return;
  const tvEntry=url.pathname===new URL('./tv.html',self.registration.scope).pathname;
  const indexEntry=url.pathname===new URL('./index.html',self.registration.scope).pathname||url.pathname===new URL('./',self.registration.scope).pathname;
- const routeEntry=['anime','catalog','filme','disponibile','cautare','lista-mea','setari','profil','asistenta','radio','sync'].some(p=>url.pathname===new URL('./'+p+'.html',self.registration.scope).pathname);
+ const routeEntry=['craciun','anime','catalog','filme','disponibile','cautare','lista-mea','setari','profil','asistenta','radio','sync'].some(p=>url.pathname===new URL('./'+p+'.html',self.registration.scope).pathname);
  if(routeEntry&&req.mode==='navigate'){event.respondWith((async()=>{try{return await fetch(req,{cache:'no-store'})}catch(_){return (await caches.match('./index.html',{cacheName:CACHE}))||Response.error()}})());return;}
  if(tvEntry||indexEntry){
   const key=tvEntry?'./tv.html':'./index.html';

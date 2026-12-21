@@ -2186,7 +2186,7 @@ function renderSimilarAnime(current){
 }
 function markKey(id,s,e){return id+':'+s+':'+e}
 function episodeWatched(id,s,e){return episodeMarks[markKey(id,s,e)]===true}
-function markEpisode(id,s,e,on){const key=markKey(id,s,e);if(on)episodeMarks[key]=true;else delete episodeMarks[key];writeLocal(profileKey(MARKS_KEY),episodeMarks);renderProfileStats();renderHomeShelves()}
+function markEpisode(id,s,e,on){const key=markKey(id,s,e);if(on)episodeMarks[key]=true;else delete episodeMarks[key];if(writeLocal(profileKey(MARKS_KEY),episodeMarks)&&on)window.atvChristmas?.update('mark');renderProfileStats();renderHomeShelves()}
 function hasMarks(id){return Object.keys(episodeMarks).some(k=>k.startsWith(id+':')&&episodeMarks[k]===true)}
 function libraryFilter(a){return libraryMode==='all'||(libraryMode==='following'&&Number(a.nextAiringEpisode?.airingAt)>Date.now()/1000)||(libraryMode==='watched'&&hasMarks(a.id))}
 
@@ -2213,6 +2213,9 @@ function renderRecentSearches(){
 
 
 const ACHIEVEMENT_KEY='animetvro-achievements-v1';
+function christmasAchievements(ids){
+ return Array.isArray(ids)?[...new Set(ids.filter(k=>typeof k==='string'&&/^x26_(?:day_(?:[0-9]|1[0-9]|20)_[1-7]|tree_[0-9]{1,3}|pin_[0-8]|og|legend)$/.test(k)))].slice(0,25):[];
+}
 // Stable IDs keep already unlocked and synced achievements compatible.
 const achievementDefs=[
  ['welcome','🌸','Bun venit!','Creează un profil.',x=>1,1],
@@ -2253,7 +2256,7 @@ function renderAchievements(){
  const metrics=achievementMetrics(profile,favorites,episodeMarks,[...Object.values(favoriteMedia||{}),...fallback,...homeAnime,...anime],homeLayout,cleanHomeLayout([]),librarySort);
  const progress=new Map(defs.map(d=>[d[0],Math.max(0,Math.min(d[5],d[4](metrics)))]));
  const unlocked=defs.filter(d=>!earned.has(d[0])&&progress.get(d[0])>=d[5]);unlocked.forEach(d=>earned.add(d[0]));
- if(unlocked.length)writeLocal(profileKey(ACHIEVEMENT_KEY,id),[...earned]);
+ if(unlocked.length)writeLocal(profileKey(ACHIEVEMENT_KEY,id),[...earned,...christmasAchievements(prior)]);
  if(achievementProfile===id&&unlocked.length&&!ATV_TV_MODE&&$('#profiles').hidden){const toast=$('#achievementToast');$('#achievementToastText').textContent=unlocked.map(d=>d[2]).join(' · ');toast.hidden=false;clearTimeout(achievementTimer);achievementTimer=setTimeout(()=>toast.hidden=true,5500)}
  achievementProfile=id;
  const count=defs.filter(d=>earned.has(d[0])).length,filter=ATV_TV_MODE?'all':achievementFilter;
@@ -2281,7 +2284,7 @@ $('#connectAchievements').onclick=()=>{$('#atvConnectMenu').close()};
 $('#profileAchievementsLink').onclick=()=>{hideProfiles();if(window.atvWebNavigate)window.atvWebNavigate('profileAchievements');else $('#profileAchievements').scrollIntoView({block:'start'});};
 
 function renderProfileStats(){
- window.atvRefreshProfilePage?.();window.atvRefreshWebSettings?.();renderAchievements();
+ window.atvRefreshProfilePage?.();window.atvRefreshWebSettings?.();renderAchievements();window.atvChristmas?.refresh();
  const root=$('#statsSummary');if(!root)return;root.replaceChildren();
  const m=Math.floor(playSeconds/60),marked=Object.values(episodeMarks).filter(x=>x===true).length;
  for(const [value,label] of [[Math.floor(m/60)+' h '+(m%60)+' min','Timp măsurat'],[String(marked),'Episoade marcate'],[String(favorites.length),'Favorite']]){
@@ -2796,7 +2799,7 @@ function setupWebRoutes(){
    link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
   }
   if(scroll){const target=document.getElementById(name);if(['atvWebPlaybackSettings','atvWebAccessibility','profileAchievements','profileStats','serviceStatus','homeCustomize','colinde','genres','continueWatching','homeShelves','atvRecentEpisodes'].includes(name)||/^atv-shelf-\d+$/.test(name)){requestAnimationFrame(()=>target?.scrollIntoView({block:'start',behavior:'auto'}));}else focusTop();}
-  atvWebQuickLinks();return true;
+  atvWebQuickLinks();window.atvChristmas?.route(name);return true;
  }
  function navigate(name,{reset=true,scroll=true,replace=false}={}){
   if(!groupFor(name))return false;
@@ -2848,7 +2851,7 @@ function atvListFeedback(id,saved){
  if(!toast){toast=document.createElement('div');toast.id='atvListToast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.append(toast);}
  const title=allKnownAnime().find(a=>a.id===id);toast.replaceChildren();const icon=document.createElement('span');icon.innerHTML=atvBookmarkIcon(saved);const msg=document.createElement('span');msg.textContent=(saved?'Adăugat în lista mea':'Eliminat din lista mea')+(title?' · '+titleOf(title):'');toast.append(icon,msg);toast.hidden=false;clearTimeout(atvListToastTimer);atvListToastTimer=setTimeout(()=>{toast.hidden=true;},2400);
 }
-function toggleFavorite(id){if(!CURATED_IDS.has(id)||!ageAllowed(id))return;const active=document.activeElement,webBookmark=active?.matches('.atv-quick-bookmark')?active:null,webArea=webBookmark?.closest('.shelf-row,.grid'),webAreaId=webArea?.id,webShelf=webArea?.closest('.home-shelf')?.querySelector('h2')?.textContent;const exists=favorites.includes(id);if(exists){favorites=favorites.filter(x=>x!==id);delete favoriteMedia[id]}else{const a=allKnownAnime().find(x=>x.id===id);favorites=[...favorites,id];if(a)favoriteMedia[id]={id:a.id,idMal:a.idMal,title:a.title,synonyms:a.synonyms,description:a.description,coverImage:a.coverImage,bannerImage:a.bannerImage,genres:a.genres,episodes:a.episodes,seasonYear:a.seasonYear,averageScore:a.averageScore,nextAiringEpisode:a.nextAiringEpisode,trailer:a.trailer}}writeLocal(profileKey(FAV_KEY),favorites);writeLocal(profileKey(FAV_MEDIA_KEY),favoriteMedia);render();atvListFeedback(id,!exists);if(webBookmark&&!webBookmark.isConnected){const row=webAreaId?document.getElementById(webAreaId):[...document.querySelectorAll('.home-shelf')].find(x=>x.querySelector('h2')?.textContent===webShelf)?.querySelector('.shelf-row');const target=row?.querySelector('[data-list-id="'+id+'"]')||row?.querySelector('.atv-quick-bookmark')||(webAreaId==='favgrid'?$('#libraryAll'):null);target?.focus({preventScroll:true});}}
+function toggleFavorite(id){if(!CURATED_IDS.has(id)||!ageAllowed(id))return;const active=document.activeElement,webBookmark=active?.matches('.atv-quick-bookmark')?active:null,webArea=webBookmark?.closest('.shelf-row,.grid'),webAreaId=webArea?.id,webShelf=webArea?.closest('.home-shelf')?.querySelector('h2')?.textContent;const exists=favorites.includes(id);if(exists){favorites=favorites.filter(x=>x!==id);delete favoriteMedia[id]}else{const a=allKnownAnime().find(x=>x.id===id);favorites=[...favorites,id];if(a)favoriteMedia[id]={id:a.id,idMal:a.idMal,title:a.title,synonyms:a.synonyms,description:a.description,coverImage:a.coverImage,bannerImage:a.bannerImage,genres:a.genres,episodes:a.episodes,seasonYear:a.seasonYear,averageScore:a.averageScore,nextAiringEpisode:a.nextAiringEpisode,trailer:a.trailer}}if(writeLocal(profileKey(FAV_KEY),favorites)&&!exists)window.atvChristmas?.update('save');writeLocal(profileKey(FAV_MEDIA_KEY),favoriteMedia);render();atvListFeedback(id,!exists);if(webBookmark&&!webBookmark.isConnected){const row=webAreaId?document.getElementById(webAreaId):[...document.querySelectorAll('.home-shelf')].find(x=>x.querySelector('h2')?.textContent===webShelf)?.querySelector('.shelf-row');const target=row?.querySelector('[data-list-id="'+id+'"]')||row?.querySelector('.atv-quick-bookmark')||(webAreaId==='favgrid'?$('#libraryAll'):null);target?.focus({preventScroll:true});}}
 
 /* Configurare: adăugați numai videoclipuri autorizate. Cheile sunt ID-uri AniList.
 Exemplu: 123: [{number:1,kind:'mp4',url:'https://example.com/episode.mp4'}] */
@@ -3581,12 +3584,12 @@ function initATVPlayer(a,resume=null){
 let atvWebDetailReturn=null,atvTvDetailReturn=null;
 function openDetails(id,resume=null){
  if(!CURATED_IDS.has(id)||!ageAllowed(id))return;
- const a=allKnownAnime().find(x=>x.id===id)||resume?.anime||watchHistory.find(x=>x.id===id)?.anime;if(!a)return;if(!$('#modal').classList.contains('open')){if(ATV_TV_MODE)atvTvDetailReturn={node:document.activeElement,card:tvRememberCardFocus(),profile:activeProfileId,scroll:window.scrollY};else atvWebDetailReturn={node:document.activeElement,id,scroll:window.scrollY};}if(search.trim())rememberSearch(search);if(isMiniPlayer())closeModal();disposeATVPlayback();const t=titleOf(a);
+ const a=allKnownAnime().find(x=>x.id===id)||resume?.anime||watchHistory.find(x=>x.id===id)?.anime;if(!a)return;window.atvChristmas?.update('discover');if(!$('#modal').classList.contains('open')){if(ATV_TV_MODE)atvTvDetailReturn={node:document.activeElement,card:tvRememberCardFocus(),profile:activeProfileId,scroll:window.scrollY};else atvWebDetailReturn={node:document.activeElement,id,scroll:window.scrollY};}if(search.trim())rememberSearch(search);if(isMiniPlayer())closeModal();disposeATVPlayback();const t=titleOf(a);
  const status={FINISHED:'Finalizat',RELEASING:'În difuzare',NOT_YET_RELEASED:'În curând',CANCELLED:'Anulat',HIATUS:'Pauză'}[a.status]||'';
  $('#detailBody').innerHTML=`<div class="cinema-detail cinema-showcase"><div class="cinema-showcase-nav" aria-label="Navigare AnimeRoTV"><button type="button" data-detail-nav="home" class="showcase-brand"><img src="./assets/animerotv-christmas-logo.svg?v=20261130-2" alt="AnimeRoTV"></button><div class="showcase-links"><button type="button" data-detail-nav="home">⌂ Acasă</button><button type="button" class="showcase-current" aria-current="page" data-detail-nav="series">▷ Anime</button><button type="button" data-detail-nav="movies">Filme</button><button type="button" data-detail-nav="favorites">Lista mea</button><button type="button" data-detail-nav="search">⌕ Căutare</button></div><button type="button" class="showcase-profile" data-detail-nav="profile" aria-label="Profil">Profil</button></div><header class="cinema-hero"><div class="cinema-hero-art" id="cinemaHeroArt"></div><div class="cinema-copy"><h2 id="cinemaTitleLogo">${escapeHTML(t)}</h2><div class="cinema-meta">${a.averageScore?'<span class="score">★ '+(a.averageScore/10).toFixed(1)+'</span>':''}${status?'<span class="status">'+status+'</span>':''}<span>${a.format==='MOVIE'?'Film':'TV'}</span><span>${a.seasonYear||'—'}</span><span id="showcaseSeasonMeta">${a.format==='MOVIE'?'': 'Sezonul 1'}</span><span>${a.format==='MOVIE'?(a.duration?a.duration+' min':'Film'):(a.episodes||'?')+' episoade'}</span>${ATV_AGE[a.id]?'<span class="showcase-age">+'+ATV_AGE[a.id]+'</span>':''}<span>${escapeHTML(genresRO(a.genres||[]))}</span></div><p id="detailDescription">${escapeHTML(atvDescriptionRO(a))}</p><div class="cinema-actions"><button type="button" class="btn primary" id="cinemaHeroPlay" disabled>▶ Redă episodul</button><button type="button" class="btn ghost" id="cinemaFavorite">${atvBookmarkIcon(favorites.includes(a.id))}<span>${atvListLabel(favorites.includes(a.id))}</span></button></div></div></header>${renderATVPlayer(a)}<footer class="atv-detail-credit"><a href="https://taizen.moe/" target="_blank" rel="noopener noreferrer">Data from Taizen</a> · Logo-urile aparțin titularilor de drepturi.</footer></div>`;
  atvTitleLogo($('#cinemaTitleLogo'),a,t);
  const banner=atvSafeURL(a.bannerImage||a.coverImage?.extraLarge||a.coverImage?.large);if(banner)$('#cinemaHeroArt').style.backgroundImage='url('+JSON.stringify(banner)+')';
- $('#detailBody').querySelectorAll('[data-detail-nav]').forEach(btn=>{btn.onclick=()=>{const dest=btn.dataset.detailNav;closeModal();if(dest==='profile'){if(!ATV_TV_MODE&&window.atvWebNavigate)window.atvWebNavigate('profil');else $('#profileSwitch')?.click();return}if(dest==='search'){const searchBox=$('#search');if(ATV_TV_MODE)$('#tvSearch')?.click();searchBox?.focus();return}const link=dest==='series'?$('#navSeries'):dest==='movies'?$('#navMovies'):document.querySelector('.top nav a[data-atv-route="'+dest+'"],.top nav a[href="#'+dest+'"]');link?.click();};});
+ $('#detailBody').querySelectorAll('[data-detail-nav]').forEach(btn=>{btn.onclick=()=>{const dest=btn.dataset.detailNav;closeModal();if(dest==='home'&&!ATV_TV_MODE&&window.atvWebNavigate){window.atvWebNavigate('home');return}if(dest==='profile'){if(!ATV_TV_MODE&&window.atvWebNavigate)window.atvWebNavigate('profil');else $('#profileSwitch')?.click();return}if(dest==='search'){const searchBox=$('#search');if(ATV_TV_MODE)$('#tvSearch')?.click();searchBox?.focus();return}const link=dest==='series'?$('#navSeries'):dest==='movies'?$('#navMovies'):document.querySelector('.top nav a[data-atv-route="'+dest+'"],.top nav a[href="#'+dest+'"]');link?.click();};});
  const profileName=$('#profileSwitch .profile-name')?.textContent;if(profileName)$('#detailBody .showcase-profile').textContent=profileName;
  $('#cinemaFavorite').setAttribute('aria-pressed',String(favorites.includes(a.id)));if(ATV_TV_MODE)$('#cinemaFavorite').setAttribute('aria-label',favorites.includes(a.id)?'Elimină din lista mea':'Adaugă în lista mea');$('#cinemaFavorite').onclick=()=>{toggleFavorite(a.id);const b=$('#cinemaFavorite');b.innerHTML=atvBookmarkIcon(favorites.includes(a.id))+'<span>'+atvListLabel(favorites.includes(a.id))+'</span>';b.setAttribute('aria-pressed',String(favorites.includes(a.id)));if(ATV_TV_MODE)b.setAttribute('aria-label',favorites.includes(a.id)?'Elimină din lista mea':'Adaugă în lista mea')};
  if(ATV_TV_MODE)$('#modal').dataset.tvAwaitPlay='1';$('#modal').classList.add('open');document.body.style.overflow='hidden';$('#modal .dialog').scrollTop=0;initATVPlayer(a,resume);renderSimilarAnime(a);if(!ATV_TV_MODE)$('#modal .close')?.focus({preventScroll:true});
@@ -3832,7 +3835,7 @@ function renderProfiles(){
  $('#profileHeading').textContent=firstVisit?'Bine ai venit pe AnimeRoTv! ❄️':formMode?(editingProfile?'Editează profilul':'Adaugă profil'):manage?'Gestionează profilurile':'Cine vizionează?';
  $('#profileSub').textContent=firstVisit?(formMode?'Alege un nume și un avatar pentru profilul tău.':'Te rugăm să îți creezi un profil pentru a continua.'):formMode?'Alege un nume și un avatar.':manage?'Selectează profilul pe care vrei să îl editezi.':'Alege un profil pentru a intra în universul anime.';
  profileMessage();if(formMode)return;grid.replaceChildren();
- for(const p of profiles){const button=document.createElement('button');button.type='button';button.className='profile-card';button.setAttribute('aria-label',(manage?'Editează ':'Intră pe profilul ')+p.name);const avatar=avatarNode(p.avatar);if(manage){const mark=document.createElement('span');mark.className='profile-edit-mark';mark.textContent='✎';avatar.append(mark)}const name=document.createElement('span');name.className='profile-label';name.textContent=p.name+(p.kids?' · Kids':'');button.append(avatar,name);button.onclick=()=>manage?editProfile(p.id):selectProfile(p.id);grid.append(button)}
+ for(const p of profiles){const button=document.createElement('button');button.type='button';button.className='profile-card';button.setAttribute('aria-label',(manage?'Editează ':'Intră pe profilul ')+p.name);const avatar=avatarNode(p.avatar);window.atvChristmas?.styleAvatar(avatar,p.id);if(manage){const mark=document.createElement('span');mark.className='profile-edit-mark';mark.textContent='✎';avatar.append(mark)}const name=document.createElement('span');name.className='profile-label';name.textContent=p.name+(p.kids?' · Kids':'');button.append(avatar,name);button.onclick=()=>manage?editProfile(p.id):selectProfile(p.id);grid.append(button)}
  if(profiles.length<5){const add=document.createElement('button');add.type='button';add.className='profile-card';const art=document.createElement('span');art.className='profile-avatar profile-add';art.textContent='+';const label=document.createElement('span');label.className='profile-label';label.textContent=firstVisit?'Creează-ți profilul':'Adaugă profil';add.setAttribute('aria-label',label.textContent);add.append(art,label);add.onclick=()=>editProfile(null);grid.append(add)}
 }
 function editProfile(id){editingProfile=id;const p=profiles.find(x=>x.id===id);chosenAvatar=p?.avatar??(8+profiles.length%20);profileMode='form';renderProfiles();$('#profileInput').value=p?.name||'';$('#profileKids').checked=p?.kids===true;$('#profileDelete').hidden=!p||profiles.length<=1;$('#profileConfirm').hidden=true;renderAvatarPicker();$('#profileInput').focus()}
@@ -3915,13 +3918,13 @@ function cleanProfileBackup(data){
  const fm={};for(const id of f){const a=backupAnime(data.favoriteMedia?.[id],id);if(a)fm[id]=a}
  const marks={};if(data.episodeMarks&&typeof data.episodeMarks==='object')for(const [k,v] of Object.entries(data.episodeMarks).slice(0,10000)){const n=k.split(':').map(Number);if(v===true&&/^\d+:\d+:\d+$/.test(k)&&backupInt(n[0],1,10000000)&&backupInt(n[1],1,100)&&backupInt(n[2],1,5000))marks[n.join(':')]=true}
  const history=[];if(Array.isArray(data.watchHistory))for(const r of data.watchHistory.slice(0,30)){if(!r||!backupInt(r.id,1,10000000)||!backupInt(r.season,1,100)||!backupInt(r.episode,1,5000)||history.some(x=>x.id===r.id))continue;const a=backupAnime(r.anime,r.id);if(!a)continue;const source=r.kind==='embed'?atvValidEmbed(r.source):atvSafeURL(r.source);const duration=Number.isFinite(r.duration)?Math.max(0,Math.min(86400,r.duration)):0,position=Number.isFinite(r.position)?Math.max(0,Math.min(duration||86400,r.position)):0;history.push({id:r.id,season:r.season,episode:r.episode,anime:a,kind:r.kind==='embed'?'embed':'direct',source:source||'',position,duration,frame:null,thumb:null})}
- return {name,avatar,favorites:f,favoriteMedia:fm,episodeMarks:marks,watchHistory:history};
+ return {name,avatar,favorites:f,favoriteMedia:fm,episodeMarks:marks,watchHistory:history,christmas:christmasAchievements(data.christmas)};
 }
 function exportActiveProfile(){
  const p=profiles.find(x=>x.id===activeProfileId);if(!p)return;
- const payload={format:'AnimeRoTv-profile',version:1,profile:{name:p.name,avatar:p.avatar},favorites,favoriteMedia,episodeMarks,watchHistory:watchHistory.map(x=>({...x,frame:null,thumb:null}))};
+ const payload={format:'AnimeRoTv-profile',version:1,christmas:christmasAchievements(readLocal(profileKey(ACHIEVEMENT_KEY),[])),profile:{name:p.name,avatar:p.avatar},favorites,favoriteMedia,episodeMarks,watchHistory:watchHistory.map(x=>({...x,frame:null,thumb:null}))};
  const clean=cleanProfileBackup(payload);
- const file={format:'AnimeRoTv-profile',version:1,exportedAt:new Date().toISOString(),profile:{name:clean.name,avatar:clean.avatar},favorites:clean.favorites,favoriteMedia:clean.favoriteMedia,episodeMarks:clean.episodeMarks,watchHistory:clean.watchHistory};
+ const file={format:'AnimeRoTv-profile',version:1,christmas:clean.christmas,exportedAt:new Date().toISOString(),profile:{name:clean.name,avatar:clean.avatar},favorites:clean.favorites,favoriteMedia:clean.favoriteMedia,episodeMarks:clean.episodeMarks,watchHistory:clean.watchHistory};
  const url=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='AnimeRoTv-profile-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);profileMessage('Backup pregătit pentru profilul '+p.name+'. Păstrează fișierul în siguranță.');
 }
 $('#profileBackup').onclick=exportActiveProfile;
@@ -3932,7 +3935,7 @@ $('#profileBackupFile').addEventListener('change',async e=>{
  try{
  const clean=cleanProfileBackup(JSON.parse(await file.text()));if(profiles.length>=5)throw Error('limit');
  const id='p-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
- const entries=[[FAV_KEY,clean.favorites],[FAV_MEDIA_KEY,clean.favoriteMedia],[MARKS_KEY,clean.episodeMarks],[WATCH_KEY,clean.watchHistory]];
+ const entries=[[FAV_KEY,clean.favorites],[FAV_MEDIA_KEY,clean.favoriteMedia],[MARKS_KEY,clean.episodeMarks],[WATCH_KEY,clean.watchHistory],[ACHIEVEMENT_KEY,clean.christmas]];
  if(!entries.every(([key,value])=>writeLocal(profileKey(key,id),value))){for(const [key] of entries)removeLocal(profileKey(key,id));throw Error('storage')}
  if(!storeProfiles([...profiles,{id,name:clean.name,avatar:clean.avatar}])){for(const [key] of entries)removeLocal(profileKey(key,id));return}
  renderProfiles();profileMessage('Profil importat. Alege '+clean.name+' pentru a-l folosi.');
@@ -4192,8 +4195,10 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
  const shelves=document.getElementById('homeShelves'),radio=document.getElementById('colinde'),custom=document.getElementById('homeCustomize');if(shelves&&radio&&custom){if(ATV_NATIVE_RAIL)shelves.after(custom);else if(document.documentElement.dataset.webView){shelves.after(custom);document.getElementById('continueWatching')?.after(radio);}else shelves.after(radio,custom);}
 })();
 </script>
-<script src="./assets/web-routes.js?v=2"></script>
+<link rel="stylesheet" href="./assets/christmas.css?v=1">
+<script src="./assets/web-routes.js?v=3"></script>
 <script>if(!document.documentElement.classList.contains('atv-tv'))setupWebStreaming();</script>
+<script src="./assets/christmas.js?v=1"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5547cd783df6476a9fb494f7a193c851"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="./assets/sync-web.css?v=5"><script src="./assets/sync-schema.js?v=1"></script><script src="./assets/sync-qr.js?v=2"></script><script src="./assets/sync-local-transfer.js?v=1"></script><script src="./assets/sync-client.js?v=11"></script><script src="./assets/tv-remote.js?v=2"></script>
 <link rel="stylesheet" href="./assets/holiday-fir.css?v=3">
