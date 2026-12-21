@@ -828,7 +828,7 @@ class SharedCatalogActivity : ComponentActivity() {
                 }
                 override fun onPlayerError(error: PlaybackException) { finishTvIntro() }
             })
-            p.setMediaItem(MediaItem.fromUri("asset:///AnimeRoTv_Christmas_Final_No_Voice.mp4"))
+            p.setMediaItem(MediaItem.fromUri("asset:///AnimeRoTv-Intro-Craciun-fara-watermark.mov"))
             p.prepare()
             p.playWhenReady = true
             introHandler.postDelayed(introTimeout, 60000L)
