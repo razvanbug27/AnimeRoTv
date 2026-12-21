@@ -186,7 +186,7 @@ function refresh(){
  if(badge&&p)badge.textContent=(p.kids?'Profil Kids':'Profil local')+(g?' · '+g[0]:'');
  if(view()!=='christmas'){signature='';if(page.firstChild)page.replaceChildren();return;}
  if(!p){signature='';page.innerHTML='<button data-profile>Alege un profil</button>';return;}
- const sig=JSON.stringify([d,p.id,p.name,p.kids,tokens(s),openSocial]);
+ const sig=JSON.stringify([d,p.id,p.name,p.avatar,p.kids,tokens(s),openSocial]);
  if(signature===sig)return;
  signature=sig;
  const was=page.contains(document.activeElement)?document.activeElement.id:'';
@@ -227,57 +227,99 @@ function refresh(){
  const title=i===7?'Profil creat înainte de 21 dec. și o misiune':i===8?'210 puncte și bradul complet':pts+' puncte';
  return '<button id="pin'+i+'" data-wear="'+i+'" aria-pressed="'+(s.wear===i)+'" '+(s.owned[i]?'':'disabled')+'><span class="x26-medal" aria-hidden="true" data-x26="'+type+'"></span><b>'+name+'</b><small>'+(s.owned[i]?(s.wear===i?'✓ Pe profil · Scoate':'Afișează pe profil'):title)+'</small></button>';
  }).join('')}</div>
- <div class="x26-share"><div><h3>Amintire de Crăciun</h3><p>Cardul pentru Discord conține numele profilului, punctele și insigna aleasă. Tu decizi unde îl distribui.</p></div>
- <button id="x26-download" data-card ${s.points?'':'disabled'}>Descarcă PNG</button></div>
+ <div class="x26-share"><div><h3>Amintire de Crăciun</h3><p>Cardul pentru Discord conține numele profilului, avatarul, punctele și insigna aleasă. Tu decizi unde îl distribui.</p></div>
+ <button id="x26-download" data-card>Descarcă PNG</button></div>
  <p class="x26-note">Progresul se păstrează pe acest profil după 10 ianuarie. Folosește <a href="./sync.html" data-sync data-atv-route="sync">Sync</a> sau un backup înainte să ștergi datele browserului.</p>`;
  document.getElementById('x26-name').textContent=p.name+' ›';
  clock();
  if(was)document.getElementById(was)?.focus({preventScroll:true});
 }
-async function card(){
- const p=player();if(!p)return;
- const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- const preview=ios?window.open('','_blank'):null;
- if(preview){preview.document.title='Amintire de Crăciun';preview.document.body.style.cssText='background:#100818;color:white;font:16px sans-serif;text-align:center;padding:24px';preview.document.body.textContent='Se pregătește imaginea…';}
-
- const s=state(read(p.id)),badge=gifts[s.wear];
- if(!s.points){if(preview)preview.close();return;}
- const image=new Image();image.src='./assets/christmas-2026.webp';
+async function cardImage(src){
+ const img=new Image();
+ img.crossOrigin='anonymous';img.referrerPolicy='no-referrer';img.src=src;
+ let timer;
  try{
-  await image.decode();
-  if(p.id!==activeProfileId){if(preview)preview.close();return;}
-  const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=728;
-  const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0,1200,728);
-  const shade=ctx.createLinearGradient(0,0,850,0);
-  shade.addColorStop(0,'#100818f7');shade.addColorStop(.64,'#170c20df');shade.addColorStop(1,'#08061418');
-  ctx.fillStyle=shade;ctx.fillRect(0,0,1200,728);
-  for(const [i,[,mark,,x,y,color]] of orbs.entries()){
-   if(!(s.placed&(1<<i)))continue;
-   ctx.save();ctx.translate(x*12,y*7.28);ctx.textAlign='center';
-   ctx.shadowBlur=14;ctx.shadowColor='#ffc26b';
-   if(i<7){ctx.fillStyle=color;ctx.beginPath();ctx.arc(0,0,24,0,2*Math.PI);ctx.fill();}
-   ctx.font=i===7?'68px serif':'28px serif';ctx.fillStyle='#ffecac';ctx.fillText(mark,0,i===7?22:9);ctx.restore();
+  return await Promise.race([img.decode().then(()=>img),new Promise(resolve=>{timer=setTimeout(()=>resolve(null),5000)})]);
+ }catch{return null}finally{clearTimeout(timer)}
+}
+async function portrait(index){
+ const spec=atvAvatarSpec(index);
+ if(!spec)return null;
+ for(let i=0;i<10&&!spec.cache[spec.key]?.url;i++)await new Promise(r=>setTimeout(r,100));
+ const url=atvFemaleSafeImage(spec.cache[spec.key]?.url);
+ const img=url&&await cardImage(url);
+ if(img){
+  const n=Math.min(img.width,img.height);
+  return [img,(img.width-n)/2,(img.height-n)/4,n,n];
+ }
+ const [,,,row,col]=PROFILE_AVATARS[index];
+ if(spec.female){
+  const pack=document.documentElement.style.getPropertyValue('--atv-female-pack').slice(5,-2);
+  const sheet=pack&&await cardImage(pack);
+  return sheet?[sheet,spec.key%8*160,Math.floor(spec.key/8)*160,160,160]:null;
+ }
+ const hd=readLocal(HD_AVATAR_KEY,null);
+ const sheet=validAvatarHD(hd)&&await cardImage(hd);
+ if(sheet)return [sheet,col*512,row*512,512,512];
+ const strip=await cardImage('./assets/avatars/row-'+row+'.webp');
+ return strip?[strip,col*64,0,64,64]:null;
+}
+async function card(){
+ const current=player();if(!current)return;
+ const p={...current},s=state(read(p.id)),badge=gifts[s.wear];
+ const button=page.querySelector('[data-card]');
+ button.disabled=true;button.textContent='Se pregătește…';
+ try{
+  const [bg,face,icons]=await Promise.all([cardImage('./assets/christmas-card.webp'),portrait(p.avatar),badge&&cardImage('./assets/christmas-accessories.svg')]);
+  if(!bg)throw Error('template');
+  const canvas=document.createElement('canvas');canvas.width=bg.width;canvas.height=bg.height;
+  const c=canvas.getContext('2d');c.drawImage(bg,0,0);c.scale(bg.width/500,bg.width/500);
+  c.textBaseline='middle';c.textAlign='center';
+  function label(value,x,y,size,width,color='#fff'){
+   c.fillStyle=color;
+   do{c.font='bold '+size+'px Arial,sans-serif';size-=.5}while(c.measureText(value).width>width&&size>7);
+   c.fillText(value,x,y,width);
   }
-  ctx.strokeStyle='#ffdf985e';ctx.lineWidth=2;ctx.strokeRect(25,25,1150,678);
-  function line(text,y,size,color='#fff'){ctx.fillStyle=color;ctx.font='bold '+size+'px sans-serif';ctx.fillText(text,78,y,540);}
-  line('AnimeRoTv',120,40,'#ff4964');line('CRĂCIUN  •  2026',178,25,'#ffdf95');
-  line(p.name,316,68);line(badge?badge[0]:'Bradul meu de Crăciun',389,43,'#ffdf95');
-  line(s.points+' puncte  •  '+s.unlocked+'/8 decorațiuni',464,28);
-  line('anime-ro-tv.web.app',638,24,'#f2d9cb');
-  const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('PNG')), 'image/png'));
-  const url=URL.createObjectURL(blob);
-  if(ios&&preview){
-   preview.document.body.textContent='';
-   const note=preview.document.createElement('p');note.textContent='Ține apăsat pe imagine și alege „Salvează în Poze” sau folosește Partajare → Salvează în Fișiere.';
-   const img=preview.document.createElement('img');img.src=url;img.alt='Amintire de Crăciun AnimeRoTv';img.style.cssText='display:block;width:100%;max-width:900px;height:auto;margin:20px auto;border-radius:12px';
-   preview.document.body.append(note,img);
-   preview.addEventListener('pagehide',()=>URL.revokeObjectURL(url),{once:true});
+  function disk(x,y,r,color){
+   c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();
+  }
+  const [emoji,bgColor]=PROFILE_AVATARS[p.avatar]||PROFILE_AVATARS[0];
+  c.save();disk(195,136,29.9,bgColor);c.clip();
+  if(face)c.drawImage(...face,165,106,60,60);
+  else label(atvAvatarSpec(p.avatar)?Array.from(p.name)[0]:emoji,195,137,32,49);
+  c.restore();
+  c.fillStyle='#240409';c.fillRect(233,106,190,24);c.fillRect(282,141,125,18);c.fillRect(216,201,57,20);c.fillRect(348,201,63,20);
+  c.shadowColor='#ef3030';c.shadowBlur=10;
+  label(p.name,328,119,20,184);
+  label(badge?badge[0]:'Crăciun 2026',344,151,13,121,'#fff5cd');
+  label(String(s.points),239,211,19,53);
+  label(s.unlocked+' / '+orbs.length,377,211,18,57);
+  if(s.wear!==7){
+   disk(262,150,14,'#5b0510');
+   if(icons)c.drawImage(icons,s.wear*100,0,100,100,249,137,26,26);
+   else label('❄',262,151,18,23,'#ffe491');
+  }
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+  const now=player();
+  if(!button.isConnected||now?.id!==p.id||now.name!==p.name||now.avatar!==p.avatar)return;
+  if(!blob)throw Error('PNG');
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(blob);
+  link.download='AnimeRoTv-'+p.name.replace(/[^\p{L}\p{N}_-]+/gu,'-')+'-2026.png';
+  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(ios){
+   const preview=new Image();preview.src=canvas.toDataURL();preview.alt='Card de Crăciun pentru '+p.name;
+   preview.style.cssText='display:block;width:100%;height:auto;-webkit-touch-callout:default';
+   const box=document.createElement('div');
+   box.append(preview,'Ține apăsat pe imagine pentru a o salva în Poze sau ');
+   URL.revokeObjectURL(link.href);link.href=preview.src;link.textContent='descarcă fișierul PNG';box.append(link);
+   page.querySelector('.x26-share').after(box);button.hidden=true;
   }else{
-   const a=document.createElement('a');a.download='AnimeRoTv-Craciun-2026.png';a.href=url;document.body.append(a);a.click();a.remove();
-   setTimeout(()=>URL.revokeObjectURL(url),60000);
-   if(ios) say('Dacă descărcarea nu apare, deschide pagina în Safari și încearcă din nou.');
+   document.body.append(link);link.click();link.remove();
+   setTimeout(()=>URL.revokeObjectURL(link.href),60000);
   }
- }catch{if(preview)preview.close();say('Cardul nu s-a putut salva. Reîncearcă după reîncărcarea paginii.');}
+ }catch{say('Cardul nu s-a putut salva. Încearcă din nou.')}
+ finally{button.disabled=false;button.textContent='Descarcă PNG'}
 }
 page.addEventListener('click',e=>{
  const a=e.target.closest('a,button');
