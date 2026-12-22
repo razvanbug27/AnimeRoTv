@@ -1,4 +1,4 @@
-const CACHE='animetvro-shell-v116';
+const CACHE='animetvro-shell-v117';
 const SHELL=['./assets/holiday-fir.css?v=3','./assets/fir-red-silver.webp','./assets/fir-garland.webp','./assets/fir-sprig.webp','./','./index.html','./tv.html','./tv.css?v=78','./premium.css?v=54','./assets/web-aesthetic.css?v=8','./assets/web-routes.js?v=3','./assets/christmas.js?v=5','./assets/christmas-card.webp','./assets/christmas.css?v=3','./assets/christmas-accessories.svg','./assets/christmas-2026.webp','./assets/sync-schema.js?v=1','./assets/sync-qr.js?v=2','./assets/sync-local-transfer.js?v=1','./assets/sync-client.js?v=11','./assets/sync-web.css?v=5','./manifest.webmanifest','./icon.svg','./animerotv-icon.webp','./assets/xmas-intro.mp3','./assets/animerotv-christmas-logo.svg','./assets/IMG_8379.gif','./assets/christmas-fir-corner.webp','./assets/sync-logo-hd.png','./assets/sync-oniko-hd.png'];
 const inScope=url=>url.href.startsWith(self.registration.scope);
 self.addEventListener('install',event=>{
@@ -14,7 +14,7 @@ self.addEventListener('fetch',event=>{
  if(req.method!=='GET'||url.origin!==self.location.origin||!inScope(url))return;
  // Subtitle files must always be served from the network, not the offline shell.
  if(/\/subtitles\//.test(url.pathname)||/\/__\/firebase\//.test(url.pathname)||/\/assets\/sync-firebase-config\.json$/.test(url.pathname)||/\/download\/?$/.test(url.pathname))return;
- if(req.headers.has('range')||/\.(mp4|mov|webm|mp3)$/i.test(url.pathname))return;
+ if(req.headers.has('range')||/\.(mp4|mov|webm|mp3|m4a)$/i.test(url.pathname))return;
  const tvEntry=url.pathname===new URL('./tv.html',self.registration.scope).pathname;
  const indexEntry=url.pathname===new URL('./index.html',self.registration.scope).pathname||url.pathname===new URL('./',self.registration.scope).pathname;
  const routeEntry=['craciun','anime','catalog','filme','disponibile','cautare','lista-mea','setari','profil','asistenta','radio','sync'].some(p=>url.pathname===new URL('./'+p+'.html',self.registration.scope).pathname);
