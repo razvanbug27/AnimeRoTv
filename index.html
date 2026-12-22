@@ -2917,6 +2917,16 @@ function atvValidEmbed(value){
  const safe=atvSafeURL(value);if(!safe)return null;
  const u=new URL(safe);
  if(u.port)return null;
+ // The Apothecary Diaries S1: 24 exact first-party Romanian subtitle URLs.
+ if(u.origin==='https://bingeapi.st'&&!u.hash&&!u.username&&!u.password){
+  const match=/^\\/embed\\/tv\\/220542\\/1\\/([1-9]|1\\d|2[0-4])$/.exec(u.pathname);
+  if(match){
+   const ep=Number(match[1]);
+   const sub='https://anime-ro-tv.web.app/subtitles/220542/season-1/ep'+String(ep).padStart(2,'0')+'-ro.srt';
+   const expected='?sub_url='+encodeURIComponent(sub)+'&sub_label='+encodeURIComponent('Română [AnimeRoTv]')+'&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f';
+   if(u.search===expected)return u.href;
+  }
+ }
  // Sailor Moon Crystal: exact supplied player theme and season bounds.
  if(u.origin==='https://bingeapi.st'&&!u.hash&&/^\/embed\/tv\/61339\/(?:1\/(?:[1-9]|1[0-4])|2\/(?:[1-9]|1[0-2])|3\/(?:[1-9]|1[0-3]))$/.test(u.pathname)&&u.search==="?sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f&servers=80,85,81,87,86,95,84,82,91,94,93,88,92")return u.href;
  // Exact BingeAPI URLs with matching first-party Romanian subtitles for FMA Brotherhood.
