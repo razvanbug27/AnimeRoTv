@@ -10,6 +10,44 @@ node scripts/stage-web-routes.cjs public
 python3 scripts/stage_dragon_ball.py
 node scripts/dragon-ball.test.cjs
 # Accept the prepared archive as a single upload; publish only validated WebVTT files.
+# The Apothecary Diaries S1: publish 24 licensed Romanian subtitle tracks.
+apothecary_zip="subtitles/www.subs.ro_the-apothecary-diaries-kusuriya-no-hitorigoto-sezonul-1-2023.zip"
+if [[ -f "$apothecary_zip" ]]; then
+  python3 - "$apothecary_zip" <<'APOTHECARY_SUBTITLES'
+import re, sys, zipfile
+from pathlib import Path
+archive = Path(sys.argv[1])
+target = Path("public/subtitles/220542/season-1")
+target.mkdir(parents=True, exist_ok=True)
+with zipfile.ZipFile(archive) as z:
+    matches = {}
+    for entry in z.infolist():
+        m = re.fullmatch(r"The\.Apothecary\.Diaries\.S01\.VOYO\.WEB-DL/E(\d{2})\.srt", entry.filename)
+        if not m:
+            continue
+        episode = int(m.group(1))
+        if not 1 <= episode <= 24 or episode in matches or entry.file_size > 250_000:
+            raise SystemExit("Invalid Apothecary Diaries subtitle archive")
+        data = z.read(entry)
+        for encoding in ("utf-8-sig", "cp1250", "cp1252"):
+            try:
+                content = data.decode(encoding)
+                break
+            except UnicodeDecodeError:
+                continue
+        else:
+            raise SystemExit("Unknown subtitle encoding")
+        if not re.search(r"\d\d:\d\d:\d\d[,\.]\d{3}\s*-->\s*\d\d:\d\d:\d\d[,\.]\d{3}", content):
+            raise SystemExit("Subtitle timing missing")
+        matches[episode] = content.replace("\r\n", "\n").replace("\r", "\n")
+    if set(matches) != set(range(1,25)):
+        raise SystemExit("Expected exactly 24 Apothecary Diaries subtitles")
+    for episode, content in sorted(matches.items()):
+        (target / f"ep{episode:02d}-ro.srt").write_text(content, encoding="utf-8")
+print("Staged 24 Apothecary Diaries Romanian subtitles")
+APOTHECARY_SUBTITLES
+fi
+
 sd_zip="subtitles/www.subs.ro_sakamoto-days-sezonul-1-2025.zip"
 if [[ -f "$sd_zip" ]]; then
   python3 - "$sd_zip" <<'PY'
