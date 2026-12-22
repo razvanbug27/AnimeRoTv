@@ -16,6 +16,13 @@ if [[ -f "$apothecary_zip" ]]; then
   python3 - "$apothecary_zip" <<'APOTHECARY_SUBTITLES'
 import re, sys, zipfile
 from pathlib import Path
+def advance_timestamp(match):
+    h, m, s, ms = map(int, match.groups())
+    t = ((h * 60 + m) * 60 + s) * 1000 + ms - 5300
+    if t < 0:
+        raise ValueError("Subtitle starts before zero after adjustment")
+    return f"{t // 3600000:02}:{t // 60000 % 60:02}:{t // 1000 % 60:02},{t % 1000:03}"
+
 archive = Path(sys.argv[1])
 target = Path("public/subtitles/220542/season-1")
 target.mkdir(parents=True, exist_ok=True)
@@ -46,12 +53,16 @@ with zipfile.ZipFile(archive) as z:
         (target / f"ep{episode:02d}-ro.srt").write_text(content, encoding="utf-8")
         import html
         blocks = []
+        shifted = []
         for i, block in enumerate(re.split(r"\n[ \t]*\n+", content.strip()), 1):
             _, timing, dialogue = block.split("\n", 2)
             plain = html.unescape(re.sub(r"<[^>]+>|\{\\[^}]*\}", "", dialogue)).strip()
             if not plain:
                 raise ValueError("Empty subtitle cue")
             blocks.append(f"{i}\n{timing}\n{plain}")
+            adjusted = re.sub(r"(\d\d):(\d\d):(\d\d),(\d{3})", advance_timestamp, timing)
+            shifted.append(f"{i}\n{adjusted}\n{plain}")
+        (target / f"ep{episode:02d}-ro-minus5300ms.srt").write_text("\n\n".join(shifted) + "\n", encoding="utf-8")
         (target / f"ep{episode:02d}-ro-plain.srt").write_text("\n\n".join(blocks) + "\n", encoding="utf-8")
 print("Staged 24 Apothecary Diaries Romanian subtitles and plain copies")
 APOTHECARY_SUBTITLES
