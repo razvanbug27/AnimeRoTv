@@ -1,4 +1,1 @@
-{
-  "request": "monster-launch-recovery-49040950801",
-  "description": "Send the previously unsent Monster launch notification exactly once; use configured opt-in roles only."
-}
+{"request":"apothecary-sync2-20261222"}

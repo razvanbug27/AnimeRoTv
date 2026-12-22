@@ -229,6 +229,22 @@ async function main(){
   }
   if(changed.includes('.github/oniko-test-request.json')){
     const request=JSON.parse(execFileSync('git',['show',after+':.github/oniko-test-request.json'],{encoding:'utf8'}));
+    if(request.request==='apothecary-sync2-20261222'){
+      if(changed.includes('anime.json'))throw new Error('Separate update announcement required');
+      const episodes=usable(catalog(after).find(a=>Number(a.id)===220542));
+      for(let n=1;n<=24;n++){
+        const expected='https://anime-ro-tv.web.app/subtitles/220542/season-1/ep'+String(n).padStart(2,'0')+'-ro-sync2.srt';
+        if(!episodes.some(e=>Number(e.sezon)===1&&Number(e.nr)===n&&e.surse.some(s=>s.embed&&new URL(s.embed).searchParams.get('sub_url')===expected)))throw new Error('Missing Sync2 track '+n);
+      }
+      await send({
+        title:'🌿 The Apothecary Diaries · Subtitrări actualizate',
+        url:'https://anime-ro-tv.web.app/',color:0xE53935,
+        description:'Am ajustat sincronizarea subtitrărilor în română pentru **toate cele 24 de episoade din sezonul 1**. Dacă aveți deja un episod deschis, reîncărcați pagina și lăsați decalajul din player la **0 secunde**.\n\nDacă mai observați un decalaj, deschideți un ticket și spuneți-ne episodul, minutul și serverul folosit. Ne ajută să verificăm scena exactă. 💌\n\n[Urmărește pe AnimeRoTv](https://anime-ro-tv.web.app/)',
+        footer:{text:'Oniko • AnimeRoTv'}
+      },'anime');
+      console.log('Apothecary Sync2 update sent to anime-noi');
+      return;
+    }
     if(request.request==='monster-launch-recovery-49040950801'){
       if(changed.includes('anime.json'))throw new Error('Monster recovery must not change catalog');
       await retryMonsterAnnouncement();
