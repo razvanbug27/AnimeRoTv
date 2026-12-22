@@ -16,6 +16,15 @@ if [[ -f "$apothecary_zip" ]]; then
   python3 - "$apothecary_zip" <<'APOTHECARY_SUBTITLES'
 import re, sys, zipfile
 from pathlib import Path
+# Optional timing estimate based on S01E01. Keep both existing tracks.
+def retime_timestamp(match):
+    h, m, s, ms = map(int, match.groups())
+    original = ((h * 60 + m) * 60 + s) * 1000 + ms
+    t = (original * 1001 + 480) // 960 - 10600
+    if t < 0:
+        raise ValueError("Negative retimed cue")
+    return f"{t // 3600000:02}:{t // 60000 % 60:02}:{t // 1000 % 60:02},{t % 1000:03}"
+
 def advance_timestamp(match):
     h, m, s, ms = map(int, match.groups())
     t = ((h * 60 + m) * 60 + s) * 1000 + ms - 5300
@@ -54,6 +63,7 @@ with zipfile.ZipFile(archive) as z:
         import html
         blocks = []
         shifted = []
+        retimed = []
         for i, block in enumerate(re.split(r"\n[ \t]*\n+", content.strip()), 1):
             _, timing, dialogue = block.split("\n", 2)
             plain = html.unescape(re.sub(r"<[^>]+>|\{\\[^}]*\}", "", dialogue)).strip()
@@ -62,6 +72,9 @@ with zipfile.ZipFile(archive) as z:
             blocks.append(f"{i}\n{timing}\n{plain}")
             adjusted = re.sub(r"(\d\d):(\d\d):(\d\d),(\d{3})", advance_timestamp, timing)
             shifted.append(f"{i}\n{adjusted}\n{plain}")
+            scaled = re.sub(r"(\d\d):(\d\d):(\d\d),(\d{3})", retime_timestamp, timing)
+            retimed.append(f"{i}\n{scaled}\n{plain}")
+        (target / f"ep{episode:02d}-ro-sync2.srt").write_text("\n\n".join(retimed) + "\n", encoding="utf-8")
         (target / f"ep{episode:02d}-ro-minus5300ms.srt").write_text("\n\n".join(shifted) + "\n", encoding="utf-8")
         (target / f"ep{episode:02d}-ro-plain.srt").write_text("\n\n".join(blocks) + "\n", encoding="utf-8")
 print("Staged 24 Apothecary Diaries Romanian subtitles and plain copies")
