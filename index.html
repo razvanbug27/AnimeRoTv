@@ -2922,9 +2922,10 @@ function atvValidEmbed(value){
   const match=/^\/embed\/tv\/220542\/1\/([1-9]|1\d|2[0-4])$/.exec(u.pathname);
   if(match){
    const ep=Number(match[1]);
-   const sub='https://anime-ro-tv.web.app/subtitles/220542/season-1/ep'+String(ep).padStart(2,'0')+'-ro.srt';
+   const sub='https://anime-ro-tv.web.app/subtitles/220542/season-1/ep'+String(ep).padStart(2,'0')+'-ro-sync2.srt';
    const expected='?sub_url='+encodeURIComponent(sub)+'&sub_label='+encodeURIComponent('Română [AnimeRoTv]')+'&sub_lang=rum&sub_os=1&color=ef4444&bg=d02f2f';
-   if(u.search===expected)return u.href;
+   if(u.search===expected||u.search===expected.replace('-ro-sync2.srt','-ro.srt'))return u.origin+u.pathname+expected;
+   return null;
   }
  }
  // Sailor Moon Crystal: exact supplied player theme and season bounds.
