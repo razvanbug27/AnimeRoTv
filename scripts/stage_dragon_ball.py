@@ -5,9 +5,7 @@ from urllib.request import Request, urlopen
 import argparse
 import re
 import time
-import zipfile
 
-ARCHIVE = Path("www.subs.ro_dragon-ball-1986.zip")
 PUBLIC = Path("public")
 SITE = "https://anime-ro-tv.web.app/"
 EXPECTED = set(range(1, 154))
@@ -44,20 +42,18 @@ def normalize(data, episode):
 
 
 def stage():
+    # prep.sh copies subtitles/ first. Validate the approved sources directly
+    # so future builds cannot overwrite them with the original archive.
+    sources = {Path(relative_path(ep)): ep for ep in EXPECTED}
+    actual = set(Path("subtitles/12609/season-1").glob("ep*-ro-plain.srt"))
+    if actual != sources.keys():
+        raise ValueError(f"Unexpected or missing Dragon Ball tracks: {actual ^ sources.keys()}")
     files = {}
-    with zipfile.ZipFile(ARCHIVE) as archive:
-        for info in archive.infolist():
-            if info.is_dir():
-                continue
-            match = re.fullmatch(r"(\d{3}) - [^/\\]+\.srt", info.filename, re.I)
-            if not match or not 0 < info.file_size < 500_000:
-                raise ValueError(f"Unexpected Dragon Ball file: {info.filename}")
-            ep = int(match[1])
-            if ep not in EXPECTED or ep in files:
-                raise ValueError(f"Unexpected or duplicate Dragon Ball episode {ep}")
-            files[ep] = normalize(archive.read(info), ep)
-    if files.keys() != EXPECTED:
-        raise ValueError(f"Missing Dragon Ball episodes: {sorted(EXPECTED - files.keys())}")
+    for path, ep in sources.items():
+        data = path.read_bytes()
+        if not 0 < len(data) < 500_000 or normalize(data, ep) != data:
+            raise ValueError(f"Invalid Dragon Ball subtitles: {path}")
+        files[ep] = data
     if len(set(files.values())) != len(EXPECTED):
         raise ValueError("Duplicate Dragon Ball subtitle contents")
     for ep, data in files.items():
