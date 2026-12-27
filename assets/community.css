@@ -52,3 +52,45 @@
 .cm-public .cm-count:not(:empty){margin-left:auto}
 @media(min-width:1191px) and (max-width:1450px){html:not(.atv-tv) .top{gap:9px}html:not(.atv-tv) .top nav{gap:12px}html:not(.atv-tv) .top .search{min-width:120px}}
 #modal.mini-mode #cmReactions{display:none}
+/* The header reserves its own space for live presence beside the profile. */
+html:not(.atv-tv) .top>.cm-count{
+ display:inline-flex;align-items:center;justify-content:center;flex:none;gap:.45em;
+ white-space:nowrap;line-height:1;font-size:clamp(12px,1.14vw,17px);font-weight:650;
+ font-variant-numeric:tabular-nums;padding:.58em .88em;border-radius:99px;
+ color:#a0f4ca;background:#052418;border:1px solid #309962;
+}
+.top>.cm-count:not(:empty)::before{content:'';width:.62em;height:.62em;border-radius:50%;background:#34e685;box-shadow:0 0 7px #34e68555}
+html:not(.atv-tv) .top>.cm-count:empty{color:#babac4;border-color:#ffffff26;background:#ffffff06}
+.top>.cm-count:empty::after{content:'— online'}
+html:not(.atv-tv) body .top #profileSwitch:has(.profile-avatar){margin-left:0;flex:none;width:auto;min-width:0;border-radius:50%;padding:3px}
+html:not(.atv-tv) .top #profileSwitch:has(.profile-avatar) .profile-name{display:none}
+html:not(.atv-tv) .top .cm-head{padding-inline:3px;border:0;background:none;font-size:14px}
+html:not(.atv-tv) .top .cm-head:hover{color:#ff526f}
+html:not(.atv-tv) .top .search{min-width:0;flex:0 1 270px}
+html:not(.atv-tv) .top .search #search{width:100%;min-width:0}
+@media(min-width:681px){
+ html:not(.atv-tv) body .top{gap:clamp(8px,1.12vw,20px);padding-inline:2vw}
+ html:not(.atv-tv) body .top nav{gap:clamp(8px,1vw,18px);white-space:nowrap;flex:none}
+ html:not(.atv-tv) body .top .logo.logo-image{flex:0 0 clamp(98px,10vw,160px);width:clamp(98px,10vw,160px)}
+ html:not(.atv-tv) body .top .atv-garland-header{flex:0 0 clamp(55px,7vw,124px)}
+}
+@media(min-width:681px) and (max-width:1190px){
+ html:not(.atv-tv) body .top nav a{font-size:12px}
+}
+@media(max-width:680px){
+ html:not(.atv-tv) body .top{gap:clamp(4px,1.8vw,10px);padding-inline:clamp(7px,2.4vw,14px)}
+ html:not(.atv-tv) body .top>.cm-count{font-size:clamp(11px,3vw,14px);padding:.62em .7em}
+ html:not(.atv-tv) body .top .search{flex:0 0 38px;margin-left:auto}
+ html:not(.atv-tv) body .top .search:not(:focus-within) #search{padding:0;height:40px;cursor:pointer;background:none;border-color:transparent;color:transparent}
+ .top .search:not(:focus-within) #search::placeholder{color:transparent}
+ html:not(.atv-tv) body .top .search::before{pointer-events:none;left:9px;top:8px;content:'';width:21px;height:21px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7.5'/%3E%3Cpath d='M16 16l6 6'/%3E%3C/svg%3E")}
+ html:not(.atv-tv) body .top .search:focus-within{position:absolute;inset:auto 10px;width:auto;z-index:10;background:#101018;border-radius:22px}
+ html:not(.atv-tv) body .top .search:focus-within #search{font-size:16px;padding-left:38px;height:42px}
+}
+@media(min-width:681px) and (max-width:920px){
+ html:not(.atv-tv) body .top nav{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:thin}
+ html:not(.atv-tv) body .top .search{flex:0 0 135px}
+}
+@media(min-width:1181px) and (max-width:1290px){
+ html:not(.atv-tv) body .top nav a{font-size:13px}
+}

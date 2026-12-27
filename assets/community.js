@@ -76,17 +76,18 @@ function connect(){
   const account=auth.getAuth(instance);await account.authStateReady();
   const user=account.currentUser||(await auth.signInAnonymously(account)).user;
   const db=d.getDatabase(instance,'https://anime-ro-tv-default-rtdb.europe-west1.firebasedatabase.app');
-  return {d,uid:user.uid,ref:path=>d.ref(db,'communityV1/'+path),connected:d.ref(db,'.info/connected')};
+  return {d,uid:user.uid,ref:path=>d.ref(db,'communityV1/'+path),clock:d.ref(db,'.info/serverTimeOffset'),connected:d.ref(db,'.info/connected')};
  })().catch(e=>{pending=null;throw e});
  return pending;
 }
 const count=document.createElement('span');
 count.className='cm-count';
 async function presence(){
- const {d,uid,ref,connected}=await connect(),mine=ref('presence/'+uid);
- let visible=false,records={};
+ const {d,uid,ref,connected,clock}=await connect(),mine=ref('presence/'+uid);
+ let visible=false,records={},offset=0;
+ d.onValue(clock,snap=>{offset=Number(snap.val())||0});
  const paint=()=>{
-  const n=Object.values(records).filter(t=>t>Date.now()-150000).length;
+  const n=Object.values(records).filter(t=>Number.isFinite(t)&&t>Date.now()+offset-150000).length;
   count.textContent=visible&&n?n+' online':'';
  };
  const beat=()=>{if(visible&&!document.hidden)d.set(mine,d.serverTimestamp()).catch(()=>{count.textContent=''})};
@@ -279,12 +280,18 @@ if(tv){
 }else{
  const nav=q('#atvWebProfile .atv-settings-nav');
  const community=button('Comunitate',()=>requests(),'cm-head');
- community.append(count);q('.top .search').before(community);
+ q('.top .search').before(community);
+ count.setAttribute('role','status');
+ count.setAttribute('aria-label','Numărul utilizatorilor online este indisponibil');
+ q('#profileSwitch').before(count);
  nav?.prepend(button('∞ Inventar permanent',()=>inventory(),'btn ghost'),button('Cereri anime',()=>requests(),'btn ghost cm-public'));
  const menu=q('#atvConnectMenu');
  const entry=button('Comunitate · Cereri anime',()=>{menu.close();requests()},'connect-link cm-public');
  const mobileCount=count.cloneNode();entry.append(mobileCount);
- new MutationObserver(()=>mobileCount.textContent=count.textContent).observe(count,{childList:true});
+ new MutationObserver(()=>{
+  mobileCount.textContent=count.textContent;
+  count.setAttribute('aria-label',count.textContent||'Numărul utilizatorilor online este indisponibil');
+ }).observe(count,{childList:true});
  menu?.querySelector('.connect-head')?.after(entry);
  const cast=button('Trimite pe TV',()=>{
   const id=Number(q('#heroDetails').dataset.anime);
