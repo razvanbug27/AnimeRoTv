@@ -2251,7 +2251,7 @@ function renderRecentSearches(){
 
 const ACHIEVEMENT_KEY='animetvro-achievements-v1';
 function christmasAchievements(ids){
- return Array.isArray(ids)?[...new Set(ids.filter(k=>typeof k==='string'&&/^x26_(?:day_(?:[0-9]|1[0-9]|20)_[1-7]|tree_[0-9]{1,3}|pin_[0-8]|og|legend)$/.test(k)))].slice(0,25):[];
+ return Array.isArray(ids)?[...new Set(ids.filter(k=>typeof k==='string'&&/^(?:inv_(?:motion|frame)|x26_(?:day_(?:[0-9]|1[0-9]|20)_[1-7]|tree_[0-9]{1,3}|pin_[0-8]|og|legend))$/.test(k)))].slice(0,27):[];
 }
 // Stable IDs keep already unlocked and synced achievements compatible.
 const achievementDefs=[
@@ -2709,6 +2709,7 @@ new MutationObserver(syncHeroTrailer).observe($('#atvConnectMenu'),{attributes:t
 
 function syncHeroFavorite(){const b=$('#heroFavorite');if(!b)return;b.hidden=!featured||!ageAllowed(featured.id);if(b.hidden)return;const saved=favorites.includes(featured.id);b.innerHTML=atvBookmarkIcon(saved)+'<span>'+atvListLabel(saved)+'</span>';b.setAttribute('aria-pressed',String(saved));b.onclick=()=>toggleFavorite(featured.id)}
 function setHero(a){
+ $('#heroDetails').dataset.anime=a.id;
  if(!a)return;featured=a;$('#heroMeta').textContent=[a.seasonYear,genresRO((a.genres||[]).slice(0,3)),a.averageScore?'★ '+(a.averageScore/10).toFixed(1):''].filter(Boolean).join(' · ');
  if(ATV_TV_MODE){$('#heroMeta').textContent=[genresRO((a.genres||[]).slice(0,2)),a.format==='MOVIE'?'Film':(a.episodes||'?')+' episoade'].filter(Boolean).join('  ·  ');const info=$('#tvHeroInfo');if(info)info.hidden=false}
  atvTitleLogo($('#heroTitle'),a,ATV_TV_MODE&&a.id===11061?'HUNTER × HUNTER (2011)':titleOf(a));
@@ -2789,7 +2790,7 @@ function setupWebSettings(){
  window.atvRefreshWebSettings=()=>{
   const p=profiles.find(x=>x.id===activeProfileId),key=p?p.id+':'+p.avatar:'none';
   $('#atvSettingsProfileName').textContent=p?.name||'Niciun profil selectat';$('#atvSettingsProfileType').textContent=p?(p.kids?'Profil Kids · Preferințe locale':'Profil local · Preferințe personale'):'Alege un profil';
-  if(key!==avatarKey){avatarKey=key;const avatar=$('#atvSettingsAvatar');avatar.replaceChildren();if(p)avatar.append(avatarNode(p.avatar));else avatar.textContent='◉';}
+  if(key!==avatarKey){avatarKey=key;const avatar=$('#atvSettingsAvatar');avatar.replaceChildren();if(p)avatar.append(avatarNode(p.avatar,p.id));else avatar.textContent='◉';}
   for(const [id,k] of prefs){const input=$('#'+id);input.checked=!!playerPrefs[k];input.disabled=!p;}
   $('#atvSettingsSpeed').value=String(preferredPlayerSpeed);$('#atvSettingsSpeed').disabled=!p;
   $('#atvSettingsSync').disabled=!p;
@@ -2811,7 +2812,7 @@ function setupWebRoutes(){
  const profile=document.createElement('section');profile.id='atvWebProfile';profile.className='content atv-settings-hub';
  profile.innerHTML='<header class="atv-settings-heading"><small>ANIMEROTV / PROFIL</small><h1>Profilul meu</h1><p>Profilul activ, lista ta și activitatea de vizionare.</p></header><div class="atv-settings-profile"><div class="atv-profile-page-avatar" aria-hidden="true"></div><div><strong id="atvProfilePageName"></strong><small id="atvProfilePageType"></small></div><button class="btn ghost" type="button" id="atvProfilePageManage">Gestionează profilurile</button></div><nav class="atv-settings-nav" aria-label="Profil"><a href="#favorites">Lista mea</a><a href="#continueWatching">Continuă vizionarea</a><a href="#profileAchievements">Realizări</a><a href="#setari">Setări</a></nav>';
  $('#profileStats').before(profile);$('#atvProfilePageManage').onclick=()=>showProfiles();
- let avatarKey='';window.atvRefreshProfilePage=()=>{const p=profiles.find(x=>x.id===activeProfileId),key=p?p.id+':'+p.avatar:'none';$('#atvProfilePageName').textContent=p?.name||'Niciun profil selectat';$('#atvProfilePageType').textContent=p?(p.kids?'Profil Kids':'Profil local'):'Alege un profil';if(key!==avatarKey){avatarKey=key;const avatar=profile.querySelector('.atv-profile-page-avatar');avatar.replaceChildren();if(p)avatar.append(avatarNode(p.avatar));else avatar.textContent='◉';}};
+ let avatarKey='';window.atvRefreshProfilePage=()=>{const p=profiles.find(x=>x.id===activeProfileId),key=p?p.id+':'+p.avatar:'none';$('#atvProfilePageName').textContent=p?.name||'Niciun profil selectat';$('#atvProfilePageType').textContent=p?(p.kids?'Profil Kids':'Profil local'):'Alege un profil';if(key!==avatarKey){avatarKey=key;const avatar=profile.querySelector('.atv-profile-page-avatar');avatar.replaceChildren();if(p)avatar.append(avatarNode(p.avatar,p.id));else avatar.textContent='◉';}};
  window.atvRefreshProfilePage();
  const groups={home:['home','atvWebCollections','continueWatching','homeShelves','atvRecentEpisodes','colinde'],catalog:['genres','catalog'],favorites:['favorites'],settings:['atvWebSettingsHub','atvWebPlaybackSettings','atvWebAccessibility','homeCustomize'],profile:['atvWebProfile','profileStats'],support:['serviceStatus'],radio:['colinde']};
  for(const [group,ids] of Object.entries(groups))for(const id of ids){const el=document.getElementById(id);if(el&&el.parentElement===main)el.dataset.webSection=group;}
@@ -3599,6 +3600,7 @@ function initATVPlayer(a,resume=null){
   else{if(tvJump)tvJump.disabled=true;if(tvEnter)tvEnter.disabled=true;option(sourceSelect,'','Nicio sursă autorizată');sourceSelect.disabled=true;get('atvPlay').disabled=true;get('cinemaHeroPlay').disabled=true;get('cinemaHeroPlay').textContent='Episod indisponibil';get('atvPlay').textContent='';status.textContent='INDISPONIBIL';empty('Episodul nu are încă o sursă video.');note.textContent='Nu există o sursă video disponibilă pentru această selecție.'}
  }
  function selectEpisode(num){
+  window.atvCommunity?.episode(a,season,num);
   if(!initialSelection)selectionTouched=true;
   const previousLanguage=languageSelect.value||'all';episode=num;episodeSelect.value=String(num);syncWatchedButton();const i=episodeNumbers.indexOf(num);if(i>=0)page=Math.floor(i/pageSize);showGrid();timelineCenter();timelinePreview(timelineArt(num));
   episodeSources=entries.filter(e=>(Number(e.season)||1)===season&&e.number===num);languageSelect.replaceChildren();option(languageSelect,'all','Toate limbile');for(const code of [...new Set(atvSortSources(episodeSources).map(e=>atvLanguage(e.language)))])option(languageSelect,code,ATV_LANG_NAMES[code]);
@@ -3643,7 +3645,7 @@ function openDetails(id,resume=null){
  if(ATV_TV_MODE)$('#modal').dataset.tvAwaitPlay='1';$('#modal').classList.add('open');document.body.style.overflow='hidden';$('#modal .dialog').scrollTop=0;initATVPlayer(a,resume);renderSimilarAnime(a);if(!ATV_TV_MODE)$('#modal .close')?.focus({preventScroll:true});
 
 }
-function closeModal(){const returnState=!ATV_TV_MODE&&$('#modal').classList.contains('open')?atvWebDetailReturn:null;const tvReturnState=ATV_TV_MODE&&$('#modal').classList.contains('open')?atvTvDetailReturn:null;atvWebDetailReturn=null;atvTvDetailReturn=null;disposeATVPlayback();if(document.querySelector('#atvStage.expanded'))document.getElementById('atvExpand')?.click();$('#modal').classList.remove('open','theater-mode','mini-mode','atv-expanded');document.getElementById('atvScreen')?.replaceChildren();document.body.style.overflow='';if(ATV_TV_MODE){document.documentElement.classList.remove('atv-tv-playing');flushTVHistory();if(tvRenderDeferred)render();renderProfileStats();const restored=window.atvSmartSearchRestore?.();if(!restored&&tvReturnState&&tvReturnState.profile===activeProfileId&&$('#profiles').hidden){const node=tvReturnState.node;if(node?.isConnected&&!node.disabled&&!node.closest('[hidden],[inert]')&&node.getClientRects().length&&getComputedStyle(node).visibility!=='hidden'&&node!==document.body){window.scrollTo({top:tvReturnState.scroll,behavior:'auto'});node.focus({preventScroll:true});node.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});}else if(tvReturnState.card){tvRestoreCardFocus(tvReturnState.card);}else{const fallback=$('.top nav a.active')||$('#heroDetails');if(fallback?.getClientRects().length)fallback.focus({preventScroll:true});}}}else if(returnState){flushTVHistory();const target=returnState.node?.isConnected?returnState.node:document.querySelector('[data-web-anime="'+returnState.id+'"] .atv-web-open');window.scrollTo({top:returnState.scroll,behavior:'auto'});target?.focus({preventScroll:true});}}
+function closeModal(){window.atvCommunity?.leave();const returnState=!ATV_TV_MODE&&$('#modal').classList.contains('open')?atvWebDetailReturn:null;const tvReturnState=ATV_TV_MODE&&$('#modal').classList.contains('open')?atvTvDetailReturn:null;atvWebDetailReturn=null;atvTvDetailReturn=null;disposeATVPlayback();if(document.querySelector('#atvStage.expanded'))document.getElementById('atvExpand')?.click();$('#modal').classList.remove('open','theater-mode','mini-mode','atv-expanded');document.getElementById('atvScreen')?.replaceChildren();document.body.style.overflow='';if(ATV_TV_MODE){document.documentElement.classList.remove('atv-tv-playing');flushTVHistory();if(tvRenderDeferred)render();renderProfileStats();const restored=window.atvSmartSearchRestore?.();if(!restored&&tvReturnState&&tvReturnState.profile===activeProfileId&&$('#profiles').hidden){const node=tvReturnState.node;if(node?.isConnected&&!node.disabled&&!node.closest('[hidden],[inert]')&&node.getClientRects().length&&getComputedStyle(node).visibility!=='hidden'&&node!==document.body){window.scrollTo({top:tvReturnState.scroll,behavior:'auto'});node.focus({preventScroll:true});node.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});}else if(tvReturnState.card){tvRestoreCardFocus(tvReturnState.card);}else{const fallback=$('.top nav a.active')||$('#heroDetails');if(fallback?.getClientRects().length)fallback.focus({preventScroll:true});}}}else if(returnState){flushTVHistory();const target=returnState.node?.isConnected?returnState.node:document.querySelector('[data-web-anime="'+returnState.id+'"] .atv-web-open');window.scrollTo({top:returnState.scroll,behavior:'auto'});target?.focus({preventScroll:true});}}
 let searchTimer;$('#search').addEventListener('input',e=>{if(ATV_TV_MODE&&!search.trim()&&e.target.value.trim()){resetCatalogExtras();catalogAvailability='all';catalogFormat='all';catalogOrder='default';genre='ALL';$('#catalogAvailability').value='all';$('#catalogFormat').value='all';$('#catalogOrder').value='default';$('#catalogGenre').value='ALL';document.querySelectorAll('#filters [data-genre]').forEach(x=>x.classList.toggle('active',x.dataset.genre==='ALL'))}search=e.target.value;clearTimeout(searchTimer);if(ATV_TV_MODE)render();else {renderSearchSuggestions();searchTimer=setTimeout(render,100)}});
 $('#search').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(searchTimer);render();rememberSearch(search);$('#catalog').scrollIntoView({block:'start',behavior:'smooth'})}});
 
@@ -3865,15 +3867,15 @@ function atvRemotePortrait(index){
  const label=document.createElement('span');label.className='atv-avatar-initials';label.textContent=spec.name.split(' ').slice(0,2).map(x=>x[0]).join('');el.append(label);
  atvAvatarSchedule();return el
 }
-function avatarNode(index){
+function avatarNode(index,id){
  const [emoji,bg,label,row,col]=PROFILE_AVATARS[index]||PROFILE_AVATARS[0],el=document.createElement('span');el.className='profile-avatar';el.style.setProperty('--avatar-bg',bg);
  if(Number.isInteger(index)&&atvAvatarSpec(index)){
   if(index<ATV_FEMALE_START&&document.body.classList.contains('avatar-hd')&&Number.isInteger(row)&&Number.isInteger(col)){const art=document.createElement('span');art.className='anime-portrait';art.style.setProperty('--avatar-col',(col*25)+'%');art.style.setProperty('--avatar-row-pos',(row*100/3)+'%');el.append(art)}
   el.append(atvRemotePortrait(index))
  }else el.textContent=emoji;
- el.setAttribute('aria-hidden','true');return el
+ if(id)window.atvCommunity?.decorate(el,id);el.setAttribute('aria-hidden','true');return el
 }
-function updateProfileButton(){const p=profiles.find(x=>x.id===activeProfileId)||profiles[0];const navIcon=$('#profileNav .profile-nav-icon');if(navIcon){if(p){navIcon.replaceChildren(avatarNode(p.avatar))}else{const placeholder=document.createElement('span');placeholder.className='profile-nav-placeholder';navIcon.replaceChildren(placeholder)}}const button=$('#profileSwitch');const name=document.createElement('span');name.className='profile-name';document.body.classList.toggle('kids-mode',kidsMode());if(!p){name.textContent='Creează profilul';button.replaceChildren(name);button.setAttribute('aria-label','Creează profilul');return}name.textContent=p.name+(p.kids?' · Kids':'');button.replaceChildren(avatarNode(p.avatar),name);button.setAttribute('aria-label','Schimbă profilul: '+p.name)}
+function updateProfileButton(){const p=profiles.find(x=>x.id===activeProfileId)||profiles[0];const navIcon=$('#profileNav .profile-nav-icon');if(navIcon){if(p){navIcon.replaceChildren(avatarNode(p.avatar,p.id))}else{const placeholder=document.createElement('span');placeholder.className='profile-nav-placeholder';navIcon.replaceChildren(placeholder)}}const button=$('#profileSwitch');const name=document.createElement('span');name.className='profile-name';document.body.classList.toggle('kids-mode',kidsMode());if(!p){name.textContent='Creează profilul';button.replaceChildren(name);button.setAttribute('aria-label','Creează profilul');return}name.textContent=p.name+(p.kids?' · Kids':'');button.replaceChildren(avatarNode(p.avatar,p.id),name);button.setAttribute('aria-label','Schimbă profilul: '+p.name)}
 function profileMessage(text=''){$('#profileNote').textContent=text}
 function showProfiles(required=false){if(!$('#profiles').hidden)return;profileRequired=required||!profiles.length;profileReturnFocus=document.activeElement;closeModal();$('#profiles').hidden=false;document.body.classList.add('profile-open');profileMode='choose';renderProfiles();requestAnimationFrame(()=>$('#profileGrid button')?.focus())}
 function hideProfiles(){if(profileRequired||!profiles.length)return;$('#profiles').hidden=true;document.body.classList.remove('profile-open');if(profileReturnFocus?.isConnected)profileReturnFocus.focus();else $('#profileSwitch').focus()}
@@ -3883,7 +3885,7 @@ function renderProfiles(){
  $('#profileHeading').textContent=firstVisit?'Bine ai venit pe AnimeRoTv! ❄️':formMode?(editingProfile?'Editează profilul':'Adaugă profil'):manage?'Gestionează profilurile':'Cine vizionează?';
  $('#profileSub').textContent=firstVisit?(formMode?'Alege un nume și un avatar pentru profilul tău.':'Te rugăm să îți creezi un profil pentru a continua.'):formMode?'Alege un nume și un avatar.':manage?'Selectează profilul pe care vrei să îl editezi.':'Alege un profil pentru a intra în universul anime.';
  profileMessage();if(formMode)return;grid.replaceChildren();
- for(const p of profiles){const button=document.createElement('button');button.type='button';button.className='profile-card';button.setAttribute('aria-label',(manage?'Editează ':'Intră pe profilul ')+p.name);const avatar=avatarNode(p.avatar);window.atvChristmas?.styleAvatar(avatar,p.id);if(manage){const mark=document.createElement('span');mark.className='profile-edit-mark';mark.textContent='✎';avatar.append(mark)}const name=document.createElement('span');name.className='profile-label';name.textContent=p.name+(p.kids?' · Kids':'');button.append(avatar,name);button.onclick=()=>manage?editProfile(p.id):selectProfile(p.id);grid.append(button)}
+ for(const p of profiles){const button=document.createElement('button');button.type='button';button.className='profile-card';button.setAttribute('aria-label',(manage?'Editează ':'Intră pe profilul ')+p.name);const avatar=avatarNode(p.avatar,p.id);window.atvChristmas?.styleAvatar(avatar,p.id);if(manage){const mark=document.createElement('span');mark.className='profile-edit-mark';mark.textContent='✎';avatar.append(mark)}const name=document.createElement('span');name.className='profile-label';name.textContent=p.name+(p.kids?' · Kids':'');button.append(avatar,name);button.onclick=()=>manage?editProfile(p.id):selectProfile(p.id);grid.append(button)}
  if(profiles.length<5){const add=document.createElement('button');add.type='button';add.className='profile-card';const art=document.createElement('span');art.className='profile-avatar profile-add';art.textContent='+';const label=document.createElement('span');label.className='profile-label';label.textContent=firstVisit?'Creează-ți profilul':'Adaugă profil';add.setAttribute('aria-label',label.textContent);add.append(art,label);add.onclick=()=>editProfile(null);grid.append(add)}
 }
 function editProfile(id){editingProfile=id;const p=profiles.find(x=>x.id===id);chosenAvatar=p?.avatar??(8+profiles.length%20);profileMode='form';renderProfiles();$('#profileInput').value=p?.name||'';$('#profileKids').checked=p?.kids===true;$('#profileDelete').hidden=!p||profiles.length<=1;$('#profileConfirm').hidden=true;renderAvatarPicker();$('#profileInput').focus()}
@@ -4246,8 +4248,9 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
 <link rel="stylesheet" href="./assets/christmas.css?v=3">
 <script src="./assets/web-routes.js?v=3"></script>
 <script>if(!document.documentElement.classList.contains('atv-tv'))setupWebStreaming();</script>
-<script src="./assets/christmas.js?v=5"></script>
+<script src="./assets/christmas.js?v=6"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5547cd783df6476a9fb494f7a193c851"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="./assets/sync-web.css?v=5"><script src="./assets/sync-schema.js?v=1"></script><script src="./assets/sync-qr.js?v=2"></script><script src="./assets/sync-local-transfer.js?v=1"></script><script src="./assets/sync-client.js?v=11"></script><script src="./assets/tv-remote.js?v=2"></script>
 <link rel="stylesheet" href="./assets/holiday-fir.css?v=3">
+<link rel="stylesheet" href="./assets/community.css?v=1"><script src="./assets/community.js?v=1"></script>
 </body></html>

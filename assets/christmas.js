@@ -352,7 +352,7 @@ function route(name){
  const key={radio:'radio',colinde:'radio',profil:'profile',favorites:'list',catalog:'catalog',seriale:'catalog',filme:'catalog'}[name];
  if(key)update(key);
 }
-root.atvChristmas={refresh,route,update,styleAvatar:(avatar,id)=>pin(avatar,state(read(id)))};
+root.atvChristmas={gifts,state,refresh,route,update,styleAvatar:(avatar,id)=>pin(avatar,state(read(id)))};
 refresh();
 addEventListener('storage',e=>{if(e.key===profileKey(ACHIEVEMENT_KEY))refresh();});
 addEventListener('pageshow',refresh);

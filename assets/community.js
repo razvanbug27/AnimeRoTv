@@ -1,0 +1,302 @@
+(()=>{
+'use strict';
+const q=s=>document.querySelector(s),tv=ATV_TV_MODE;
+const dialog=document.createElement('dialog');
+dialog.id='communityPanel';
+dialog.setAttribute('aria-labelledby','communityTitle');
+document.body.append(dialog);
+const button=(text,click,cls='')=>{
+ const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=text;b.onclick=click;return b;
+};
+let dispose=()=>{},generation=0;
+function reset(){generation++;dispose();dispose=()=>{}}
+function close(){reset();dialog.close()}
+function panel(title,body='',cls=''){
+ reset();dialog.className=cls;
+ dialog.innerHTML='<button class="cm-close" aria-label="Închide">×</button><h2 id="communityTitle">'+title+'</h2>'+body+'<small id="cmStatus" role="status"></small>';
+ q('.cm-close').onclick=close;
+ if(!dialog.open)dialog.showModal();
+ return generation;
+}
+dialog.oncancel=e=>{e.preventDefault();if(dialog.classList.contains('cm-idle'))stop();else close()};
+const status=t=>q('#cmStatus').textContent=t;
+const unavailable='Conexiunea cu serviciul comunității nu este disponibilă.';
+const current=()=>profiles.find(p=>p.id===activeProfileId);
+function items(id){
+ const data=readLocal(profileKey(ACHIEVEMENT_KEY,id),[]);
+ return Array.isArray(data)?data:[];
+}
+function decorate(node,id){
+ const ids=items(id);
+ node.classList.toggle('cm-motion',ids.includes('inv_motion'));
+ node.classList.toggle('cm-frame',ids.includes('inv_frame'));
+}
+function refreshAvatar(){
+ for(const n of document.querySelectorAll('#profileSwitch .profile-avatar,#profileNav .profile-avatar,#atvWebProfile .profile-avatar,#atvSettingsAvatar .profile-avatar'))decorate(n,activeProfileId);
+ window.atvChristmas?.refresh();
+}
+function inventory(tab='Toate'){
+ const p=current();if(!p)return showProfiles();
+ const all=items(p.id),x=window.atvChristmas,s=x.state(all);
+ panel('Inventar permanent','<p>Obiectele rămân pe profil și după eveniment.</p><div class="cm-tabs"></div><div class="cm-grid"></div>');
+ for(const name of ['Toate','Avatare','Rame','Insigne'])q('.cm-tabs').append(button(name,()=>inventory(name),tab===name?'cm-selected':''));
+ function add(type,label,preview,on,toggle){
+  if(tab!=='Toate'&&type!==tab)return;
+  const cell=document.createElement('div'),name=document.createElement('strong');
+  name.textContent=label;
+  cell.append(preview,name,button(on?'Dezechipează':'Echipează',()=>{
+   if(current()?.id!==p.id)return close();
+   if(toggle()===false)return status('Nu am putut salva obiectul.');
+   refreshAvatar();inventory(tab);
+  },on?'cm-selected':''));
+  q('.cm-grid').append(cell);
+ }
+ for(const [key,type,title,cls] of [['inv_motion','Avatare','Avatar animat','cm-motion'],['inv_frame','Rame','Auroră','cm-frame']]){
+  const preview=avatarNode(p.avatar);preview.classList.add(cls);
+  add(type,title,preview,all.includes(key),()=>{
+   const ids=items(p.id);
+   return writeLocal(profileKey(ACHIEVEMENT_KEY,p.id),ids.includes(key)?ids.filter(k=>k!==key):ids.concat(key));
+  });
+ }
+ x.gifts.forEach(([name,,type],i)=>{
+  if(!s.owned[i])return;
+  const medal=document.createElement('span');medal.className='x26-medal';medal.dataset.x26=type;
+  add('Insigne',name,medal,s.wear===i,()=>x.update('wear',i));
+ });
+ if(!q('.cm-grid').children.length)status('Nu ai deblocat încă nicio insignă.');
+}
+let pending;
+function connect(){
+ if(!pending)pending=(async()=>{
+  const base='https://www.gstatic.com/firebasejs/11.10.0/';
+  const [app,auth,d,cfg]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-database.js'),fetch('https://anime-ro-tv.web.app/assets/sync-firebase-config.json').then(r=>r.json())]);
+  if(cfg.projectId!=='anime-ro-tv')throw Error();
+  // Separate anonymous identity so reactions cannot be linked to private Sync records.
+  const instance=app.getApps().find(a=>a.name==='atv-community')||app.initializeApp(cfg,'atv-community');
+  const account=auth.getAuth(instance);await account.authStateReady();
+  const user=account.currentUser||(await auth.signInAnonymously(account)).user;
+  const db=d.getDatabase(instance,'https://anime-ro-tv-default-rtdb.europe-west1.firebasedatabase.app');
+  return {d,uid:user.uid,ref:path=>d.ref(db,'communityV1/'+path),connected:d.ref(db,'.info/connected')};
+ })().catch(e=>{pending=null;throw e});
+ return pending;
+}
+const count=document.createElement('span');
+count.className='cm-count';
+async function presence(){
+ const {d,uid,ref,connected}=await connect(),mine=ref('presence/'+uid);
+ let visible=false,records={};
+ const paint=()=>{
+  const n=Object.values(records).filter(t=>t>Date.now()-150000).length;
+  count.textContent=visible&&n?n+' online':'';
+ };
+ const beat=()=>{if(visible&&!document.hidden)d.set(mine,d.serverTimestamp()).catch(()=>{count.textContent=''})};
+ d.onValue(connected,async snap=>{
+  visible=false;paint();
+  if(!snap.val())return;
+  try{await d.onDisconnect(mine).remove();visible=true;beat()}catch{}
+ });
+ d.onValue(ref('presence'),snap=>{records=snap.val()||{};paint()},()=>count.textContent='');
+ setInterval(()=>{beat();paint()},60000);document.addEventListener('visibilitychange',beat);
+}
+async function requests(recent=false){
+ if(kidsMode())return;
+ const token=panel('Cereri anime','<p>Toată comunitatea poate vota.</p><form><input aria-label="Titlul anime-ului" placeholder="Titlul anime-ului" minlength="2" maxlength="70" required><button disabled>＋ Propune un anime</button></form><div class="cm-tabs"></div><div class="cm-list"></div>');
+ const form=dialog.querySelector('form'),list=q('.cm-list');
+ status('Se încarcă…');
+ try{
+  const {d,uid,ref}=await connect();if(token!==generation)return;
+  let rows={};
+  function render(){
+   const tabs=q('.cm-tabs');tabs.replaceChildren();
+   for(const [label,mode] of [['Cele mai votate',false],['Recente',true]])tabs.append(button(label,()=>{recent=mode;render()},recent===mode?'cm-selected':''));
+   list.replaceChildren();
+   const tally=v=>Object.keys(v.votes||{}).length;
+   Object.entries(rows).sort(([,a],[,b])=>(recent?0:tally(b)-tally(a))||b.time-a.time).forEach(([name,v])=>{
+    const row=document.createElement('div'),title=document.createElement('strong'),mine=!!v.votes?.[uid];
+    title.textContent=name;title.style.textTransform='capitalize';
+    const b=button('↑  '+tally(v),async()=>{
+     b.disabled=true;
+     try{await d.set(ref('requests/'+name+'/votes/'+uid),mine?null:true)}
+     catch{if(generation===token)status('Nu am putut salva votul.')}
+     finally{b.disabled=false}
+    },mine?'cm-selected':'');
+    b.setAttribute('aria-pressed',mine);b.setAttribute('aria-label',(mine?'Retrage votul pentru ':'Votează ')+name);
+    row.append(title,b);list.append(row);
+   });
+   status(list.children.length?'':'Fii primul care propune un anime.');
+  }
+  dispose=d.onValue(ref('requests'),snap=>{rows=snap.val()||{};form.lastChild.disabled=false;render()},()=>status(unavailable));
+  form.onsubmit=async e=>{
+   e.preventDefault();
+   const title=form.firstChild.value.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+   if(title.length<2)return status('Scrie titlul cu litere latine.');
+   if(Object.hasOwn(rows,title))return status('Titlul există deja. Îl poți vota în listă.');
+   try{await d.update(ref('requests/'+title),{time:d.serverTimestamp(),['votes/'+uid]:true});form.reset()}
+   catch{if(token===generation)status('Cererea nu s-a salvat. Verifică dacă există deja.')}
+  };
+ }catch{if(generation===token)status(unavailable)}
+}
+let selected,unsubscribe=()=>{},timer;
+function leave(){selected=null;unsubscribe();clearTimeout(timer);q('#cmReactions')?.remove()}
+function episode(a,s,n){
+ leave();if(!n)return;
+ const key=[a.id,s,n].join('_');
+ selected={key,a,n};
+ if(tv)return;
+ const box=document.createElement('section');box.id='cmReactions';
+ box.innerHTML='<div><strong>Reacții la episod</strong><small>Vizibile tuturor</small></div><div class="cm-pills"></div>';
+ q('#atvStage').after(box);
+ const pills=box.lastChild;
+ box.firstChild.append(button('Trimite pe TV',()=>send(key)));
+ timer=setTimeout(async()=>{
+  try{
+   const {d,uid,ref}=await connect();if(!box.isConnected)return;
+   unsubscribe=d.onValue(ref('reactions/'+key),snap=>{
+    const values=snap.val()||{},all=Object.values(values);
+    pills.replaceChildren();
+    ['🔥','❤️','😂','😮','😢'].forEach((icon,i)=>{
+     const k='abcde'[i],mine=values[uid]===k;
+     const b=button(icon+' '+all.filter(v=>v===k).length,async()=>{
+      try{await d.set(ref('reactions/'+key+'/'+uid),mine?null:k)}
+      catch{box.querySelector('small').textContent='Reacția nu s-a salvat.'}
+     },mine?'cm-selected':'');
+     b.setAttribute('aria-pressed',mine);pills.append(b);
+    });
+   },()=>box.querySelector('small').textContent='Reacții indisponibile momentan');
+  }catch{box.querySelector('small').textContent='Reacții indisponibile momentan'}
+ },180);
+}
+const hash=location.hash.match(/^#cast=(\d{6})$/);
+if(hash){sessionStorage.setItem('cmCast',JSON.stringify([hash[1],Date.now()]));history.replaceState(null,'',location.pathname+location.search)}
+function send(key){
+ const token=panel('Trimite pe TV','<p>Pe televizor, deschide AnimeRoTv și alege „Trimite pe TV”.</p><form><input inputmode="numeric" aria-label="Cod TV" placeholder="Cod din 6 cifre" required pattern="[0-9]{6}" maxlength="6"><button>Trimite episodul</button></form>');
+ const form=dialog.querySelector('form');
+ const details=document.createElement('strong');
+ const [,s,n]=key.split('_');
+ details.textContent=titleOf(selected.a)+' · S'+s+' E'+n;
+ form.before(details);
+ const [pin,t]=readSession();
+ function readSession(){try{return JSON.parse(sessionStorage.getItem('cmCast'))||[]}catch{return []}}
+ if(pin&&Date.now()-t<300000)form.firstChild.value=pin;
+ form.onsubmit=async e=>{
+  e.preventDefault();form.lastChild.disabled=true;status('Se trimite…');
+  try{
+   const {d,ref}=await connect();if(generation!==token)return;
+   await d.set(ref('cast/'+form.firstChild.value+'/episode'),key);
+   sessionStorage.removeItem('cmCast');
+   if(token===generation){form.hidden=true;status('Episod trimis. Confirmă pe televizor.')}
+  }catch{if(generation===token){status('Verifică dacă serviciul este disponibil și codul este încă valabil.');form.lastChild.disabled=false}}
+ };
+ form.firstChild.focus();
+}
+async function receive(){
+ const token=panel('Trimite pe TV','<div class="cm-pair"><div><p>Scanează codul cu telefonul sau introdu codul la episodul dorit.</p><strong id="cmPin"></strong><p id="cmExpiry"></p></div><div id="cmQR"></div></div>','cm-tv');
+ status('Se generează codul…');
+ try{
+  const {d,uid,ref}=await connect();if(generation!==token)return;
+  const pin=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
+  const target=ref('cast/'+pin);
+  await d.set(target,{owner:uid,created:d.serverTimestamp()});
+  const remove=()=>d.remove(target).catch(()=>{});
+  if(generation!==token)return remove();
+  await d.onDisconnect(target).remove().catch(()=>{});
+  if(generation!==token)return remove();
+  status('');q('#cmPin').textContent=pin.slice(0,3)+' '+pin.slice(3);
+  q('#cmExpiry').textContent='Valabil 5 minute';
+  ATVPairQR.draw(q('#cmQR'),'https://anime-ro-tv.web.app/#cast='+pin);
+  const timeout=setTimeout(()=>{if(generation===token)retry('Codul a expirat.')},300000);
+  const off=d.onValue(target,snap=>{
+   const value=snap.val()?.episode;
+   if(!value||generation!==token)return;
+   const [id,season,episode]=value.split('_').map(Number);
+   const a=allKnownAnime().find(x=>x.id===id);
+   if(!a||!CURATED_IDS.has(id)||!ageAllowed(id)||!episode||!season)return retry('Titlu indisponibil pe acest profil.');
+   panel('Redai pe TV?','<p></p><div class="cm-tabs"></div>');
+   dialog.querySelector('p').textContent=titleOf(a)+' · S'+season+' E'+episode;
+   const accept=button('Redă episodul',()=>{
+    close();if(!ageAllowed(id))return;
+    openDetails(id,{season,episode});
+    const screen=q('#atvScreen');let attempts=0;
+    const poll=setInterval(()=>{
+     const play=q('#cinemaHeroPlay');
+     if(++attempts>60||!screen?.isConnected||!q('#modal.open'))return clearInterval(poll);
+     if(selected?.key===value&&play&&!q('#atvPlay').disabled){clearInterval(poll);play.click()}
+    },150);
+   },'cm-red');
+   q('.cm-tabs').append(accept,button('Anulează',close));accept.focus();
+  },()=>{if(token===generation)retry('Conexiune întreruptă.')});
+  dispose=()=>{off();clearTimeout(timeout);remove()};
+ }catch{if(token===generation)retry(unavailable)}
+}
+function retry(message){
+ panel('Trimite pe TV','<p></p>');dialog.querySelector('p').textContent=message;
+ const b=button('Generează alt cod',receive);dialog.append(b);b.focus();
+}
+let last=Date.now();
+function stop(){close();closeModal();last=Date.now()}
+function idle(){
+ const el=q('#atvScreen video');
+ if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+ panel('Mai ești acolo?','<p id="cmNow"></p><p id="cmLeft"></p><div class="cm-tabs"></div><progress max="30" value="30"></progress>','cm-idle');
+ const pic=document.createElement('img');pic.src='./assets/sync-oniko-hd.png';pic.alt='';dialog.prepend(pic);
+ q('#cmNow').textContent=titleOf(selected.a)+' · Episodul '+selected.n;
+ const yes=button('Da, continuă',()=>{last=Date.now();close();if(el?.isConnected)el.play().catch(()=>{})},'cm-red');
+ q('.cm-tabs').append(yes,button('Oprește',stop));q('.cm-close').hidden=true;yes.focus();
+ const end=Date.now()+30000;
+ const tick=()=>{
+  const seconds=Math.ceil((end-Date.now())/1000);
+  if(seconds<=0||!selected||!q('#modal.open'))return stop();
+  q('#cmLeft').textContent='Redarea se oprește în '+seconds+' s.';
+  dialog.querySelector('progress').value=seconds;
+ };
+ el?.pause();const interval=setInterval(tick,500);dispose=()=>clearInterval(interval);tick();
+}
+window.atvCommunity={episode,leave,decorate};
+if(tv){
+ const link=q('#tvSync')?.cloneNode(true);
+ if(link){
+  link.id='cmTV';link.setAttribute('aria-label','Trimite pe TV');
+  link.lastChild.textContent='Trimite pe TV';
+  link.onclick=e=>{e.preventDefault();e.stopPropagation();receive()};
+  q('#tvSync').after(link);
+ }
+ q('#tvLite')?.before(button('Trimite pe TV',receive,'btn ghost'));
+ for(const event of ['pointerdown','keydown','touchstart'])window.addEventListener(event,()=>last=Date.now(),true);
+ window.addEventListener('keydown',e=>{
+  if(!dialog.open)return;
+  e.stopImmediatePropagation();
+  if(['Escape','Backspace','GoBack','BrowserBack'].includes(e.key)){e.preventDefault();dialog.dispatchEvent(new Event('cancel'));return}
+  if(e.key.startsWith('Arrow')){
+   e.preventDefault();const choices=[...dialog.querySelectorAll('button:not([hidden])')];
+   choices[(choices.indexOf(document.activeElement)+1)%choices.length]?.focus();
+  }
+ },true);
+ setInterval(()=>{
+  const v=q('#atvScreen video');
+  if(!selected||!q('#modal.open')||document.hidden||!(v?!v.paused:q('#atvScreen iframe')))last=Date.now();
+  else if(!dialog.open&&Date.now()-last>=90*60000)idle();
+ },5000);
+}else{
+ const nav=q('#atvWebProfile .atv-settings-nav');
+ const community=button('Comunitate',()=>requests(),'cm-head');
+ community.append(count);q('.top .search').before(community);
+ nav?.prepend(button('∞ Inventar permanent',()=>inventory(),'btn ghost'),button('Cereri anime',()=>requests(),'btn ghost cm-public'));
+ const menu=q('#atvConnectMenu');
+ const entry=button('Comunitate · Cereri anime',()=>{menu.close();requests()},'connect-link cm-public');
+ const mobileCount=count.cloneNode();entry.append(mobileCount);
+ new MutationObserver(()=>mobileCount.textContent=count.textContent).observe(count,{childList:true});
+ menu?.querySelector('.connect-head')?.after(entry);
+ const cast=button('Trimite pe TV',()=>{
+  const id=Number(q('#heroDetails').dataset.anime);
+  if(!id)return;
+  const saved=watchHistory.find(x=>x.id===id);
+  openDetails(id,saved||null);
+  if(selected?.a.id===id)send(selected.key);
+ },'btn ghost cm-cast');
+ q('#heroDetails').after(cast);
+ if(hash)cast.textContent='Trimite pe TV · cod scanat';
+ refreshAvatar();
+ if(q('#profileGrid')&&!q('#profiles').hidden)renderProfiles();
+ presence().catch(()=>{});
+}
+})();
