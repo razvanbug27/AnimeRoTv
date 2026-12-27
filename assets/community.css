@@ -94,3 +94,24 @@ html:not(.atv-tv) .top .search #search{width:100%;min-width:0}
 @media(min-width:1181px) and (max-width:1290px){
  html:not(.atv-tv) body .top nav a{font-size:13px}
 }
+.cm-list article{background:#ffffff05;border:1px solid #ffffff17;border-radius:18px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;margin:12px 0}
+.cm-list article>strong{font-size:18px;white-space:pre-wrap;unicode-bidi:plaintext}
+.cm-list article>button:first-of-type{min-width:64px}
+.cm-list article>:nth-child(n+3){grid-column:1/-1}
+.cm-person{min-width:0;border-top:1px solid #ffffff18;padding-top:12px}
+.cm-person summary{cursor:pointer;display:flex;align-items:center;gap:13px;list-style:none}
+.cm-person summary::-webkit-details-marker{display:none}
+.cm-person summary>span:last-child{min-width:0;overflow-wrap:anywhere}
+.cm-person summary:after{content:'⌄';margin-left:auto;color:#ff7791}
+.cm-person[open] summary:after{transform:rotate(180deg)}
+.cm-person .profile-avatar{width:44px;height:44px;flex:none;border-radius:50%;font-size:22px}
+.cm-badges{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.cm-badges>span{display:inline-flex;align-items:center;gap:5px;border:1px solid #84634366;border-radius:14px;padding:6px 9px;color:#ffda99;background:#ffb6640a;font-size:13px}
+.cm-badges i.x26-medal{width:27px;height:27px}
+#communityPanel .cm-hide{font-size:13px;color:#ff9aab;background:none;border:0;justify-self:start;padding:0;min-height:32px}
+.cm-review{padding:14px;border:1px solid #f0466555;border-radius:16px}
+.cm-review label{display:flex;gap:10px;align-items:center;cursor:pointer;margin-bottom:12px}
+#communityPanel .cm-review input{flex:none;width:20px;height:20px;min-height:0;accent-color:#ea244a}
+#communityPanel .cm-review [hidden],#communityPanel .cm-review[hidden]{display:none}
+#communityPanel .cm-review button{width:100%}
+#communityPanel.cm-requests form input{flex-basis:135px}

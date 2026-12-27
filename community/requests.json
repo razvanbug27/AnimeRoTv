@@ -1,0 +1,27 @@
+{
+  ".read": "auth != null",
+  "$title": {
+    "info": {
+      ".write": "auth != null && !data.exists() && newData.child('owner').val() === auth.uid && newData.parent().child('votes').child(auth.uid).val() === true",
+      ".validate": "$title.matches(/^a-[a-z0-9][a-z0-9 -]{0,69}$/) && newData.hasChildren(['owner','time','title'])",
+      "time": {".validate":"data.exists() || newData.val() === now"},
+      "owner": {".validate":"newData.isString()"},
+      "title": {".validate":"newData.isString() && newData.val().length > 0 && newData.val().length <= 70"},
+      "profile": {
+        ".write":"auth != null && data.parent().child('owner').val() === auth.uid && !newData.exists()",
+        ".validate":"newData.hasChildren(['name','avatar','minutes','items','style'])",
+        "name":{".validate":"newData.isString() && newData.val().length > 0 && newData.val().length <= 24"},
+        "avatar":{".validate":"newData.isNumber() && newData.val() >= 0 && newData.val() <= 255"},
+        "minutes":{".validate":"newData.isNumber() && newData.val() >= 0 && newData.val() <= 5259600"},
+        "items":{".validate":"newData.isString() && newData.val().matches(/^[01]{9}$/)"},
+        "style":{".validate":"newData.isString() && newData.val().matches(/^[01]{2}$/)"},
+        "$other":{".validate":false}
+      },
+      "$other":{".validate":false}
+    },
+    "votes":{"$uid":{
+      ".write":"auth != null && auth.uid === $uid",
+      ".validate":"newData.val() === true && newData.parent().parent().child('info').exists()"
+    }}
+  }
+}

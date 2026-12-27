@@ -99,43 +99,109 @@ async function presence(){
  d.onValue(ref('presence'),snap=>{records=snap.val()||{};paint()},()=>count.textContent='');
  setInterval(()=>{beat();paint()},60000);document.addEventListener('visibilitychange',beat);
 }
+function publicSnapshot(p){
+ const ids=items(p.id),earned=window.atvChristmas.state(ids).owned;
+ return {name:p.name,avatar:p.avatar,minutes:Math.floor(cleanSeconds(readLocal(profileKey(PLAY_STATS_KEY,p.id),0))/60),
+  items:earned.map(Number).join(''),style:['inv_motion','inv_frame'].map(k=>Number(ids.includes(k))).join('')};
+}
+function publicCard(profile,expanded=false){
+ const details=document.createElement('details'),head=document.createElement('summary');
+ details.className='cm-person';details.open=expanded;
+ const {name,avatar,minutes,items:owned,style}=profile;
+ const portrait=avatarNode(Number.isInteger(avatar)&&avatar<PROFILE_AVATARS.length?avatar:0);
+ portrait.classList.toggle('cm-motion',style[0]==='1');portrait.classList.toggle('cm-frame',style[1]==='1');
+ const copy=document.createElement('span'),nick=document.createElement('b'),stats=document.createElement('small');
+ nick.textContent=name;
+ const gifts=window.atvChristmas.gifts.filter((_,i)=>owned[i]==='1');
+ stats.textContent=Math.floor(minutes/60)+' h '+Math.floor(minutes%60)+' min · '+(gifts.length+2)+' obiecte';
+ copy.append(nick,stats);head.append(portrait,copy);details.append(head);
+ const badges=document.createElement('div');badges.className='cm-badges';
+ for(const [label,,type] of gifts){
+  const tag=document.createElement('span'),medal=document.createElement('i');
+  medal.className='x26-medal';medal.dataset.x26=type;tag.append(medal,label);badges.append(tag);
+ }
+ for(const [i,label] of ['Avatar animat','Ramă Auroră'].entries()){
+  const tag=document.createElement('span');tag.textContent=label+(style[i]==='1'?' ✓':'');badges.append(tag);
+ }
+ const note=document.createElement('small');note.textContent='Timp măsurat și inventar la publicare. ✓ Echipat';
+ details.append(badges,note);return details;
+}
 async function requests(recent=false){
  if(kidsMode())return;
- const token=panel('Cereri anime','<p>Toată comunitatea poate vota.</p><form><input aria-label="Titlul anime-ului" placeholder="Titlul anime-ului" minlength="2" maxlength="70" required><button disabled>＋ Propune un anime</button></form><div class="cm-tabs"></div><div class="cm-list"></div>');
- const form=dialog.querySelector('form'),list=q('.cm-list');
+ const owner=current();if(!owner)return showProfiles();
+ const token=panel('Cereri anime','<p>Propune un titlu sau votează ce vrei să apară pe AnimeRoTv.</p><form><input aria-label="Titlul anime-ului" placeholder="Titlul anime-ului" maxlength="70" required><button disabled>＋ Propune</button></form><section class="cm-review" hidden><label><input type="checkbox"> Arată profilul meu public la această cerere</label><div></div><small>Ceilalți vor vedea datele de mai sus. Îți poți ascunde profilul ulterior de pe acest dispozitiv.</small><button class="cm-red">Publică cererea</button></section><div class="cm-tabs"></div><div class="cm-list"></div>','cm-requests');
+ const form=dialog.querySelector('form'),list=q('.cm-list'),review=q('.cm-review'),share=review.querySelector('input'),publish=review.lastChild;
+ const valid=()=>token===generation&&current()?.id===owner.id&&!kidsMode();
+ const message=t=>{if(valid())status(t)};
+ dialog.insertBefore(q('#cmStatus'),q('.cm-tabs'));
  status('Se încarcă…');
  try{
-  const {d,uid,ref}=await connect();if(token!==generation)return;
-  let rows={};
+  const {d,uid,ref}=await connect();if(!valid())return;
+  let rows={},draft=null;
   function render(){
    const tabs=q('.cm-tabs');tabs.replaceChildren();
    for(const [label,mode] of [['Cele mai votate',false],['Recente',true]])tabs.append(button(label,()=>{recent=mode;render()},recent===mode?'cm-selected':''));
+   const opened=new Set([...list.querySelectorAll('details[open]')].map(x=>x.parentElement.dataset.key));
    list.replaceChildren();
    const tally=v=>Object.keys(v.votes||{}).length;
-   Object.entries(rows).sort(([,a],[,b])=>(recent?0:tally(b)-tally(a))||b.time-a.time).forEach(([name,v])=>{
-    const row=document.createElement('div'),title=document.createElement('strong'),mine=!!v.votes?.[uid];
-    title.textContent=name;title.style.textTransform='capitalize';
-    const b=button('↑  '+tally(v),async()=>{
-     b.disabled=true;
-     try{await d.set(ref('requests/'+name+'/votes/'+uid),mine?null:true)}
-     catch{if(generation===token)status('Nu am putut salva votul.')}
-     finally{b.disabled=false}
+   Object.entries(rows).filter(([,v])=>v.info).sort(([,a],[,b])=>(recent?0:tally(b)-tally(a))||b.info.time-a.info.time).forEach(([key,v],i)=>{
+    const row=document.createElement('article'),title=document.createElement('strong'),mine=!!v.votes?.[uid];
+    row.dataset.key=key;
+    title.textContent=(recent?'':'#'+(i+1)+'  ')+v.info.title;
+    const vote=button((mine?'✓ ':'↑ ')+tally(v),async()=>{
+     if(!valid())return;
+     vote.disabled=true;
+     try{await d.set(ref('requests/'+key+'/votes/'+uid),mine?null:true)}
+     catch{message('Nu am putut salva votul.')}
+     finally{vote.disabled=false}
     },mine?'cm-selected':'');
-    b.setAttribute('aria-pressed',mine);b.setAttribute('aria-label',(mine?'Retrage votul pentru ':'Votează ')+name);
-    row.append(title,b);list.append(row);
+    vote.setAttribute('aria-pressed',mine);vote.setAttribute('aria-label',(mine?'Retrage votul pentru ':'Votează ')+v.info.title+' · '+tally(v));
+    row.append(title,vote);
+    if(v.info.profile){
+     row.append(publicCard(v.info.profile,opened.has(key)));
+     if(v.info.owner===uid)row.append(button('Ascunde profilul',async()=>{
+      if(!valid()||!confirm('Ascunzi profilul de la această cerere? Titlul și voturile rămân publice.'))return;
+      try{await d.remove(ref('requests/'+key+'/info/profile'))}catch{message('Profilul nu a putut fi ascuns.')}
+     },'cm-hide'));
+    }else{
+     const anon=document.createElement('small');anon.textContent='Cerere anonimă';row.append(anon);
+    }
+    list.append(row);
    });
-   status(list.children.length?'':'Fii primul care propune un anime.');
+   message(list.children.length?'':'Fii primul care propune un anime.');
   }
-  dispose=d.onValue(ref('requests'),snap=>{rows=snap.val()||{};form.lastChild.disabled=false;render()},()=>status(unavailable));
-  form.onsubmit=async e=>{
-   e.preventDefault();
-   const title=form.firstChild.value.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-   if(title.length<2)return status('Scrie titlul cu litere latine.');
-   if(Object.hasOwn(rows,title))return status('Titlul există deja. Îl poți vota în listă.');
-   try{await d.update(ref('requests/'+title),{time:d.serverTimestamp(),['votes/'+uid]:true});form.reset()}
-   catch{if(token===generation)status('Cererea nu s-a salvat. Verifică dacă există deja.')}
+  dispose=d.onValue(ref('requests'),snap=>{if(!valid())return;rows=snap.val()||{};form.lastChild.disabled=false;render()},()=>message(unavailable));
+  form.firstChild.oninput=()=>{review.hidden=true;draft=null};
+  share.onchange=()=>{
+   review.querySelector('div').hidden=review.querySelector(':scope > small').hidden=!share.checked;
+   publish.textContent=share.checked?'Publică cererea cu profil':'Publică anonim';
   };
- }catch{if(generation===token)status(unavailable)}
+  form.onsubmit=e=>{
+   e.preventDefault();if(!valid())return;
+   const title=form.firstChild.value.trim().replace(/\s+/g,' ');
+   const slug=title.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+   if(!slug)return message('Scrie titlul cu litere latine.');
+   const key='a-'+slug;
+   if(Object.hasOwn(rows,key)){
+    message('Există deja o cerere pentru acest titlu. Poți vota mai jos.');
+    list.querySelector('[data-key="'+key+'"] button')?.focus();return;
+   }
+   draft={key,title,profile:publicSnapshot(owner)};
+   review.querySelector('div').replaceChildren(publicCard(draft.profile,true));
+   review.hidden=false;share.checked=false;share.onchange();share.focus();message('');
+  };
+  publish.onclick=async()=>{
+   if(!valid()||!draft)return;
+   const {key,title,profile}=draft,info={owner:uid,title,time:d.serverTimestamp()};
+   if(share.checked)info.profile=profile;
+   publish.disabled=form.firstChild.disabled=true;review.hidden=true;
+   try{
+    await d.update(ref('requests/'+key),{info,['votes/'+uid]:true});
+    form.reset();draft=null;message('Cerere publicată. Ai acordat primul vot.');
+   }catch{message('Nu am putut publica. Verifică dacă titlul a fost deja propus.')}
+   finally{publish.disabled=form.firstChild.disabled=false}
+  };
+ }catch{message(unavailable)}
 }
 let selected,unsubscribe=()=>{},timer;
 function leave(){selected=null;unsubscribe();clearTimeout(timer);q('#cmReactions')?.remove()}
