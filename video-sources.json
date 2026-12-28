@@ -1,5 +1,146 @@
 {
   "version": 1,
   "description": "Catalog de videoclipuri autorizate, grupate după ID AniList. Mai multe servere per episod sunt acceptate. Câmpuri: season, number, label, kind (mp4, webm, hls), url, language (ro, en, ja, fr, es, de, it, pt), opțional subtitles (URL WebVTT). Opțional intro: {start, end} în secunde, doar pentru un interval verificat al unui episod video direct.",
-  "anime": {}
+  "anime": {
+    "535": [
+      {
+        "season": 1,
+        "number": 10,
+        "label": "AnimeRoTv · 1080p",
+        "kind": "mp4",
+        "language": "und",
+        "url": "https://www.dropbox.com/s/i8d54cib0ss2vz8/%5BAK%5D%20Slayers%20Next%2010%20%28BDRip%201920x1080%20MP4%2C%20AVC%20h264%2010bit%2C%20JP%20ALAC%2048000hz%202ch%29.mp4?raw=1"
+      }
+    ],
+    "16498": [
+      {
+        "season": 3,
+        "number": 16,
+        "label": "AnimeRoTv · 1080p",
+        "kind": "mp4",
+        "language": "und",
+        "url": "https://www.dropbox.com/s/we2ktk02i77u03d/%5BAnime%20Kage%5D%20Shingeki%20no%20Kyojin%20S3%20-%2016%20%5B1080p%5D.mp4?raw=1"
+      }
+    ],
+    "97940": [
+      {
+        "season": 1,
+        "number": 83,
+        "label": "AnimeRoTv · 720p",
+        "kind": "mp4",
+        "language": "ro",
+        "url": "https://www.dropbox.com/s/8m52bv6feebjuyw/%5BAnime%20Kage%5D%20Black%20Clover%20-%2083%20%5B720p%5D%5BRoSub%5D.mp4?raw=1"
+      },
+      {
+        "season": 1,
+        "number": 84,
+        "label": "AnimeRoTv · 720p",
+        "kind": "mp4",
+        "language": "ro",
+        "url": "https://www.dropbox.com/s/aklrggtv6ty3y35/%5BAnime%20Kage%5D%20Black%20Clover%20-%2084%20%5B720p%5D%5BRoSub%5D.mp4?raw=1"
+      }
+    ],
+    "100245": [
+      {
+        "season": 1,
+        "number": 1,
+        "label": "AnimeRoTv · 720p",
+        "kind": "mp4",
+        "language": "ro",
+        "url": "https://dl.dropboxusercontent.com/s/txazwm6zfj41cb9/%5BAnimeKage%5D%20Beatless%20-%2001%20%5BRosub%5D.mp4?dl=0"
+      }
+    ],
+    "101336": [
+      {
+        "season": 1,
+        "number": 30,
+        "label": "AnimeRoTv · 720p",
+        "kind": "mp4",
+        "language": "und",
+        "url": "https://www.dropbox.com/s/t0fsnbrf6smknld/%5BAnime%20Kage%5D%20Karakuri%20Circus%20-%2030%20%5B720p%5D.mp4?raw=1"
+      }
+    ],
+    "103302": [
+      {
+        "season": 1,
+        "number": 7,
+        "label": "AnimeRoTv · 1080p",
+        "kind": "mp4",
+        "language": "und",
+        "url": "https://www.dropbox.com/s/2dxw2aph6t1u7db/%5BAK%5D%20Kono%20Oto%20Tomare%21%20-%207%20%5B1080p%5D.mp4?raw=1"
+      }
+    ]
+  },
+  "titles": [
+    {
+      "id": 535,
+      "title": {
+        "romaji": "Slayers NEXT"
+      },
+      "format": "TV",
+      "seasonYear": 1996,
+      "episodes": 26,
+      "description": "Lina și Gourry pornesc în căutarea unui manuscris magic, urmăriți de forțe care au propriile planuri pentru el.",
+      "coverImage": {
+        "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx535-xCRCSK8YG89S.png"
+      },
+      "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/535-PJsBUqnCqyZM.jpg"
+    },
+    {
+      "id": 97940,
+      "title": {
+        "romaji": "Black Clover"
+      },
+      "format": "TV",
+      "seasonYear": 2017,
+      "episodes": 170,
+      "description": "Asta visează să devină Regele Vrăjitorilor într-o lume în care toată lumea pare să aibă magie, în afară de el.",
+      "coverImage": {
+        "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx97940-fyh8o7gNbha0.png"
+      },
+      "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/97940-1URQdQ4U1a0b.jpg"
+    },
+    {
+      "id": 100245,
+      "title": {
+        "romaji": "BEATLESS"
+      },
+      "format": "TV",
+      "seasonYear": 2018,
+      "episodes": 24,
+      "description": "Într-o lume dependentă de androizi, Arato o întâlnește pe Lacia și începe să se întrebe ce îi leagă pe oameni de creațiile lor.",
+      "coverImage": {
+        "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx100245-kq7bf9YDeLRe.jpg"
+      },
+      "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/100245-RymoD3oIS5mj.png"
+    },
+    {
+      "id": 101336,
+      "title": {
+        "romaji": "Karakuri Circus"
+      },
+      "format": "TV",
+      "seasonYear": 2018,
+      "episodes": 36,
+      "description": "Urmărit pentru averea moștenită, Masaru găsește aliați într-un luptător și o tânără care mânuiește o marionetă uriașă.",
+      "coverImage": {
+        "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/nx101336-RhdykHwHu1dh.jpg"
+      },
+      "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/n101336-qLNjcp3kBrXL.jpg"
+    },
+    {
+      "id": 103302,
+      "title": {
+        "romaji": "Kono Oto Tomare!"
+      },
+      "format": "TV",
+      "seasonYear": 2019,
+      "episodes": 13,
+      "description": "Takezo încearcă să salveze clubul de koto al liceului. Primii membri care apar îl iau prin surprindere.",
+      "coverImage": {
+        "large": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx103302-RVGwGRDGdMQq.jpg"
+      },
+      "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/103302-bEkF9A0W10rj.jpg"
+    }
+  ]
 }
