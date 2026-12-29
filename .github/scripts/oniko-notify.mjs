@@ -206,6 +206,33 @@ async function retryMonsterAnnouncement(){
   await send(monsterLaunchEmbed(meta),'anime',monsterRoles(configuredRoles()));
   console.log('Monster announcement sent to anime-noi');
 }
+// Chainsaw Man: post only after the catalog, player validation and every subtitle are live.
+async function waitForChainsawRelease(event){
+  const expected=event.all;
+  if(expected.length!==12||!expected.every((e,i)=>Number(e.nr)===i+1&&Number(e.sezon)===1))throw new Error('Chainsaw Man S1 release incomplete');
+  for(let i=0;i<16;i++){
+    try{
+      const suffix='?oniko='+process.env.AFTER_SHA+'&attempt='+i;
+      const base='https://anime-ro-tv.web.app/';
+      const opts={cache:'no-store',signal:AbortSignal.timeout(15000)};
+      const [r,html]=await Promise.all([fetch(base+'anime.json'+suffix,opts),fetch(base+'index.html'+suffix,opts)]);
+      if(r.ok&&html.ok){
+        const live=(await r.json()).find(a=>Number(a.id)===127230);
+        const eps=usable(live);
+        if(eps.length===12&&expected.every(e=>eps.some(x=>epKey(x)===epKey(e)&&x.surse.some(s=>s.embed===e.surse[0].embed)))&&(await html.text()).includes('Chainsaw Man S1: exact Romanian subtitle URLs.')){
+          const tracks=await Promise.all(expected.map(async e=>{
+            const url=new URL(e.surse[0].embed).searchParams.get('sub_url');
+            const track=await fetch(url+suffix,{...opts,headers:{Origin:'https://bingeapi.st'}});
+            return track.ok&&/^text\/plain\b/i.test(track.headers.get('content-type')||'')&&track.headers.get('access-control-allow-origin')==='*'&&(await track.text()).includes('-->');
+          }));
+          if(tracks.every(Boolean)){console.log('Chainsaw Man: live catalog, player rule and all 12 SRTs verified.');return;}
+        }
+      }
+    }catch{}
+    if(i<15)await sleep(25000);
+  }
+  throw new Error('Chainsaw Man Firebase publication not confirmed; no announcement sent.');
+}
 async function main(){
   if(process.env.EVENT_NAME==='workflow_dispatch'){
     if(process.env.TEST_KIND==='episode'){await testEpisode();return;}
@@ -263,7 +290,13 @@ async function main(){
     const fetched=await metadata(event.a.id);
     const meta={...fetched,synopsis:await synopsisFor(event.a,fetched)};
     const kind=classify(event,meta);
-    if(Number(event.a.id)===19&&kind==='complete'&&event.all.length===74){
+    if(Number(event.a.id)===127230&&!event.p&&event.all.length===12){
+      await waitForChainsawRelease(event);
+      const embed=makeEmbed(event,meta);
+      embed.title='🪚 CHAINSAW MAN — SEZONUL 1 COMPLET';
+      embed.description='Toate cele **12 episoade** din sezonul 1 sunt disponibile cu subtitrări în limba română! 🇷🇴\n\n▶️ **Vizionează pe AnimeRoTv**\nhttps://anime-ro-tv.web.app/';
+      announcements.push({id:event.a.id,channel:'anime',embed,roles:roleMentions(event,meta,kind,config)});
+    }else if(Number(event.a.id)===19&&kind==='complete'&&event.all.length===74){
       await waitForMonsterRelease(event);
       announcements.push({id:event.a.id,channel:'anime',embed:monsterLaunchEmbed(meta),roles:monsterRoles(config)});
     }else if(Number(event.a.id)===11061&&kind==='complete'&&event.all.length===148){
