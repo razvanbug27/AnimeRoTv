@@ -1,9 +1,0 @@
-{
-  "functions": [
-    {
-      "source": "functions",
-      "codebase": "sync",
-      "runtime": "nodejs22"
-    }
-  ]
-}
