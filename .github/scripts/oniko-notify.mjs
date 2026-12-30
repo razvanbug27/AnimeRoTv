@@ -233,6 +233,36 @@ async function waitForChainsawRelease(event){
   }
   throw new Error('Chainsaw Man Firebase publication not confirmed; no announcement sent.');
 }
+// Explicit, separately approved announcement for Berserk (1997).
+async function announceBerserk(sha){
+  const current=catalog(sha).find(a=>Number(a.id)===33);
+  const all=usable(current);
+  if(current?.completed!==true||all.length!==25||!all.every((e,i)=>Number(e.sezon)===1&&Number(e.nr)===i+1))throw new Error('Berserk S1 catalog incomplete');
+  const base='https://anime-ro-tv.web.app/';
+  const opts={cache:'no-store',signal:AbortSignal.timeout(20000)};
+  const [catalogResponse,htmlResponse]=await Promise.all([fetch(base+'anime.json?oniko='+sha,opts),fetch(base+'index.html?oniko='+sha,opts)]);
+  if(!catalogResponse.ok||!htmlResponse.ok)throw new Error('Berserk site unavailable; no announcement sent');
+  const live=usable((await catalogResponse.json()).find(a=>Number(a.id)===33));
+  if(live.length!==25||!(await htmlResponse.text()).includes('Berserk (1997) S1: exact Romanian WEB-DL subtitle URLs.'))throw new Error('Berserk live catalog/player not verified');
+  const checked=await Promise.all(all.map(async (e,i)=>{
+    const source=e.surse.find(s=>s.nume==='BingeAPI'&&s.limba==='ro');
+    const exact=base+'subtitles/35935/season-1/ep'+String(i+1).padStart(2,'0')+'-ro-plain.srt';
+    if(!source||new URL(source.embed).searchParams.get('sub_url')!==exact||!live.some(x=>epKey(x)===epKey(e)&&x.surse.some(s=>s.embed===source.embed)))return false;
+    const r=await fetch(exact+'?oniko='+sha,{...opts,headers:{Origin:'https://bingeapi.st'}});
+    return r.ok&&/^text\/plain\b/i.test(r.headers.get('content-type')||'')&&r.headers.get('access-control-allow-origin')==='*'&&(await r.text()).includes('-->');
+  }));
+  if(!checked.every(Boolean))throw new Error('Berserk SRT availability not confirmed; no announcement sent');
+  const event={a:current,p:null,all,added:all,completed:true};
+  const fetched=await metadata(current.id);
+  const meta={...fetched,synopsis:await synopsisFor(current,fetched)};
+  const embed=makeEmbed(event,meta);
+  embed.title='⚔️ BERSERK (1997) — SEZONUL 1 COMPLET';
+  embed.description='Toate cele **25 de episoade** din sezonul 1 sunt disponibile cu subtitrări în limba română! 🇷🇴\n\n▶️ **Vizionează pe AnimeRoTv**\nhttps://anime-ro-tv.web.app/\n\nVizionare plăcută! ❤️';
+  const lang=embed.fields.find(f=>f.name==='Limba');
+  if(lang)lang.name='Subtitrări';
+  await send(embed,'anime',roleMentions(event,meta,'complete',configuredRoles()));
+  console.log('Berserk S1 announcement sent to anime-noi');
+}
 async function main(){
   if(process.env.EVENT_NAME==='workflow_dispatch'){
     if(process.env.TEST_KIND==='episode'){await testEpisode();return;}
@@ -270,6 +300,11 @@ async function main(){
         footer:{text:'Oniko • AnimeRoTv'}
       },'anime');
       console.log('Apothecary Sync2 update sent to anime-noi');
+      return;
+    }
+    if(request.request==='berserk-1997-s1-20261230-approved'){
+      if(changed.includes('anime.json'))throw new Error('Separate approval request must not change catalog');
+      await announceBerserk(after);
       return;
     }
     if(request.request==='monster-launch-recovery-49040950801'){
