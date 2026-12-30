@@ -2945,6 +2945,15 @@ function atvValidEmbed(value){
  const safe=atvSafeURL(value);if(!safe)return null;
  const u=new URL(safe);
  if(u.port)return null;
+ // Berserk (1997) S1: exact Romanian WEB-DL subtitle URLs.
+ if(u.origin==='https://bingeapi.st'&&!u.hash){
+  const match=/^\/embed\/tv\/35935\/1\/([1-9]|1\d|2[0-5])$/.exec(u.pathname);
+  if(match){
+   const sub='https://anime-ro-tv.web.app/subtitles/35935/season-1/ep'+String(Number(match[1])).padStart(2,'0')+'-ro-plain.srt';
+   const expected='?sub_url='+encodeURIComponent(sub)+'&sub_label='+encodeURIComponent('Română [AnimeRoTv]')+'&color=ef4444&bg=d02f2f&servers=80,85,87,81,95,96,86,88,93,84,82,92,91,94';
+   return u.search===expected?u.href:null;
+  }
+ }
  // Chainsaw Man S1: exact Romanian subtitle URLs.
  if(u.origin==='https://bingeapi.st'&&!u.hash){
   const match=/^\/embed\/tv\/114410\/1\/([1-9]|1[0-2])$/.exec(u.pathname);
