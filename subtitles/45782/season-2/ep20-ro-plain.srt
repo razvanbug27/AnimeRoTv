@@ -1,0 +1,1201 @@
+1
+00:00:01,751 --> 00:00:03,086
+<i>Dră Asuna!</i>
+
+2
+00:00:03,586 --> 00:00:04,879
+Dă-mi voie să te prezint!
+
+3
+00:00:05,171 --> 00:00:09,134
+Ei sunt camarazii din ghilda mea,
+Cavalerii Adormiți.
+
+4
+00:00:09,676 --> 00:00:12,887
+Eu sunt Jun.
+Mă bucur să te cunosc, dră Asuna.
+
+5
+00:00:13,054 --> 00:00:18,643
+Iar eu... Numele meu e Talken.
+Abia aștept să...
+
+6
+00:00:19,019 --> 00:00:23,273
+- Au!
+- E timpul să scapi de tracul ăsta, Tal.
+
+7
+00:00:23,356 --> 00:00:26,359
+Tot timpul faci așa în prezența unei fete.
+
+8
+00:00:26,443 --> 00:00:29,571
+Eu sunt Nori.
+Mă bucur să te cunosc, dră Asuna.
+
+9
+00:00:29,863 --> 00:00:34,909
+Mă bucur să te cunosc. Eu sunt Siune.
+Mulțumesc mult că ai venit.
+
+10
+00:00:34,993 --> 00:00:37,454
+Numele meu e Tecchi.
+E o plăcere să te cunosc.
+
+11
+00:00:38,288 --> 00:00:39,664
+Și...
+
+12
+00:00:39,748 --> 00:00:42,333
+Eu sunt conducătoarea ghildei, Yuuki.
+
+13
+00:00:43,001 --> 00:00:49,174
+Dră Asuna! Vezi tu, vrem să învingem
+monstrul boss de la un nivel.
+
+14
+00:00:49,716 --> 00:00:51,050
+Doar cu membrii noștri.
+
+15
+00:02:27,063 --> 00:02:30,984
+CAVALERII ADORMIȚI
+
+16
+00:02:31,609 --> 00:02:35,738
+<i>Raidurile contra boșilor se fac</i>
+<i>cu șapte echipe a câte șapte oameni,</i>
+
+17
+00:02:35,822 --> 00:02:38,449
+<i>un raid cu 49 de oameni. Nu-i așa?</i>
+
+18
+00:02:38,992 --> 00:02:42,829
+Deci, oricât de buni ați fi,
+doar șapte oameni
+
+19
+00:02:43,246 --> 00:02:45,456
+ar fi cam nerealist, după părerea mea.
+
+20
+00:02:45,540 --> 00:02:47,834
+Da, era mai mult decât nerealist.
+
+21
+00:02:48,251 --> 00:02:52,547
+Vezi tu, am încercat să ne luptăm
+și cu boșii de la nivelurile 25 și 26.
+
+22
+00:02:52,797 --> 00:02:55,174
+- Doar voi șase?
+- Da.
+
+23
+00:02:55,884 --> 00:02:59,637
+<i>Eu cred că am luptat bine,</i>
+
+24
+00:02:59,721 --> 00:03:04,183
+<i>dar, când ne ajustam strategia,</i>
+<i>o ghildă uriașă ne-a luat-o înainte.</i>
+
+25
+00:03:05,351 --> 00:03:07,228
+De ce sunteți așa de temerari?
+
+26
+00:03:08,313 --> 00:03:12,191
+Ne-am cunoscut în comunitatea online
+a unui anumit joc.
+
+27
+00:03:12,275 --> 00:03:15,862
+Ne-am înțeles bine și am devenit prieteni.
+
+28
+00:03:16,070 --> 00:03:18,281
+Din păcate,
+
+29
+00:03:18,364 --> 00:03:23,786
+mai putem merge împreună în aceste
+călătorii doar până primăvara viitoare.
+
+30
+00:03:24,329 --> 00:03:28,249
+Apoi toți vom fi ocupați,
+fiecare cu problemele lui, așa că...
+
+31
+00:03:28,583 --> 00:03:31,753
+Am hotărât ca, înainte să dizolvăm echipa,
+
+32
+00:03:31,836 --> 00:03:36,174
+să creăm o amintire pe care
+să nu o uităm niciodată, orice ar fi.
+
+33
+00:03:36,299 --> 00:03:38,885
+Asta ar fi raidul contra bossului?
+
+34
+00:03:38,968 --> 00:03:41,679
+Da. Dacă învingem un boss,
+
+35
+00:03:41,763 --> 00:03:44,641
+numele noastre vor ajunge
+pe Monumentul Spadasinilor.
+
+36
+00:03:45,058 --> 00:03:48,561
+<i>Cel din Palatul de Fier Negru,</i>
+<i>din Orașul Începuturilor.</i>
+
+37
+00:03:49,020 --> 00:03:52,440
+<i>Știm că e vorba doar</i>
+<i>de satisfacția personală,</i>
+
+38
+00:03:52,523 --> 00:03:56,778
+<i>dar vrem să ne fie înscrise numele</i>
+<i>pe acel monument, cu orice preț.</i>
+
+39
+00:03:57,320 --> 00:03:59,948
+Dar e o problemă.
+
+40
+00:04:00,698 --> 00:04:03,451
+Dacă un boss e învins de o singură echipă,
+
+41
+00:04:03,534 --> 00:04:06,287
+toți membrii echipei sunt trecuți.
+
+42
+00:04:06,371 --> 00:04:08,248
+Dacă sunt mai multe echipe,
+
+43
+00:04:08,331 --> 00:04:12,001
+sunt trecute doar numele
+conducătorilor echipelor.
+
+44
+00:04:13,544 --> 00:04:17,966
+Deci, ca să fie trecute numele
+tuturor Cavalerilor Adormiți pe monument,
+
+45
+00:04:18,132 --> 00:04:22,470
+trebuie să învingem bossul
+cu o singură echipă.
+
+46
+00:04:23,012 --> 00:04:25,390
+Așa că am discutat
+și am ajuns la un consens.
+
+47
+00:04:25,974 --> 00:04:28,601
+Într-o echipă pot fi
+cel mult șapte jucători.
+
+48
+00:04:28,851 --> 00:04:32,855
+Așa că vom căuta pe cineva
+ori la fel de puternic,
+
+49
+00:04:32,939 --> 00:04:38,778
+ori chiar mai puternic decât Yuuki,
+și îl rugăm să intre în echipă.
+
+50
+00:04:38,987 --> 00:04:42,031
+Deci de asta te duelai.
+
+51
+00:04:42,323 --> 00:04:45,451
+Ce zici? Ne accepți propunerea?
+
+52
+00:04:45,535 --> 00:04:48,454
+Poate nu te vom putea răsplăti
+suficient, dar...
+
+53
+00:04:49,914 --> 00:04:51,249
+Nu!
+
+54
+00:04:51,332 --> 00:04:54,919
+Raidurile contra boșilor costă oricum
+o avere, așa că...
+
+55
+00:04:55,003 --> 00:04:57,880
+Folosiți banii
+ca să vă acoperiți cheltuielile!
+
+56
+00:04:57,964 --> 00:05:01,092
+Dacă vreți să mă răsplătiți,
+îmi dați ceva ce lasă bossul.
+
+57
+00:05:01,301 --> 00:05:03,553
+Asta înseamnă că accepți?
+
+58
+00:05:21,029 --> 00:05:24,532
+<i>Ăsta nu e vechiul Aincrad</i>
+<i>pe care îl cunoșteam.</i>
+
+59
+00:05:24,866 --> 00:05:29,579
+<i>Și, totuși, iată-mă, încă legată</i>
+<i>de șanse și marje de siguranță...</i>
+
+60
+00:05:31,205 --> 00:05:32,248
+<i>Raiduri sigure...</i>
+
+61
+00:05:33,249 --> 00:05:34,334
+<i>Victorii prestabilite...</i>
+
+62
+00:05:35,543 --> 00:05:37,962
+<i>E nevoie de mai mult</i>
+<i>ca să te bucuri de joc.</i>
+
+63
+00:05:40,506 --> 00:05:43,926
+<i>Sunt sigură că Yuuki</i>
+<i>și ceilalți știu deja asta.</i>
+
+64
+00:05:44,343 --> 00:05:46,054
+<i>Mult mai bine decât mine.</i>
+
+65
+00:05:50,683 --> 00:05:52,769
+Hai să vedem cât de departe ajungem!
+
+66
+00:05:53,394 --> 00:05:55,938
+De data asta, voi uita
+de șansele de reușită.
+
+67
+00:05:56,022 --> 00:05:57,315
+Mulțumesc, dră Asuna!
+
+68
+00:05:59,484 --> 00:06:02,487
+Poți să-mi spui „Asuna”.
+
+69
+00:06:02,570 --> 00:06:04,489
+Bine, atunci, poți să-mi spui „Yuuki”.
+
+70
+00:06:06,074 --> 00:06:07,075
+<i>Dacă mă gândesc...</i>
+
+71
+00:06:07,617 --> 00:06:12,163
+Dră Yuu... Yuuki, te duelai ca să găsești
+pe cineva puternic.
+
+72
+00:06:12,246 --> 00:06:13,414
+Exact!
+
+73
+00:06:13,581 --> 00:06:18,294
+Atunci, trebuie să fie o mulțime
+de jucători mai puternici decât mine.
+
+74
+00:06:18,461 --> 00:06:23,091
+Mai ales un spriggan îmbrăcat în negru,
+care mânuiește o sabie.
+
+75
+00:06:23,174 --> 00:06:24,383
+Ți-l amintești?
+
+76
+00:06:26,052 --> 00:06:29,847
+Da, mi-l amintesc.
+Așa e, era foarte puternic.
+
+77
+00:06:29,931 --> 00:06:33,392
+Atunci, de ce nu l-ai rugat pe el
+să vă ajute?
+
+78
+00:06:35,186 --> 00:06:36,813
+Nu era persoana potrivită.
+
+79
+00:06:37,688 --> 00:06:38,523
+De ce nu?
+
+80
+00:06:39,607 --> 00:06:42,568
+Fiindcă a aflat care e secretul meu.
+
+81
+00:06:46,155 --> 00:06:46,989
+<i>Bine!</i>
+
+82
+00:06:47,448 --> 00:06:50,493
+Ce spuneți să ne întâlnim în hanul ăsta
+mâine, la 13:00?
+
+83
+00:06:50,576 --> 00:06:51,494
+Bine!
+
+84
+00:06:51,577 --> 00:06:52,620
+S-a făcut!
+
+85
+00:06:52,703 --> 00:06:55,206
+- Hai să facem tot ce putem! Bine?
+- Da!
+
+86
+00:06:59,377 --> 00:07:00,878
+VORBIM CÂND MĂ ÎNTORC.
+
+87
+00:07:17,061 --> 00:07:22,692
+DECONECTARE
+CONEXIUNE PIERDUTĂ
+
+88
+00:07:38,082 --> 00:07:40,751
+Ce faci, mamă?
+
+89
+00:07:43,463 --> 00:07:47,550
+Luna trecută când ai întârziat la cină,
+te-am avertizat.
+
+90
+00:07:48,050 --> 00:07:52,805
+Data viitoare când întârzii
+din cauza acelui joc, o să-l închid.
+
+91
+00:07:53,139 --> 00:07:56,893
+Am pierdut noțiunea timpului.
+A fost vina mea.
+
+92
+00:07:56,976 --> 00:08:00,021
+Dar nu trebuia să mă deconectezi!
+
+93
+00:08:00,104 --> 00:08:04,233
+Dacă mă scuturi sau îmi strigi la ureche,
+primesc o atenționare în joc.
+
+94
+00:08:04,317 --> 00:08:08,905
+Când am mai făcut asta,
+ți-a luat cinci minute să te trezești.
+
+95
+00:08:09,071 --> 00:08:12,950
+Asta, pentru că am avut de mers.
+Sau trebuia să-mi iau rămas-bun.
+
+96
+00:08:13,034 --> 00:08:14,744
+Să-ți iei rămas-bun, sigur!
+
+97
+00:08:14,827 --> 00:08:19,874
+Ce se întâmplă în jocul ăla
+e mai important decât promisiunile tale?
+
+98
+00:08:20,166 --> 00:08:21,167
+Așa e?
+
+99
+00:08:24,295 --> 00:08:25,630
+Îmi pare rău!
+
+100
+00:08:26,631 --> 00:08:29,175
+Data viitoare, voi fi mai atentă.
+
+101
+00:08:30,301 --> 00:08:32,345
+Nu va fi o dată viitoare.
+
+102
+00:08:32,762 --> 00:08:37,016
+Dacă îți mai ignori responsabilitățile
+o dată, îți confisc dispozitivul.
+
+103
+00:08:37,558 --> 00:08:40,102
+Nu reușesc să înțeleg.
+
+104
+00:08:40,853 --> 00:08:45,900
+Ai pierdut doi ani prețioși din viață
+din cauza acelui dispozitiv bizar.
+
+105
+00:08:46,692 --> 00:08:48,945
+Nu te dezgustă deloc vederea lui?
+
+106
+00:08:50,112 --> 00:08:53,449
+Ăsta nu e ca NerveGear.
+
+107
+00:08:58,829 --> 00:09:02,375
+<i>Acum vom lua cina.</i>
+<i>Schimbă-te și coboară!</i>
+
+108
+00:09:03,668 --> 00:09:04,961
+<i>Nu mi-e foame.</i>
+
+109
+00:09:06,045 --> 00:09:07,338
+Fă cum vrei!
+
+110
+00:09:45,418 --> 00:09:47,587
+MAMA, RIKA SHINOZAKI,
+KAZUTO KIRIGAYA
+
+111
+00:09:52,675 --> 00:09:59,640
+MAMA, RIKA SHINOZAKI,
+KAZUTO KIRIGAYA
+
+112
+00:10:23,164 --> 00:10:24,707
+<i>Îți convine?</i>
+
+113
+00:10:24,915 --> 00:10:26,083
+Asuna?
+
+114
+00:10:28,294 --> 00:10:29,629
+Asuna?
+
+115
+00:10:31,964 --> 00:10:34,634
+Yuuki, Jun și Tecchi sunt în avangardă.
+
+116
+00:10:34,717 --> 00:10:36,969
+Talken și Nori sunt la mijloc.
+
+117
+00:10:37,053 --> 00:10:40,014
+Siune ne sprijină. Corect?
+
+118
+00:10:40,097 --> 00:10:43,934
+Cu alte cuvinte, se pare
+că eu voi lupta în ariergardă.
+
+119
+00:10:44,018 --> 00:10:48,105
+Îmi pare rău, Asuna!
+Ești foarte pricepută cu sabia.
+
+120
+00:10:48,189 --> 00:10:51,734
+Nu! Oricum, nu aș fi bună ca tanc.
+
+121
+00:10:52,068 --> 00:10:55,988
+Dar asta înseamnă că Jun și Tecchi
+vor fi bătuți bine,
+
+122
+00:10:56,072 --> 00:10:57,198
+așa că pregătiți-vă!
+
+123
+00:10:58,199 --> 00:11:00,409
+Da. Ne descurcăm!
+
+124
+00:11:06,415 --> 00:11:09,293
+În regulă! Atunci, să vedem
+camera bossului!
+
+125
+00:11:09,377 --> 00:11:10,920
+Da!
+
+126
+00:11:21,180 --> 00:11:23,182
+Ura!
+
+127
+00:11:24,517 --> 00:11:28,187
+Mă întreb dacă au nevoie de mine
+cu adevărat.
+
+128
+00:11:30,523 --> 00:11:33,359
+Cine ar fi crezut că vom curăța
+Labirintul așa de ușor?
+
+129
+00:11:34,068 --> 00:11:36,445
+Sunteți toți foarte puternici.
+
+130
+00:11:39,990 --> 00:11:41,867
+Acolo e camera bossului.
+
+131
+00:11:44,703 --> 00:11:45,538
+Yuuki, stai!
+
+132
+00:12:19,655 --> 00:12:22,533
+Opriți-vă! N-am venit aici să ne luptăm!
+
+133
+00:12:22,616 --> 00:12:24,785
+Atunci, băgați-vă săbiile în teacă!
+
+134
+00:12:26,203 --> 00:12:30,875
+Dacă mai încearcă să-și scoată săbiile,
+aruncă o vrajă de legare asupra lor.
+
+135
+00:12:30,958 --> 00:12:32,334
+Am înțeles.
+
+136
+00:12:33,043 --> 00:12:35,713
+Asta e prima noastră luptă
+cu alți jucători din <i>ALO</i>.
+
+137
+00:12:36,046 --> 00:12:37,798
+Îți face inima să bată.
+
+138
+00:12:39,383 --> 00:12:42,887
+Dacă nu sunteți ucigași de jucători,
+de ce vă ascundeați?
+
+139
+00:12:43,137 --> 00:12:47,641
+E o întâlnire. Ar fi nasol să fim atacați
+înainte să ne vină prietenii.
+
+140
+00:12:47,725 --> 00:12:49,477
+Așa că ne ascundeam.
+
+141
+00:12:50,811 --> 00:12:52,021
+În regulă!
+
+142
+00:12:52,605 --> 00:12:55,483
+Noi suntem aici ca să ne batem cu bossul.
+
+143
+00:12:55,566 --> 00:12:59,195
+Dacă nu sunteți pregătiți,
+sper că nu vă supărați dacă mergem noi!
+
+144
+00:12:59,278 --> 00:13:00,696
+Nu, sigur că nu!
+
+145
+00:13:05,868 --> 00:13:06,952
+Noi...
+
+146
+00:13:07,578 --> 00:13:11,749
+ne vom aștepta camarazii aici.
+Succes!
+
+147
+00:13:12,500 --> 00:13:13,667
+Pe curând!
+
+148
+00:13:17,963 --> 00:13:21,091
+Să uităm de ăia
+și să mergem mai departe!
+
+149
+00:13:22,176 --> 00:13:25,721
+Deocamdată, hai să vedem ce e înăuntru,
+cum am stabilit!
+
+150
+00:13:25,804 --> 00:13:26,639
+Bine.
+
+151
+00:13:27,848 --> 00:13:31,685
+În loc să cercetăm doar,
+hai să atacăm bossul pe nevăzute!
+
+152
+00:13:31,769 --> 00:13:33,896
+Ar fi ideal, dar...
+
+153
+00:13:34,396 --> 00:13:38,484
+Nu consumați obiecte scumpe
+ca să vă refaceți.
+
+154
+00:13:38,567 --> 00:13:43,572
+Luptați cât puteți de tare, atâta timp
+cât eu și Siune vă vom vindeca. Bine?
+
+155
+00:13:43,656 --> 00:13:45,699
+- Da, învățătoareo!
+- Termină!
+
+156
+00:13:46,909 --> 00:13:49,954
+Dacă muriți, nu vă întoarceți
+imediat în oraș. Bine?
+
+157
+00:13:50,037 --> 00:13:53,791
+Urmăriți tiparele de atac ale bossului,
+apoi, când vom fi nimiciți,
+
+158
+00:13:53,874 --> 00:13:56,961
+ne întoarcem la punctul de salvare
+din Lombard. Bine?
+
+159
+00:13:57,044 --> 00:13:58,045
+Recepționat!
+
+160
+00:14:46,510 --> 00:14:47,344
+Să mergem!
+
+161
+00:14:47,678 --> 00:14:48,762
+Da!
+
+162
+00:14:55,144 --> 00:14:56,437
+Am pierdut urât de tot.
+
+163
+00:14:56,520 --> 00:14:59,899
+Ce atac a fost ăla?
+Trebuie să fie împotriva regulilor.
+
+164
+00:14:59,982 --> 00:15:02,443
+Și apărarea lui era perfectă.
+
+165
+00:15:02,526 --> 00:15:05,863
+Crezi că mișcările alea defensive
+puteau fi aleatorii?
+
+166
+00:15:06,614 --> 00:15:08,908
+După ce am luptat cu toate forțele...
+
+167
+00:15:09,366 --> 00:15:11,285
+Asuna!
+
+168
+00:15:11,535 --> 00:15:13,954
+Veniți și voi aici!
+
+169
+00:15:15,205 --> 00:15:17,207
+Nu ne putem permite
+să stăm degeaba.
+
+170
+00:15:18,792 --> 00:15:21,629
+<i>Vi-i amintiți pe cei trei</i>
+<i>din fața camerei bossului?</i>
+
+171
+00:15:21,712 --> 00:15:22,796
+<i>Da.</i>
+
+172
+00:15:22,880 --> 00:15:26,800
+Erau cercetași ai unei ghilde
+specializate în raiduri contra boșilor.
+
+173
+00:15:27,593 --> 00:15:31,931
+Ei urmăresc orice jucători
+din afara alianței lor care atacă bossul.
+
+174
+00:15:32,431 --> 00:15:34,767
+Cel mai probabil,
+la nivelurile anterioare,
+
+175
+00:15:34,850 --> 00:15:38,771
+ați fost văzuți
+intrând în camera bossului.
+
+176
+00:15:38,854 --> 00:15:40,689
+Habar nu aveam!
+
+177
+00:15:41,190 --> 00:15:44,777
+Probabil că obiectivul lor
+nu e să împiedice raidul,
+
+178
+00:15:44,860 --> 00:15:46,528
+ci să adune informații.
+
+179
+00:15:46,612 --> 00:15:50,157
+Folosind încercările unei ghilde mici,
+precum Cavalerii Adormiți,
+
+180
+00:15:50,741 --> 00:15:54,870
+află tiparele de atac ale bossului
+și vulnerabilitățile lui.
+
+181
+00:15:54,954 --> 00:15:59,625
+Dar ușa s-a închis imediat
+ce am intrat în camera bossului.
+
+182
+00:16:00,584 --> 00:16:05,422
+Dacă adună informații,
+nu aveau cum să vadă bătălia.
+
+183
+00:16:05,506 --> 00:16:07,925
+A fost o scăpare din partea mea.
+
+184
+00:16:08,008 --> 00:16:11,595
+Abia în ultima etapă a bătăliei
+am observat
+
+185
+00:16:11,679 --> 00:16:14,598
+o mică șopârlă gri alergând
+pe lângă picioarele lui Jun.
+
+186
+00:16:15,599 --> 00:16:17,643
+Era o magie neagră numită Iscoadă.
+
+187
+00:16:17,893 --> 00:16:21,271
+Un blestem care leagă pe cineva cunoscut
+de vederea altui jucător.
+
+188
+00:16:23,399 --> 00:16:25,609
+Cu alte cuvinte, asta înseamnă...
+
+189
+00:16:25,693 --> 00:16:29,530
+Bossul înfrânt
+imediat după nimicirea noastră
+
+190
+00:16:29,613 --> 00:16:32,032
+la nivelurile 25 și 26...
+
+191
+00:16:32,825 --> 00:16:34,410
+Nu a fost o coincidență?
+
+192
+00:16:34,493 --> 00:16:35,869
+Fără îndoială!
+
+193
+00:16:35,953 --> 00:16:40,749
+Voi șase ați luptat cu toate forțele
+și ați dezvăluit toate mișcările bossului.
+
+194
+00:16:40,833 --> 00:16:42,876
+Așa au putut să-și lanseze raidurile.
+
+195
+00:16:44,962 --> 00:16:46,797
+Cu alte cuvinte,
+
+196
+00:16:46,880 --> 00:16:52,011
+și de data asta am fost păcăliți
+să le pregătim terenul?
+
+197
+00:16:53,429 --> 00:16:54,763
+Incredibil!
+
+198
+00:16:54,847 --> 00:16:56,807
+- La dracu'!
+- Nu!
+
+199
+00:16:57,933 --> 00:16:59,977
+Încă nu știm asta cu siguranță.
+
+200
+00:17:00,436 --> 00:17:02,396
+Ce vrei să spui, Asuna?
+
+201
+00:17:02,479 --> 00:17:05,691
+Acum, în lumea reală e ora 14:30.
+
+202
+00:17:05,774 --> 00:17:08,152
+La ora asta, nu e ușor
+să aduni așa de mulți oameni,
+
+203
+00:17:08,736 --> 00:17:11,530
+din scurt,
+chiar și pentru o alianță mare.
+
+204
+00:17:11,613 --> 00:17:16,493
+Ar trebui să le ia minimum o oră.
+Așa că vom acționa înainte.
+
+205
+00:17:17,286 --> 00:17:19,496
+Încheiem ședința asta
+în cinci minute
+
+206
+00:17:19,705 --> 00:17:22,458
+și ne întoarcem la camera bossului
+în 30 de minute.
+
+207
+00:17:22,958 --> 00:17:23,917
+Bine?
+
+208
+00:17:28,213 --> 00:17:29,214
+Da!
+
+209
+00:17:33,844 --> 00:17:35,763
+Așa! Aproape am ajuns.
+
+210
+00:17:35,929 --> 00:17:38,390
+Întoarce-te aici!
+
+211
+00:17:38,474 --> 00:17:40,309
+N-ai să vezi!
+
+212
+00:17:45,230 --> 00:17:47,733
+Ce se întâmplă?
+
+213
+00:17:51,236 --> 00:17:54,198
+Nu vă temeți,
+sunt abia vreo 20 de oameni.
+
+214
+00:17:54,948 --> 00:17:57,910
+Probabil că asta ne dă
+destul timp pentru o încercare.
+
+215
+00:17:57,993 --> 00:17:59,036
+Serios?
+
+216
+00:17:59,745 --> 00:18:01,038
+Scuzați-mă!
+
+217
+00:18:01,455 --> 00:18:05,167
+Vrem să ne luptăm cu bossul.
+Ne dați voie să trecem?
+
+218
+00:18:06,627 --> 00:18:09,838
+Îmi pare rău. Acum, asta e o fundătură.
+
+219
+00:18:11,006 --> 00:18:12,841
+O fundătură? Cum adică?
+
+220
+00:18:13,550 --> 00:18:17,137
+Pentru că ghilda noastră
+va ataca bossul în curând...
+
+221
+00:18:17,221 --> 00:18:18,847
+Acum ne pregătim.
+
+222
+00:18:19,681 --> 00:18:21,517
+Deci așteptați puțin acolo.
+
+223
+00:18:21,600 --> 00:18:23,811
+Puțin? Cât va dura asta?
+
+224
+00:18:25,104 --> 00:18:27,272
+O oră sau cam așa ceva.
+
+225
+00:18:27,564 --> 00:18:29,733
+Nu avem timp să așteptăm atât!
+
+226
+00:18:29,817 --> 00:18:32,194
+Dacă voiați să intrați acum,
+era altceva,
+
+227
+00:18:32,736 --> 00:18:35,322
+dar, dacă nu puteți,
+atunci lăsați-ne să trecem!
+
+228
+00:18:35,447 --> 00:18:36,990
+Nu te uita la mine!
+
+229
+00:18:37,074 --> 00:18:41,495
+Nu am nicio putere.
+E un ordin de la conducere.
+
+230
+00:18:41,578 --> 00:18:45,541
+Dacă ai o plângere, mergi la baza ghildei
+și discută cu ei.
+
+231
+00:18:45,624 --> 00:18:46,625
+E în Ygg, deci...
+
+232
+00:18:46,708 --> 00:18:50,754
+Dacă am călători până acolo,
+sigur ne-ar lua o oră!
+
+233
+00:18:51,255 --> 00:18:52,256
+Ascultă!
+
+234
+00:18:53,632 --> 00:18:57,553
+Cu alte cuvinte,
+indiferent cât v-am ruga,
+
+235
+00:18:57,636 --> 00:19:00,764
+nu aveți de gând
+să vă dați la o parte.
+
+236
+00:19:01,431 --> 00:19:04,518
+Ca să o spun direct, exact asta zic.
+
+237
+00:19:04,601 --> 00:19:07,396
+Înțeleg! Atunci, nu avem de ales.
+
+238
+00:19:07,938 --> 00:19:08,856
+Hai să ne luptăm!
+
+239
+00:19:14,528 --> 00:19:16,989
+Yuuki, dar asta e...
+
+240
+00:19:17,072 --> 00:19:17,906
+Asuna!
+
+241
+00:19:18,282 --> 00:19:21,577
+Sunt lucruri pe care nu le poți comunica
+decât ciocnindu-te.
+
+242
+00:19:21,660 --> 00:19:22,744
+De exemplu,
+
+243
+00:19:23,036 --> 00:19:26,707
+cât de extrem de serios ești,
+lucruri de genul ăsta.
+
+244
+00:19:27,791 --> 00:19:29,668
+Am spus tot ce era de spus.
+
+245
+00:19:30,252 --> 00:19:31,336
+Prieteni...
+
+246
+00:19:32,880 --> 00:19:36,925
+Sunt sigură că ăștia care ne blochează
+sunt la fel de hotărâți.
+
+247
+00:19:37,176 --> 00:19:41,388
+De genul: „Și dacă sunt ultimul rămas
+în picioare, voi apăra locul ăsta.”
+
+248
+00:19:41,972 --> 00:19:43,640
+Nu-i așa? Tu de colo!
+
+249
+00:19:43,724 --> 00:19:46,351
+Suntem toți...
+
+250
+00:19:50,439 --> 00:19:52,816
+Hai, scoate sabia!
+
+251
+00:20:12,753 --> 00:20:16,632
+Ce lovitură josnică!
+M-ai lovit pe neașteptate!
+
+252
+00:20:24,514 --> 00:20:27,809
+Sunt lucruri pe care nu le poți comunica
+decât ciocnindu-te.
+
+253
+00:20:32,064 --> 00:20:32,981
+<i>Am înțeles...</i>
+
+254
+00:20:34,358 --> 00:20:35,734
+<i>E adevărat.</i>
+
+255
+00:21:01,927 --> 00:21:02,803
+Rahat!
+
+256
+00:21:06,598 --> 00:21:09,393
+<i>De n-aș fi fost așa de nehotărâtă...</i>
+
+257
+00:21:09,643 --> 00:21:13,647
+Iartă-mă, Asuna!
+Te-am târât în istericalele mele.
+
+258
+00:21:13,855 --> 00:21:16,400
+Dar nu regret nimic.
+
+259
+00:21:16,858 --> 00:21:18,944
+Fiindcă adineauri, Asuna,
+
+260
+00:21:19,027 --> 00:21:22,114
+am văzut cel mai frumos zâmbet
+al tău.
+
+261
+00:21:22,489 --> 00:21:26,034
+Nu! Eu îmi cer scuze
+că am fost așa de inutilă!
+
+262
+00:21:26,910 --> 00:21:28,996
+Poate nu vom cuceri nivelul ăsta.
+
+263
+00:21:29,830 --> 00:21:34,126
+Dar următorul boss, orice ar fi,
+hai să-l învingem împreună!
+
+264
+00:21:36,420 --> 00:21:39,214
+Unii chiar nu știu când să renunțe!
+
+265
+00:21:51,852 --> 00:21:52,728
+Îmi pare rău!
+
+266
+00:22:00,027 --> 00:22:01,069
+Asta e...
+
+267
+00:22:02,779 --> 00:22:04,489
+o fundătură.
+
+268
+00:23:35,080 --> 00:23:39,459
+DATA VIITOARE:
+„MONUMENTUL SPADASINILOR.”
+
+269
+00:23:39,543 --> 00:23:40,961
+Subtitrarea: Vlad Dumitrescu
+

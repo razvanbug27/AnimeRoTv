@@ -1,0 +1,5 @@
+Sword Art Online (2012) — subtitles, seasons 1–2
+Sourced from https://subs.ro/subtitrare/sword-art-online-sezoanele-1-2-2012/132571
+Source credits: SubRip; uploader DISTEL.
+Original subtitles normalized to UTF-8 and named by season/episode, without altering timing or dialogue. Timing is intended for WEB-DL 23.976 fps and must be tested against the selected video source.
+Test-only branch; no production catalog change.

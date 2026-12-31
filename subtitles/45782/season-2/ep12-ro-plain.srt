@@ -1,0 +1,1136 @@
+1
+00:00:17,142 --> 00:00:19,561
+Nu e nimeni pe aici?
+
+2
+00:00:22,147 --> 00:00:23,982
+YAMIKAZE
+
+3
+00:00:28,486 --> 00:00:31,781
+<i>Chiar dacă nu-i includem pe Sinon</i>
+<i>și pe Arma Morții, care nu apar,</i>
+
+4
+00:00:31,865 --> 00:00:34,034
+<i>au mai rămas numai șase.</i>
+
+5
+00:00:35,994 --> 00:00:37,370
+<i>S-au eliminat reciproc?</i>
+
+6
+00:00:38,413 --> 00:00:39,914
+<i>Mai sunt patru.</i>
+
+7
+00:00:43,793 --> 00:00:48,840
+<i>Au fost 30 de concurenți.</i>
+<i>Doi supraviețuitori, 24 de învinși.</i>
+
+8
+00:00:49,758 --> 00:00:52,302
+<i>Cu Sinon și Arma Morții, se fac 28.</i>
+
+9
+00:00:53,136 --> 00:00:55,638
+<i>Plus Pale Rider, se fac doar 29.</i>
+
+10
+00:00:57,057 --> 00:00:58,725
+<i>Ne lipsește un jucător?</i>
+
+11
+00:01:00,602 --> 00:01:04,314
+<i>Arma Morții a mai omorât unul de atunci?</i>
+
+12
+00:01:05,106 --> 00:01:10,153
+<i>Nu. Complicele lui trebuie să fie</i>
+<i>în preajma casei lui Sinon.</i>
+
+13
+00:01:11,404 --> 00:01:15,408
+<i>Îmi scapă ceva important?</i>
+
+14
+00:02:54,090 --> 00:02:58,011
+GLONȚUL UNEI FANTOME
+
+15
+00:03:05,476 --> 00:03:06,686
+Cum a mers?
+
+16
+00:03:06,769 --> 00:03:08,438
+Cred că am mai rămas cinci.
+
+17
+00:03:08,771 --> 00:03:11,232
+Eu, tu, Yamikaze,
+
+18
+00:03:11,316 --> 00:03:16,029
+Arma Morții, care nu e afișat,
+și poate un alt jucător
+
+19
+00:03:16,112 --> 00:03:19,157
+care e posibil să se ascundă
+în peșteră, ca noi.
+
+20
+00:03:19,949 --> 00:03:22,577
+Am rămas doar cinci?
+
+21
+00:03:23,077 --> 00:03:26,998
+Au trecut deja o oră și 45 de minute.
+
+22
+00:03:27,165 --> 00:03:30,710
+Ultimul BoB s-a terminat
+în puțin peste două ore.
+
+23
+00:03:30,793 --> 00:03:32,378
+E același ritm.
+
+24
+00:03:33,004 --> 00:03:36,925
+Mă mir că nu a aruncat nimeni
+o grenadă aici.
+
+25
+00:03:37,008 --> 00:03:42,305
+E posibil ca Arma Morții
+să ne fi căutat
+
+26
+00:03:42,388 --> 00:03:45,225
+și să-i fi omorât pe toți cu pușca.
+
+27
+00:03:46,017 --> 00:03:47,060
+MORT
+
+28
+00:03:47,143 --> 00:03:50,897
+<i>În cazul ăsta, sigur va câștiga</i>
+<i>premiul pentru cele mai multe omoruri.</i>
+
+29
+00:03:52,190 --> 00:03:55,235
+Lasă asta! Yamikaze e o problemă.
+
+30
+00:03:55,318 --> 00:03:59,030
+Ești singurul supraviețuitor
+care s-a dus pe terminalul lui.
+
+31
+00:03:59,113 --> 00:04:01,157
+O să te vâneze.
+
+32
+00:04:01,783 --> 00:04:05,370
+- E puternic?
+- A luat locul doi ultima dată.
+
+33
+00:04:05,453 --> 00:04:07,872
+E un AGI complet.
+
+34
+00:04:07,956 --> 00:04:09,707
+I se zice Demonul Run-Gun.
+
+35
+00:04:10,166 --> 00:04:11,751
+Run-Gun?
+
+36
+00:04:12,168 --> 00:04:13,753
+Aleargă și trage.
+
+37
+00:04:13,836 --> 00:04:16,339
+Poate să alerge, să tragă
+și să alerge iar.
+
+38
+00:04:16,965 --> 00:04:21,052
+<i>Arma lui, Calico M900A,</i>
+<i>e o pușcă-mitralieră ușoară.</i>
+
+39
+00:04:21,719 --> 00:04:26,015
+<i>Ultima dată, a pierdut o luptă strânsă</i>
+<i>cu echipamentul rar al lui XeXeed.</i>
+
+40
+00:04:26,266 --> 00:04:30,270
+<i>Dar unii spun că Yamikaze</i>
+<i>era mai bun ca jucător.</i>
+
+41
+00:04:35,358 --> 00:04:40,822
+E cel mai puternic jucător
+pe serverul <i>GGO</i> din Japonia?
+
+42
+00:04:41,906 --> 00:04:43,283
+Ascultă-mă!
+
+43
+00:04:43,616 --> 00:04:45,952
+Dacă ai calculat bine,
+
+44
+00:04:46,160 --> 00:04:49,163
+eu sunt singura
+pe care o poate omorî Arma Morții acum.
+
+45
+00:04:49,872 --> 00:04:54,377
+Deoarece complicele lui
+îmi pândește apartamentul.
+
+46
+00:04:55,211 --> 00:05:00,216
+Cu alte cuvinte, Yamikaze nu e în pericol
+să fie omorât de Arma Morții.
+
+47
+00:05:00,300 --> 00:05:02,885
+Chiar dacă n-ar fi corect
+față de el,
+
+48
+00:05:02,969 --> 00:05:05,763
+am putea să-l folosim ca momeală.
+
+49
+00:05:06,472 --> 00:05:09,600
+<i>Dacă Arma Morții trage în Yamikaze,</i>
+<i>vom ști unde se află.</i>
+
+50
+00:05:11,602 --> 00:05:14,147
+În funcție de cum privești situația,
+
+51
+00:05:14,355 --> 00:05:17,233
+nu facem nimic din ce nu face el.
+
+52
+00:05:17,442 --> 00:05:19,819
+Ești foarte puternică, Sinon.
+
+53
+00:05:21,279 --> 00:05:24,866
+Nu chiar.
+Încerc să nu mă gândesc la asta.
+
+54
+00:05:24,949 --> 00:05:27,910
+Mereu am știut
+cum să fug de fricile mele.
+
+55
+00:05:28,786 --> 00:05:30,872
+Ce părere ai
+despre această strategie?
+
+56
+00:05:30,955 --> 00:05:34,792
+În mare, sunt de acord cu tine.
+
+57
+00:05:35,251 --> 00:05:38,421
+Mă deranjează un singur lucru.
+
+58
+00:05:38,755 --> 00:05:44,552
+După ce am numărat supraviețuitorii
+și jucătorii eliminați, erau doar 28.
+
+59
+00:05:44,761 --> 00:05:47,722
+Și cu Pale Rider,
+avem un jucător în minus.
+
+60
+00:05:48,181 --> 00:05:49,098
+Nu se poate!
+
+61
+00:05:49,182 --> 00:05:52,101
+Adică Arma Morții a mai omorât
+pe cineva de când m-a vizat?
+
+62
+00:05:52,268 --> 00:05:54,270
+Nu e posibil!
+
+63
+00:05:54,353 --> 00:05:57,148
+Complicele lui mă urmărește pe mine.
+
+64
+00:05:57,231 --> 00:06:00,193
+Da, ai dreptate, dar...
+
+65
+00:06:00,276 --> 00:06:03,362
+Dacă te gândești mai bine,
+e un pic ciudat.
+
+66
+00:06:03,946 --> 00:06:06,491
+<i>De când Arma Morții Gun</i>
+<i>l-a împușcat pe Pale Rider</i>
+
+67
+00:06:06,574 --> 00:06:10,578
+<i>și până a tras spre tine,</i>
+<i>au trecut doar 30 de minute.</i>
+
+68
+00:06:10,912 --> 00:06:12,789
+<i>Cu alte cuvinte, casa lui Pale Rider</i>
+
+69
+00:06:12,872 --> 00:06:17,376
+<i>e la mai puțin de 30 de minute</i>
+<i>de a ta.</i>
+
+70
+00:06:17,460 --> 00:06:19,545
+<i>Nu crezi că e prea convenabil?</i>
+
+71
+00:06:19,879 --> 00:06:22,757
+Nu există altă explicație!
+
+72
+00:06:22,840 --> 00:06:25,885
+E posibil ca Arma Morții să nu aibă
+doar un complice.
+
+73
+00:06:27,011 --> 00:06:29,430
+Dacă are mai mulți complici,
+
+74
+00:06:29,680 --> 00:06:32,934
+e posibil ca alt jucător să moară,
+
+75
+00:06:33,017 --> 00:06:35,728
+în timp ce unul așteaptă
+să te ucidă pe tine.
+
+76
+00:06:36,270 --> 00:06:38,648
+Nu putem ignora posibilitatea
+
+77
+00:06:38,731 --> 00:06:42,193
+ca și Yamikaze să fie ținta
+Armei Morții.
+
+78
+00:06:44,862 --> 00:06:46,030
+DECONECTAT
+
+79
+00:06:48,241 --> 00:06:50,076
+Nu se poate!
+
+80
+00:06:50,159 --> 00:06:53,746
+Adică mai mult de trei persoane
+sunt implicate în aceste crime oribile?
+
+81
+00:06:54,205 --> 00:06:58,459
+Au supraviețuit cel puțin
+zece membri din Sicriul Vesel.
+
+82
+00:06:59,418 --> 00:07:02,421
+<i>Nu se poate să fie toți implicați,</i>
+
+83
+00:07:02,505 --> 00:07:05,424
+<i>dar nu avem de ce să credem</i>
+<i>că are doar un complice.</i>
+
+84
+00:07:05,633 --> 00:07:10,930
+De ce ar depune atât de mult efort
+ca să rămână jucător-ucigaș?
+
+85
+00:07:11,139 --> 00:07:14,016
+De ce ar face asta
+după ce a scăpat din acel joc al morții?
+
+86
+00:07:16,185 --> 00:07:21,607
+Din același motiv pentru care
+eu vreau să rămân spadasin,
+
+87
+00:07:21,941 --> 00:07:23,776
+iar tu, lunetist.
+
+88
+00:07:26,154 --> 00:07:28,781
+Am zis „jucător-ucigaș”,
+dar îmi retrag cuvintele.
+
+89
+00:07:29,615 --> 00:07:32,618
+Mulți jucători omoară în acest joc.
+
+90
+00:07:32,702 --> 00:07:35,455
+Și detașamentul meu omora jucători.
+
+91
+00:07:35,538 --> 00:07:38,749
+Dar omorurile din joc
+au un grad de respect și tărie.
+
+92
+00:07:39,417 --> 00:07:43,671
+Dacă omori niște oameni cu otravă,
+în timp ce sunt băgați în joc,
+
+93
+00:07:43,754 --> 00:07:45,548
+nu e deloc onorabil.
+
+94
+00:07:45,631 --> 00:07:49,051
+E doar o crimă mișelească.
+
+95
+00:07:49,760 --> 00:07:52,847
+Nu accept înfrângerea
+în fața unor astfel de oameni.
+
+96
+00:07:53,389 --> 00:07:55,349
+Sunt de acord cu tine.
+
+97
+00:07:55,808 --> 00:07:59,103
+Nu putem să le mai permitem
+să facă tot ce vor.
+
+98
+00:07:59,187 --> 00:08:01,647
+O să-l răpunem pe Arma Morții
+pe acest câmp de luptă,
+
+99
+00:08:01,731 --> 00:08:03,608
+iar pe complicii lui din lumea reală
+
+100
+00:08:03,691 --> 00:08:05,318
+îi facem să se căiască.
+
+101
+00:08:07,111 --> 00:08:11,282
+<i>Asta e prima datorie</i>
+<i>pe care trebuie s-o îndeplinesc.</i>
+
+102
+00:08:11,365 --> 00:08:14,118
+<i>Trebuie să o iau de la capăt, de acolo.</i>
+
+103
+00:08:14,452 --> 00:08:17,288
+<i>Din cauză că i-am omorât</i>
+<i>pe cei doi, în seara aia,</i>
+
+104
+00:08:17,371 --> 00:08:20,082
+<i>apoi am mai omorât unul.</i>
+
+105
+00:08:20,166 --> 00:08:21,751
+<i>Căința mea.</i>
+
+106
+00:08:23,044 --> 00:08:27,048
+<i>O protejez pe Sinon, îi elimin</i>
+<i>pe Yamikaze și pe Arma Morții.</i>
+
+107
+00:08:27,298 --> 00:08:30,843
+<i>Nu va fi ușor, dar dacă nu o fac...</i>
+
+108
+00:08:31,093 --> 00:08:35,681
+Eu o să-l înfrunt pe Yamikaze. N-o să-l
+las pe jucătorul Arma Morții să-l omoare.
+
+109
+00:08:37,225 --> 00:08:41,687
+E puternic.
+Nici tu nu poți să-l omori rapid.
+
+110
+00:08:42,063 --> 00:08:44,774
+Arma Morții te va ataca
+în timpul unei bătălii.
+
+111
+00:08:44,857 --> 00:08:48,778
+- S-ar putea, dar...
+- Ai zis-o chiar tu. Nu știi?
+
+112
+00:08:50,404 --> 00:08:52,031
+Eu sunt lunetistă.
+
+113
+00:08:52,281 --> 00:08:53,866
+Dacă te duci în recunoaștere
+
+114
+00:08:53,950 --> 00:08:56,827
+și mă ajuți să aflu
+poziția dușmanului,
+
+115
+00:08:56,994 --> 00:08:59,872
+o să-i elimin și pe Yamikaze,
+și pe Arma Morții.
+
+116
+00:09:00,915 --> 00:09:02,166
+Am înțeles!
+
+117
+00:09:03,251 --> 00:09:04,627
+Te las pe tine să tragi.
+
+118
+00:09:05,545 --> 00:09:08,839
+Cred că amândoi sunt aproape.
+
+119
+00:09:09,090 --> 00:09:11,384
+O să ies cu căruciorul ăsta.
+
+120
+00:09:11,634 --> 00:09:15,179
+După ce plec eu, ocupă-ți poziția!
+
+121
+00:09:24,855 --> 00:09:26,440
+Mă bazez pe tine, partenere!
+
+122
+00:09:55,136 --> 00:09:57,722
+<i>Yamikaze se apropie din vest.</i>
+
+123
+00:09:57,805 --> 00:10:01,392
+<i>Probabil că Arma Morții va trage</i>
+<i>dinspre est.</i>
+
+124
+00:10:02,393 --> 00:10:05,896
+<i>Dacă va fi împușcat în cap sau în inimă,</i>
+<i>va muri pe loc.</i>
+
+125
+00:10:05,980 --> 00:10:09,275
+<i>Pe lângă asta, pelerina îl va face</i>
+<i>invizibil pe Arma Morții.</i>
+
+126
+00:10:11,068 --> 00:10:12,570
+<i>Dintre toți oamenii,</i>
+
+127
+00:10:12,653 --> 00:10:15,031
+<i>tu ai reușit să-mi respingi gloanțele.</i>
+
+128
+00:10:15,239 --> 00:10:17,074
+<i>Poți să te ferești. Nu-i așa, Kirito?</i>
+
+129
+00:10:18,492 --> 00:10:22,371
+<i>Am sarcina să-l elimin rapid</i>
+<i>pe Yamikaze.</i>
+
+130
+00:10:22,455 --> 00:10:27,793
+<i>Dacă ratez, Kirito va fi împușcat,</i>
+<i>iar Arma Morții mă va omorî.</i>
+
+131
+00:10:28,961 --> 00:10:33,007
+<i>Viața mea depinde de un singur glonț.</i>
+
+132
+00:10:33,382 --> 00:10:35,009
+<i>La fel ca în ziua aia...</i>
+
+133
+00:10:40,222 --> 00:10:42,725
+<i>Hecate II... Te rog!</i>
+
+134
+00:10:42,808 --> 00:10:44,977
+<i>Dă-i din puterea ta</i>
+<i>acestei făpturi slabe!</i>
+
+135
+00:10:45,436 --> 00:10:49,106
+<i>Puterea să se ridice în picioare</i>
+<i>și să facă un pas în față!</i>
+
+136
+00:11:13,172 --> 00:11:16,509
+<i>Sud-vest... Acela e Yamikaze.</i>
+
+137
+00:11:17,093 --> 00:11:19,178
+<i>Sinon îl va opri, pentru mine.</i>
+
+138
+00:11:22,932 --> 00:11:23,849
+<i>E foarte rapid!</i>
+
+139
+00:11:27,686 --> 00:11:30,481
+<i>Ce să fac? Ori îi anticipez mișcările</i>
+<i>și trag ca atare,</i>
+
+140
+00:11:30,564 --> 00:11:34,485
+<i>ori trag intenționat lângă piciorul lui</i>
+<i>și îl omor când intră în panică?</i>
+
+141
+00:11:38,280 --> 00:11:42,660
+<i>Nu! Yamikaze se va opri</i>
+<i>când îl va prinde în vizor pe Kirito.</i>
+
+142
+00:11:42,993 --> 00:11:44,954
+<i>Va aștepta până în ultimul minut.</i>
+
+143
+00:11:45,621 --> 00:11:47,206
+<i>O să aștept și eu.</i>
+
+144
+00:11:47,289 --> 00:11:51,252
+<i>Rezistă, Kirito! Ai încredere în mine!</i>
+
+145
+00:12:02,012 --> 00:12:03,764
+<i>Trebuie să te concentrezi!</i>
+
+146
+00:12:04,223 --> 00:12:07,017
+<i>Simte intenția lui criminală!</i>
+
+147
+00:12:07,643 --> 00:12:08,894
+<i>Ca atunci...</i>
+
+148
+00:12:20,489 --> 00:12:21,532
+<i>Așa e.</i>
+
+149
+00:12:22,199 --> 00:12:26,495
+<i>L-am observat pentru că i-am simțit</i>
+<i>intenția criminală.</i>
+
+150
+00:12:28,873 --> 00:12:34,044
+<i>Primul atacator...</i>
+<i>Mă întreb cum îl chema.</i>
+
+151
+00:12:37,965 --> 00:12:38,799
+<i>Kirito...</i>
+
+152
+00:12:39,592 --> 00:12:44,221
+O să te omor cum trebuie mai târziu!
+
+153
+00:12:55,399 --> 00:12:59,904
+<i>O să te omor cum trebuie mai târziu!</i>
+
+154
+00:13:25,137 --> 00:13:26,347
+Yamikaze...
+
+155
+00:13:58,921 --> 00:13:59,964
+Kirito!
+
+156
+00:14:16,355 --> 00:14:17,690
+Iată-l!
+
+157
+00:14:58,022 --> 00:15:00,816
+Restul depinde de tine, Kirito.
+
+158
+00:15:01,150 --> 00:15:03,652
+<i>Ai reușit, Sinon!</i>
+<i>Mă ocup eu de restul.</i>
+
+159
+00:15:31,472 --> 00:15:32,640
+Kirito!
+
+160
+00:15:36,226 --> 00:15:38,103
+<i>Totul va fi bine, mami.</i>
+
+161
+00:15:38,687 --> 00:15:42,107
+<i>Oricât de puternic ar fi inamicul,</i>
+<i>tati nu va pierde niciodată.</i>
+
+162
+00:15:42,358 --> 00:15:44,109
+<i>Pentru că tati e tati!</i>
+
+163
+00:15:44,860 --> 00:15:46,862
+Da, ai dreptate!
+
+164
+00:15:48,656 --> 00:15:51,367
+<i>Fă stânga,</i>
+<i>apoi mergi opt metri!</i>
+
+165
+00:15:52,409 --> 00:15:53,786
+Kirigaya?
+
+166
+00:15:56,246 --> 00:15:57,122
+Kirito!
+
+167
+00:15:57,748 --> 00:16:00,459
+Dv. sunteți dna Yuki?
+Am auzit că veți veni.
+
+168
+00:16:00,542 --> 00:16:03,212
+S-a întâmplat ceva cu Kazuto?
+
+169
+00:16:03,587 --> 00:16:07,257
+Stați liniștită!
+Nu e în pericol fizic.
+
+170
+00:16:07,341 --> 00:16:09,301
+Dar i-a crescut pulsul brusc...
+
+171
+00:16:10,052 --> 00:16:11,637
+Pulsul...
+
+172
+00:16:13,639 --> 00:16:16,392
+Ce se petrece?
+
+173
+00:16:16,642 --> 00:16:19,603
+<i>Mami, uită-te la ecranul de pe perete!</i>
+
+174
+00:16:19,687 --> 00:16:22,898
+<i>Îl conectez</i>
+<i>la transmisiunea jocului în direct.</i>
+
+175
+00:16:24,066 --> 00:16:26,360
+GLONȚUL GLOANȚELOR 3
+
+176
+00:16:34,994 --> 00:16:37,371
+Acela e Kirito?
+
+177
+00:16:37,621 --> 00:16:40,624
+Acela e avatarul lui Kirigaya?
+
+178
+00:16:40,874 --> 00:16:43,419
+Da. Se află în luptă.
+
+179
+00:16:43,502 --> 00:16:46,171
+De-asta i-a crescut pulsul.
+
+180
+00:16:49,216 --> 00:16:50,426
+<i>Un Estoc?</i>
+
+181
+00:16:53,178 --> 00:16:57,224
+<i>Un lider al ghildei Sicriul Vesel</i>
+<i>era expert Estoc.</i>
+
+182
+00:16:57,307 --> 00:16:59,601
+<i>Îl chema...</i>
+
+183
+00:17:00,894 --> 00:17:03,022
+{\an8}St... Steven?
+
+184
+00:17:03,647 --> 00:17:05,232
+A scris greșit „Steven”?
+
+185
+00:17:05,315 --> 00:17:07,109
+<i>- Nu, mami.</i>
+- Nu e.
+
+186
+00:17:07,401 --> 00:17:12,031
+E un cuvânt german.
+E și termen medical.
+
+187
+00:17:12,114 --> 00:17:14,450
+Se pronunță „Sterben”.
+
+188
+00:17:15,075 --> 00:17:16,785
+Sterben?
+
+189
+00:17:17,703 --> 00:17:19,288
+Înseamnă moarte.
+
+190
+00:17:19,747 --> 00:17:23,125
+În spital, se folosește
+când decedează un pacient.
+
+191
+00:17:29,673 --> 00:17:30,758
+Kirito...
+
+192
+00:17:36,847 --> 00:17:39,892
+E o armă neobișnuită.
+Sau să spun...
+
+193
+00:17:40,976 --> 00:17:44,104
+Nu mi-a spus nimeni
+că există săbii de metal în <i>GGO.</i>
+
+194
+00:17:44,688 --> 00:17:50,069
+N-ai fost atent, Spadasin Întunecat.
+
+195
+00:17:50,277 --> 00:17:52,988
+Poți să ți-o faci singur
+cu skill-ul de făuritor.
+
+196
+00:17:53,072 --> 00:17:56,700
+Dar numai eu pot s-o fac
+la cele mai bune dimensiuni.
+
+197
+00:17:57,284 --> 00:18:01,205
+Din păcate, nu cred că aș putea
+să făuresc una pe placul meu.
+
+198
+00:18:01,789 --> 00:18:07,127
+Ca de obicei, îți plac
+săbiile cu cerințe de putere ridicate?
+
+199
+00:18:07,211 --> 00:18:12,549
+Atunci, cred că ești mulțumit
+de jucăria pe care o ai în mână.
+
+200
+00:18:13,675 --> 00:18:16,303
+Nu e chiar atât de rea.
+
+201
+00:18:16,678 --> 00:18:19,723
+Am vrut o dată să încerc
+o sabie ca asta.
+
+202
+00:18:19,807 --> 00:18:22,392
+Până la urmă, sabia e sabie.
+
+203
+00:18:22,476 --> 00:18:24,812
+Dacă pot să te tai
+și să-ți scad punctele de sănătate,
+
+204
+00:18:24,895 --> 00:18:27,064
+mi se pare suficient.
+
+205
+00:18:28,899 --> 00:18:30,526
+Ești foarte curajos!
+
+206
+00:18:31,151 --> 00:18:32,277
+Dar poți să mă bați?
+
+207
+00:18:32,861 --> 00:18:37,032
+Ai inhalat prea mult aer corupt
+din lumea reală.
+
+208
+00:18:37,116 --> 00:18:39,827
+Schema Vorpal Strike de acum...
+
+209
+00:18:39,910 --> 00:18:42,579
+Dacă ar vedea versiunea ta bătrână,
+ar fi dezamăgită.
+
+210
+00:18:43,580 --> 00:18:47,334
+Poate. Dar e la fel și pentru tine.
+
+211
+00:18:47,417 --> 00:18:51,755
+Crezi că ești singurul membru rămas
+din Sicriul Vesel?
+
+212
+00:18:55,008 --> 00:18:58,971
+Ai reușit să-ți amintești?
+
+213
+00:18:59,054 --> 00:19:04,059
+Înseamnă că ai înțeles
+care e diferența dintre noi doi.
+
+214
+00:19:04,143 --> 00:19:09,273
+Eu sunt un Jucător Roșu adevărat,
+spre deosebire de tine.
+
+215
+00:19:11,859 --> 00:19:14,528
+Tu ai omorât
+doar fiindcă te-a cuprins frica
+
+216
+00:19:14,611 --> 00:19:17,906
+și pentru că voiai să supraviețuiești.
+
+217
+00:19:17,990 --> 00:19:20,325
+Fără să te gândești
+ce consecințe are.
+
+218
+00:19:20,409 --> 00:19:22,995
+Ai încercat să uiți totul.
+
+219
+00:19:23,078 --> 00:19:24,621
+Ești un laș.
+
+220
+00:19:25,664 --> 00:19:30,669
+Poate că e adevărat.
+Dar tu ești un criminal!
+
+221
+00:19:31,712 --> 00:19:35,716
+Am aflat cum i-ai omorât
+pe XeXeeD și pe ceilalți.
+
+222
+00:19:35,883 --> 00:19:40,512
+Nu cu puterea pistolului negru,
+nici cu forțele tale proprii.
+
+223
+00:19:41,013 --> 00:19:43,599
+Atunci, cum? Spune-mi!
+
+224
+00:19:43,891 --> 00:19:46,810
+Te-ai făcut invizibil
+cu Pelerina Camuflaj
+
+225
+00:19:46,894 --> 00:19:50,480
+și ai căutat adresele concurenților,
+în biroul Guvernatorului.
+
+226
+00:19:51,607 --> 00:19:54,276
+<i>Ai pus un complice să intre</i>
+<i>în casele lor,</i>
+
+227
+00:19:54,359 --> 00:19:57,446
+<i>care le-a injectat un drog</i>
+<i>când tu ai tras,</i>
+
+228
+00:19:57,529 --> 00:20:00,365
+<i>și ai făcut să pară</i>
+<i>că au murit de insuficiență cardiacă.</i>
+
+229
+00:20:00,449 --> 00:20:01,742
+<i>Așa stă treaba.</i>
+
+230
+00:20:02,743 --> 00:20:06,997
+<i>Ministerul de Interne</i>
+<i>are datele personale</i>
+
+231
+00:20:07,080 --> 00:20:09,499
+<i>ale tuturor jucătorilor din</i> SAO.
+
+232
+00:20:09,583 --> 00:20:11,919
+După ce află numele tău vechi,
+
+233
+00:20:12,002 --> 00:20:15,297
+<i>o să iasă la iveală</i>
+<i>numele tău real, adresa</i>
+
+234
+00:20:15,380 --> 00:20:17,466
+<i>și metodele prin care ai comis crimele.</i>
+
+235
+00:20:20,219 --> 00:20:21,887
+Pune capăt acestei povești!
+
+236
+00:20:22,179 --> 00:20:24,556
+Deconectează-te și predă-te!
+
+237
+00:20:25,224 --> 00:20:28,518
+Ai o imaginație bogată.
+
+238
+00:20:28,602 --> 00:20:30,187
+Dar, din păcate,
+
+239
+00:20:30,270 --> 00:20:31,104
+ÎNREGISTREAZĂ
+
+240
+00:20:31,188 --> 00:20:33,482
+nu poți să mă oprești.
+
+241
+00:20:34,107 --> 00:20:40,530
+De ce? Fiindcă nu vei putea
+să-ți amintești numele meu vechi.
+
+242
+00:20:41,031 --> 00:20:43,867
+Ce ai spus?
+De ce ești atât de sigur?
+
+243
+00:20:46,119 --> 00:20:51,208
+Nu-ți amintești nici de ce l-ai uitat.
+
+244
+00:20:51,541 --> 00:20:58,465
+Ascultă aici! După bătălie,
+am încercat să-ți spun numele meu.
+
+245
+00:20:59,508 --> 00:21:01,510
+<i>Dar tu...</i>
+
+246
+00:21:03,804 --> 00:21:07,432
+Nu vreau să-ți știu numele!
+Nici nu e nevoie, oricum.
+
+247
+00:21:07,975 --> 00:21:10,894
+N-o să ne mai vedem niciodată.
+
+248
+00:21:15,732 --> 00:21:22,197
+Nu-mi știi numele.
+De-asta nu ți-l vei aminti niciodată.
+
+249
+00:21:22,281 --> 00:21:25,659
+Pe lângă faptul
+că o să te înving categoric
+
+250
+00:21:25,742 --> 00:21:29,997
+și că vei privi
+în timp ce o omor pe acea femeie,
+
+251
+00:21:30,080 --> 00:21:31,790
+nu poți să faci nimic.
+
+252
+00:21:46,138 --> 00:21:49,349
+Sabia asta e făcută
+din cel mai bun oțel
+
+253
+00:21:49,433 --> 00:21:51,685
+care poate fi obținut în acest joc.
+
+254
+00:21:52,602 --> 00:21:56,356
+Am auzit că e armura
+unei nave spațiale.
+
+255
+00:23:35,122 --> 00:23:38,416
+<i>DATA VIITOARE: „GLONȚUL-FANTOMĂ.”</i>
+
+256
+00:23:38,834 --> 00:23:41,169
+Subtitrarea: Alexandru Neagoe
+

@@ -206,6 +206,41 @@ async function retryMonsterAnnouncement(){
   await send(monsterLaunchEmbed(meta),'anime',monsterRoles(configuredRoles()));
   console.log('Monster announcement sent to anime-noi');
 }
+
+ // Sword Art Online: notify only after all 49 episodes and matching tracks are deployed.
+async function waitForSwordArtOnlineRelease(event){
+  const expected=event.all;
+  const keys=new Set(expected.map(epKey));
+  if(expected.length!==49||keys.size!==49||![...Array(25)].every((_,i)=>keys.has('1:'+(i+1)))||![...Array(24)].every((_,i)=>keys.has('2:'+(i+1))))throw new Error('Sword Art Online S1-S2 release incomplete');
+  const base='https://anime-ro-tv.web.app/';
+  for(let i=0;i<16;i++){
+    try{
+      const suffix='?oniko='+process.env.AFTER_SHA+'&attempt='+i;
+      const opts={cache:'no-store',signal:AbortSignal.timeout(15000)};
+      const [r,html]=await Promise.all([fetch(base+'anime.json'+suffix,opts),fetch(base+'index.html'+suffix,opts)]);
+      if(r.ok&&html.ok){
+        const eps=usable((await r.json()).find(a=>Number(a.id)===11757));
+        if(eps.length===49&&expected.every(e=>eps.some(x=>epKey(x)===epKey(e)&&x.surse.some(s=>s.embed===e.surse[0].embed)))&&(await html.text()).includes('Sword Art Online S1-S2: exact Romanian WEB-DL subtitle URLs.')){
+          let ok=true;
+          for(let offset=0;offset<expected.length&&ok;offset+=7){
+            const checked=await Promise.all(expected.slice(offset,offset+7).map(async e=>{
+              const source=e.surse[0];
+              const url=new URL(source.embed).searchParams.get('sub_url');
+              const exact=base+'subtitles/45782/season-'+Number(e.sezon)+'/ep'+String(Number(e.nr)).padStart(2,'0')+'-ro-plain.srt';
+              if(url!==exact||source.limba!=='ro')return false;
+              const track=await fetch(url+suffix,{...opts,headers:{Origin:'https://bingeapi.st'}});
+              return track.ok&&/^text\/plain\b/i.test(track.headers.get('content-type')||'')&&track.headers.get('access-control-allow-origin')==='*'&&(await track.text()).includes('-->');
+            }));
+            ok=checked.every(Boolean);
+          }
+          if(ok){console.log('Sword Art Online: live catalog, player rule and all 49 SRTs verified.');return;}
+        }
+      }
+    }catch{}
+    if(i<15)await sleep(25000);
+  }
+  throw new Error('Sword Art Online Firebase publication not confirmed; no announcement sent.');
+}
 // Chainsaw Man: post only after the catalog, player validation and every subtitle are live.
 async function waitForChainsawRelease(event){
   const expected=event.all;
@@ -325,7 +360,15 @@ async function main(){
     const fetched=await metadata(event.a.id);
     const meta={...fetched,synopsis:await synopsisFor(event.a,fetched)};
     const kind=classify(event,meta);
-    if(Number(event.a.id)===127230&&!event.p&&event.all.length===12){
+    if(Number(event.a.id)===11757&&!event.p&&event.all.length===49){
+      await waitForSwordArtOnlineRelease(event);
+      const embed=makeEmbed(event,meta);
+      embed.title='⚔️ SWORD ART ONLINE — SEZOANELE 1 ȘI 2 COMPLETE';
+      embed.description='Salut, aventurieri! Cele **25 de episoade din sezonul 1** și **24 de episoade din sezonul 2** sunt acum disponibile pe AnimeRoTv, cu subtitrări în limba română! 🇷🇴\n\n▶️ **Vizionează pe AnimeRoTv**\nhttps://anime-ro-tv.web.app/\n\nVizionare plăcută! ❤️';
+      const lang=embed.fields.find(f=>f.name==='Limba');
+      if(lang)lang.name='Subtitrări';
+      announcements.push({id:event.a.id,channel:'anime',embed,roles:roleMentions(event,meta,kind,config)});
+    }else if(Number(event.a.id)===127230&&!event.p&&event.all.length===12){
       await waitForChainsawRelease(event);
       const embed=makeEmbed(event,meta);
       embed.title='🪚 CHAINSAW MAN — SEZONUL 1 COMPLET';

@@ -22,6 +22,36 @@ for n in range(1, 13):
     tracks.add(data)
 print("Validated 12 Romanian Chainsaw Man S1 subtitle tracks")
 CHAINSAW_CHECK
+
+# Sword Art Online: validate all Romanian S1-S2 tracks and exact catalog links.
+python3 - <<'SAO_CHECK'
+import json, re
+from pathlib import Path
+from urllib.parse import urlparse, parse_qs
+
+catalog = json.loads(Path("public/anime.json").read_text(encoding="utf-8"))
+anime = [a for a in catalog if a.get("id") == 11757]
+assert len(anime) == 1 and anime[0].get("completed") is False
+episodes = anime[0]["episoade"]
+expected = {(s,n) for s,count in [(1,25),(2,24)] for n in range(1,count+1)}
+assert len(episodes) == 49 and {(e["sezon"],e["nr"]) for e in episodes} == expected
+tracks = set()
+for e in episodes:
+    s,n = e["sezon"],e["nr"]
+    rel = f"subtitles/45782/season-{s}/ep{n:02d}-ro-plain.srt"
+    track = Path("public") / rel
+    raw = track.read_bytes()
+    text = raw.decode("utf-8")
+    assert 0 < len(raw) < 500000 and len(re.findall(r"(?m)^\d\d:\d\d:\d\d,\d{3} --> \d\d:\d\d:\d\d,\d{3}", text)) >= 100
+    assert raw not in tracks
+    tracks.add(raw)
+    source = e["surse"][0]
+    url = urlparse(source["embed"])
+    q = parse_qs(url.query)
+    assert source["limba"] == "ro" and url.netloc == "bingeapi.st" and url.path == f"/embed/tv/45782/{s}/{n}"
+    assert q.get("sub_url") == ["https://anime-ro-tv.web.app/" + rel]
+print("Validated 49 Sword Art Online Romanian subtitle tracks and catalog URLs")
+SAO_CHECK
 node scripts/dragon-ball.test.cjs
 python3 scripts/stage_berserk.py
 # Accept the prepared archive as a single upload; publish only validated WebVTT files.
@@ -429,7 +459,7 @@ fi
 echo "Website files staged in public/"
 if [[ "${1:-}" == deploy ]]; then
   # Use an explicit config so a mistyped local public directory cannot deploy a placeholder.
-  printf '%s\n' '{"hosting":{"public":"public","ignore":["firebase.json","**/.*","**/node_modules/**"],"headers":[{"source":"/subtitles/35935/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/220542/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/sakamoto-days/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/12609/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/5114/*.vtt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/vtt; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/19/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/19/*.vtt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/vtt; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/5114/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30276/season-3/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30276/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/114410/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/95479/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/11061/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/assets/sync-firebase-config.json","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Cache-Control","value":"no-store"},{"key":"Content-Type","value":"application/json; charset=utf-8"}]}],"redirects":[{"source":"/download","destination":"https://github.com/razvanbug27/AnimeRoTv/releases/latest/download/app-debug.apk","type":302},{"source":"/download/","destination":"https://github.com/razvanbug27/AnimeRoTv/releases/latest/download/app-debug.apk","type":302}]}}' > firebase-deploy.json
+  printf '%s\n' '{"hosting":{"public":"public","ignore":["firebase.json","**/.*","**/node_modules/**"],"headers":[{"source":"/subtitles/45782/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/45782/season-2/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/35935/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/220542/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/sakamoto-days/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/12609/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/5114/*.vtt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/vtt; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/19/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/19/*.vtt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/vtt; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/5114/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30276/season-3/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/30276/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/114410/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/95479/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/subtitles/11061/season-1/*.srt","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Content-Type","value":"text/plain; charset=utf-8"},{"key":"Cache-Control","value":"no-cache, max-age=0, must-revalidate"}]},{"source":"/assets/sync-firebase-config.json","headers":[{"key":"Access-Control-Allow-Origin","value":"*"},{"key":"Cache-Control","value":"no-store"},{"key":"Content-Type","value":"application/json; charset=utf-8"}]}],"redirects":[{"source":"/download","destination":"https://github.com/razvanbug27/AnimeRoTv/releases/latest/download/app-debug.apk","type":302},{"source":"/download/","destination":"https://github.com/razvanbug27/AnimeRoTv/releases/latest/download/app-debug.apk","type":302}]}}' > firebase-deploy.json
   # Resolve the registered public Web SDK configuration using the existing authenticated CLI.
   # Hosting remains independent: a missing Sync setup cannot break unrelated website publishing.
   node sync-backend/export-web-config.cjs public/assets/sync-firebase-config.json || echo "Sync setup still required; no credentials or guessed config published."
@@ -444,6 +474,15 @@ with ThreadPoolExecutor(max_workers=4) as pool:
     list(pool.map(verify, paths))
 print("Verified 12 Chainsaw Man Firebase URLs for BingeAPI: HTTP 200, exact bytes, CORS, text/plain UTF-8")
 CHAINSAW_LIVE
+
+  python3 - <<'SAO_LIVE'
+from concurrent.futures import ThreadPoolExecutor
+from scripts.stage_dragon_ball import verify
+paths = [f"subtitles/45782/season-{s}/ep{n:02d}-ro-plain.srt" for s,count in [(1,25),(2,24)] for n in range(1,count+1)]
+with ThreadPoolExecutor(max_workers=6) as pool:
+    list(pool.map(verify, paths))
+print("Verified 49 Sword Art Online Firebase URLs (exact bytes, CORS, text/plain UTF-8)")
+SAO_LIVE
   python3 scripts/stage_dragon_ball.py --verify-live
   python3 scripts/stage_berserk.py --verify-live
   if [[ -f "$fma_zip" ]]; then

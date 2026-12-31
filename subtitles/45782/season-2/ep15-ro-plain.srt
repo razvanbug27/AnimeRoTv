@@ -1,0 +1,1310 @@
+1
+00:00:03,044 --> 00:00:05,296
+<i>Au mai rămas trei zile din an.</i>
+
+2
+00:00:06,005 --> 00:00:08,008
+<i>Voi cum vă petreceți timpul?</i>
+
+3
+00:00:09,092 --> 00:00:11,553
+Frate, aseară ai stat până târziu?
+
+4
+00:00:11,636 --> 00:00:14,389
+E un proiect pentru școală.
+Despre mecatronică.
+
+5
+00:00:14,472 --> 00:00:16,182
+Mecatron...
+
+6
+00:00:19,144 --> 00:00:21,938
+Frate, fii atent!
+
+7
+00:00:22,147 --> 00:00:22,981
+Ce...
+
+8
+00:00:23,398 --> 00:00:26,359
+Sabia Sacră Excalibur
+a fost descoperită în <i>ALO</i>?
+
+9
+00:00:28,570 --> 00:00:31,281
+Deci cineva a ajuns primul la ea!
+
+10
+00:00:31,364 --> 00:00:34,325
+Citește articolul!
+Doar au găsit-o, asta e tot.
+
+11
+00:00:34,743 --> 00:00:36,995
+Nu pare că au pus mâna pe ea.
+
+12
+00:00:38,955 --> 00:00:40,874
+Asta e tot? Nu mă mai speria așa!
+
+13
+00:00:43,668 --> 00:00:46,379
+<i>Acum câteva luni, eu, Leafa și Yui</i>
+<i>am fost înghițiți</i>
+
+14
+00:00:46,671 --> 00:00:50,592
+<i>de monstrul ca o râmă uriașă,</i>
+<i>de pe podișul Arun,</i>
+
+15
+00:00:50,675 --> 00:00:53,303
+<i>și am fost aruncați în Jotunheim,</i>
+<i>un tărâm subteran.</i>
+
+16
+00:00:53,803 --> 00:00:57,891
+<i>Acolo am întâlnit un monstru umanoid</i>
+<i>cu patru brațe,</i>
+
+17
+00:00:57,974 --> 00:01:02,479
+<i>care ataca un demon ce aducea</i>
+<i>cu un hibrid între o meduză și un elefant.</i>
+
+18
+00:01:03,229 --> 00:01:07,192
+<i>Când Leafa mi-a cerut</i>
+<i>să salvez monstrul care era atacat,</i>
+
+19
+00:01:07,567 --> 00:01:10,403
+<i>am atras monstrul cu patru brațe</i>
+<i>la lac și a căzut în el,</i>
+
+20
+00:01:10,487 --> 00:01:12,906
+<i>oferind victoria meduzei-elefant.</i>
+
+21
+00:01:14,949 --> 00:01:18,369
+<i>Botezat „Tonky” de Leafa,</i>
+
+22
+00:01:18,495 --> 00:01:20,872
+<i>acest demon a devenit</i>
+<i>o creatură cu opt aripi</i>
+
+23
+00:01:21,539 --> 00:01:26,252
+<i>și ne-a lăsat să-l călărim, ducându-ne</i>
+<i>la o trecere spre suprafață.</i>
+
+24
+00:01:29,047 --> 00:01:31,299
+<i>Când urcam, l-am văzut.</i>
+
+25
+00:01:31,883 --> 00:01:35,637
+<i>Un labirint uriaș, agățat de Copacul</i>
+<i>Lumii, încolăcit pe rădăcinile lui.</i>
+
+26
+00:01:35,720 --> 00:01:39,349
+<i>O sabie lungă și aurie</i>
+<i>sclipea la baza lui.</i>
+
+27
+00:01:45,063 --> 00:01:46,731
+<i>Excalibur!</i>
+
+28
+00:01:48,024 --> 00:01:50,693
+Aveam de gând să mă duc după ea
+zilele astea.
+
+29
+00:01:51,152 --> 00:01:54,823
+Dar ai fost ocupat să cureți
+nivelurile din Noul Aincrad.
+
+30
+00:01:55,156 --> 00:01:57,909
+Da, dar mă întreb cum au găsit-o.
+
+31
+00:01:57,992 --> 00:02:00,411
+Jucătorii nu pot zbura în Jotunheim.
+
+32
+00:02:00,495 --> 00:02:04,707
+Și e așa de sus, că nu poți vedea
+Excalibur decât dacă zbori.
+
+33
+00:02:04,791 --> 00:02:08,419
+Crezi că cineva a salvat un prieten
+al lui Tonky, cum am făcut noi,
+
+34
+00:02:08,503 --> 00:02:11,131
+și a reușit să pună un steag de misiune?
+
+35
+00:02:11,798 --> 00:02:14,050
+Așa ar avea logică.
+
+36
+00:02:14,134 --> 00:02:15,343
+Ceva așa de înfiorător...
+
+37
+00:02:15,760 --> 00:02:17,595
+{\an8}LAPTE
+
+38
+00:02:17,679 --> 00:02:21,432
+Ca să vrei să salvezi un demon așa
+de ciudat, ai nevoie de gusturi ciudate.
+
+39
+00:02:22,392 --> 00:02:24,269
+Adică o inimă bună.
+
+40
+00:02:25,436 --> 00:02:27,772
+Cine știa că mai e cineva
+în afară de tine, Sugu?
+
+41
+00:02:28,148 --> 00:02:30,191
+Nu e înfiorător. E adorabil.
+
+42
+00:02:31,234 --> 00:02:34,612
+Asta înseamnă
+că e doar o chestiune de timp
+
+43
+00:02:34,696 --> 00:02:38,491
+până când cineva va intra în donjon
+și va lua sabia.
+
+44
+00:02:38,658 --> 00:02:40,368
+Da, ai dreptate!
+
+45
+00:02:41,536 --> 00:02:43,121
+Ce ai să faci, frate?
+
+46
+00:02:46,833 --> 00:02:52,714
+Sugu, să cauți obiecte rare nu e singura
+plăcere din jocurile MMO virtuale.
+
+47
+00:02:52,964 --> 00:02:56,926
+Da, cred că nu. Să creștem
+caracteristicile armelor noastre nu e...
+
+48
+00:02:57,468 --> 00:03:02,223
+Dar, întrucât el ne-a arătat acea sabie,
+ar trebui să nu-l dezamăgim pe Tonky.
+
+49
+00:03:02,849 --> 00:03:08,062
+Sunt sigur că el speră
+să intrăm în acel donjon.
+
+50
+00:03:08,521 --> 00:03:11,316
+Până la urmă, Tonky e prietenul nostru.
+N-am dreptate?
+
+51
+00:03:13,526 --> 00:03:16,279
+Chiar dacă tocmai ai spus că e înfiorător?
+
+52
+00:03:17,739 --> 00:03:21,034
+În fine! Sugu, ești liberă azi?
+
+53
+00:03:21,409 --> 00:03:23,661
+Au anulat antrenamentele de sărbători.
+
+54
+00:03:24,037 --> 00:03:28,207
+Perfect! Tonky poate căra
+până la șapte oameni.
+
+55
+00:03:28,291 --> 00:03:30,710
+Asta înseamnă eu, tu, Asuna,
+
+56
+00:03:30,793 --> 00:03:33,338
+Klein, Liz și Silica.
+
+57
+00:03:34,297 --> 00:03:36,257
+Mai rămâne unul.
+
+58
+00:03:36,341 --> 00:03:40,220
+Agil se ocupă de cafenea.
+Chrysheight nu prea e de încredere.
+
+59
+00:03:40,929 --> 00:03:43,223
+Sunt sigur că Recon
+e în teritoriul <i>silfilor</i>.
+
+60
+00:03:43,306 --> 00:03:45,850
+Știu! Hai să o invităm pe Sinon!
+
+61
+00:03:46,517 --> 00:03:47,936
+Asta e!
+
+62
+00:03:48,186 --> 00:03:51,147
+Bine, o să-i anunț pe toți!
+
+63
+00:03:51,231 --> 00:03:53,816
+Tu ia legătura cu Asuna! Bine, frate?
+
+64
+00:03:53,900 --> 00:03:54,859
+Bine.
+
+65
+00:03:59,739 --> 00:04:04,369
+<i>Înainte să mă întorc în Kyoto,</i>
+<i>aș vrea să-l revăd pe Kirito.</i>
+
+66
+00:04:09,415 --> 00:04:11,501
+Alo? Kirito?
+
+67
+00:04:11,584 --> 00:04:14,671
+<i>Bună dimineața, Asuna! Poți vorbi?</i>
+
+68
+00:04:14,921 --> 00:04:19,634
+<i>Avem de gând să mergem</i>
+<i>într-o misiune în </i>ALO<i> în după-amiaza asta.</i>
+
+69
+00:04:19,717 --> 00:04:22,011
+Sigur! Sunt liberă toată ziua.
+
+70
+00:04:22,345 --> 00:04:25,974
+<i>Bine. Îți trimit mesaj cu locul</i>
+<i>și ora când ne întâlnim.</i>
+
+71
+00:04:26,599 --> 00:04:29,894
+Mă bazez pe tine!
+Bine, ne vedem acolo!
+
+72
+00:04:31,437 --> 00:04:32,355
+Super!
+
+73
+00:06:02,987 --> 00:06:06,908
+REGINA LACULUI
+
+74
+00:06:12,163 --> 00:06:15,541
+Ești deja în concediu de sărbători, Klein?
+
+75
+00:06:15,625 --> 00:06:17,502
+Da, de ieri.
+
+76
+00:06:17,585 --> 00:06:20,838
+Și dacă voiam să lucrăm,
+nu vin transporturi în perioada asta.
+
+77
+00:06:21,214 --> 00:06:22,590
+Șeful meu nasol zice:
+
+78
+00:06:22,673 --> 00:06:25,384
+„Pentru că aveți o săptămână liberă
+de Anul Nou,
+
+79
+00:06:25,468 --> 00:06:27,345
+suntem o corporație de funcționari.”
+
+80
+00:06:27,428 --> 00:06:28,888
+Se laudă cu asta.
+
+81
+00:06:29,514 --> 00:06:33,643
+Kiri, moșule,
+dacă reușim să luăm Excalibur azi,
+
+82
+00:06:33,726 --> 00:06:37,980
+mă ajuți să obțin
+Kagutsuchi, Sabia Sufletului?
+
+83
+00:06:39,273 --> 00:06:41,526
+Dar în donjonul ăla e foarte cald.
+
+84
+00:06:41,609 --> 00:06:45,404
+Da, iar în acest Jotunheim,
+unde mergem azi, e foarte frig.
+
+85
+00:06:45,780 --> 00:06:49,659
+Atunci, vreau și eu ceva.
+Arcul Strălucitor al Shekhinah.
+
+86
+00:06:49,909 --> 00:06:52,620
+Au trecut două săptămâni
+de când ți-ai creat personajul,
+
+87
+00:06:52,703 --> 00:06:55,123
+și deja îți dorești o armă legendară?
+
+88
+00:06:55,456 --> 00:06:58,292
+Arcul pe care mi l-a construit Liz
+e grozav,
+
+89
+00:06:58,376 --> 00:07:00,044
+dar dacă aș avea o rază mai mare...
+
+90
+00:07:00,128 --> 00:07:01,129
+Scuză-mă!
+
+91
+00:07:01,379 --> 00:07:06,926
+În lumea asta, arcurile au rază mai mare
+decât sulițele, dar mai mică decât magia.
+
+92
+00:07:07,009 --> 00:07:11,431
+Tu ești singura care vrea
+să tragă la 100 m.
+
+93
+00:07:11,848 --> 00:07:14,517
+Dacă aș fi lacomă,
+aș vrea cel puțin dublu.
+
+94
+00:07:18,771 --> 00:07:20,064
+Ne-am întors!
+
+95
+00:07:20,148 --> 00:07:21,399
+Mulțumim că ați așteptat.
+
+96
+00:07:22,400 --> 00:07:23,693
+Bine ați revenit!
+
+97
+00:07:23,776 --> 00:07:26,154
+Vă așteptam.
+
+98
+00:07:26,237 --> 00:07:30,241
+Cât am fost la cumpărături,
+am obținut niște informații.
+
+99
+00:07:30,324 --> 00:07:33,453
+Se pare că nicio persoană
+și nicio echipă
+
+100
+00:07:33,536 --> 00:07:36,706
+nu a ajuns încă la acel donjon, tati.
+
+101
+00:07:36,789 --> 00:07:37,999
+Da?
+
+102
+00:07:38,082 --> 00:07:40,793
+Atunci, cum au aflat unde e Excalibur?
+
+103
+00:07:41,252 --> 00:07:48,134
+Se pare că au găsit o misiune diferită
+față de ce am găsit noi cu Tonky.
+
+104
+00:07:48,217 --> 00:07:54,307
+Se pare că NPC-ul a sugerat că Excalibur
+e recompensa pentru acea misiune.
+
+105
+00:07:54,849 --> 00:07:58,561
+Nu numai asta,
+dar nu pare să fie o misiune prea plăcută.
+
+106
+00:07:59,437 --> 00:08:01,772
+În loc să fie o misiune de transport
+sau protecție,
+
+107
+00:08:01,856 --> 00:08:05,151
+e o misiune în care trebuie
+să omori monștri.
+
+108
+00:08:05,568 --> 00:08:07,820
+Din cauza asta, Jotunheim
+e o baie de sânge acum,
+
+109
+00:08:07,904 --> 00:08:10,239
+toți întrecându-se să omoare
+monștrii cum apar.
+
+110
+00:08:10,615 --> 00:08:13,701
+Ai dreptate, nu sună prea plăcut.
+
+111
+00:08:13,784 --> 00:08:15,828
+Dar nu crezi că e ciudat?
+
+112
+00:08:16,871 --> 00:08:18,831
+<i>Această Sabie Sacră Excalibur</i>
+
+113
+00:08:18,915 --> 00:08:21,751
+<i>e închisă în capătul îndepărtat</i>
+<i>al unui donjon plutitor,</i>
+
+114
+00:08:21,834 --> 00:08:24,128
+<i>înțesat cu monștri înfricoșători.</i>
+
+115
+00:08:24,587 --> 00:08:28,883
+Atunci, de ce naiba o indică un NPC
+ca recompensă pentru misiune?
+
+116
+00:08:29,675 --> 00:08:32,094
+Acum, că o spui, chiar pare ciudat.
+
+117
+00:08:32,803 --> 00:08:36,516
+Aș înțelege dacă ne-ar ajuta
+să ajungem la donjon, dar...
+
+118
+00:08:39,227 --> 00:08:41,896
+Vom afla când ajungem acolo,
+sunt sigură!
+
+119
+00:08:43,272 --> 00:08:44,607
+În regulă!
+
+120
+00:08:45,149 --> 00:08:47,527
+Toate armele sunt complet restaurate.
+
+121
+00:09:00,665 --> 00:09:04,460
+Pe bune, iar avem o echipă
+plină de soldați, ca de obicei?
+
+122
+00:09:04,544 --> 00:09:07,713
+Dacă te plângi, de ce nu-ți mărești
+abilitățile magice?
+
+123
+00:09:07,797 --> 00:09:09,590
+În niciun caz!
+
+124
+00:09:09,674 --> 00:09:13,135
+Ca samurai, nu pot avea nicio abilitate
+cu măcar un strop de magie.
+
+125
+00:09:13,219 --> 00:09:14,554
+Onoarea îmi interzice.
+
+126
+00:09:14,679 --> 00:09:16,013
+Scuză-mă!
+
+127
+00:09:16,097 --> 00:09:18,808
+Din timpuri imemoriale,
+samuraii din RPG-uri
+
+128
+00:09:18,891 --> 00:09:21,561
+au fost războinici
+utilizatori de magie neagră.
+
+129
+00:09:21,644 --> 00:09:25,773
+Mai degrabă îmi rup sabia și nu mai sunt
+samurai, decât să folosesc magie.
+
+130
+00:09:26,315 --> 00:09:28,359
+Dar deunăzi
+
+131
+00:09:28,442 --> 00:09:31,445
+ai folosit o abilitate de sabie cu foc.
+Nu-i așa, Klein?
+
+132
+00:09:31,654 --> 00:09:34,031
+Asta ar trebui să fie
+măcar pe jumătate magie.
+
+133
+00:09:34,657 --> 00:09:35,783
+Ce? Pe bune?
+
+134
+00:09:36,200 --> 00:09:38,995
+Da. E așa cum a spus Silica.
+
+135
+00:09:39,287 --> 00:09:43,541
+După update-ul din mai, au fost adăugate
+abilități pentru sabie în <i>ALO</i>.
+
+136
+00:09:44,375 --> 00:09:45,418
+Pe lângă cele fizice,
+
+137
+00:09:45,501 --> 00:09:50,798
+abilitățile avansate includ pământ, apă,
+foc, vânt, întuneric, spirit.
+
+138
+00:09:50,881 --> 00:09:52,717
+O gamă completă de proprietăți magice.
+
+139
+00:09:53,009 --> 00:09:55,511
+Serios?
+
+140
+00:09:55,595 --> 00:09:58,598
+„Mai degrabă îți rupi sabia
+decât să folosești magie.” Așa era?
+
+141
+00:10:01,142 --> 00:10:02,810
+Kiri, moșule!
+
+142
+00:10:02,893 --> 00:10:07,106
+Nu faci incantații când folosești
+o abilitate a sabiei, deci nu se pune.
+
+143
+00:10:07,440 --> 00:10:09,567
+Cred că n-ai de ales.
+
+144
+00:10:13,029 --> 00:10:17,241
+Mulțumesc tuturor că ați venit
+așa din scurt.
+
+145
+00:10:17,783 --> 00:10:20,995
+Într-o zi, îmi voi exprima
+mulțumirile mintal.
+
+146
+00:10:21,287 --> 00:10:22,997
+În regulă! Hai să facem tot ce putem!
+
+147
+00:10:23,372 --> 00:10:25,124
+Da!
+
+148
+00:10:28,586 --> 00:10:33,174
+Doamne! Câte trepte sunt, până la urmă?
+
+149
+00:10:34,592 --> 00:10:39,889
+Probabil câte sunt într-un turn
+din donjonul Noului Aincrad.
+
+150
+00:10:40,097 --> 00:10:42,558
+Ascultați-mă! Dacă mergeam
+pe drumul obișnuit,
+
+151
+00:10:42,642 --> 00:10:45,811
+ne-ar fi luat minimum două ore
+să ajungem în Jotunheim.
+
+152
+00:10:45,895 --> 00:10:47,521
+Pe scări, durează cinci minute.
+
+153
+00:10:48,272 --> 00:10:53,235
+În loc să vă plângeți,
+călcați pe fiecare treaptă recunoscători!
+
+154
+00:10:53,319 --> 00:10:55,946
+Nu e ca și cum le-ați construit voi.
+
+155
+00:10:56,113 --> 00:10:58,115
+Mulțumesc pentru ajutor.
+
+156
+00:11:01,243 --> 00:11:02,328
+Stai, tu...
+
+157
+00:11:04,372 --> 00:11:08,167
+Ai grijă! Dacă mai faci asta o dată,
+îți trag o săgeată aprinsă în nas!
+
+158
+00:11:11,253 --> 00:11:14,048
+Chiar nu ai frică?
+
+159
+00:11:20,012 --> 00:11:20,846
+E frig!
+
+160
+00:11:28,479 --> 00:11:29,688
+Extraordinar!
+
+161
+00:11:41,450 --> 00:11:43,661
+Kiri, moșule!
+
+162
+00:11:54,630 --> 00:11:58,217
+Așa! Am făcut o vrajă
+de rezistență la frig.
+
+163
+00:12:12,648 --> 00:12:14,733
+Tonky!
+
+164
+00:12:21,115 --> 00:12:25,369
+Nu vă temeți! Poate că nu pare,
+dar e erbivor.
+
+165
+00:12:25,453 --> 00:12:28,664
+Dar, când i-am adus niște pește
+zilele trecute,
+
+166
+00:12:28,747 --> 00:12:30,833
+l-a înfulecat imediat.
+
+167
+00:12:34,837 --> 00:12:37,131
+Hai! Îți spune să urci pe spatele lui.
+
+168
+00:12:37,214 --> 00:12:39,717
+Ușor de zis, greu de făcut!
+
+169
+00:12:39,800 --> 00:12:41,844
+Bunicul mi-a spus pe patul de moarte
+
+170
+00:12:41,927 --> 00:12:44,597
+să nu merg în mașini americane
+sau pe elefanți zburători.
+
+171
+00:12:44,680 --> 00:12:46,056
+Deunăzi, la Dicey Cafe,
+
+172
+00:12:46,140 --> 00:12:49,518
+mi-ai dat o smochină uscată
+de bunicul tău. Îți amintești?
+
+173
+00:12:49,602 --> 00:12:51,687
+A fost foarte gustoasă,
+să-mi mai dai!
+
+174
+00:12:54,857 --> 00:12:57,026
+Hopa!
+
+175
+00:12:58,319 --> 00:13:00,404
+Mă bazez pe tine, Tonky!
+
+176
+00:13:05,201 --> 00:13:08,787
+Așa! Tonky, du-ne la intrarea în donjon!
+
+177
+00:13:22,176 --> 00:13:25,721
+Mă întreb ce s-ar întâmpla
+dacă am cădea de aici.
+
+178
+00:13:26,222 --> 00:13:27,598
+Sunt sigură că omul ăsta,
+
+179
+00:13:27,681 --> 00:13:30,351
+care a căzut odată
+de pe o coloană de lângă Aincrad,
+
+180
+00:13:30,434 --> 00:13:32,895
+când încerca să urce
+la nivelul următor,
+
+181
+00:13:32,978 --> 00:13:34,980
+va încerca asta într-o zi.
+
+182
+00:13:35,064 --> 00:13:36,899
+Apropo de cădere de la înălțime!
+
+183
+00:13:36,982 --> 00:13:40,027
+Nu e ceva de domeniul
+unui personaj care arată ca o pisică?
+
+184
+00:13:52,164 --> 00:13:53,999
+Ura!
+
+185
+00:14:04,301 --> 00:14:06,095
+Frate, ia uite!
+
+186
+00:14:13,978 --> 00:14:15,312
+Dar aia e...
+
+187
+00:14:15,646 --> 00:14:17,064
+Ce se întâmplă?
+
+188
+00:14:17,147 --> 00:14:19,859
+A îmblânzit cineva demonul umanoid?
+
+189
+00:14:19,942 --> 00:14:21,819
+Nu e posibil.
+
+190
+00:14:21,902 --> 00:14:24,280
+Nivelul de succes
+pentru îmblânzirea demonilor,
+
+191
+00:14:24,363 --> 00:14:27,825
+chiar și pentru un Maestru Îmblânzitor
+<i>Cait Sith</i>, cu echipament special,
+
+192
+00:14:27,908 --> 00:14:29,410
+e de zero la sută!
+
+193
+00:14:30,160 --> 00:14:33,873
+Deci, cu alte cuvinte...
+Cum era termenul ăla?
+
+194
+00:14:33,956 --> 00:14:36,125
+Profită de situație?
+
+195
+00:14:36,417 --> 00:14:39,920
+Se alătură luptei, în timp ce uriașul
+cu patru brațe atacă meduza-elefant.
+
+196
+00:14:40,004 --> 00:14:41,630
+Parcă își bat joc de ea.
+
+197
+00:14:42,131 --> 00:14:46,635
+Mă întreb dacă e așa de ușor să controlezi
+parametrii de ură ai unui monstru.
+
+198
+00:15:07,781 --> 00:15:09,950
+De ce nu se luptă cu demonul umanoid?
+
+199
+00:15:10,576 --> 00:15:12,077
+Priviți! Acolo!
+
+200
+00:15:14,705 --> 00:15:17,750
+Ce naiba se întâmplă aici?
+
+201
+00:15:18,125 --> 00:15:21,086
+Poate fi ce a spus Asuna mai devreme?
+
+202
+00:15:21,170 --> 00:15:24,924
+Misiunea măcel care a fost
+descoperită în Jotunheim.
+
+203
+00:15:25,007 --> 00:15:26,592
+Poate asta e.
+
+204
+00:15:26,675 --> 00:15:31,096
+Colaborarea cu demoni umanoizi
+ca să extermine toți demonii animale.
+
+205
+00:15:31,180 --> 00:15:32,556
+Ceva de genul ăsta.
+
+206
+00:15:40,022 --> 00:15:41,273
+- Gi...
+- ... gant!
+
+207
+00:15:43,484 --> 00:15:47,029
+Sunt Regina Lacului, Urd.
+
+208
+00:15:48,238 --> 00:15:51,617
+Zâne care v-ați aliat cu neamul meu!
+
+209
+00:15:51,700 --> 00:15:56,705
+Eu și cele două surori mai mici ale mele
+vrem să vă rugăm ceva.
+
+210
+00:15:57,456 --> 00:16:02,169
+Vă rog, vrem să salvați tărâmul ăsta
+de atacul tribului Uriașii de Gheață.
+
+211
+00:16:02,670 --> 00:16:05,756
+Tati, acea persoană e un NPC.
+
+212
+00:16:05,839 --> 00:16:07,758
+Dar e cam ciudat...
+
+213
+00:16:08,634 --> 00:16:14,056
+Nu e ca NPC-urile normale. Discursul ei
+nu respectă rutina răspunsurilor fixate.
+
+214
+00:16:14,139 --> 00:16:18,811
+E conectat la un modul de limbaj care e
+mai asemănător unui program de bază.
+
+215
+00:16:19,061 --> 00:16:21,814
+Adică e o Inteligență Artificială?
+
+216
+00:16:21,897 --> 00:16:23,190
+Corect, tati!
+
+217
+00:16:23,649 --> 00:16:27,778
+În trecut, Jotunheim,
+la fel ca ALfheim-ul vostru,
+
+218
+00:16:27,861 --> 00:16:31,281
+primea binecuvântarea Yggdrasil,
+Copacul Lumii.
+
+219
+00:16:31,365 --> 00:16:34,159
+<i>Era acoperit cu ape minunate și vegetație.</i>
+
+220
+00:16:35,077 --> 00:16:41,917
+<i>Noi, tribul Uriașii Dealului, și animalele</i>
+<i>din neamul nostru trăiam în armonie.</i>
+
+221
+00:16:43,168 --> 00:16:49,216
+Mai jos de Jotunheim, există
+un tărâm de gheață, Niflheim.
+
+222
+00:16:49,299 --> 00:16:53,429
+Acest tărâm e condus de regele
+tribului Uriașii de Gheață, Thrymr.
+
+223
+00:16:53,512 --> 00:16:55,389
+Ei s-au infiltrat pe acest tărâm
+
+224
+00:16:55,472 --> 00:16:59,059
+<i>și au luat „sabia care taie oțel</i>
+<i>și copaci”, Excalibur.</i>
+
+225
+00:16:59,768 --> 00:17:03,731
+<i>Au aruncat-o în lacul Urd's,</i>
+<i>din centrul acestui tărâm.</i>
+
+226
+00:17:04,481 --> 00:17:08,944
+Sabia a tăiat cele mai groase rădăcini
+ale Copacului Lumii și, în clipa aia,
+
+227
+00:17:09,028 --> 00:17:12,906
+Jotunheim a pierdut binecuvântarea
+pe care o primea de la Yggdrasil.
+
+228
+00:17:31,550 --> 00:17:33,844
+Asta e Excalibur?
+
+229
+00:17:36,055 --> 00:17:38,682
+<i>Tribul Uriașii de Gheață,</i>
+<i>sub conducerea lui Thrymr,</i>
+
+230
+00:17:38,766 --> 00:17:42,352
+a avansat cu toată forța în Jotunheim
+din Niflheim.
+
+231
+00:17:42,436 --> 00:17:44,897
+Ei au construit multe castele și fortărețe
+
+232
+00:17:44,980 --> 00:17:49,401
+și au capturat mulți dintre noi, din
+tribul Uriașii Dealului, întemnițându-ne.
+
+233
+00:17:49,777 --> 00:17:53,405
+<i>Deasupra blocului de gheață</i>
+<i>care era odată lacul Urd's,</i>
+
+234
+00:17:53,489 --> 00:17:58,368
+<i>au construit un castel uriaș, Thrymheim,</i>
+<i>și au preluat controlul acestui tărâm.</i>
+
+235
+00:17:59,119 --> 00:18:04,792
+Eu și surorile mele am scăpat
+pe fundul unui anumit lac înghețat,
+
+236
+00:18:04,875 --> 00:18:07,461
+dar nu mai avem puterea
+pe care o aveam odată.
+
+237
+00:18:08,462 --> 00:18:12,883
+Uriașii de Gheață n-au fost satisfăcuți
+și încearcă să ne extermine neamul
+
+238
+00:18:12,966 --> 00:18:17,304
+și animalele care au supraviețuit
+pe acest tărâm până acum.
+
+239
+00:18:18,055 --> 00:18:21,600
+Făcând asta, puterile mele se vor stinge,
+
+240
+00:18:21,683 --> 00:18:27,022
+permițându-i lui Thrymheim să zboare
+până la ALfheim, deasupra.
+
+241
+00:18:27,773 --> 00:18:32,736
+Ce? Dacă se întâmplă asta,
+orașul Arun va fi distrus!
+
+242
+00:18:33,403 --> 00:18:38,158
+Scopul regelui Thrymr e să acopere
+ALfheim cu gheață și zăpadă
+
+243
+00:18:38,242 --> 00:18:42,454
+și să atace până ajunge în vârful
+Yggdrasil, Copacul Lumii.
+
+244
+00:18:43,664 --> 00:18:47,543
+Vrea să obțină Mărul de Aur,
+care se spune că ar crește acolo.
+
+245
+00:18:49,586 --> 00:18:53,090
+Frustrați de incapacitatea lor
+de a ne stârpi neamul,
+
+246
+00:18:53,173 --> 00:18:57,052
+Thrymr și generalii
+tribului Uriașii de Gheață
+
+247
+00:18:57,136 --> 00:18:59,972
+au început să folosească
+și puterile voastre, ale zânelor.
+
+248
+00:19:00,430 --> 00:19:03,684
+Ademenindu-vă cu Excalibur drept răsplată,
+
+249
+00:19:03,767 --> 00:19:06,770
+încearcă să vă facă să ne vânați neamul
+până la exterminare.
+
+250
+00:19:07,896 --> 00:19:13,318
+Totuși, e imposibil ca regele Thrymr
+să dea acea sabie altora.
+
+251
+00:19:13,402 --> 00:19:16,989
+Deoarece, când Thrymheim pierde Excalibur,
+
+252
+00:19:17,072 --> 00:19:22,911
+binecuvântarea lui Yggdrasil va reveni
+pe acest tărâm, iar castelul se va topi.
+
+253
+00:19:24,037 --> 00:19:28,584
+Adică oferirea lui Excalibur ca răsplată
+e o minciună?
+
+254
+00:19:28,667 --> 00:19:30,294
+Dar e permisă o asemenea misiune?
+
+255
+00:19:30,711 --> 00:19:35,090
+Cel mai probabil, Thrymr plănuiește
+să ofere Sabia Măsluită Caliburn,
+
+256
+00:19:35,174 --> 00:19:36,758
+care arată exact ca Excalibur.
+
+257
+00:19:37,134 --> 00:19:40,470
+E atât de necinstit!
+Poate un rege să facă așa ceva?
+
+258
+00:19:41,180 --> 00:19:46,018
+Această necinste e cea mai puternică armă
+a lui Thrymr.
+
+259
+00:19:46,101 --> 00:19:49,813
+Totuși, a făcut o greșeală.
+
+260
+00:19:50,772 --> 00:19:53,442
+Ca să obțină cooperarea deplină
+a zânelor,
+
+261
+00:19:53,525 --> 00:19:58,530
+a trimis majoritatea uriașilor lui
+din Thrymheim jos, pe pământ.
+
+262
+00:19:58,614 --> 00:20:03,202
+În clipa asta, apărarea castelului
+e mai slabă ca niciodată.
+
+263
+00:20:03,285 --> 00:20:04,286
+Am înțeles!
+
+264
+00:20:11,793 --> 00:20:14,922
+Când piatra asta devine complet neagră
+
+265
+00:20:15,005 --> 00:20:20,469
+înseamnă că neamul nostru a fost
+exterminat și puterile mele s-au stins.
+
+266
+00:20:21,178 --> 00:20:24,514
+Zâne, vă rog, intrați în Thrymheim
+
+267
+00:20:24,598 --> 00:20:27,976
+și scoateți Excalibur din temelia lui!
+
+268
+00:20:28,143 --> 00:20:29,228
+MISIUNE ACCEPTATĂ
+
+269
+00:20:30,020 --> 00:20:31,480
+{\an8}MISIUNEA A ÎNCEPUT
+
+270
+00:20:32,439 --> 00:20:35,150
+Mă bazez pe voi, zâne!
+
+271
+00:20:42,532 --> 00:20:45,077
+Se pare că ăsta va fi
+un eveniment extraordinar.
+
+272
+00:20:45,577 --> 00:20:49,623
+Asta e o misiune normală?
+
+273
+00:20:49,706 --> 00:20:52,584
+Dar, pentru o misiune normală,
+pare prea ambițioasă.
+
+274
+00:20:53,377 --> 00:20:55,754
+<i>Dacă demonii animale sunt exterminați,</i>
+
+275
+00:20:55,837 --> 00:21:00,050
+<i>nu a spus că tribul Uriașii de Gheață</i>
+<i>va cuceri apoi suprafața?</i>
+
+276
+00:21:00,133 --> 00:21:01,093
+<i>Așa a zis.</i>
+
+277
+00:21:01,677 --> 00:21:06,848
+Dar administratorii ar merge așa de
+departe, fără un update sau o notificare?
+
+278
+00:21:07,599 --> 00:21:11,561
+În mod normal, anunță
+măcar cu o săptămână înainte.
+
+279
+00:21:12,479 --> 00:21:16,483
+Trebuie să facem asta
+de dragul lui Tonky, frate!
+
+280
+00:21:16,775 --> 00:21:17,818
+Ai dreptate!
+
+281
+00:21:17,901 --> 00:21:19,444
+Azi oricum am venit aici
+
+282
+00:21:19,528 --> 00:21:23,740
+ca să atacăm castelul
+și să luăm Excalibur.
+
+283
+00:21:23,824 --> 00:21:26,952
+Dacă apărarea lor e slăbită,
+cine ar putea cere mai mult?
+
+284
+00:21:29,830 --> 00:21:33,166
+Așa! Asta e ultima misiune importantă
+a anului.
+
+285
+00:21:33,250 --> 00:21:37,671
+Hai să facem punctaj mare și să ajungem
+pe coperta „MMO Mâine” de mâine!
+
+286
+00:21:38,213 --> 00:21:39,339
+Da!
+
+287
+00:21:45,387 --> 00:21:47,139
+Așteaptă-ne, Tonky!
+
+288
+00:21:47,222 --> 00:21:50,309
+Îți promit că îți vom recâștiga tărâmul!
+
+289
+00:22:00,193 --> 00:22:01,194
+Să mergem!
+
+290
+00:23:34,996 --> 00:23:39,376
+DATA VIITOARE: „REGELE URIAȘILOR.”
+
+291
+00:23:39,459 --> 00:23:40,877
+Subtitrarea: Vlad Dumitrescu
+

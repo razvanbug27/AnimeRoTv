@@ -1,0 +1,1084 @@
+1
+00:00:12,137 --> 00:00:14,014
+<i>Jocul a început de o lună.</i>
+
+2
+00:00:14,097 --> 00:00:16,016
+{\an8}2 DECEMBRIE 2022
+NIVELUL 1: TOLBANA
+
+3
+00:00:16,099 --> 00:00:18,393
+{\an8}<i>În timpul ăsta, au murit 2.000 de oameni.</i>
+
+4
+00:00:19,436 --> 00:00:23,440
+<i>Cu toate astea, nimeni nu a reușit</i>
+<i>să termine primul nivel.</i>
+
+5
+00:00:24,941 --> 00:00:26,985
+<i>Eu am fost beta tester,</i>
+
+6
+00:00:27,068 --> 00:00:29,779
+<i>dar nici eu n-am găsit camera bossului.</i>
+
+7
+00:00:33,199 --> 00:00:36,953
+<i>Azi, în sfârșit, ținem o ședință</i>
+
+8
+00:00:37,037 --> 00:00:39,372
+<i>despre cum să învingem bossul nivelului 1.</i>
+
+9
+00:02:10,046 --> 00:02:13,967
+BERIȘOR
+
+10
+00:02:17,554 --> 00:02:22,016
+Gata! Să începem, oameni buni!
+
+11
+00:02:23,810 --> 00:02:27,647
+Mulțumesc că ați răspuns chemărilor mele.
+
+12
+00:02:27,730 --> 00:02:29,065
+Mă numesc Diabel.
+
+13
+00:02:29,149 --> 00:02:32,235
+Slujba mea este...
+îmi place să cred că sunt „cavaler”.
+
+14
+00:02:33,153 --> 00:02:35,613
+- Nu există slujbe în jocul ăsta!
+- Cavaler?
+
+15
+00:02:35,697 --> 00:02:37,866
+- Ședința asta e o glumă?
+- Luați-o în serios.
+
+16
+00:02:40,160 --> 00:02:42,453
+Azi, echipa noastră a descoperit
+
+17
+00:02:42,537 --> 00:02:45,081
+camera bossului în vârful turnului.
+
+18
+00:02:45,165 --> 00:02:46,457
+Pe bune?
+
+19
+00:02:47,125 --> 00:02:50,420
+Trebuie să învingem bossul,
+să ajungem la nivelul 2,
+
+20
+00:02:51,129 --> 00:02:54,757
+și să le spunem tuturor
+care așteaptă în Orașul Începuturilor
+
+21
+00:02:54,841 --> 00:02:58,052
+că e posibil să învingem jocul ăsta.
+
+22
+00:02:58,136 --> 00:03:01,514
+Iar asta e datoria tuturor celor de aici!
+
+23
+00:03:02,098 --> 00:03:03,391
+Nu am dreptate?
+
+24
+00:03:14,527 --> 00:03:15,403
+Bine!
+
+25
+00:03:16,112 --> 00:03:19,741
+Atunci, ca să nu mai pierdem timpul,
+aș vrea să încep ședința asta.
+
+26
+00:03:20,658 --> 00:03:23,286
+Mai întâi, vreau să faceți
+echipe de câte șase.
+
+27
+00:03:24,495 --> 00:03:27,498
+O echipă obișnuită nu are șanse
+împotriva bossului.
+
+28
+00:03:27,582 --> 00:03:28,499
+Eu voi fi șeful.
+
+29
+00:03:28,583 --> 00:03:30,793
+Vom face un grup din mai multe echipe.
+
+30
+00:03:30,877 --> 00:03:31,711
+Hai s-o facem.
+
+31
+00:03:40,929 --> 00:03:42,889
+Și tu ai rămas pe dinafară?
+
+32
+00:03:43,514 --> 00:03:44,807
+N-am rămas pe dinafară.
+
+33
+00:03:45,099 --> 00:03:49,395
+Toți ceilalți păreau deja prieteni,
+așa că am stat deoparte.
+
+34
+00:03:49,479 --> 00:03:52,440
+Deci joci pe cont propriu?
+Vrei să fim parteneri?
+
+35
+00:03:54,567 --> 00:03:57,654
+Tocmai a spus
+că nu putem învinge bossul singuri.
+
+36
+00:03:57,737 --> 00:03:59,322
+Deci doar pentru lupta asta?
+
+37
+00:04:07,080 --> 00:04:09,082
+{\an8}ACCEPȚI INVITAȚIA ÎN ECHIPĂ?
+
+38
+00:04:16,798 --> 00:04:19,550
+Ați terminat formarea echipelor?
+
+39
+00:04:20,093 --> 00:04:22,011
+- Atunci...
+- Stai puțin!
+
+40
+00:04:29,727 --> 00:04:31,646
+Mă numesc Kibaou.
+
+41
+00:04:31,729 --> 00:04:35,149
+Vreau să spun ceva
+înainte să atacăm bossul.
+
+42
+00:04:35,942 --> 00:04:39,445
+Unii dintre cei de aici
+trebuie să-și ceară scuze
+
+43
+00:04:39,529 --> 00:04:41,906
+celor 2.000 care au murit până acum!
+
+44
+00:04:45,535 --> 00:04:49,038
+Kibaou, cei despre care vorbești...
+
+45
+00:04:49,122 --> 00:04:51,916
+E vorba de foștii beta testeri?
+
+46
+00:04:52,000 --> 00:04:53,501
+Desigur!
+
+47
+00:04:54,043 --> 00:04:57,964
+În ziua când a început jocul ăsta idiot,
+beta testerii ne-au abandonat,
+
+48
+00:04:58,047 --> 00:05:00,174
+au dispărut toți.
+
+49
+00:05:00,425 --> 00:05:02,552
+Au luat toate locurile bune de vânătoare
+
+50
+00:05:02,635 --> 00:05:04,846
+și misiunile ușoare pentru ei,
+
+51
+00:05:04,929 --> 00:05:07,181
+ca numai ei să devină mai puternici.
+
+52
+00:05:07,265 --> 00:05:10,268
+De atunci, pe noi, restul, ne-au ignorat.
+
+53
+00:05:11,477 --> 00:05:15,231
+Trebuie să fie câțiva aici!
+Cei care au fost beta testeri!
+
+54
+00:05:15,315 --> 00:05:17,483
+Ar trebui să-i facem să-și ceară scuze
+
+55
+00:05:17,567 --> 00:05:20,987
+și să predea toate obiectele
+și banii strânși.
+
+56
+00:05:21,070 --> 00:05:24,449
+Ca membri ai echipei,
+nu putem avea încredere în ei
+
+57
+00:05:24,532 --> 00:05:25,783
+și nici ei, în noi!
+
+58
+00:05:30,705 --> 00:05:31,914
+Pot să spun ceva?
+
+59
+00:05:38,921 --> 00:05:40,798
+Mă numesc Agil.
+
+60
+00:05:41,215 --> 00:05:44,260
+Kibaou, stai să înțeleg bine...
+
+61
+00:05:44,343 --> 00:05:47,221
+Spui că fiindcă beta testerii
+n-au avut grijă de ei,
+
+62
+00:05:47,305 --> 00:05:49,390
+mulți începători au murit.
+
+63
+00:05:49,474 --> 00:05:52,518
+Că ar trebui să-și ceară scuze
+și să ofere compensații.
+
+64
+00:05:52,602 --> 00:05:53,770
+Corect?
+
+65
+00:05:53,853 --> 00:05:55,480
+Da.
+
+66
+00:05:57,148 --> 00:06:00,109
+Ai primit și tu acest ghid, da?
+
+67
+00:06:00,651 --> 00:06:02,737
+A fost oferit gratuit, până la urmă.
+
+68
+00:06:03,196 --> 00:06:04,530
+Sigur, l-am primit...
+
+69
+00:06:04,614 --> 00:06:05,490
+Și ce dacă?
+
+70
+00:06:05,865 --> 00:06:09,243
+Foștii beta testeri au distribuit astea.
+
+71
+00:06:09,327 --> 00:06:10,453
+Pe bune?
+
+72
+00:06:12,747 --> 00:06:13,748
+Ascultați!
+
+73
+00:06:13,831 --> 00:06:16,250
+Toți au avut acces la aceste informații.
+
+74
+00:06:16,334 --> 00:06:18,336
+Și totuși, mulți jucători au murit.
+
+75
+00:06:18,920 --> 00:06:20,505
+Ce să învățăm din acele eșecuri
+
+76
+00:06:20,588 --> 00:06:23,132
+și cum să încercăm să învingem bossul...
+
+77
+00:06:23,216 --> 00:06:26,844
+Despre asta credeam că vom discuta aici.
+
+78
+00:06:38,773 --> 00:06:40,149
+În regulă.
+
+79
+00:06:40,233 --> 00:06:42,068
+Acum putem relua ședința?
+
+80
+00:06:43,820 --> 00:06:45,404
+Informațiile despre boss...
+
+81
+00:06:45,488 --> 00:06:49,117
+De fapt, ultima ediție a acestui ghid
+tocmai a fost lansată.
+
+82
+00:06:50,827 --> 00:06:54,997
+Conform ghidului, numele bossului
+este Illfang, Stăpânul Kobold.
+
+83
+00:06:55,373 --> 00:06:58,876
+De asemenea, are o gardă numită
+Santinelele Ruinelor Kobold.
+
+84
+00:06:59,544 --> 00:07:02,296
+Bossul e înarmat cu o secure și un scut.
+
+85
+00:07:02,380 --> 00:07:05,800
+Are patru bare de sănătate
+și, când ultima devine roșie,
+
+86
+00:07:06,300 --> 00:07:09,303
+trece pe o armă ca un iatagan,
+numită <i>talwar.</i>
+
+87
+00:07:09,387 --> 00:07:12,014
+Și modul de atac se schimbă.
+
+88
+00:07:15,309 --> 00:07:16,144
+Extraordinar.
+
+89
+00:07:18,938 --> 00:07:20,523
+Cu asta am încheiat ședința.
+
+90
+00:07:21,065 --> 00:07:23,776
+În privința distribuirii obiectelor,
+
+91
+00:07:23,860 --> 00:07:25,820
+banii vor fi împărțiți egal automat.
+
+92
+00:07:26,195 --> 00:07:29,157
+Punctele de experiență le ia echipa
+care învinge monstrul.
+
+93
+00:07:29,240 --> 00:07:31,701
+Oricine primește un obiect îl păstrează.
+
+94
+00:07:32,368 --> 00:07:33,369
+Sunt obiecții?
+
+95
+00:07:37,415 --> 00:07:40,543
+Bine. Plecăm mâine dimineață la ora 10:00.
+
+96
+00:07:41,335 --> 00:07:42,378
+Sunteți liberi!
+
+97
+00:08:18,581 --> 00:08:20,708
+Sunt gustoase, nu?
+
+98
+00:08:22,126 --> 00:08:23,586
+Pot să mă așez?
+
+99
+00:08:35,306 --> 00:08:37,183
+Chiar ți se pare bună?
+
+100
+00:08:37,266 --> 00:08:38,309
+Desigur.
+
+101
+00:08:39,310 --> 00:08:42,605
+De când am venit în orașul ăsta,
+am mâncat cel puțin una pe zi.
+
+102
+00:08:42,688 --> 00:08:45,066
+Dar o schimb puțin.
+
+103
+00:08:45,358 --> 00:08:46,192
+O schimbi?
+
+104
+00:08:48,611 --> 00:08:50,404
+Încearcă să o pui pe pâine.
+
+105
+00:09:01,374 --> 00:09:02,708
+Cremă?
+
+106
+00:09:25,690 --> 00:09:27,775
+E recompensa pentru o misiune numită
+
+107
+00:09:27,858 --> 00:09:30,361
+„Heifer Contraatacă”,
+dintr-un sat din urmă.
+
+108
+00:09:31,112 --> 00:09:33,030
+Dacă vrei s-o faci, îți spun cum.
+
+109
+00:09:34,490 --> 00:09:38,828
+N-am venit în orașul ăsta
+ca să mănânc mâncare bună.
+
+110
+00:09:39,495 --> 00:09:41,414
+Atunci de ce ai venit?
+
+111
+00:09:42,373 --> 00:09:44,584
+Ca să pot fi eu însămi.
+
+112
+00:09:45,251 --> 00:09:47,795
+Prefer să rămân eu însămi
+până în ultima clipă
+
+113
+00:09:47,878 --> 00:09:52,633
+decât să mă încui într-un han
+din primul oraș și să putrezesc încet.
+
+114
+00:09:54,844 --> 00:09:57,305
+Chiar dacă sunt învinsă
+de un monstru și mor,
+
+115
+00:09:57,847 --> 00:10:01,475
+nu vreau să mă învingă jocul ăsta,
+lumea asta.
+
+116
+00:10:01,934 --> 00:10:02,768
+Orice ar fi.
+
+117
+00:10:08,816 --> 00:10:11,068
+Nu vreau să-mi moară un om din echipă.
+
+118
+00:10:11,819 --> 00:10:13,946
+Așa că măcar nu muri mâine.
+
+119
+00:10:19,368 --> 00:10:20,494
+{\an8}3 DECEMBRIE 2022
+
+120
+00:10:20,578 --> 00:10:21,454
+{\an8}Să recapitulăm.
+
+121
+00:10:21,954 --> 00:10:23,998
+{\an8}Ca echipa de rămasă,
+
+122
+00:10:24,081 --> 00:10:28,002
+ținta noastră sunt Santinelele
+Ruinii Kobold, garda bossului.
+
+123
+00:10:28,461 --> 00:10:29,670
+Știu.
+
+124
+00:10:29,754 --> 00:10:33,633
+Voi folosi o abilitate a sabiei
+ca să-i dezarmez.
+
+125
+00:10:33,716 --> 00:10:35,885
+În secunda aia, schimbă și atacă.
+
+126
+00:10:36,510 --> 00:10:37,637
+Să schimb?
+
+127
+00:10:38,679 --> 00:10:42,558
+Nu-mi spune... E prima dată
+când ești într-o echipă?
+
+128
+00:10:42,642 --> 00:10:43,476
+Da.
+
+129
+00:10:58,991 --> 00:11:00,201
+Ascultați-mă!
+
+130
+00:11:00,576 --> 00:11:02,620
+Am doar un lucru de spus.
+
+131
+00:11:03,245 --> 00:11:04,163
+Hai să învingem!
+
+132
+00:11:05,790 --> 00:11:06,666
+Să mergem!
+
+133
+00:11:38,280 --> 00:11:40,074
+Începeți atacul!
+
+134
+00:11:52,378 --> 00:11:53,796
+Grupele A și C! Schimbați!
+
+135
+00:11:55,923 --> 00:11:57,716
+Vine! Grupa B, blocați!
+
+136
+00:12:01,011 --> 00:12:03,431
+Grupa C, păziți și pregătiți-vă de schimb.
+
+137
+00:12:03,514 --> 00:12:06,434
+Acum! Când vă retrageți,
+pregătiți-vă să atacați pe flanc!
+
+138
+00:12:06,934 --> 00:12:09,603
+Grupele D, E și F,
+apărați-ne de santinele!
+
+139
+00:12:09,979 --> 00:12:10,896
+Am înțeles!
+
+140
+00:12:12,731 --> 00:12:13,566
+Schimbă!
+
+141
+00:12:14,358 --> 00:12:15,443
+Al treilea!
+
+142
+00:12:16,068 --> 00:12:18,070
+<i>Credeam că e începătoare,</i>
+
+143
+00:12:18,154 --> 00:12:19,905
+<i>dar are o dexteritate incredibilă.</i>
+
+144
+00:12:19,989 --> 00:12:22,074
+<i>E așa rapidă, că nu-i văd vârful sabiei.</i>
+
+145
+00:12:27,121 --> 00:12:27,955
+Bravo!
+
+146
+00:12:44,972 --> 00:12:47,099
+Se pare că informațiile erau bune.
+
+147
+00:12:47,475 --> 00:12:48,309
+Stați deoparte!
+
+148
+00:12:48,684 --> 00:12:50,060
+Mă duc eu!
+
+149
+00:12:51,812 --> 00:12:55,024
+<i>Credeam că planul era să-l înconjurăm</i>
+<i>cu tot grupul.</i>
+
+150
+00:13:06,368 --> 00:13:07,536
+<i>Aia nu e o </i>talwar!
+
+151
+00:13:07,620 --> 00:13:08,454
+<i>E o </i>no-dachi!
+
+152
+00:13:08,704 --> 00:13:10,414
+<i>Nu e la fel ca în testul beta!</i>
+
+153
+00:13:11,499 --> 00:13:12,333
+Nu e bine!
+
+154
+00:13:13,042 --> 00:13:15,377
+Săriți înapoi cât de repede puteți!
+
+155
+00:13:24,720 --> 00:13:25,679
+Diabel!
+
+156
+00:13:30,559 --> 00:13:31,393
+Diabel!
+
+157
+00:13:35,564 --> 00:13:37,191
+De ce ai încercat singur?
+
+158
+00:13:40,736 --> 00:13:41,862
+Ai fost...
+
+159
+00:13:42,821 --> 00:13:44,448
+beta tester, nu-i așa?
+
+160
+00:13:44,532 --> 00:13:45,491
+Știi.
+
+161
+00:13:49,286 --> 00:13:52,790
+Voiai obiectul rar oferit
+ca bonus la atacul final.
+
+162
+00:13:53,207 --> 00:13:55,751
+Și tu ai fost beta tester?
+
+163
+00:14:00,548 --> 00:14:01,882
+Te rog...
+
+164
+00:14:02,466 --> 00:14:03,676
+învinge...
+
+165
+00:14:04,093 --> 00:14:05,844
+învinge bossul.
+
+166
+00:14:08,138 --> 00:14:09,807
+Pentru toată lumea.
+
+167
+00:14:15,437 --> 00:14:17,731
+<i>Când a început acest joc mortal,</i>
+
+168
+00:14:18,440 --> 00:14:22,611
+<i>mă gândeam doar la propria supraviețuire.</i>
+
+169
+00:14:24,280 --> 00:14:26,490
+Bine. La revedere, Klein!
+
+170
+00:14:28,033 --> 00:14:31,954
+<i>Dar Diabel, chiar dacă ai fost</i>
+<i>beta tester,</i>
+
+171
+00:14:32,037 --> 00:14:34,665
+<i>nu i-ai abandonat niciodată</i>
+<i>pe ceilalți jucători.</i>
+
+172
+00:14:34,748 --> 00:14:37,418
+<i>I-ai condus pe toți</i>
+<i>și ai luptat extraordinar.</i>
+
+173
+00:14:38,168 --> 00:14:40,880
+<i>Ai încercat să faci ce eu n-am putut.</i>
+
+174
+00:14:50,222 --> 00:14:51,056
+Vin și eu.
+
+175
+00:14:51,724 --> 00:14:52,600
+Mulțumesc.
+
+176
+00:14:56,186 --> 00:14:58,022
+Aceeași secvență ca la santinele.
+
+177
+00:14:58,355 --> 00:14:59,231
+Am înțeles.
+
+178
+00:15:08,073 --> 00:15:08,991
+Schimbă!
+
+179
+00:15:12,536 --> 00:15:13,412
+Asuna!
+
+180
+00:15:32,848 --> 00:15:33,849
+Vine iar!
+
+181
+00:15:45,319 --> 00:15:46,236
+Fir-ar!
+
+182
+00:16:06,799 --> 00:16:08,342
+Acum!
+
+183
+00:16:08,759 --> 00:16:11,345
+Îl reținem până vă reveniți!
+
+184
+00:16:12,054 --> 00:16:13,222
+Ești...
+
+185
+00:16:23,983 --> 00:16:24,817
+Atenție!
+
+186
+00:16:28,237 --> 00:16:30,489
+Te omor eu mai întâi!
+
+187
+00:16:34,535 --> 00:16:35,494
+Asuna...
+
+188
+00:16:35,577 --> 00:16:38,080
+Un ultim atac! Hai să-l atacăm împreună!
+
+189
+00:16:38,622 --> 00:16:39,498
+Am înțeles!
+
+190
+00:17:11,905 --> 00:17:14,908
+Am reușit!
+
+191
+00:17:29,757 --> 00:17:32,468
+FELICITĂRI!
+AI PRIMIT BONUSUL ATACULUI FINAL
+
+192
+00:17:32,551 --> 00:17:34,887
+MANTIA NOPȚII
+
+193
+00:17:35,304 --> 00:17:36,263
+Bravo.
+
+194
+00:17:36,638 --> 00:17:38,182
+Ai mânuit sabia splendid.
+
+195
+00:17:38,265 --> 00:17:39,767
+Felicitări!
+
+196
+00:17:39,850 --> 00:17:41,935
+Victoria asta îți aparține.
+
+197
+00:17:42,478 --> 00:17:43,479
+Nu...
+
+198
+00:17:54,031 --> 00:17:54,865
+De ce?
+
+199
+00:17:57,576 --> 00:18:01,997
+De ce? De ce l-ai lăsat pe Diabel
+să moară?
+
+200
+00:18:03,082 --> 00:18:04,208
+L-am lăsat să moară?
+
+201
+00:18:05,167 --> 00:18:06,585
+Bineînțeles!
+
+202
+00:18:06,668 --> 00:18:09,546
+Știai ce tehnică va folosi bossul!
+
+203
+00:18:10,547 --> 00:18:15,302
+Dacă ne dădeai informația asta din start,
+el n-ar fi murit!
+
+204
+00:18:21,600 --> 00:18:24,353
+El trebuie să fi fost beta tester!
+
+205
+00:18:24,978 --> 00:18:27,731
+De asta a știut schemele de atac
+ale bossului.
+
+206
+00:18:27,815 --> 00:18:29,691
+El a știut, dar ne-a ascuns asta!
+
+207
+00:18:31,318 --> 00:18:34,905
+Trebuie să fie și alții aici, nu?
+Beta testeri.
+
+208
+00:18:34,988 --> 00:18:35,989
+Arătați-vă!
+
+209
+00:18:39,576 --> 00:18:41,787
+- Eu nu sunt.
+- Tu nu ești?
+
+210
+00:18:50,587 --> 00:18:51,421
+<i>E grav.</i>
+
+211
+00:18:52,131 --> 00:18:53,257
+<i>În ritmul ăsta...</i>
+
+212
+00:18:54,133 --> 00:18:55,676
+Pentru toată lumea.
+
+213
+00:19:04,643 --> 00:19:06,270
+Hei, tu...
+
+214
+00:19:16,738 --> 00:19:19,366
+Fost beta tester ai spus?
+
+215
+00:19:20,951 --> 00:19:24,788
+Aș vrea să nu mă compari cu novicii ăia.
+
+216
+00:19:24,872 --> 00:19:26,665
+Poftim?
+
+217
+00:19:28,208 --> 00:19:32,921
+Majoritatea dintre cei 1.000 care au fost
+beta testeri pentru <i>SAO</i> erau începători
+
+218
+00:19:33,005 --> 00:19:36,175
+care nici nu știau cum să avanseze.
+
+219
+00:19:37,134 --> 00:19:39,720
+Chiar și voi sunteți mai buni decât ei.
+
+220
+00:19:42,764 --> 00:19:45,559
+Dar eu nu sunt ca ei.
+
+221
+00:19:47,936 --> 00:19:49,897
+În timpul testului beta,
+
+222
+00:19:49,980 --> 00:19:52,983
+am ajuns la niveluri mai mari
+decât oricine altcineva.
+
+223
+00:19:53,400 --> 00:19:55,611
+Am știut de abilitățile bossului
+
+224
+00:19:55,694 --> 00:19:59,990
+fiindcă am luptat cu o mulțime de monștri
+cu acele abilități la niveluri mari.
+
+225
+00:20:01,158 --> 00:20:03,410
+Știu și multe alte lucruri.
+
+226
+00:20:03,493 --> 00:20:06,872
+Mult mai multe decât furnizorul vostru
+de informații.
+
+227
+00:20:07,831 --> 00:20:09,958
+Poftim?
+
+228
+00:20:10,042 --> 00:20:12,753
+Asta e mult mai rău decât un beta tester!
+
+229
+00:20:12,836 --> 00:20:15,631
+Trișezi! Ești un trișor. Asta ești!
+
+230
+00:20:15,714 --> 00:20:18,842
+- Da, un trișor!
+- Beta tester și trișor...
+
+231
+00:20:18,926 --> 00:20:20,385
+Un „berișor”!
+
+232
+00:20:21,386 --> 00:20:24,389
+„Berișor”... E un nume bun.
+
+233
+00:20:25,515 --> 00:20:26,350
+Exact...
+
+234
+00:20:26,850 --> 00:20:28,769
+Sunt un berișor.
+
+235
+00:20:28,852 --> 00:20:32,105
+De acum înainte,
+nu mă confundați cu alți testeri.
+
+236
+00:20:51,458 --> 00:20:52,292
+Așteaptă!
+
+237
+00:20:55,504 --> 00:20:58,715
+Mi-ai spus pe nume când luptam.
+
+238
+00:20:58,799 --> 00:21:00,676
+Scuze că am fost nepoliticos.
+
+239
+00:21:01,343 --> 00:21:03,470
+Sau am pronunțat greșit?
+
+240
+00:21:03,804 --> 00:21:05,138
+De unde îl știi?
+
+241
+00:21:05,973 --> 00:21:10,644
+Poți vedea caseta de sănătate a altcuiva
+în afară de a ta, nu?
+
+242
+00:21:10,727 --> 00:21:13,105
+Nu scrie ceva lângă ea?
+
+243
+00:21:16,275 --> 00:21:18,068
+Kirito...
+
+244
+00:21:18,360 --> 00:21:19,444
+Kirito?
+
+245
+00:21:20,028 --> 00:21:21,655
+Ăsta e numele tău?
+
+246
+00:21:22,197 --> 00:21:23,198
+Da.
+
+247
+00:21:26,827 --> 00:21:30,580
+Deci a fost scris acolo în tot acest timp!
+
+248
+00:21:32,124 --> 00:21:33,917
+Poți deveni puternică.
+
+249
+00:21:34,001 --> 00:21:38,422
+Dacă cineva în care ai încredere te invită
+vreodată să intri într-o ghildă,
+
+250
+00:21:38,505 --> 00:21:39,923
+nu-l refuza.
+
+251
+00:21:40,007 --> 00:21:43,218
+Deoarece există o limită a ce poți face
+pe cont propriu.
+
+252
+00:21:43,969 --> 00:21:45,595
+Atunci cum rămâne cu tine?
+
+253
+00:21:49,266 --> 00:21:50,642
+DIZOLVĂ
+
+254
+00:21:50,892 --> 00:21:53,145
+VREȚI SĂ DIZOLVAȚI ECHIPA?
+
+255
+00:23:36,331 --> 00:23:38,667
+<i>Episodul următor: „Renul cu nasul roșu.”</i>
+
+256
+00:23:38,750 --> 00:23:40,293
+Subtitrarea: Vlad Dumitrescu
+
