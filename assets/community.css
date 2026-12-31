@@ -115,3 +115,12 @@ html:not(.atv-tv) .top .search #search{width:100%;min-width:0}
 #communityPanel .cm-review [hidden],#communityPanel .cm-review[hidden]{display:none}
 #communityPanel .cm-review button{width:100%}
 #communityPanel.cm-requests form input{flex-basis:135px}
+
+/* Reaction controls are usable without a shared Firebase connection. */
+#cmReactions .cm-reaction{display:inline-flex;justify-content:center;align-items:center;gap:4px;min-width:0;touch-action:manipulation}
+#cmReactions .cm-emoji{font-size:clamp(18px,5vw,25px);line-height:1.15;display:inline-block}
+#cmReactions .cm-reaction-total{font-size:12px;font-variant-numeric:tabular-nums;color:#ddd}
+#cmReactions .cm-reaction-total[hidden]{display:none!important}
+#cmReactions .cm-reaction[aria-pressed=true]{background:#431f2b;border-color:#ef344a;color:#fff;box-shadow:inset 0 0 0 1px #ef344a}
+#cmReactions[data-reaction-mode=local] small{color:#babac2}
+@media(max-width:680px){#cmReactions .cm-pills .cm-reaction{padding:7px 2px;min-height:44px;gap:4px;flex-wrap:wrap}#cmReactions .cm-reaction-total{font-size:11px}}

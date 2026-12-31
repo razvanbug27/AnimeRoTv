@@ -105,6 +105,29 @@ jobs:
               echo "::warning::Existing identity cannot obtain a token for read-only checks."
             fi
           fi
+      - name: Community backend diagnostics (read-only)
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[community-check]')
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          if ! command -v gcloud >/dev/null 2>&1 || ! token="$(gcloud auth print-access-token 2>/dev/null)"; then
+            echo "Community check: deployment identity cannot obtain read-only token"
+            exit 0
+          fi
+          echo "::add-mask::$token"
+          d="$(mktemp -d)"
+          trap 'rm -rf "$d"' EXIT
+          auth_status="$(curl -sS --max-time 15 -o "$d/auth.json" -w '%{http_code}' -H "Authorization: Bearer $token" 'https://identitytoolkit.googleapis.com/admin/v2/projects/anime-ro-tv/config')" || auth_status=000
+          echo "Community check: Auth config HTTP $auth_status"
+          if [[ "$auth_status" == 200 ]]; then
+            node -e 'const a=require(process.argv[1]);console.log("Community check: anonymous auth enabled="+(a.signIn?.anonymous?.enabled===true))' "$d/auth.json"
+          fi
+          rules_status="$(curl -sS --max-time 15 -o "$d/rules.json" -w '%{http_code}' -H "Authorization: Bearer $token" 'https://anime-ro-tv-default-rtdb.europe-west1.firebasedatabase.app/.settings/rules.json')" || rules_status=000
+          echo "Community check: RTDB rules read HTTP $rules_status"
+          if [[ "$rules_status" == 200 ]]; then
+            node -e 'const j=require(process.argv[1]);const r=j.rules??j;const x=r.communityV1?.reactions;console.log("Community check: reactions rules present="+Boolean(x));console.log("Community check: scoped reaction write present="+Boolean(x?.["$episode"]?.["$uid"]?.[".write"]))' "$d/rules.json"
+          fi
+          unset token
       - name: Publish only website files
         env:
           SYNC_WEB_APP_ID: ${{ vars.SYNC_WEB_APP_ID }}

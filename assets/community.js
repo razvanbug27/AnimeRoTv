@@ -66,10 +66,16 @@ function inventory(tab='Toate'){
  if(!q('.cm-grid').children.length)status('Nu ai deblocat încă nicio insignă.');
 }
 let pending;
+async function communityWebConfig(){
+ for(const url of ['https://anime-ro-tv.web.app/assets/sync-firebase-config.json','https://anime-ro-tv.web.app/__/firebase/init.json']){
+  try{const response=await fetch(url,{cache:'no-store'});if(!response.ok)continue;const config=await response.json();if(config.projectId==='anime-ro-tv'&&typeof config.apiKey==='string'&&typeof config.appId==='string')return config}catch{}
+ }
+ throw Error('Community Firebase configuration unavailable');
+}
 function connect(){
  if(!pending)pending=(async()=>{
   const base='https://www.gstatic.com/firebasejs/11.10.0/';
-  const [app,auth,d,cfg]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-database.js'),fetch('https://anime-ro-tv.web.app/assets/sync-firebase-config.json').then(r=>r.json())]);
+  const [app,auth,d,cfg]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-database.js'),communityWebConfig()]);
   if(cfg.projectId!=='anime-ro-tv')throw Error();
   // Separate anonymous identity so reactions cannot be linked to private Sync records.
   const instance=app.getApps().find(a=>a.name==='atv-community')||app.initializeApp(cfg,'atv-community');
@@ -203,35 +209,114 @@ async function requests(recent=false){
   };
  }catch{message(unavailable)}
 }
-let selected,unsubscribe=()=>{},timer;
-function leave(){selected=null;unsubscribe();clearTimeout(timer);q('#cmReactions')?.remove()}
+// Episode reactions: immediately usable, even if the shared service is offline.
+// Keep only one reaction per device and episode, and send only explicit queued choices.
+const REACTION_LOCAL_KEY='atv-episode-reactions-v1';
+const REACTION_ICONS=[['a','🔥','Foc'],['b','❤️','Îmi place'],['c','😂','Amuzant'],['d','😮','Uimitor'],['e','😢','Trist']];
+const reactionMemory=new Map();
+const validReaction=v=>typeof v==='string'&&/^[a-e]$/.test(v)?v:null;
+function reactionLocal(key){
+ if(reactionMemory.has(key))return {...reactionMemory.get(key)};
+ const data=readLocal(REACTION_LOCAL_KEY,{});
+ const cached=data&&typeof data==='object'&&Object.prototype.hasOwnProperty.call(data,key)?data[key]:null;
+ const result={value:validReaction(cached?.value),pending:cached?.pending===true};
+ reactionMemory.set(key,result);
+ return {...result};
+}
+function saveReactionLocal(key,value,pending){
+ const entry={value:validReaction(value),pending:pending===true};
+ reactionMemory.set(key,entry);
+ const old=readLocal(REACTION_LOCAL_KEY,{});
+ const data=old&&typeof old==='object'&&!Array.isArray(old)?old:{};
+ if(entry.value===null&&!entry.pending)delete data[key];else data[key]=entry;
+ return writeLocal(REACTION_LOCAL_KEY,data);
+}
+let selected,timer,disposeReaction=()=>{};
+function leave(){
+ selected=null;clearTimeout(timer);disposeReaction();disposeReaction=()=>{};q('#cmReactions')?.remove();
+}
 function episode(a,s,n){
  leave();if(!n)return;
  const key=[a.id,s,n].join('_');
  selected={key,a,n};
  if(tv)return;
  const box=document.createElement('section');box.id='cmReactions';
- box.innerHTML='<div><strong>Reacții la episod</strong><small>Vizibile tuturor</small></div><div class="cm-pills"></div>';
+ box.innerHTML='<div><strong>Reacții la episod</strong><small role="status" aria-live="polite"></small></div><div class="cm-pills" role="group" aria-label="Alege reacția la episod"></div>';
  q('#atvStage').after(box);
- const pills=box.lastChild;
+ const pills=box.lastChild,info=box.querySelector('small');
  box.firstChild.append(button('Trimite pe TV',()=>send(key)));
- timer=setTimeout(async()=>{
+ let state=reactionLocal(key),version=0,localSaved=true,remote=null,values={},remoteReady=false,working=false,stopped=false,attaching=false,retryTimer=0,retried=false,stopListening=()=>{};
+ const alive=()=>!stopped&&box.isConnected&&selected?.key===key;
+ const buttons=new Map();
+ function paint(){
+  if(!alive())return;
+  box.dataset.reactionMode=remoteReady?'shared':'local';
+  info.textContent=remoteReady?(state.pending?'Se sincronizează reacția…':'Vizibile tuturor'):(localSaved?'Reacții disponibile · salvate pe acest dispozitiv':'Reacție temporară · stocarea locală nu este disponibilă');
+  for(const [k,emoji,label] of REACTION_ICONS){
+   const b=buttons.get(k),mine=state.value===k;
+   b.classList.toggle('cm-selected',mine);
+   b.setAttribute('aria-pressed',String(mine));
+   b.setAttribute('aria-label',label+(mine?' · reacția ta':''));
+   const total=remoteReady?Object.values(values).filter(v=>v===k).length:null;
+   b.querySelector('.cm-emoji').textContent=emoji;
+   const count=b.querySelector('.cm-reaction-total');count.hidden=total===null;count.textContent=total===null?'':String(total);
+  }
+ }
+ function localChoice(k){
+  if(!alive())return;
+  state={value:state.value===k?null:k,pending:true};
+  version++;
+  localSaved=saveReactionLocal(key,state.value,true);
+  paint();
+  void flush();
+ }
+ for(const [k,emoji,label] of REACTION_ICONS){
+  const b=button('',()=>localChoice(k),'cm-reaction');
+  b.title=label;b.innerHTML='<span class="cm-emoji" aria-hidden="true"></span><span class="cm-reaction-total" hidden></span>';
+  buttons.set(k,b);pills.append(b);
+ }
+ function disconnected(){
+  if(!alive())return;
+  remoteReady=false;remote=null;values={};
+  stopListening();stopListening=()=>{};paint();
+  // One short retry per visit plus retry on a new online event or episode.
+  if(!retried){retried=true;clearTimeout(retryTimer);retryTimer=setTimeout(()=>void attach(),15000)}
+ }
+ async function flush(){
+  if(!alive()||!remoteReady||!remote||working||!state.pending)return;
+  working=true;
+  const revision=version,wanted=state.value,connection=remote;
   try{
-   const {d,uid,ref}=await connect();if(!box.isConnected)return;
-   unsubscribe=d.onValue(ref('reactions/'+key),snap=>{
-    const values=snap.val()||{},all=Object.values(values);
-    pills.replaceChildren();
-    ['🔥','❤️','😂','😮','😢'].forEach((icon,i)=>{
-     const k='abcde'[i],mine=values[uid]===k;
-     const b=button(icon+' '+all.filter(v=>v===k).length,async()=>{
-      try{await d.set(ref('reactions/'+key+'/'+uid),mine?null:k)}
-      catch{box.querySelector('small').textContent='Reacția nu s-a salvat.'}
-     },mine?'cm-selected':'');
-     b.setAttribute('aria-pressed',mine);pills.append(b);
-    });
-   },()=>box.querySelector('small').textContent='Reacții indisponibile momentan');
-  }catch{box.querySelector('small').textContent='Reacții indisponibile momentan'}
- },180);
+   await connection.d.set(connection.ref('reactions/'+key+'/'+connection.uid),wanted);
+   if(!alive())return;
+   if(version===revision){state={value:wanted,pending:false};localSaved=saveReactionLocal(key,wanted,false)}
+  }catch{if(alive())disconnected()}
+  finally{working=false;if(alive()){paint();if(remoteReady&&state.pending)void flush()}}
+ }
+ async function attach(){
+  if(!alive()||attaching||remoteReady)return;
+  attaching=true;
+  try{
+   const connection=await connect();
+   if(!alive())return;
+   stopListening();
+   remote=connection;
+   stopListening=connection.d.onValue(connection.ref('reactions/'+key),snap=>{
+    if(!alive())return;
+    const incoming=snap.val();
+    values=incoming&&typeof incoming==='object'?incoming:{};
+    remoteReady=true;
+    if(!state.pending){state={value:validReaction(values[connection.uid]),pending:false};localSaved=saveReactionLocal(key,state.value,false)}
+    paint();void flush();
+   },()=>disconnected());
+  }catch{if(alive())disconnected()}
+  finally{attaching=false}
+ }
+ function online(){retried=false;clearTimeout(retryTimer);void attach()}
+ window.addEventListener('online',online);window.addEventListener('offline',disconnected);
+ disposeReaction=()=>{stopped=true;clearTimeout(retryTimer);stopListening();window.removeEventListener('online',online);window.removeEventListener('offline',disconnected)};
+ paint();
+ timer=setTimeout(()=>void attach(),180);
 }
 const hash=location.hash.match(/^#cast=(\d{6})$/);
 if(hash){sessionStorage.setItem('cmCast',JSON.stringify([hash[1],Date.now()]));history.replaceState(null,'',location.pathname+location.search)}
