@@ -1,0 +1,1206 @@
+1
+00:00:00,125 --> 00:00:04,379
+{\an8}6 IANUARIE 2026
+NOUL AINCRAD, ETAJUL 22
+
+2
+00:00:08,341 --> 00:00:11,052
+<i>„Mintea lui pripită este...”</i>
+
+3
+00:00:17,559 --> 00:00:18,810
+Bună!
+
+4
+00:00:18,893 --> 00:00:22,188
+Nu adormi!
+N-o să mai poți să dormi la noapte.
+
+5
+00:00:23,314 --> 00:00:25,316
+Mai sunt trei zile
+din vacanța de iarnă.
+
+6
+00:00:25,400 --> 00:00:26,985
+Trebuie să ne facem temele.
+
+7
+00:00:27,402 --> 00:00:31,239
+Shino-non a spus că le-a terminat
+înainte să plece în orașul ei natal.
+
+8
+00:00:31,698 --> 00:00:33,616
+Mi-e somn.
+
+9
+00:00:34,951 --> 00:00:37,412
+Oare e prea cald în cameră?
+
+10
+00:00:37,620 --> 00:00:39,080
+Vrei să opresc căldura?
+
+11
+00:00:40,540 --> 00:00:44,210
+Nu asta e problema.
+Poți să dai vina pe aia.
+
+12
+00:00:44,878 --> 00:00:45,879
+Care aia?
+
+13
+00:00:47,338 --> 00:00:49,466
+Acum înțeleg!
+
+14
+00:00:56,347 --> 00:00:59,768
+A lucrat mult la aia
+de când s-a întors din joc.
+
+15
+00:00:59,851 --> 00:01:03,063
+La aia pe care am văzut-o
+la cafeneaua Agil? Yui...
+
+16
+00:01:03,146 --> 00:01:04,856
+Nu-știu-cum-nică.
+
+17
+00:01:04,939 --> 00:01:06,900
+Mecatronică.
+
+18
+00:01:08,526 --> 00:01:11,488
+Pare atât de bucuros că doarme!
+
+19
+00:01:11,905 --> 00:01:13,865
+Mă adoarme și pe mine.
+
+20
+00:02:57,093 --> 00:03:01,014
+CASA DIN PĂDURE
+
+21
+00:03:01,347 --> 00:03:04,475
+{\an8}20 DECEMBRIE 2025
+
+22
+00:03:04,559 --> 00:03:05,560
+{\an8}Poftiți!
+
+23
+00:03:07,645 --> 00:03:12,400
+Dintre toate localurile
+în care ați putea să ieșiți la întâlnire,
+
+24
+00:03:12,483 --> 00:03:15,236
+n-ați găsit unul mai elegant?
+
+25
+00:03:15,320 --> 00:03:19,616
+În comparație cu localul tău din Algade,
+aici e destul de elegant.
+
+26
+00:03:20,408 --> 00:03:23,244
+Mie mi-a plăcut și acela.
+
+27
+00:03:23,328 --> 00:03:26,456
+Ce ți-a plăcut
+la acel local exagerat de scump?
+
+28
+00:03:26,539 --> 00:03:29,375
+Kirito! Te-a găzduit acolo.
+
+29
+00:03:29,459 --> 00:03:32,086
+- Asta e cu totul altceva.
+- Serios acum!
+
+30
+00:03:33,338 --> 00:03:35,423
+De ce te strâmbi?
+
+31
+00:03:35,590 --> 00:03:38,051
+Mă uit la voi și nu arătați deloc
+
+32
+00:03:38,134 --> 00:03:41,930
+ca doi foști luptători fruntași
+ai Echipei de Asalt.
+
+33
+00:03:42,013 --> 00:03:44,182
+Sentimentul e reciproc.
+
+34
+00:03:44,515 --> 00:03:48,728
+Joci MMORPG-uri de mult, Agil?
+
+35
+00:03:49,604 --> 00:03:53,107
+Pot spune
+că mi-am găsit și soția în joc.
+
+36
+00:03:53,900 --> 00:03:56,861
+<i>Pe atunci,</i>
+<i>chiar dacă ea locuia în SUA,</i>
+
+37
+00:03:56,945 --> 00:04:00,114
+<i>am decis să ne deschidem</i>
+<i>acest local peste un an.</i>
+
+38
+00:04:00,198 --> 00:04:01,074
+CAFENEAUA LUI DICEY
+
+39
+00:04:01,157 --> 00:04:02,951
+<i>Nu știi niciodată</i>
+<i>ce-ți rezervă viața.</i>
+
+40
+00:04:04,953 --> 00:04:07,914
+Mă întreb ce-ar zice Klein
+dacă ar auzi povestea.
+
+41
+00:04:08,206 --> 00:04:12,877
+Pentru că ăsta era planul, sigur
+că aveam să cumpăr două NerveGear.
+
+42
+00:04:13,628 --> 00:04:16,464
+<i>Dar am reușit să dau precomandă</i>
+<i>numai pentru unul.</i>
+
+43
+00:04:16,547 --> 00:04:20,426
+<i>Am luptat unul împotriva altuia,</i>
+<i>ca să decidem cine va testa primul jocul.</i>
+
+44
+00:04:20,551 --> 00:04:23,721
+Mă bucur că am câștigat eu,
+nu soția mea.
+
+45
+00:04:23,805 --> 00:04:25,431
+Cred asta până în ziua de azi.
+
+46
+00:04:26,557 --> 00:04:29,811
+<i>Tot pentru cafenea am intrat</i>
+<i>și în Echipa de Asalt.</i>
+
+47
+00:04:31,062 --> 00:04:34,565
+<i>Nu puteam s-o împovărez</i>
+<i>pe soția mea cu toate treburile.</i>
+
+48
+00:04:35,525 --> 00:04:39,529
+Cred că și eu am fost salvat
+de dorința
+
+49
+00:04:39,612 --> 00:04:41,406
+de a mă întoarce la familie.
+
+50
+00:04:41,823 --> 00:04:44,826
+Cred că e valabil pentru toată echipa.
+
+51
+00:04:44,909 --> 00:04:48,788
+De fapt, pun pariu că toți jucătorii
+din Aincrad au simțit la fel.
+
+52
+00:04:49,580 --> 00:04:52,667
+Asuna, și tu ai fost motivată
+tot de acest lucru?
+
+53
+00:04:53,126 --> 00:04:57,297
+Nu îmi prea plăcea acasă, deci...
+
+54
+00:04:57,964 --> 00:04:59,841
+De aceea, în unele momente,
+
+55
+00:04:59,924 --> 00:05:03,303
+aproape că am uitat
+de ce luptam în Aincrad.
+
+56
+00:05:04,178 --> 00:05:06,806
+Simțeam că nu mă integrez nicăieri,
+
+57
+00:05:07,098 --> 00:05:09,309
+nici în lumea virtuală,
+nici în cea reală.
+
+58
+00:05:10,768 --> 00:05:15,315
+Dar Kirito mi-a oferit un loc
+căruia să-i spun „acasă”.
+
+59
+00:05:15,815 --> 00:05:20,862
+Un loc mai primitor
+decât casa mea din lumea reală.
+
+60
+00:05:21,863 --> 00:05:23,448
+<i>După ce s-a terminat </i>SAO,
+
+61
+00:05:23,698 --> 00:05:27,493
+<i>știam că va dispărea</i>
+<i>și casa noastră de la etajul 22.</i>
+
+62
+00:05:27,577 --> 00:05:28,536
+<i>Dar știam</i>
+
+63
+00:05:28,619 --> 00:05:32,665
+<i>că va veni o zi în care mă voi întoarce</i>
+<i>acolo cu Kirito și cu Yui.</i>
+
+64
+00:05:32,957 --> 00:05:36,461
+<i>Această speranță</i>
+<i>mi-a dat puterea să continui.</i>
+
+65
+00:05:37,462 --> 00:05:38,880
+<i>Așa văd eu situația.</i>
+
+66
+00:05:45,261 --> 00:05:46,721
+Apropo de asta...
+
+67
+00:05:47,305 --> 00:05:50,767
+Au dezvăluit detalii
+despre noua actualizare.
+
+68
+00:05:51,350 --> 00:05:55,229
+Vor adăuga arme noi
+și abilități de mânuire a sabiei și...
+
+69
+00:05:55,897 --> 00:06:00,735
+vor debloca etajele 21-30
+din Noul Aincrad.
+
+70
+00:06:01,569 --> 00:06:03,613
+Stai puțin! Asta înseamnă...
+
+71
+00:06:04,280 --> 00:06:09,911
+Dacă îl înfrângem pe bossul de la etajul
+21, putem să cumpărăm cabana din nou?
+
+72
+00:06:10,286 --> 00:06:11,370
+Așa e!
+
+73
+00:06:11,454 --> 00:06:15,792
+Dar au făcut câteva schimbări
+la Noul Aincrad.
+
+74
+00:06:15,875 --> 00:06:19,170
+Nu vom ști dacă mai există
+aceleași case până nu ajungem acolo.
+
+75
+00:06:19,629 --> 00:06:23,132
+Da, dar aleg să cred în continuare.
+
+76
+00:06:23,216 --> 00:06:26,094
+Cred că ne așteaptă casa noastră.
+
+77
+00:06:30,181 --> 00:06:34,602
+Problema e că actualizarea e programată
+în Ajunul Crăciunului.
+
+78
+00:06:37,855 --> 00:06:39,732
+{\an8}24 DECEMBRIE 2024
+
+79
+00:06:39,816 --> 00:06:42,110
+{\an8}SUS, ÎN CERURI
+TERITORIUL GNOMILOR, ALFHEIM
+
+80
+00:07:43,379 --> 00:07:44,797
+Te las să te ocupi de restul!
+
+81
+00:08:07,904 --> 00:08:08,779
+Asuna!
+
+82
+00:08:09,405 --> 00:08:11,032
+Încă puțin! Rezistă!
+
+83
+00:08:11,449 --> 00:08:12,992
+Asuna! Să mergem!
+
+84
+00:08:13,701 --> 00:08:15,703
+Tati, vine un atac cu pumnul.
+
+85
+00:08:18,873 --> 00:08:20,166
+Schimbă!
+
+86
+00:08:40,645 --> 00:08:42,563
+Am ajuns prima!
+
+87
+00:08:47,151 --> 00:08:50,821
+Bine! Am ajuns la etajul 22!
+
+88
+00:09:01,290 --> 00:09:06,379
+Asuna, ne ocupăm noi de activarea
+Porții Teleport. Poți să pleci!
+
+89
+00:09:10,508 --> 00:09:12,593
+Bine. Vă mulțumesc!
+
+90
+00:09:42,290 --> 00:09:43,541
+Kirito!
+
+91
+00:09:54,969 --> 00:09:57,597
+DE VÂNZARE
+
+92
+00:10:06,272 --> 00:10:08,232
+CUMPĂRĂ
+
+93
+00:10:10,693 --> 00:10:13,571
+PLĂTEȘTE
+
+94
+00:10:13,904 --> 00:10:16,282
+Kirito, Yui.
+
+95
+00:11:09,627 --> 00:11:10,920
+<i>Am ajuns acasă.</i>
+
+96
+00:11:18,386 --> 00:11:21,430
+Stai puțin, Asuna!
+Acum dormi și tu!
+
+97
+00:11:22,431 --> 00:11:24,350
+Și tu, Liz?
+
+98
+00:11:27,520 --> 00:11:31,607
+Oare de ce adorm
+când îl văd pe el în starea asta?
+
+99
+00:11:33,484 --> 00:11:35,820
+O să fac un ceai,
+ca să ne trezim.
+
+100
+00:11:38,447 --> 00:11:40,866
+S-a oprit ninsoarea
+în timp ce noi nu ne uitam.
+
+101
+00:11:41,117 --> 00:11:43,077
+Da, dar s-a pus multă zăpadă pe jos.
+
+102
+00:11:43,160 --> 00:11:45,037
+Apropo...
+
+103
+00:11:45,663 --> 00:11:48,749
+Ai auzit vestea despre Zekken?
+
+104
+00:11:49,250 --> 00:11:51,252
+Zekken?
+
+105
+00:11:53,087 --> 00:11:54,255
+<i>Zekken?</i>
+
+106
+00:11:54,588 --> 00:11:57,007
+E un obiect rar nou sau ce?
+
+107
+00:11:57,216 --> 00:12:03,431
+Nu! E numele unei persoane.
+E o poreclă. Sau să-i spun alias?
+
+108
+00:12:03,514 --> 00:12:06,642
+E atât de puternic,
+încât cineva l-a strigat așa
+
+109
+00:12:06,725 --> 00:12:08,811
+și a rămas cu porecla Zekken.
+
+110
+00:12:09,520 --> 00:12:14,567
+Sabia Supremă. Cred că asta înseamnă.
+
+111
+00:12:15,025 --> 00:12:16,485
+Puternic.
+
+112
+00:12:18,988 --> 00:12:22,575
+Ce fel de persoană e acest Zekken?
+
+113
+00:12:22,741 --> 00:12:27,621
+Am aflat zvonurile abia de Anul Nou,
+
+114
+00:12:27,705 --> 00:12:29,665
+deci cam acum o săptămână.
+
+115
+00:12:29,748 --> 00:12:32,293
+Nu-i de mirare că n-ai auzit de el.
+
+116
+00:12:33,002 --> 00:12:36,380
+Ai fost acasă, în Kyoto,
+de la sfârșitul anului până acum.
+
+117
+00:12:36,464 --> 00:12:40,301
+Nu-mi aminti de lucruri neplăcute
+cât timp sunt aici!
+
+118
+00:12:40,634 --> 00:12:44,305
+Voi, tinerele crescute cu maniere,
+îndurați atât de multe...
+
+119
+00:12:44,388 --> 00:12:46,515
+Serios, am îndurat multe!
+
+120
+00:12:46,599 --> 00:12:49,810
+Să ai o poziție corectă în chimonou,
+să primești oameni toată ziua...
+
+121
+00:12:50,853 --> 00:12:52,771
+<i>Când am încercat</i>
+<i>să intru în joc noaptea,</i>
+
+122
+00:12:53,272 --> 00:12:56,984
+<i>casa de oaspeți în care stăteam</i>
+<i>nici măcar nu avea Wi-Fi.</i>
+
+123
+00:12:57,318 --> 00:13:00,988
+<i>Mi-am adus Amusphere,</i>
+<i>dar n-am rezolvat nimic.</i>
+
+124
+00:13:01,947 --> 00:13:03,073
+Nu numai asta, dar...
+
+125
+00:13:32,978 --> 00:13:34,355
+<i>Asuna?</i>
+
+126
+00:13:35,272 --> 00:13:36,982
+<i>Asuna!</i>
+
+127
+00:13:37,316 --> 00:13:39,443
+Mă asculți, Asuna?
+
+128
+00:13:40,236 --> 00:13:43,531
+Scuze! Mă gândeam
+la ceva îngrozitor ce s-a întâmplat.
+
+129
+00:13:43,614 --> 00:13:44,990
+Ce putea să se întâmple?
+
+130
+00:13:45,074 --> 00:13:47,076
+O căsătorie aranjată în Kyoto?
+
+131
+00:13:47,159 --> 00:13:50,079
+Nu! Nu s-a întâmplat așa ceva!
+
+132
+00:13:50,663 --> 00:13:52,665
+Doar glumeam.
+
+133
+00:13:53,290 --> 00:13:56,877
+Când zici că e puternic
+înseamnă că e un ucigaș?
+
+134
+00:13:56,961 --> 00:13:58,879
+Nu, e doar un duelist.
+
+135
+00:13:59,421 --> 00:14:00,965
+<i>A participat la turnee?</i>
+
+136
+00:14:01,048 --> 00:14:03,842
+<i>Nu. Am auzit că e novice.</i>
+
+137
+00:14:04,677 --> 00:14:07,513
+<i>Dar, fiindcă statisticile lui</i>
+<i>sunt uriașe,</i>
+
+138
+00:14:07,596 --> 00:14:10,808
+<i>cred că s-a transferat din alt joc.</i>
+
+139
+00:14:11,725 --> 00:14:15,479
+<i>Știi acea insulă mică,</i>
+<i>unde se află un copac uriaș,</i>
+
+140
+00:14:15,563 --> 00:14:17,940
+<i>situată în nordul etajului 24?</i>
+
+141
+00:14:18,023 --> 00:14:22,444
+<i>Merge sub acel copac în fiecare zi,</i>
+<i>la ora 15:00,</i>
+
+142
+00:14:22,528 --> 00:14:25,739
+<i>și înfruntă orice jucător,</i>
+<i>unul câte unul.</i>
+
+143
+00:14:29,034 --> 00:14:33,038
+<i>La început, a dat anunț</i>
+<i>că-și caută oponenți,</i>
+
+144
+00:14:33,122 --> 00:14:34,665
+<i>pe forumul MMO Tomorrow.</i>
+
+145
+00:14:34,957 --> 00:14:39,670
+<i>„E prea arogant pentru un novice.</i>
+<i>Hai să-l învățăm minte!”</i>
+
+146
+00:14:39,753 --> 00:14:43,257
+<i>30 de jucători s-au dus la el</i>
+<i>în prima zi, cu atitudinea asta, dar...</i>
+
+147
+00:14:43,966 --> 00:14:47,595
+<i>- Au fost înfrânți?</i>
+<i>- Toți, fără excepție.</i>
+
+148
+00:14:47,678 --> 00:14:50,306
+<i>Niciunul nu a reușit să-i ia</i>
+
+149
+00:14:50,389 --> 00:14:52,725
+<i>mai mult de 30% din punctele de sănătate</i>
+<i>în ziua aceea.</i>
+
+150
+00:14:52,808 --> 00:14:54,143
+<i>Nu e de joacă cu el.</i>
+
+151
+00:14:54,810 --> 00:14:57,229
+E puțin cam greu de crezut.
+
+152
+00:14:57,730 --> 00:15:01,191
+Abia s-a transferat,
+și uită-te cum zboară!
+
+153
+00:15:01,567 --> 00:15:05,487
+Mie mi-a luat șase luni
+să ajung în stadiul
+
+154
+00:15:05,571 --> 00:15:07,615
+de a duce o bătălie decentă în aer.
+
+155
+00:15:07,698 --> 00:15:09,366
+Pina!
+
+156
+00:15:11,410 --> 00:15:14,705
+- Te-ai luptat și tu cu el, Silica?
+- Nici vorbă!
+
+157
+00:15:15,539 --> 00:15:18,918
+M-am convins că nu pot să-l înving,
+după ce l-am văzut luptând.
+
+158
+00:15:19,501 --> 00:15:26,175
+Liz și Leafa l-au înfruntat ieri.
+Ele chiar îi dau de furcă.
+
+159
+00:15:26,258 --> 00:15:27,426
+Taci!
+
+160
+00:15:27,509 --> 00:15:29,678
+Totul e o experiență.
+
+161
+00:15:32,598 --> 00:15:33,432
+Zăpadă!
+
+162
+00:15:34,266 --> 00:15:36,685
+<i>Iar a început să ningă?</i>
+
+163
+00:15:38,938 --> 00:15:41,607
+<i>Apropo de acel Zekken...</i>
+
+164
+00:15:41,774 --> 00:15:44,109
+<i>Dacă se tot laudă cu puterea,</i>
+
+165
+00:15:44,193 --> 00:15:47,154
+<i>nu a rămas fără oponenți încă?</i>
+
+166
+00:15:47,404 --> 00:15:51,367
+Nu chiar. Miza e foarte mare.
+
+167
+00:15:51,867 --> 00:15:55,621
+Poftim? Se luptă pe un obiect rar?
+
+168
+00:15:55,704 --> 00:16:00,334
+Nu e un obiect.
+Luptă pentru skill-ul Original Sword.
+
+169
+00:16:00,876 --> 00:16:04,129
+<i>Are o putere nimicitoare.</i>
+<i>Te distruge dintr-o lovitură.</i>
+
+170
+00:16:04,588 --> 00:16:06,674
+Skill Original Sword?
+
+171
+00:16:06,966 --> 00:16:09,969
+Ce tip? Câte lovituri?
+
+172
+00:16:10,469 --> 00:16:15,557
+Din câte am văzut, e un skill complet,
+de lovitură de sabie cu o mână.
+
+173
+00:16:15,641 --> 00:16:18,143
+N-o să-ți vină să crezi!
+E combo de 11 lovituri.
+
+174
+00:16:18,769 --> 00:16:20,104
+Unsprezece?
+
+175
+00:16:20,980 --> 00:16:25,067
+Câte lovituri are
+cel mai puternic skill de acum?
+
+176
+00:16:25,359 --> 00:16:29,196
+<i>Cel creat de generalul Eugene,</i>
+<i>Volcanic Blazer,</i>
+
+177
+00:16:29,279 --> 00:16:31,031
+<i>are opt lovituri, parcă.</i>
+
+178
+00:16:31,532 --> 00:16:35,494
+<i>Dar generalul nu pare</i>
+<i>să-l fi lăsat cuiva.</i>
+
+179
+00:16:35,703 --> 00:16:40,082
+În cazul ăsta, nu-i de mirare
+că îl asaltează oponenții.
+
+180
+00:16:40,165 --> 00:16:42,418
+Ați văzut acel skill în acțiune?
+
+181
+00:16:42,501 --> 00:16:43,335
+Nu.
+
+182
+00:16:44,169 --> 00:16:47,297
+<i>Am auzit că, în ziua</i>
+<i>în care a început duelurile,</i>
+
+183
+00:16:47,673 --> 00:16:50,467
+<i>a făcut o demonstrație la început,</i>
+
+184
+00:16:51,218 --> 00:16:54,013
+<i>dar nu l-a mai folosit</i>
+<i>în bătălie de atunci.</i>
+
+185
+00:16:55,180 --> 00:16:58,642
+<i>Sau n-a apărut niciun luptător</i>
+<i>destul de puternic,</i>
+
+186
+00:16:58,726 --> 00:17:02,604
+<i>încât să-l oblige pe Zekken</i>
+<i>să folosească acel skill.</i>
+
+187
+00:17:03,480 --> 00:17:06,567
+Deci nici tu
+nu l-ai putut înfrânge, Leafa?
+
+188
+00:17:07,276 --> 00:17:12,322
+<i>A fost o luptă bună, până când am scăzut</i>
+<i>amândoi sub 60% puncte de sănătate.</i>
+
+189
+00:17:12,406 --> 00:17:13,282
+<i>Dar...</i>
+
+190
+00:17:15,826 --> 00:17:20,039
+<i>În cele din urmă, m-a înfrânt</i>
+<i>cu skill-urile de bază.</i>
+
+191
+00:17:20,664 --> 00:17:24,835
+Serios? Am uitat să întreb
+cel mai important lucru.
+
+192
+00:17:24,918 --> 00:17:27,004
+Ce rasă e? Cum e echipat?
+
+193
+00:17:27,379 --> 00:17:30,799
+<i>E Imp.</i>
+<i>Are o sabie cu priză de o mână,</i>
+
+194
+00:17:30,883 --> 00:17:33,969
+<i>dar e destul de îngustă,</i>
+<i>cam ca floreta ta, Asuna.</i>
+
+195
+00:17:35,012 --> 00:17:39,516
+În orice caz, e foarte rapid.
+Nu i-am putut urmări mișcările.
+
+196
+00:17:39,600 --> 00:17:42,936
+Nu mi s-a mai întâmplat niciodată.
+A fost un șoc.
+
+197
+00:17:43,437 --> 00:17:45,272
+E din clasa de viteză?
+
+198
+00:17:45,564 --> 00:17:50,027
+Dacă nici tu nu-l vezi
+înseamnă că eu n-am nicio șansă.
+
+199
+00:17:50,778 --> 00:17:55,491
+Apropo de mișcări rapide,
+un „vitezoman” doarme aici.
+
+200
+00:17:55,574 --> 00:17:59,244
+Ce ziceți de Kirito?
+Cred că el ar accepta provocarea.
+
+201
+00:18:01,663 --> 00:18:04,458
+Ce? Ce s-a întâmplat?
+
+202
+00:18:04,583 --> 00:18:07,211
+Fratele meu s-a luptat deja cu el.
+
+203
+00:18:07,294 --> 00:18:09,963
+Și a pierdut în mod spectaculos.
+
+204
+00:18:12,257 --> 00:18:15,010
+Kirito a luptat cu toate puterile?
+
+205
+00:18:16,762 --> 00:18:20,516
+Mi-e rușine să recunosc,
+dar, la acel nivel,
+
+206
+00:18:20,599 --> 00:18:24,853
+un jucător ca mine nu-și poate da seama
+dacă el dă tot ce poate sau nu.
+
+207
+00:18:25,437 --> 00:18:28,440
+<i>Nu a folosit două săbii.</i>
+
+208
+00:18:28,524 --> 00:18:32,152
+<i>Se poate spune</i>
+<i>că nu a dat tot ce-a putut.</i>
+
+209
+00:18:32,986 --> 00:18:34,404
+De asemenea,
+
+210
+00:18:34,905 --> 00:18:36,532
+eu așa cred că a fost.
+
+211
+00:18:36,615 --> 00:18:39,827
+În acest punct,
+dacă e un joc normal,
+
+212
+00:18:39,952 --> 00:18:43,872
+Kirito nu luptă
+ca și cum viața lui depinde de asta.
+
+213
+00:18:44,248 --> 00:18:45,082
+<i>S-o spun altfel,</i>
+
+214
+00:18:45,791 --> 00:18:49,503
+<i>Kirito dă tot ce poate</i>
+<i>doar dacă jocul nu mai e doar un joc,</i>
+
+215
+00:18:49,586 --> 00:18:52,339
+<i>când lumea virtuală</i>
+<i>devine lumea reală.</i>
+
+216
+00:18:53,132 --> 00:18:57,010
+E mai bine să nu se afle
+în situația asta,
+
+217
+00:18:57,094 --> 00:18:58,804
+de a da totul într-o bătălie.
+
+218
+00:18:59,388 --> 00:19:02,975
+Și așa, mereu găsește o cale
+să intre în belele.
+
+219
+00:19:06,061 --> 00:19:07,354
+Ai dreptate!
+
+220
+00:19:08,981 --> 00:19:12,276
+Din câte am văzut eu,
+
+221
+00:19:13,026 --> 00:19:15,404
+cred că fratele meu era serios.
+
+222
+00:19:15,487 --> 00:19:19,575
+Nu s-a lăsat sub nicio formă.
+
+223
+00:19:20,033 --> 00:19:22,244
+Dar am observat ceva...
+
+224
+00:19:23,495 --> 00:19:25,581
+<i>Înainte să se încheie duelul,</i>
+
+225
+00:19:25,664 --> 00:19:29,543
+<i>erau aproape unul de altul,</i>
+<i>cu săbiile încleștate, s-au oprit</i>
+
+226
+00:19:30,335 --> 00:19:35,465
+<i>și mi s-a părut</i>
+<i>că fratele meu i-a zis ceva lui Zekken.</i>
+
+227
+00:19:37,301 --> 00:19:41,597
+<i>După aceea,</i>
+<i>s-au îndepărtat unul de altul.</i>
+
+228
+00:19:41,680 --> 00:19:45,392
+<i>Kirito n-a reușit să evite</i>
+<i>atacul lui Zekken, și s-a terminat.</i>
+
+229
+00:19:47,394 --> 00:19:48,770
+Mă întreb ce au vorbit.
+
+230
+00:19:49,229 --> 00:19:52,774
+N-a vrut să ne spună,
+când l-am întrebat.
+
+231
+00:19:52,858 --> 00:19:55,736
+Mi s-a părut că e ceva în neregulă...
+
+232
+00:19:56,069 --> 00:19:57,738
+Înțeleg!
+
+233
+00:19:58,739 --> 00:20:03,327
+Atunci, singura cale de a afla
+e să-l întrebăm pe Zekken direct.
+
+234
+00:20:03,869 --> 00:20:06,371
+Ești pregătită să-l înfrunți?
+
+235
+00:20:06,455 --> 00:20:08,749
+Nu-mi fac speranțe
+că-l pot înfrânge.
+
+236
+00:20:08,832 --> 00:20:12,169
+Dar acest Zekken mă intrigă,
+nu știu de ce.
+
+237
+00:20:12,252 --> 00:20:17,090
+Presimt că are alt motiv să joace <i>ALO</i>,
+nu doar duelurile.
+
+238
+00:20:17,549 --> 00:20:19,718
+Așa m-am gândit și eu.
+
+239
+00:20:19,801 --> 00:20:22,179
+Dacă vrei să afli motivul,
+
+240
+00:20:22,262 --> 00:20:25,557
+va trebui să lupți cel puțin la fel
+de bine ca al nostru Kirito.
+
+241
+00:20:26,183 --> 00:20:28,018
+Da, știu.
+
+242
+00:20:28,810 --> 00:20:30,646
+Veniți să mă vedeți, fetelor?
+
+243
+00:20:30,729 --> 00:20:34,483
+Desigur! Nu putem să ratăm
+un asemenea meci epocal.
+
+244
+00:20:34,983 --> 00:20:36,693
+<i>Ce personaj ai ales ca să lupți?</i>
+
+245
+00:20:36,777 --> 00:20:39,446
+<i>Ai un cont de </i>Silf<i>. Nu-i așa?</i>
+
+246
+00:20:40,864 --> 00:20:44,284
+<i>Îl voi alege pe acesta</i>
+<i>cu care sunt obișnuită.</i>
+
+247
+00:20:44,368 --> 00:20:47,955
+<i>E rapid, deci contează</i>
+<i>cine rezistă mai mult.</i>
+
+248
+00:20:48,789 --> 00:20:50,040
+Gata, s-a stabilit!
+
+249
+00:20:50,123 --> 00:20:53,418
+E la ora 15:00,
+pe insula de la etajul 24.
+
+250
+00:20:53,502 --> 00:20:54,336
+Bine!
+
+251
+00:20:54,419 --> 00:20:57,256
+Ne vedem aici mâine, la 14:30.
+
+252
+00:20:57,881 --> 00:21:01,218
+Vai! E ora 18:00 deja?
+O să întârzii la cină!
+
+253
+00:21:01,301 --> 00:21:03,845
+Încheiem pe ziua de azi.
+
+254
+00:21:03,929 --> 00:21:06,682
+Ce viață grea
+au fetele crescute în puf!
+
+255
+00:21:09,434 --> 00:21:11,311
+<i>Încă nu s-a trezit.</i>
+
+256
+00:21:11,520 --> 00:21:13,230
+<i>Dacă poate să doarmă în gălăgie...</i>
+
+257
+00:21:13,313 --> 00:21:14,898
+- Auzi, Liz?
+- Ce e?
+
+258
+00:21:15,732 --> 00:21:19,778
+Ai zis că Zekken trebuie să fie
+un jucător transferat.
+
+259
+00:21:20,487 --> 00:21:23,115
+Dar dacă e atât de puternic, poate că...
+
+260
+00:21:23,198 --> 00:21:26,159
+Crezi că e posibil
+să fie un fost jucător <i>SAO?</i>
+
+261
+00:21:32,040 --> 00:21:35,210
+E primul lucru
+la care m-am gândit și eu.
+
+262
+00:21:35,752 --> 00:21:41,174
+De aceea l-am întrebat pe Kirito
+cum i s-a părut lupta cu el.
+
+263
+00:21:42,259 --> 00:21:44,136
+Ce a spus?
+
+264
+00:21:45,095 --> 00:21:50,017
+Că e imposibil ca Zekken să fi fost
+jucător <i>SAO</i> vreodată.
+
+265
+00:21:50,100 --> 00:21:51,101
+Pentru că...
+
+266
+00:21:51,685 --> 00:21:52,561
+Dacă...
+
+267
+00:21:52,936 --> 00:21:57,524
+„Dacă ar fi fost în lumea aia,
+el ar fi primit skill-ul cu două săbii,
+
+268
+00:21:58,233 --> 00:22:00,861
+nu eu.”
+
+269
+00:23:35,122 --> 00:23:39,501
+DATA VIITOARE: „ZEKKEN.”
+
+270
+00:23:39,584 --> 00:23:41,002
+Subtitrarea: Alexandru Neagoe
+

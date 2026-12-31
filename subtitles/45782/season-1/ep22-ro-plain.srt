@@ -1,0 +1,791 @@
+1
+00:00:02,669 --> 00:00:03,503
+<i>Mami...</i>
+
+2
+00:00:05,088 --> 00:00:07,132
+Mami e aici.
+
+3
+00:00:09,384 --> 00:00:12,053
+- Ești sigură?
+- Sunt foarte sigură.
+
+4
+00:00:12,137 --> 00:00:15,140
+Numele de utilizator îi aparține mamei.
+
+5
+00:00:15,223 --> 00:00:18,309
+Coordonatele sunt chiar deasupra noastră.
+
+6
+00:00:22,480 --> 00:00:23,523
+Kirito!
+
+7
+00:00:25,108 --> 00:00:26,025
+Așteaptă!
+
+8
+00:00:26,109 --> 00:00:27,527
+<i>Kirito!</i>
+
+9
+00:00:31,698 --> 00:00:34,284
+<i>Kirito, ce s-a întâmplat?</i>
+
+10
+00:00:35,326 --> 00:00:39,581
+<i>Persoana din vârful Copacului Lumii</i>
+<i>e așa de importantă pentru tine?</i>
+
+11
+00:00:42,667 --> 00:00:46,087
+<i>Ai grijă, Kirito! Te vei lovi de barieră!</i>
+
+12
+00:00:51,926 --> 00:00:53,011
+Kirito!
+
+13
+00:00:55,221 --> 00:00:56,431
+Nu!
+
+14
+00:01:00,560 --> 00:01:05,023
+Oprește-te, Kirito! E imposibil.
+Nu poți urca mai mult.
+
+15
+00:01:05,106 --> 00:01:06,441
+Trebuie să ajung acolo!
+
+16
+00:01:08,193 --> 00:01:10,236
+Trebuie să ajung, nu înțelegi?
+
+17
+00:01:12,655 --> 00:01:14,824
+Mami, eu sunt.
+
+18
+00:01:17,285 --> 00:01:19,120
+<i>Mami!</i>
+
+19
+00:02:50,003 --> 00:02:54,007
+MAREA MISIUNE
+
+20
+00:03:19,407 --> 00:03:20,283
+<i>Mami...</i>
+
+21
+00:03:28,791 --> 00:03:29,918
+<i>Mami.</i>
+
+22
+00:03:30,251 --> 00:03:32,879
+Yui? Tu ești?
+
+23
+00:03:33,171 --> 00:03:35,089
+<i>Mami! Mami!</i>
+
+24
+00:03:35,173 --> 00:03:36,883
+<i>Sunt aici.</i>
+
+25
+00:03:39,427 --> 00:03:42,639
+Sunt aici, sus.
+
+26
+00:03:43,348 --> 00:03:44,849
+Sunt aici, Yui!
+
+27
+00:03:48,853 --> 00:03:50,313
+Kirito!
+
+28
+00:03:56,527 --> 00:03:57,779
+Ceva...
+
+29
+00:03:58,071 --> 00:04:01,157
+E ceva ce pot arunca jos?
+
+30
+00:04:05,787 --> 00:04:07,956
+Ce e asta?
+
+31
+00:04:08,039 --> 00:04:11,209
+Am folosit modul de avertizare
+ca să o contactez, dar...
+
+32
+00:04:21,594 --> 00:04:22,804
+<i>Ce e aia?</i>
+
+33
+00:04:29,435 --> 00:04:30,645
+Un card?
+
+34
+00:04:30,937 --> 00:04:33,773
+Leafa, știi ce e ăsta?
+
+35
+00:04:33,856 --> 00:04:36,609
+Nu, n-am mai văzut un asemenea obiect.
+
+36
+00:04:40,113 --> 00:04:41,906
+Nu are o fereastră?
+
+37
+00:04:43,074 --> 00:04:44,033
+Ăsta...
+
+38
+00:04:45,201 --> 00:04:48,329
+E un cod de acces
+al unui administrator de sistem.
+
+39
+00:04:48,871 --> 00:04:52,417
+Atunci, îl putem folosi
+ca să accesăm sistemul jocului?
+
+40
+00:04:52,500 --> 00:04:53,710
+Nu...
+
+41
+00:04:54,502 --> 00:04:59,549
+Ai nevoie de consola potrivită
+ca să-l accesezi din joc.
+
+42
+00:05:00,008 --> 00:05:03,261
+Nici eu nu pot deschide meniul sistemului.
+
+43
+00:05:03,344 --> 00:05:04,429
+Înțeleg.
+
+44
+00:05:06,097 --> 00:05:10,935
+Totuși, așa ceva nu ar cădea din cer
+fără niciun motiv.
+
+45
+00:05:11,519 --> 00:05:13,563
+- Ar putea fi...
+- Da!
+
+46
+00:05:13,980 --> 00:05:17,608
+Cred că mami ne-a auzit și l-a aruncat.
+
+47
+00:05:26,326 --> 00:05:27,577
+<i>Asuna...</i>
+
+48
+00:05:34,542 --> 00:05:36,711
+Leafa, spune-mi ceva!
+
+49
+00:05:36,794 --> 00:05:39,964
+Unde e poarta prin care intri
+în Copacul Lumii?
+
+50
+00:05:41,132 --> 00:05:44,677
+E în domul de la baza copacului.
+
+51
+00:05:45,344 --> 00:05:48,765
+Dar nu poți intra. E protejată de gărzi,
+
+52
+00:05:48,848 --> 00:05:51,684
+și nici cele mai mari raiduri
+nu au putut răzbate.
+
+53
+00:05:51,768 --> 00:05:53,978
+Totuși, trebuie să merg.
+
+54
+00:05:57,565 --> 00:06:00,485
+Mulțumesc mult pentru tot.
+
+55
+00:06:01,569 --> 00:06:04,030
+Restul drumului îl voi face singur.
+
+56
+00:06:28,471 --> 00:06:29,472
+Kirito...
+
+57
+00:06:38,439 --> 00:06:40,274
+- Atunci, să mergem!
+- Da.
+
+58
+00:06:41,734 --> 00:06:44,028
+- Ce?
+- E un eveniment programat?
+
+59
+00:06:45,363 --> 00:06:48,407
+Yui, știi drumul spre acest dom?
+
+60
+00:06:48,616 --> 00:06:51,202
+Da, urcă scările alea și...
+
+61
+00:06:54,664 --> 00:06:56,999
+<i>Ești sigur, tati?</i>
+
+62
+00:06:57,834 --> 00:07:00,169
+Informațiile de până acum sugerează
+
+63
+00:07:00,253 --> 00:07:03,840
+că intrarea cu forța pe poartă
+va fi foarte dificilă.
+
+64
+00:07:04,298 --> 00:07:06,342
+Nu putem decât să încercăm.
+
+65
+00:07:06,425 --> 00:07:09,512
+Și dacă dăm greș, nu ne vom pierde viața.
+
+66
+00:07:09,595 --> 00:07:11,639
+Așa e, dar...
+
+67
+00:07:13,099 --> 00:07:16,477
+Iar dacă mai pierd o clipă stând degeaba,
+
+68
+00:07:16,727 --> 00:07:18,354
+am să înnebunesc.
+
+69
+00:07:20,189 --> 00:07:23,401
+Vrei să o vezi pe mami în curând, nu?
+
+70
+00:07:23,943 --> 00:07:24,944
+Da.
+
+71
+00:08:00,229 --> 00:08:03,524
+<i>Tu, care nu cunoști înălțimea raiului,</i>
+
+72
+00:08:04,108 --> 00:08:07,528
+<i>dorești să intri în castelul regelui?</i>
+
+73
+00:08:09,363 --> 00:08:10,448
+<i>Sosesc, Asuna.</i>
+
+74
+00:08:10,531 --> 00:08:12,658
+{\an8}ÎNCERCAȚI MISIUNEA
+„GĂRZILE COPACULUI”?
+
+75
+00:08:12,742 --> 00:08:14,285
+<i>Ajung imediat.</i>
+
+76
+00:08:14,368 --> 00:08:20,875
+<i>Atunci, arată că ești vrednic</i>
+<i>ca aripile tale să zboare.</i>
+
+77
+00:08:30,384 --> 00:08:33,346
+Să mergem, Yui! Stai ascunsă!
+
+78
+00:08:33,846 --> 00:08:35,848
+Succes, tati!
+
+79
+00:09:27,108 --> 00:09:30,444
+Să mergem!
+
+80
+00:09:38,786 --> 00:09:41,330
+La o parte!
+
+81
+00:09:48,671 --> 00:09:49,672
+<i>Pot să fac asta!</i>
+
+82
+00:10:25,416 --> 00:10:26,667
+<i>Ești mort.</i>
+
+83
+00:10:29,003 --> 00:10:31,756
+<i>Mori odată!</i>
+
+84
+00:11:27,561 --> 00:11:30,356
+<i>Asuna! Asuna...</i>
+
+85
+00:11:30,773 --> 00:11:31,982
+<i>Asuna...</i>
+
+86
+00:11:32,066 --> 00:11:34,235
+<i>Asuna... Asuna...</i>
+
+87
+00:11:34,902 --> 00:11:36,612
+<i>Asuna! Asu...</i>
+
+88
+00:11:58,426 --> 00:11:59,260
+<i>Încă...</i>
+
+89
+00:11:59,844 --> 00:12:01,303
+<i>Încă puțin...</i>
+
+90
+00:12:26,036 --> 00:12:28,664
+<i>Încă puțin...</i>
+
+91
+00:12:34,587 --> 00:12:35,754
+AI MURIT
+
+92
+00:12:42,553 --> 00:12:43,721
+<i>Am...</i>
+
+93
+00:12:46,223 --> 00:12:47,308
+<i>Am...</i>
+
+94
+00:12:48,309 --> 00:12:49,560
+TIMPUL PÂNĂ LA ÎNVIERE
+
+95
+00:12:49,643 --> 00:12:51,312
+<i>...murit?</i>
+
+96
+00:12:55,483 --> 00:12:57,526
+<i>Undeva, în adâncul sufletului,</i>
+
+97
+00:12:58,194 --> 00:13:02,364
+<i>am crezut că lumea asta e doar un joc.</i>
+
+98
+00:13:04,366 --> 00:13:07,661
+<i>Asta e pedeapsa mea pentru asta?</i>
+
+99
+00:13:09,246 --> 00:13:15,669
+<i>Forța mea stă doar în abilități</i>
+<i>și puteri speciale stabilite de numere.</i>
+
+100
+00:13:18,088 --> 00:13:20,633
+<i>Dar am crezut că pot să înving</i>
+
+101
+00:13:21,675 --> 00:13:26,222
+<i>regulile și limitările jocului</i>
+<i>și să fac orice.</i>
+
+102
+00:14:11,559 --> 00:14:14,520
+Un joc în care poți muri e prea ușor.
+
+103
+00:14:20,234 --> 00:14:21,318
+<i>Asuna...</i>
+
+104
+00:14:33,664 --> 00:14:34,498
+<i>Nu...</i>
+
+105
+00:14:34,999 --> 00:14:36,083
+<i>Nu te apropia!</i>
+
+106
+00:14:56,020 --> 00:14:56,937
+Kirito!
+
+107
+00:15:51,867 --> 00:15:53,035
+Kirito...
+
+108
+00:15:55,955 --> 00:15:58,874
+{\an8}BOB DE ROUĂ DIN COPACUL LUMII
+
+109
+00:16:14,932 --> 00:16:15,766
+Kirito.
+
+110
+00:16:27,361 --> 00:16:30,739
+- Mulțumesc, Leafa.
+- N-ai pentru ce.
+
+111
+00:16:30,823 --> 00:16:35,327
+Dar să nu mai faci ceva atât de nesăbuit!
+Am să mă descurc.
+
+112
+00:16:36,328 --> 00:16:38,330
+Nu vreau să-ți mai fac necazuri.
+
+113
+00:16:38,414 --> 00:16:40,040
+Dar nu e niciun...
+
+114
+00:16:40,541 --> 00:16:41,792
+Eu...
+
+115
+00:16:46,839 --> 00:16:48,132
+Kirito?
+
+116
+00:16:48,757 --> 00:16:51,176
+Așteaptă! Nu poți reuși singur!
+
+117
+00:16:53,429 --> 00:16:55,264
+Poate că ai dreptate.
+
+118
+00:16:55,347 --> 00:16:57,975
+- Am dreptate! Așa că...
+- Dar trebuie să mă duc.
+
+119
+00:17:02,021 --> 00:17:03,355
+Oprește-te!
+
+120
+00:17:03,439 --> 00:17:05,107
+Termină cu asta!
+
+121
+00:17:05,524 --> 00:17:08,193
+Redevino tu însuți!
+
+122
+00:17:08,652 --> 00:17:09,737
+Eu...
+
+123
+00:17:10,696 --> 00:17:11,780
+Eu...
+
+124
+00:17:11,989 --> 00:17:13,615
+Țin la tine.
+
+125
+00:17:17,244 --> 00:17:18,370
+Leafa...
+
+126
+00:17:21,915 --> 00:17:23,000
+Îmi pare rău.
+
+127
+00:17:24,543 --> 00:17:27,254
+Dacă nu ajung acolo, sus,
+nimic nu se va sfârși.
+
+128
+00:17:27,337 --> 00:17:29,339
+Și nimic nu va începe.
+
+129
+00:17:29,673 --> 00:17:32,718
+Trebuie să o mai văd o dată.
+
+130
+00:17:33,677 --> 00:17:35,763
+Să o mai văd pe Asuna o dată.
+
+131
+00:17:38,140 --> 00:17:39,099
+Ce...
+
+132
+00:17:39,975 --> 00:17:41,894
+Ce ai spus?
+
+133
+00:17:41,977 --> 00:17:43,812
+Am spus „Asuna”.
+
+134
+00:17:44,813 --> 00:17:47,066
+<i>E numele persoanei pe care o caut.</i>
+
+135
+00:17:48,984 --> 00:17:51,695
+Dar... atunci...
+
+136
+00:17:53,739 --> 00:17:54,823
+Atunci...
+
+137
+00:17:55,407 --> 00:17:56,658
+Ea e...
+
+138
+00:18:08,754 --> 00:18:10,923
+Tu ești, frate?
+
+139
+00:18:15,219 --> 00:18:16,345
+Sugu?
+
+140
+00:18:17,638 --> 00:18:18,847
+Suguha?
+
+141
+00:18:21,058 --> 00:18:22,142
+E îngrozitor.
+
+142
+00:18:22,559 --> 00:18:23,769
+Nu e drept.
+
+143
+00:18:24,436 --> 00:18:26,772
+- Nu e...
+- Sugu?
+
+144
+00:18:27,731 --> 00:18:28,607
+VĂ DECONECTAȚI?
+
+145
+00:18:28,982 --> 00:18:29,858
+Sugu!
+
+146
+00:19:08,230 --> 00:19:10,315
+Sugu, pot să intru?
+
+147
+00:19:10,399 --> 00:19:11,692
+Nu!
+
+148
+00:19:12,276 --> 00:19:13,193
+Nu deschide ușa!
+
+149
+00:19:14,778 --> 00:19:16,363
+Lasă-mă în pace!
+
+150
+00:19:18,615 --> 00:19:20,826
+Ce s-a întâmplat, Sugu?
+
+151
+00:19:20,909 --> 00:19:23,537
+Adică și eu am fost surprins.
+
+152
+00:19:23,829 --> 00:19:27,583
+Dacă ești supărată că folosesc iar
+NerveGear, îmi pare rău.
+
+153
+00:19:28,208 --> 00:19:30,586
+Dar nu am avut de ales.
+
+154
+00:19:30,669 --> 00:19:32,087
+Nu.
+
+155
+00:19:32,629 --> 00:19:34,214
+Nu e asta.
+
+156
+00:19:35,007 --> 00:19:36,258
+Nu e...
+
+157
+00:19:39,469 --> 00:19:40,637
+Sugu?
+
+158
+00:19:41,805 --> 00:19:44,516
+Eu...
+
+159
+00:19:45,058 --> 00:19:46,101
+Eu...
+
+160
+00:19:47,019 --> 00:19:49,188
+Mi-am trădat propria inimă!
+
+161
+00:19:49,813 --> 00:19:53,192
+Mi-am trădat iubirea pentru tine.
+
+162
+00:19:54,193 --> 00:19:56,653
+Era cât pe ce să uit tot, să renunț.
+
+163
+00:19:56,737 --> 00:19:59,364
+Să mă îndrăgostesc de Kirito...
+
+164
+00:20:00,741 --> 00:20:02,284
+Nu, am făcut-o deja!
+
+165
+00:20:02,784 --> 00:20:03,660
+Dar...
+
+166
+00:20:03,952 --> 00:20:05,120
+Dar...
+
+167
+00:20:06,788 --> 00:20:10,000
+Iubire? Dar noi suntem...
+
+168
+00:20:10,083 --> 00:20:11,293
+Știu.
+
+169
+00:20:11,877 --> 00:20:13,921
+Știu deja!
+
+170
+00:20:14,254 --> 00:20:17,174
+Tu și eu nu suntem frați!
+
+171
+00:20:18,175 --> 00:20:21,887
+Știu deja de doi ani.
+
+172
+00:20:23,138 --> 00:20:27,643
+N-ai renunțat la <i>kendo</i>
+și ai început să mă eviți
+
+173
+00:20:27,726 --> 00:20:30,604
+fiindcă ai știut asta dintotdeauna?
+
+174
+00:20:30,687 --> 00:20:34,524
+Te-ai îndepărtat pentru că
+nu sunt sora ta adevărată, nu?
+
+175
+00:20:34,775 --> 00:20:35,859
+Dacă e așa...
+
+176
+00:20:36,193 --> 00:20:39,488
+De ce te porți frumos cu mine acum?
+
+177
+00:20:41,323 --> 00:20:46,954
+Am fost așa de fericită
+că te-ai întors din <i>SAO...</i>
+
+178
+00:20:47,871 --> 00:20:52,668
+Am fost așa de fericită că te porți frumos
+cu mine, ca atunci când eram mici!
+
+179
+00:20:53,210 --> 00:20:57,756
+În sfârșit, îmi dădeai o șansă.
+Așa am crezut.
+
+180
+00:20:58,632 --> 00:21:00,092
+Dar...
+
+181
+00:21:00,300 --> 00:21:04,513
+Dacă știam că se va întâmpla asta,
+aș vrea să fi rămas distant față de mine.
+
+182
+00:21:05,722 --> 00:21:07,140
+Dacă o făceai,
+
+183
+00:21:07,474 --> 00:21:09,935
+nu mi-aș fi dat seama
+de ce simt pentru tine.
+
+184
+00:21:10,519 --> 00:21:13,689
+Și nu mă întristam auzind de Asuna.
+
+185
+00:21:14,690 --> 00:21:18,735
+Și nu mă mai îndrăgosteam de Kirito!
+
+186
+00:21:24,241 --> 00:21:25,784
+Îmi pare rău.
+
+187
+00:21:33,917 --> 00:21:36,586
+Lasă-mă în pace...
+
+188
+00:22:02,821 --> 00:22:04,156
+<i>Sugu...</i>
+
+189
+00:23:36,456 --> 00:23:38,500
+<i>Data viitoare: „Legături.”</i>
+
+190
+00:23:38,583 --> 00:23:40,168
+Subtitrarea: Vlad Dumitrescu
+

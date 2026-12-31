@@ -1,0 +1,873 @@
+1
+00:00:12,887 --> 00:00:16,558
+- Mai sunt cinci minute!
+- Încă putem ajunge! Pe aici!
+
+2
+00:01:50,068 --> 00:01:53,988
+ARME ȘI SĂBII
+
+3
+00:02:01,121 --> 00:02:02,705
+Grăbește-te!
+
+4
+00:02:08,503 --> 00:02:10,588
+<i>Arma Morții e printre oamenii ăștia?</i>
+
+5
+00:02:12,924 --> 00:02:13,925
+Am ajuns.
+
+6
+00:02:15,009 --> 00:02:17,262
+Așa ne înregistrăm în turneu.
+
+7
+00:02:17,720 --> 00:02:22,475
+E un banal ecran tactil,
+dar crezi că te descurci?
+
+8
+00:02:22,767 --> 00:02:24,811
+Da, o să încerc.
+
+9
+00:02:25,645 --> 00:02:28,898
+Eu am să mă înregistrez alături.
+Dacă nu te descurci, întreabă-mă!
+
+10
+00:02:29,107 --> 00:02:30,650
+Mulțumesc mult.
+
+11
+00:02:32,777 --> 00:02:34,863
+GLONȚUL GLOANȚELOR 3
+FORMULAR DE ÎNREGISTRARE
+
+12
+00:02:34,946 --> 00:02:35,864
+ÎNSCRIERE
+
+13
+00:02:41,744 --> 00:02:45,290
+<i>Trebuie să introduc informațiile</i>
+<i>din lumea reală?</i>
+
+14
+00:02:47,542 --> 00:02:49,377
+DATELE FALSE, DEȘI PERMISE,
+
+15
+00:02:49,460 --> 00:02:51,921
+VOR DUCE LA PIERDEREA
+PREMIILOR MARI
+
+16
+00:02:53,756 --> 00:02:56,134
+...PREMIILOR MARI
+
+17
+00:03:03,349 --> 00:03:04,434
+Ai terminat?
+
+18
+00:03:07,645 --> 00:03:09,355
+Da, am reușit.
+
+19
+00:03:09,439 --> 00:03:12,483
+Serios, mulțumesc că te-ai dat peste cap
+pentru mine.
+
+20
+00:03:12,567 --> 00:03:13,693
+N-ai pentru ce.
+
+21
+00:03:13,776 --> 00:03:16,487
+A fost distractiv să gonim
+pe motocicleta aia.
+
+22
+00:03:16,654 --> 00:03:19,282
+În fine, în care grupă preliminară
+ai ajuns?
+
+23
+00:03:19,365 --> 00:03:20,575
+Păi...
+
+24
+00:03:21,075 --> 00:03:24,454
+Se pare că grupa în F. F-37.
+
+25
+00:03:24,871 --> 00:03:28,625
+Da. Poate din cauză
+că ne-am înregistrat simultan?
+
+26
+00:03:28,708 --> 00:03:32,128
+Și eu sunt în grupa F. Numărul 12, deci...
+
+27
+00:03:32,837 --> 00:03:35,840
+E bine. Nu ne vom întâlni până în finală.
+
+28
+00:03:35,924 --> 00:03:37,967
+De ce spui „e bine”?
+
+29
+00:03:38,343 --> 00:03:42,347
+Dacă ajungi în finală,
+indiferent că pierzi sau câștigi,
+
+30
+00:03:42,430 --> 00:03:45,141
+te califici pentru lupta
+din runda eliminatorie.
+
+31
+00:03:45,600 --> 00:03:48,478
+Asta înseamnă că amândouă
+avem măcar o șansă
+
+32
+00:03:48,561 --> 00:03:50,772
+să participăm la runda eliminatorie.
+
+33
+00:03:51,856 --> 00:03:55,944
+Dar, dacă ne întâlnim în finală,
+doar pentru că sunt preliminarii
+
+34
+00:03:56,444 --> 00:03:57,904
+nu înseamnă că am să mă abțin.
+
+35
+00:03:58,196 --> 00:04:00,823
+Da, sigur.
+
+36
+00:04:00,907 --> 00:04:03,743
+Desigur, dacă ne întâlnim,
+hai să dăm totul!
+
+37
+00:04:09,791 --> 00:04:11,876
+Asta încheie înregistrarea pentru GG 3.
+
+38
+00:04:11,960 --> 00:04:15,421
+Traducerea japoneză pentru ecranele astea
+e foarte bună.
+
+39
+00:04:16,214 --> 00:04:18,591
+Ținând cont că site-ul oficial
+e doar în engleză.
+
+40
+00:04:18,675 --> 00:04:22,679
+Compania proprietară, ZASKAR,
+e o companie americană,
+
+41
+00:04:22,762 --> 00:04:25,932
+dar se pare că au angajați japonezi
+la serverul japonez.
+
+42
+00:04:26,307 --> 00:04:32,897
+Dar <i>GGO</i> e într-o zonă legală gri,
+și aici, și în America.
+
+43
+00:04:32,981 --> 00:04:35,775
+Din cauza sistemului de schimbare
+a monedei, nu?
+
+44
+00:04:37,193 --> 00:04:41,531
+Pe site-ul oficial găsești
+doar informații de bază.
+
+45
+00:04:41,614 --> 00:04:42,740
+Pagina personajului
+
+46
+00:04:42,824 --> 00:04:46,452
+sau o interfață pentru schimbarea monedei
+din contul bancar electronic.
+
+47
+00:04:46,703 --> 00:04:50,248
+Toate procedurile legate de joc
+pot fi făcute doar aici.
+
+48
+00:04:50,790 --> 00:04:54,335
+Ce pot să spun, e un joc nebunesc.
+
+49
+00:04:54,919 --> 00:04:59,966
+De asta e aproape complet independent
+față de lumea reală.
+
+50
+00:05:00,383 --> 00:05:01,759
+<i>Dar din cauza asta,</i>
+
+51
+00:05:01,843 --> 00:05:06,389
+e o diferență imensă între cine sunt
+acum și cine sunt în realitate.
+
+52
+00:05:08,516 --> 00:05:11,352
+Nu mă lua în seamă! Scuze.
+
+53
+00:05:11,728 --> 00:05:14,105
+Ar trebui să mergem
+în zona preliminariilor.
+
+54
+00:05:14,188 --> 00:05:15,898
+- Ești pregătită?
+- Da.
+
+55
+00:05:15,982 --> 00:05:18,276
+Pe aici. E la subsol.
+
+56
+00:05:39,881 --> 00:05:42,925
+- Ce s-a întâmplat?
+- Nimic.
+
+57
+00:05:43,009 --> 00:05:43,885
+Serios?
+
+58
+00:05:44,594 --> 00:05:46,471
+Să mergem mai întâi în sala de așteptare!
+
+59
+00:05:46,721 --> 00:05:49,849
+Trebuie să îmbraci costumul de luptă
+pe care ți l-ai cumpărat.
+
+60
+00:05:49,932 --> 00:05:51,017
+Da...
+
+61
+00:05:51,100 --> 00:05:53,019
+PRELIMINARII
+TIMP: AU MAI RĂMAS 28 DE MINUTE
+
+62
+00:06:07,825 --> 00:06:12,747
+- Ce gașcă de fandosiți!
+- Fandosiți?
+
+63
+00:06:12,830 --> 00:06:14,582
+Adică tipii ăia duri de adineauri?
+
+64
+00:06:15,041 --> 00:06:15,958
+Exact.
+
+65
+00:06:16,042 --> 00:06:19,921
+Își etalează armele cu jumătate de oră
+înaintea meciurilor.
+
+66
+00:06:20,004 --> 00:06:22,799
+Ar putea spune direct:
+„Te rog, găsește o contramăsură.”
+
+67
+00:06:22,882 --> 00:06:25,134
+Am înțeles.
+
+68
+00:06:25,218 --> 00:06:27,762
+Ar fi bine să aștepți
+să te echipezi cu sabia cu fotoni
+
+69
+00:06:27,845 --> 00:06:30,223
+și cu pistolul chiar înaintea meciului.
+
+70
+00:06:41,192 --> 00:06:42,318
+Ce faci?
+
+71
+00:06:42,401 --> 00:06:45,571
+- Trebuie să te schimbi și tu.
+- Da.
+
+72
+00:06:45,655 --> 00:06:48,699
+Nu asta voiam să spun!
+
+73
+00:06:48,783 --> 00:06:51,202
+Vezi tu... Îmi pare foarte rău!
+
+74
+00:06:52,537 --> 00:06:54,789
+Că nu m-am prezentat până acum.
+
+75
+00:06:54,872 --> 00:06:57,041
+Ăsta sunt eu.
+
+76
+00:06:57,125 --> 00:06:58,417
+Ce? Acum?
+
+77
+00:06:59,544 --> 00:07:01,504
+Kirito.
+
+78
+00:07:01,587 --> 00:07:04,507
+Ce nume interesant!
+
+79
+00:07:04,924 --> 00:07:07,635
+Stai... Bărbat?
+
+80
+00:07:07,969 --> 00:07:12,515
+Ce? Dar... Tu... Adică... Nu se poate!
+
+81
+00:07:13,599 --> 00:07:16,310
+Bărbat? Cu personajul ăla?
+
+82
+00:07:37,790 --> 00:07:38,624
+De ce...
+
+83
+00:07:50,219 --> 00:07:51,387
+Nu te ține după mine!
+
+84
+00:07:51,596 --> 00:07:54,724
+Dar nu știu ce să fac după asta.
+
+85
+00:07:54,932 --> 00:07:56,225
+Nu te ține după mine!
+
+86
+00:07:56,309 --> 00:07:59,562
+Dar nu mai cunosc pe nimeni aici.
+
+87
+00:07:59,812 --> 00:08:01,189
+Nu te ține după mine!
+
+88
+00:08:01,397 --> 00:08:02,899
+Dar...
+
+89
+00:08:26,672 --> 00:08:28,549
+TIMP: AU MAI RĂMAS 10 MINUTE
+
+90
+00:08:33,346 --> 00:08:36,265
+O să-ți dau informațiile principale.
+
+91
+00:08:36,349 --> 00:08:38,267
+Apoi suntem dușmani, vorbesc serios.
+
+92
+00:08:40,686 --> 00:08:41,562
+Mulțumesc.
+
+93
+00:08:41,979 --> 00:08:45,775
+Nu mă înțelege greșit!
+Nu înseamnă că te-am iertat.
+
+94
+00:08:46,734 --> 00:08:50,988
+Când timpul ajunge la zero,
+toți concurenții de aici
+
+95
+00:08:51,072 --> 00:08:55,201
+vor fi transferați automat
+pe un câmp de luptă doar pentru tine
+
+96
+00:08:55,284 --> 00:08:56,953
+și adversarul tău din prima rundă.
+
+97
+00:08:57,036 --> 00:08:59,163
+TIMP: AU MAI RĂMAS 9 MINUTE
+
+98
+00:09:00,414 --> 00:09:03,251
+<i>Câmpul e un cub. Toate laturile au 1 km.</i>
+
+99
+00:09:03,751 --> 00:09:06,837
+<i>Peisajul, vremea și momentul zilei</i>
+<i>sunt generate aleatoriu.</i>
+
+100
+00:09:07,588 --> 00:09:10,341
+<i>Începeți de la o distanță</i>
+<i>de minimum 500 m,</i>
+
+101
+00:09:10,967 --> 00:09:14,470
+<i>iar, la final, câștigătorul</i>
+<i>e transferat într-o zonă de așteptare,</i>
+
+102
+00:09:15,680 --> 00:09:18,349
+<i>iar învinsul e transferat</i>
+<i>în sala de la primul nivel.</i>
+
+103
+00:09:18,933 --> 00:09:21,978
+<i>Și dacă pierzi,</i>
+<i>nu ești penalizat că ai murit.</i>
+
+104
+00:09:23,437 --> 00:09:27,692
+Întrucât sunt 64 de oameni în grupa F,
+cu cinci victorii ajungi în finală
+
+105
+00:09:27,775 --> 00:09:30,194
+și te califici pentru etapa eliminatorie.
+
+106
+00:09:30,695 --> 00:09:34,407
+Explicația mea se termină aici
+și nu mai răspund la alte întrebări.
+
+107
+00:09:34,782 --> 00:09:37,702
+Cred că am înțeles,
+mai mult sau mai puțin. Mulțumesc.
+
+108
+00:09:39,829 --> 00:09:41,581
+Ai grijă să ajungi în finală!
+
+109
+00:09:41,956 --> 00:09:46,252
+Fiindcă m-ai pus să-ți spun atâtea,
+aș vrea să-ți mai spun un ultim lucru.
+
+110
+00:09:46,752 --> 00:09:47,837
+Un ultim lucru?
+
+111
+00:09:48,796 --> 00:09:51,132
+Gustul glonțului ce îți va anunța
+înfrângerea.
+
+112
+00:09:54,385 --> 00:09:55,970
+Abia aștept asta.
+
+113
+00:09:56,304 --> 00:09:59,432
+Dar tu? Vei reuși să ajungi în finală?
+
+114
+00:09:59,932 --> 00:10:02,101
+Dacă sunt eliminată, am să mă retrag.
+
+115
+00:10:03,102 --> 00:10:04,061
+De data asta, sigur...
+
+116
+00:10:07,607 --> 00:10:08,899
+De data asta, sunt sigură
+
+117
+00:10:10,610 --> 00:10:13,404
+că îi voi ucide
+pe toți jucătorii puternici.
+
+118
+00:10:20,077 --> 00:10:22,913
+Întrucât asta e probabil ultima dată
+când vom discuta așa,
+
+119
+00:10:22,997 --> 00:10:24,707
+cred că acum mă voi prezenta.
+
+120
+00:10:24,874 --> 00:10:28,753
+Ăsta e numele persoanei
+care te va învinge cândva.
+
+121
+00:10:29,545 --> 00:10:30,671
+Sinon.
+
+122
+00:10:33,966 --> 00:10:35,426
+Eu sunt Kirito. Mă bucur.
+
+123
+00:10:41,015 --> 00:10:42,141
+Hei!
+
+124
+00:10:42,808 --> 00:10:44,518
+A durat ceva până ai apărut, Sinon.
+
+125
+00:10:44,602 --> 00:10:47,146
+Credeam că întârzii și mi-am făcut griji.
+
+126
+00:10:47,855 --> 00:10:49,690
+Bună, Supiegel!
+
+127
+00:10:49,774 --> 00:10:52,777
+Am fost puțin prinsă
+de o sarcină neprevăzută.
+
+128
+00:10:53,319 --> 00:10:57,573
+Credeam că nu concurezi.
+
+129
+00:10:57,657 --> 00:11:02,036
+Știu că te-ar putea deranja,
+dar am venit să-ți fac galerie, Sinon.
+
+130
+00:11:02,703 --> 00:11:05,748
+Aici putem privi meciurile
+pe ecranul uriaș.
+
+131
+00:11:06,415 --> 00:11:09,126
+Apropo, ce înseamnă „sarcină neprevăzută”?
+
+132
+00:11:09,627 --> 00:11:13,506
+Am fost ghid pentru persoana aia.
+
+133
+00:11:14,590 --> 00:11:16,425
+Ce faci? Eu sunt „persoana aia”.
+
+134
+00:11:16,759 --> 00:11:19,595
+Bună! Mă bucur să te cunosc.
+
+135
+00:11:19,970 --> 00:11:23,307
+Ești prietenă cu Sinon?
+
+136
+00:11:23,391 --> 00:11:26,185
+Nu te lăsa înșelat! E bărbat.
+
+137
+00:11:26,727 --> 00:11:31,690
+- Da. Numele meu e Kirito. Sunt bărbat.
+- Bărbat...
+
+138
+00:11:31,982 --> 00:11:34,860
+Asta înseamnă că...
+
+139
+00:11:35,194 --> 00:11:39,865
+Sinon a avut mare grijă de mine.
+În toate felurile.
+
+140
+00:11:40,074 --> 00:11:43,869
+Termină cu prostiile!
+Nu am avut grijă de tine!
+
+141
+00:11:43,953 --> 00:11:46,247
+Și cine a spus că-mi poți spune „Sinon”?
+
+142
+00:11:46,539 --> 00:11:50,918
+- Nu fi așa de aspră!
+- Aspră sau nu, nu ne cunoaștem deloc!
+
+143
+00:11:51,001 --> 00:11:54,171
+Poftim? După ce m-ai ajutat
+să-mi aleg armele?
+
+144
+00:11:54,422 --> 00:11:56,507
+Asta, doar pentru că tu...
+
+145
+00:11:57,591 --> 00:12:00,094
+<i>Vă mulțumim pentru răbdare.</i>
+
+146
+00:12:00,177 --> 00:12:05,558
+<i>Acum începe al treilea turneu preliminar</i>
+<i>Glonțul Gloanțelor.</i>
+
+147
+00:12:06,517 --> 00:12:08,811
+<i>Când numărătoarea ajunge la zero,</i>
+
+148
+00:12:08,894 --> 00:12:14,775
+<i>toți jucătorii vor fi transferați automat</i>
+<i>pe câmpul de luptă, pentru prima rundă.</i>
+
+149
+00:12:15,359 --> 00:12:17,153
+<i>Vă urez succes tuturor!</i>
+
+150
+00:12:24,243 --> 00:12:26,287
+Ai grijă să ajungi în finală!
+
+151
+00:12:26,370 --> 00:12:28,330
+O să-ți spulber capul ăla!
+
+152
+00:12:30,458 --> 00:12:33,586
+Dacă asta e o invitație,
+sigur că n-am să o refuz.
+
+153
+00:12:35,212 --> 00:12:36,297
+Tu...
+
+154
+00:12:47,600 --> 00:12:50,186
+<i>Poate am mers prea departe?</i>
+
+155
+00:12:58,903 --> 00:12:59,737
+58 DE SECUNDE
+
+156
+00:12:59,820 --> 00:13:00,654
+57 DE SECUNDE
+
+157
+00:13:00,738 --> 00:13:01,572
+56 DE SECUNDE
+
+158
+00:13:01,655 --> 00:13:02,490
+55 DE SECUNDE
+
+159
+00:13:14,168 --> 00:13:17,046
+<i>Îi voi ucide pe toți jucătorii puternici.</i>
+
+160
+00:13:20,633 --> 00:13:24,929
+<i>E posibil ca ea să fie Arma Morții?</i>
+
+161
+00:13:26,347 --> 00:13:29,808
+<i>Cine e adevărata Sinon?</i>
+
+162
+00:13:31,435 --> 00:13:34,522
+<i>Oricât de mult mă gândesc la asta,</i>
+<i>nu voi avea niciun răspuns.</i>
+
+163
+00:13:35,689 --> 00:13:37,316
+<i>Dacă încrucișăm săbiile...</i>
+
+164
+00:13:37,608 --> 00:13:42,780
+<i>Nu, dacă intrăm într-un schimb de focuri,</i>
+<i>atunci sunt sigur că voi afla.</i>
+
+165
+00:13:42,863 --> 00:13:43,697
+O SECUNDĂ
+
+166
+00:14:43,841 --> 00:14:45,718
+Sunt mult prea multe gloanțe!
+
+167
+00:14:51,640 --> 00:14:54,435
+<i>În ritmul ăsta, nu mă pot apropia de el.</i>
+
+168
+00:14:59,857 --> 00:15:03,569
+Dacă aș putea para o parte din gloanțe
+cu sabia asta...
+
+169
+00:15:04,528 --> 00:15:06,780
+Ca să resping gloanțe
+care zboară așa de repede,
+
+170
+00:15:09,909 --> 00:15:13,329
+trebuie să anticipez cu precizie
+traiectoriile gloanțelor.
+
+171
+00:15:23,088 --> 00:15:25,215
+Sigur că o pot face.
+
+172
+00:15:25,299 --> 00:15:28,844
+Trasele predictive îmi vor arăta exact
+traiectoriile gloanțelor.
+
+173
+00:16:30,656 --> 00:16:31,657
+Acum!
+
+174
+00:17:22,833 --> 00:17:24,126
+Nu se poate!
+
+175
+00:17:25,419 --> 00:17:27,337
+Dacă sunt așa de aproape...
+
+176
+00:18:12,800 --> 00:18:13,926
+Nu iar.
+
+177
+00:18:21,350 --> 00:18:23,060
+FELICITĂRI!
+KIRITO CÂȘTIGĂ!
+
+178
+00:18:28,565 --> 00:18:32,027
+Trebuie să trec prin încă patru
+asemenea lupte chinuitoare?
+
+179
+00:18:49,419 --> 00:18:51,672
+Unde e Sinon?
+
+180
+00:18:56,009 --> 00:18:59,179
+Ești autentică?
+
+181
+00:19:20,868 --> 00:19:22,452
+Autentică?
+
+182
+00:19:22,536 --> 00:19:25,330
+Ce vrei să spui? Cine ești, până la urmă?
+
+183
+00:19:37,134 --> 00:19:39,636
+Ți-am văzut meciul.
+
+184
+00:19:40,012 --> 00:19:42,431
+Ai folosit o sabie, nu-i așa?
+
+185
+00:19:42,514 --> 00:19:46,101
+Da. N-am încălcat regulile, nu?
+
+186
+00:19:47,352 --> 00:19:49,771
+Dă-mi voie să te mai întreb o dată.
+
+187
+00:19:50,022 --> 00:19:53,150
+Ești autentică?
+
+188
+00:19:53,901 --> 00:19:56,987
+<i>Tipul ăsta... Mă cunoaște?</i>
+
+189
+00:19:59,948 --> 00:20:03,869
+<i>Nu e nicio îndoială.</i>
+<i>Sigur ne-am mai întâlnit.</i>
+
+190
+00:20:04,703 --> 00:20:08,123
+<i>Ne-am mai văzut și am discutat.</i>
+
+191
+00:20:08,332 --> 00:20:11,877
+<i>Dar unde? De unde îl cunosc?</i>
+
+192
+00:20:24,973 --> 00:20:26,767
+Numele ăsta.
+
+193
+00:20:27,434 --> 00:20:29,561
+Abilitățile de scrimă...
+
+194
+00:20:30,020 --> 00:20:33,690
+Ești autentică?
+
+195
+00:20:42,699 --> 00:20:46,161
+<i>Trebuie să-l cunosc și eu.</i>
+
+196
+00:20:48,664 --> 00:20:53,502
+<i>E un supraviețuitor din </i>SAO,<i> ca mine?</i>
+
+197
+00:20:59,091 --> 00:21:00,050
+<i>Cine e?</i>
+
+198
+00:21:00,759 --> 00:21:03,887
+<i>Unde ne-am mai întâlnit?</i>
+
+199
+00:23:36,039 --> 00:23:38,333
+<i>DATA VIITOARE: „ÎNFRUNTARE</i>
+<i>ÎN SĂLBĂTICIE.”</i>
+
+200
+00:23:38,416 --> 00:23:39,960
+Subtitrarea: Vlad Dumitrescu
+

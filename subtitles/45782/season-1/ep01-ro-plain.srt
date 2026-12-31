@@ -1,0 +1,1421 @@
+1
+00:00:04,921 --> 00:00:06,715
+ÎN 2022, ÎN SFÂRȘIT, OMENIREA...
+
+2
+00:00:09,634 --> 00:00:11,678
+A CONSTRUIT UN MEDIU COMPLET
+VIRTUAL
+
+3
+00:00:17,934 --> 00:00:21,312
+{\an8}<i>A început! E timpul pentru</i>
+<i>transmisiunea de săptămâna asta.</i>
+
+4
+00:00:21,396 --> 00:00:23,273
+{\an8}<i>Ați văzut un clip promoțional...</i>
+
+5
+00:00:23,356 --> 00:00:25,442
+{\an8}<i>E ziua lansării de săptămâna trecută?</i>
+
+6
+00:00:25,734 --> 00:00:27,902
+<i>Pentru ce stau oamenii ăștia la coadă?</i>
+
+7
+00:00:28,278 --> 00:00:29,779
+Sword Art Online!
+
+8
+00:00:30,155 --> 00:00:33,616
+<i>Cel din față a așteptat trei zile</i>
+<i>înaintea lansării. Fantastic!</i>
+
+9
+00:00:33,825 --> 00:00:36,286
+<i>Sau asta face orice jucător adevărat?</i>
+
+10
+00:00:36,536 --> 00:00:39,789
+{\an8}<i>În transmisiunea de azi vom vorbi</i>
+
+11
+00:00:39,873 --> 00:00:43,626
+<i>despre renumitul joc </i>Sword Art Online,
+<i>sau </i>SAO.
+
+12
+00:00:43,710 --> 00:00:47,213
+<i>Sincer, niciun joc lansat până acum</i>
+<i>de NerveGear</i>
+
+13
+00:00:47,297 --> 00:00:49,382
+<i>nu profită la maximum de echipament.</i>
+
+14
+00:00:49,466 --> 00:00:50,633
+<i>Frate...</i>
+
+15
+00:00:51,634 --> 00:00:53,261
+<i>Am plecat la antrenament.</i>
+
+16
+00:00:57,098 --> 00:01:00,810
+<i>...și e un mult așteptat MMORPG virtual.</i>
+<i>Abia aștept!</i>
+
+17
+00:01:00,894 --> 00:01:03,104
+<i>Beta testerii au spus că e incredibil.</i>
+
+18
+00:01:03,188 --> 00:01:04,731
+<i>Aș vrea să-l fi luat și eu.</i>
+
+19
+00:01:04,814 --> 00:01:06,316
+<i>Doar 10.000 au fost făcute.</i>
+
+20
+00:01:06,399 --> 00:01:08,234
+{\an8}<i>Pe internet s-au vândut imediat.</i>
+
+21
+00:01:08,318 --> 00:01:12,280
+{\an8}<i>Cum ați văzut, fanii au cumpărat</i>
+<i>toate exemplarele din magazin.</i>
+
+22
+00:01:27,670 --> 00:01:28,588
+Pornește jocul!
+
+23
+00:01:36,387 --> 00:01:37,639
+LIMBA: JAPONEZĂ
+
+24
+00:01:37,722 --> 00:01:39,057
+LOGARE
+CONT ȘI PAROLĂ
+
+25
+00:01:39,140 --> 00:01:40,850
+{\an8}FOLOSIȚI DATELE DIN BETA?
+DA
+
+26
+00:01:41,559 --> 00:01:43,353
+Bun venit în <i>Sword Art Online!</i>
+
+27
+00:02:01,329 --> 00:02:02,247
+M-am întors...
+
+28
+00:02:03,206 --> 00:02:04,374
+în lumea asta!
+
+29
+00:02:26,062 --> 00:02:29,983
+LUMEA SĂBIILOR
+
+30
+00:02:30,358 --> 00:02:32,735
+{\an8}NIVELUL 1: ORAȘUL ÎNCEPUTURILOR
+
+31
+00:02:32,902 --> 00:02:34,487
+Și i-am spus...
+
+32
+00:02:34,571 --> 00:02:38,158
+- Hai să facem echipă.
+- Ce trebuie să fac?
+
+33
+00:02:38,241 --> 00:02:40,326
+Fii serioasă!
+
+34
+00:02:44,664 --> 00:02:47,208
+Tu de colo! Frate!
+
+35
+00:02:49,919 --> 00:02:50,879
+Eu?
+
+36
+00:02:54,299 --> 00:02:56,259
+Te miști fără ezitare...
+
+37
+00:02:56,342 --> 00:02:58,011
+Ai participat la testul beta?
+
+38
+00:02:58,094 --> 00:02:59,345
+Da.
+
+39
+00:02:59,679 --> 00:03:01,931
+Azi e prima mea zi.
+
+40
+00:03:02,265 --> 00:03:04,684
+Învață-mă cum să trec
+prin primele niveluri.
+
+41
+00:03:06,561 --> 00:03:08,062
+Hai, te implor!
+
+42
+00:03:08,938 --> 00:03:10,607
+Mă numesc Klein. Încântat.
+
+43
+00:03:12,692 --> 00:03:14,277
+Eu sunt Kirito.
+
+44
+00:03:18,156 --> 00:03:20,074
+{\an8}Chiar între picioare...
+
+45
+00:03:20,158 --> 00:03:21,409
+{\an8}NIVELUL 1
+CÂMPUL VESTIC
+
+46
+00:03:22,035 --> 00:03:23,494
+Ce mai exagerezi!
+
+47
+00:03:23,786 --> 00:03:25,496
+Nu simți nicio durere, nu?
+
+48
+00:03:26,497 --> 00:03:28,875
+Da. Așa e. Nu m-am putut abține.
+
+49
+00:03:29,459 --> 00:03:30,460
+Ți-am spus.
+
+50
+00:03:30,543 --> 00:03:33,171
+Contează mișcarea inițială.
+
+51
+00:03:33,254 --> 00:03:34,631
+Ție ți-e ușor să spui.
+
+52
+00:03:35,215 --> 00:03:37,050
+Dar el se tot mișcă.
+
+53
+00:03:38,635 --> 00:03:40,678
+Dacă faci mișcarea corect
+
+54
+00:03:41,930 --> 00:03:44,390
+și activezi o abilitate a sabiei,
+
+55
+00:03:50,855 --> 00:03:53,775
+sistemul va avea grijă să lovești ținta.
+
+56
+00:03:54,108 --> 00:03:55,944
+Mișcarea... Mișcarea...
+
+57
+00:03:57,612 --> 00:03:59,530
+Cum să-ți spun?
+
+58
+00:04:01,824 --> 00:04:05,536
+O mică pauză, și când simți
+că abilitatea se activează,
+
+59
+00:04:05,620 --> 00:04:07,038
+ataci, „bum”!
+
+60
+00:04:07,747 --> 00:04:09,499
+„Bum?”
+
+61
+00:04:32,689 --> 00:04:35,817
+Așa!
+
+62
+00:04:36,276 --> 00:04:37,527
+Felicitări!
+
+63
+00:04:40,530 --> 00:04:41,489
+Totuși...
+
+64
+00:04:43,032 --> 00:04:45,702
+ăsta e slab ca mâzga din alte jocuri.
+
+65
+00:04:45,785 --> 00:04:47,495
+Pe bune?
+
+66
+00:04:47,578 --> 00:04:49,914
+Am crezut că e un boss sau așa ceva.
+
+67
+00:04:50,832 --> 00:04:52,292
+Sigur că nu.
+
+68
+00:04:55,628 --> 00:04:56,838
+Dă dependență, nu?
+
+69
+00:04:56,921 --> 00:04:58,089
+Da!
+
+70
+00:05:00,174 --> 00:05:04,345
+Abilitățile astea sunt o mulțime?
+Creezi arme și așa mai departe, nu?
+
+71
+00:05:04,804 --> 00:05:05,847
+Cred că da.
+
+72
+00:05:06,264 --> 00:05:09,100
+Am auzit că e o gamă infinită
+de abilități.
+
+73
+00:05:09,642 --> 00:05:12,061
+Pe de altă parte, nu există magie.
+
+74
+00:05:12,812 --> 00:05:14,897
+Un RPG fără magie?
+
+75
+00:05:14,981 --> 00:05:17,108
+O decizie îndrăzneață.
+
+76
+00:05:21,654 --> 00:05:24,949
+Nu e mai distractiv să-ți miști corpul
+când te lupți?
+
+77
+00:05:26,284 --> 00:05:27,160
+Adevărat!
+
+78
+00:05:29,537 --> 00:05:31,497
+Să mergem mai departe.
+
+79
+00:05:31,581 --> 00:05:33,624
+Da, să mergem!
+
+80
+00:05:41,841 --> 00:05:44,802
+Tot nu-mi vine să cred,
+indiferent de câte ori văd,
+
+81
+00:05:44,886 --> 00:05:47,013
+că suntem într-un joc.
+
+82
+00:05:48,014 --> 00:05:50,433
+Oricine l-a făcut e un geniu.
+
+83
+00:05:51,059 --> 00:05:52,727
+E extraordinar.
+
+84
+00:05:53,186 --> 00:05:55,938
+Pe bune, mă bucur că m-am născut
+în perioada asta.
+
+85
+00:05:56,022 --> 00:05:57,565
+Faci mult caz pentru orice.
+
+86
+00:05:58,066 --> 00:06:00,443
+E prima mea intrare
+în realitatea virtuală!
+
+87
+00:06:00,526 --> 00:06:05,031
+Deci e prima dată când joci un joc
+cu NerveGear?
+
+88
+00:06:05,114 --> 00:06:10,495
+M-am repezit să cumpăr echipamentul
+ca să pot juca <i>SAO.</i>
+
+89
+00:06:10,912 --> 00:06:15,500
+Am avut noroc să iau unul
+dintre cele 10.000 de exemplare.
+
+90
+00:06:16,000 --> 00:06:20,463
+Tu ai fost de zece ori mai norocos
+că ai participat la testul beta.
+
+91
+00:06:21,172 --> 00:06:23,633
+Doar 1.000 de oameni au participat.
+
+92
+00:06:24,175 --> 00:06:25,802
+Da, cred că da.
+
+93
+00:06:26,219 --> 00:06:29,430
+Cât de departe ai ajuns în beta?
+
+94
+00:06:29,514 --> 00:06:32,183
+În două luni, doar la nivelul 8.
+
+95
+00:06:33,392 --> 00:06:36,020
+De data asta, o lună ar trebui să ajungă.
+
+96
+00:06:37,355 --> 00:06:39,232
+Chiar îți place jocul, nu?
+
+97
+00:06:39,690 --> 00:06:42,527
+Sincer, în timpul testului beta,
+
+98
+00:06:42,610 --> 00:06:46,364
+mă gândeam doar la <i>SAO,</i> zi și noapte.
+
+99
+00:06:47,615 --> 00:06:50,993
+În lumea asta, o sabie te poate duce
+oriunde vrei să mergi.
+
+100
+00:06:52,120 --> 00:06:53,955
+E o lume virtuală,
+
+101
+00:06:54,455 --> 00:06:58,167
+dar tot mă simt mai viu aici
+decât în lumea reală.
+
+102
+00:07:01,003 --> 00:07:04,006
+Ce zici, vrei să mai vânezi?
+
+103
+00:07:04,090 --> 00:07:05,133
+Clar!
+
+104
+00:07:05,508 --> 00:07:06,926
+Adică, mi-ar plăcea...
+
+105
+00:07:08,219 --> 00:07:10,012
+dar mi-e foarte foame.
+
+106
+00:07:10,096 --> 00:07:11,139
+Mă deconectez.
+
+107
+00:07:11,347 --> 00:07:14,725
+Așa e. Dacă mănânci aici,
+doar te simți sătul.
+
+108
+00:07:15,852 --> 00:07:18,438
+Am comandat deja o pizza caldă
+pentru 17:30.
+
+109
+00:07:18,521 --> 00:07:20,815
+- Ești complet pregătit, nu?
+- Da!
+
+110
+00:07:20,898 --> 00:07:23,901
+După ce mănânc, mă conectez la loc.
+
+111
+00:07:24,402 --> 00:07:25,486
+Am înțeles.
+
+112
+00:07:25,945 --> 00:07:32,118
+După asta mă întâlnesc cu câțiva oameni
+pe care-i cunosc din alt joc.
+
+113
+00:07:32,285 --> 00:07:35,246
+Ce zici?
+Vrei să te împrietenești și tu cu ei?
+
+114
+00:07:38,166 --> 00:07:41,127
+Desigur, nu te forțez sau așa ceva.
+
+115
+00:07:41,461 --> 00:07:43,838
+Sigur că vor fi alte ocazii să te prezint.
+
+116
+00:07:44,088 --> 00:07:45,423
+Îmi pare rău.
+
+117
+00:07:46,591 --> 00:07:47,425
+Mulțumesc.
+
+118
+00:07:47,758 --> 00:07:50,887
+Eu trebuie să spun asta.
+
+119
+00:07:50,970 --> 00:07:53,473
+Voi avea grijă să te răsplătesc cândva...
+
+120
+00:07:53,806 --> 00:07:55,057
+mintal.
+
+121
+00:07:57,059 --> 00:07:58,769
+Mulțumesc mult.
+
+122
+00:08:00,021 --> 00:08:01,856
+Ne mai vedem.
+
+123
+00:08:01,939 --> 00:08:05,026
+Dacă mai ai întrebări, caută-mă oricând.
+
+124
+00:08:05,109 --> 00:08:07,528
+Sigur! Mă bazez pe tine!
+
+125
+00:08:14,410 --> 00:08:15,286
+Ce?
+
+126
+00:08:16,704 --> 00:08:18,498
+Nu e un buton de deconectare.
+
+127
+00:08:18,915 --> 00:08:20,291
+Uită-te mai atent!
+
+128
+00:08:21,792 --> 00:08:23,377
+Nu îl văd nicăieri.
+
+129
+00:08:24,212 --> 00:08:26,172
+La baza meniului principal...
+
+130
+00:08:30,676 --> 00:08:32,011
+Nu e acolo, nu?
+
+131
+00:08:32,094 --> 00:08:33,513
+Nu e.
+
+132
+00:08:34,472 --> 00:08:37,683
+E prima zi după beta.
+
+133
+00:08:37,767 --> 00:08:39,268
+Probabil sunt câteva erori.
+
+134
+00:08:39,352 --> 00:08:41,812
+Sunt sigur că cei de la tehnic
+sunt panicați.
+
+135
+00:08:42,313 --> 00:08:43,689
+Și tu ai fi.
+
+136
+00:08:44,315 --> 00:08:46,192
+E ora 17:25.
+
+137
+00:08:48,069 --> 00:08:51,030
+Pizza mea cu teriyaki și maioneză
+și berea de ghimbir!
+
+138
+00:08:51,113 --> 00:08:53,658
+Sună-l pe administratorul jocului.
+
+139
+00:08:55,409 --> 00:08:58,371
+Am încercat deja,
+dar nu se întâmplă nimic.
+
+140
+00:08:58,621 --> 00:09:01,123
+Mai e vreo modalitate de deconectare?
+
+141
+00:09:04,377 --> 00:09:07,964
+Nu, dacă un jucător
+vrea să se deconecteze,
+
+142
+00:09:08,047 --> 00:09:10,091
+trebuie să intre în meniu.
+
+143
+00:09:10,174 --> 00:09:11,842
+E o nebunie!
+
+144
+00:09:11,926 --> 00:09:13,511
+Trebuie să existe o cale.
+
+145
+00:09:13,594 --> 00:09:15,555
+Înapoi! Deconectare!
+
+146
+00:09:15,638 --> 00:09:16,722
+Ieșire!
+
+147
+00:09:22,645 --> 00:09:24,021
+Nu ți-am spus?
+
+148
+00:09:24,355 --> 00:09:27,900
+Nu exista o deconectare de urgență
+nici în manual.
+
+149
+00:09:27,984 --> 00:09:30,194
+Glumești, nu?
+
+150
+00:09:30,528 --> 00:09:33,698
+Știu. O să-mi scot casca NerveGear
+de pe cap...
+
+151
+00:09:33,781 --> 00:09:34,615
+Nu poți.
+
+152
+00:09:35,032 --> 00:09:38,286
+Acum nu putem să ne mișcăm corpul.
+
+153
+00:09:38,661 --> 00:09:44,584
+Casca interceptează orice comandă
+trimisă de creier.
+
+154
+00:09:45,501 --> 00:09:46,919
+Pe bune?
+
+155
+00:09:47,628 --> 00:09:50,590
+Deci trebuie să așteptăm
+ca ei să repare eroarea?
+
+156
+00:09:50,673 --> 00:09:53,426
+Sau ca cineva din lumea reală
+
+157
+00:09:53,509 --> 00:09:56,637
+să ne scoată casca NerveGear.
+
+158
+00:09:56,929 --> 00:09:59,557
+Dar eu locuiesc singur. Tu?
+
+159
+00:10:00,600 --> 00:10:02,560
+Am o mamă și o soră mai mică,
+
+160
+00:10:02,643 --> 00:10:05,396
+deci cred că vor observa până la cină...
+
+161
+00:10:06,105 --> 00:10:08,482
+Câți ani are surioara ta, Kirito?
+
+162
+00:10:09,817 --> 00:10:13,613
+E într-o echipă sportivă
+și urăște jocurile.
+
+163
+00:10:13,696 --> 00:10:15,323
+Nu are nimic în comun cu noi.
+
+164
+00:10:15,406 --> 00:10:16,532
+Asta nu înseamnă...
+
+165
+00:10:19,619 --> 00:10:21,579
+Stai. Nu doare, nu?
+
+166
+00:10:21,662 --> 00:10:24,332
+Nu contează. Nu ți se pare ciudat?
+
+167
+00:10:24,415 --> 00:10:26,917
+Desigur. E o eroare.
+
+168
+00:10:27,835 --> 00:10:29,128
+Nu e doar o eroare.
+
+169
+00:10:29,837 --> 00:10:31,589
+<i>Dacă nu ne putem deconecta,</i>
+
+170
+00:10:31,672 --> 00:10:34,508
+<i>e o problemă gravă</i>
+<i>pentru viitorul jocului.</i>
+
+171
+00:10:35,635 --> 00:10:37,553
+Dacă mă gândesc bine, ai dreptate.
+
+172
+00:10:38,054 --> 00:10:43,601
+Dacă e nevoie, pot să închidă serverul
+și să-i deconecteze pe toți cu forța.
+
+173
+00:10:43,976 --> 00:10:45,728
+Dar nu a fost niciun anunț...
+
+174
+00:11:16,634 --> 00:11:19,011
+- Ce se întâmplă?
+- Nu știu.
+
+175
+00:11:19,428 --> 00:11:21,222
+O teleportare forțată?
+
+176
+00:11:29,230 --> 00:11:30,606
+Acolo, sus!
+
+177
+00:11:35,444 --> 00:11:36,404
+Aia e...
+
+178
+00:11:36,487 --> 00:11:38,656
+AVERTIZARE
+
+179
+00:11:53,212 --> 00:11:55,172
+Ce e aia?
+
+180
+00:12:01,804 --> 00:12:03,848
+Un administrator? De ce nu are față?
+
+181
+00:12:03,931 --> 00:12:05,349
+E un eveniment programat?
+
+182
+00:12:05,516 --> 00:12:07,560
+- Mi-e frică.
+- E în regulă.
+
+183
+00:12:07,643 --> 00:12:09,770
+E o parte din ceremonia de deschidere.
+
+184
+00:12:10,604 --> 00:12:12,356
+Atenție, jucători!
+
+185
+00:12:12,898 --> 00:12:15,359
+Bun venit în lumea mea!
+
+186
+00:12:15,693 --> 00:12:17,111
+„Lumea mea?”
+
+187
+00:12:17,570 --> 00:12:19,822
+Mă numesc Akihiko Kayaba.
+
+188
+00:12:20,156 --> 00:12:24,076
+Din acest moment, sunt singurul
+care poate controla lumea asta.
+
+189
+00:12:26,412 --> 00:12:29,165
+- Chiar el e?
+- E ceva foarte elaborat.
+
+190
+00:12:29,248 --> 00:12:33,169
+Sunt sigur că ați observat deja
+că butonul de deconectare
+
+191
+00:12:33,252 --> 00:12:35,754
+lipsește din meniul principal.
+
+192
+00:12:36,505 --> 00:12:39,341
+Dar nu e o defecțiune a jocului.
+
+193
+00:12:40,384 --> 00:12:41,510
+Repet...
+
+194
+00:12:41,886 --> 00:12:46,515
+nu e o defecțiune a jocului, ci un element
+intenționat al <i>Sword Art Online.</i>
+
+195
+00:12:46,891 --> 00:12:48,142
+Element intenționat?
+
+196
+00:12:48,726 --> 00:12:52,021
+Nu vă puteți deconecta din joc
+din proprie voință.
+
+197
+00:12:52,104 --> 00:12:54,565
+Și nimeni din afară
+
+198
+00:12:54,648 --> 00:12:57,735
+nu poate închide sau scoate
+casca NerveGear.
+
+199
+00:12:58,068 --> 00:13:00,237
+Dacă se va încerca asta,
+
+200
+00:13:00,321 --> 00:13:04,200
+transmițătorul din cască
+va emite microunde puternice,
+
+201
+00:13:04,283 --> 00:13:07,703
+distrugându-vă creierul,
+ceea ce vă va ucide.
+
+202
+00:13:07,995 --> 00:13:08,829
+Poftim?
+
+203
+00:13:08,913 --> 00:13:10,498
+Cred că e doar un spectacol.
+
+204
+00:13:10,581 --> 00:13:12,166
+Termină odată!
+
+205
+00:13:12,249 --> 00:13:13,125
+Să mergem!
+
+206
+00:13:14,502 --> 00:13:16,504
+Nu pot să ies!
+
+207
+00:13:17,588 --> 00:13:19,340
+Despre ce vorbește?
+
+208
+00:13:19,423 --> 00:13:21,008
+Cred că e nebun.
+
+209
+00:13:21,342 --> 00:13:22,218
+Nu-i așa, Kirito?
+
+210
+00:13:22,718 --> 00:13:26,931
+Are dreptate că semnalele transmițătorului
+funcționează ca microundele.
+
+211
+00:13:27,014 --> 00:13:29,517
+Dacă siguranța e oprită,
+îți poate prăji creierul.
+
+212
+00:13:29,850 --> 00:13:32,061
+Atunci, dacă oprim curentul...
+
+213
+00:13:32,144 --> 00:13:35,064
+Nu, NerveGear are o baterie internă.
+
+214
+00:13:38,400 --> 00:13:40,945
+Dar e o nebunie! Ce se petrece?
+
+215
+00:13:41,403 --> 00:13:44,448
+Din păcate, au fost mai multe situații
+
+216
+00:13:44,532 --> 00:13:46,867
+când prietenii și familiile jucătorilor
+
+217
+00:13:46,951 --> 00:13:51,789
+au ignorat avertismentul și au încercat
+să scoată cu forța casca NerveGear.
+
+218
+00:13:51,872 --> 00:13:56,418
+Prin urmare, 213 jucători
+au ieșit permanent
+
+219
+00:13:56,502 --> 00:13:59,421
+atât din Aincrad cât și din lumea reală.
+
+220
+00:13:59,505 --> 00:14:01,215
+213?
+
+221
+00:14:01,298 --> 00:14:03,884
+Nu pot să cred!
+
+222
+00:14:04,426 --> 00:14:07,596
+După cum vedeți,
+organizații de presă din toată lumea
+
+223
+00:14:07,680 --> 00:14:11,350
+raportează această situație,
+inclusiv numeroasele decese.
+
+224
+00:14:11,433 --> 00:14:15,271
+De aceea, puteți presupune că pericolul
+scoaterii căștii NerveGear
+
+225
+00:14:15,354 --> 00:14:17,982
+a fost redus.
+
+226
+00:14:18,399 --> 00:14:22,319
+Așa că vreau să vă concentrați
+pe terminarea jocului.
+
+227
+00:14:24,488 --> 00:14:27,157
+Dar țineți minte asta.
+
+228
+00:14:27,241 --> 00:14:31,078
+Nu mai există funcția
+de reanimare a cuiva din joc.
+
+229
+00:14:31,161 --> 00:14:36,125
+În clipa când sănătatea vă ajunge la zero,
+personajele voastre dispar definitiv.
+
+230
+00:14:36,208 --> 00:14:37,126
+Și simultan,
+
+231
+00:14:38,627 --> 00:14:42,923
+creierul vă va fi distrus de NerveGear.
+
+232
+00:14:58,439 --> 00:15:03,777
+Singura condiție ca să scăpați
+e să terminați jocul.
+
+233
+00:15:04,570 --> 00:15:08,949
+Acum sunteți la cel mai jos nivel
+din Aincrad, nivelul 1.
+
+234
+00:15:09,366 --> 00:15:11,452
+Dacă treceți prin donjon
+
+235
+00:15:11,535 --> 00:15:14,455
+și învingeți bossul de nivel,
+puteți avansa.
+
+236
+00:15:14,538 --> 00:15:18,250
+Învingeți ultimul boss la nivelul 100
+și veți termina jocul.
+
+237
+00:15:18,751 --> 00:15:20,586
+Despre ce vorbește?
+
+238
+00:15:21,170 --> 00:15:23,339
+Nu mai născoci lucruri!
+
+239
+00:15:23,422 --> 00:15:25,966
+Să termini toate cele 100 de niveluri?
+
+240
+00:15:26,634 --> 00:15:28,344
+E imposibil!
+
+241
+00:15:28,427 --> 00:15:30,888
+Nici beta testerii n-au ajuns așa sus, nu?
+
+242
+00:15:32,181 --> 00:15:33,807
+În final,
+
+243
+00:15:34,558 --> 00:15:38,896
+v-am făcut tuturor un cadou
+în lista de obiecte.
+
+244
+00:15:38,979 --> 00:15:40,689
+Vă rog să vă uitați.
+
+245
+00:15:44,902 --> 00:15:45,861
+O oglindă?
+
+246
+00:15:51,617 --> 00:15:52,493
+Klein?
+
+247
+00:16:04,505 --> 00:16:06,715
+- Ești bine, Kirito?
+- Da...
+
+248
+00:16:08,217 --> 00:16:09,426
+Tu cine ești?
+
+249
+00:16:09,510 --> 00:16:11,095
+Dar tu cine ești?
+
+250
+00:16:12,221 --> 00:16:14,682
+- Cine ești?
+- De ce mi s-a schimbat chipul?
+
+251
+00:16:15,349 --> 00:16:16,642
+Ești bărbat?
+
+252
+00:16:16,725 --> 00:16:18,519
+Ai mințit că ai 17 ani?
+
+253
+00:16:18,936 --> 00:16:19,937
+Asta înseamnă...
+
+254
+00:16:20,187 --> 00:16:21,939
+- Tu ești Kirito?
+- Tu ești Klein?
+
+255
+00:16:23,440 --> 00:16:24,483
+Cum?
+
+256
+00:16:24,984 --> 00:16:26,026
+Acea scanare...
+
+257
+00:16:26,360 --> 00:16:30,614
+<i>Casca îți acoperă capul cu un dispozitiv</i>
+<i>de citire de mare densitate,</i>
+
+258
+00:16:30,698 --> 00:16:33,242
+<i>deci poate vedea cum arată chipul tău.</i>
+
+259
+00:16:33,325 --> 00:16:34,910
+<i>Dar înălțimea și silueta...</i>
+
+260
+00:16:35,369 --> 00:16:39,581
+Când ne-am pus casca,
+a fost nevoie de o calibrare.
+
+261
+00:16:39,665 --> 00:16:43,085
+A trebuit să-ți atingi tot corpul așa,
+îți amintești?
+
+262
+00:16:43,168 --> 00:16:46,755
+Da. Înseamnă că asta
+se bazează pe acele informații.
+
+263
+00:16:46,922 --> 00:16:48,966
+Dar... Ascultă...
+
+264
+00:16:49,299 --> 00:16:52,261
+De ce? De ce ar face toate astea?
+
+265
+00:16:53,220 --> 00:16:55,222
+Sunt sigur că ne va spune.
+
+266
+00:16:55,931 --> 00:16:59,268
+Acum, probabil toți vă întrebați: „De ce?
+
+267
+00:16:59,351 --> 00:17:01,562
+De ce Akihiko Kayaba,
+
+268
+00:17:01,645 --> 00:17:05,858
+creatorul <i>Sword Art Online</i>
+și al<i> </i>NerveGear<i>, </i>ar face așa ceva?”
+
+269
+00:17:06,775 --> 00:17:09,445
+Mi-am îndeplinit deja scopul.
+
+270
+00:17:09,653 --> 00:17:12,781
+Am creat <i>Sword Art Online</i>
+cu un singur motiv.
+
+271
+00:17:13,032 --> 00:17:15,868
+Să creez lumea asta și să o controlez.
+
+272
+00:17:17,202 --> 00:17:18,078
+Kayaba...
+
+273
+00:17:18,412 --> 00:17:22,082
+Iar acum, totul e gata.
+
+274
+00:17:25,210 --> 00:17:30,215
+Cu asta se încheie prezentarea
+lansării oficiale a <i>Sword Art Online.</i>
+
+275
+00:17:31,008 --> 00:17:34,094
+Vă urez noroc, jucători!
+
+276
+00:18:08,504 --> 00:18:11,507
+<i>E real.</i>
+
+277
+00:18:12,966 --> 00:18:15,219
+<i>Geniul care a creat NerveGear</i>
+
+278
+00:18:15,302 --> 00:18:18,055
+<i>și un spațiu complet virtual,</i>
+
+279
+00:18:18,138 --> 00:18:19,181
+<i>Akihiko Kayaba.</i>
+
+280
+00:18:20,307 --> 00:18:23,143
+<i>L-am admirat pe acest om, deci pot spune</i>
+
+281
+00:18:24,770 --> 00:18:27,606
+<i>că tot ce a declarat e adevărat.</i>
+
+282
+00:18:28,732 --> 00:18:30,484
+<i>Dacă mor în joc,</i>
+
+283
+00:18:30,943 --> 00:18:32,694
+<i>voi muri în viața reală!</i>
+
+284
+00:18:35,239 --> 00:18:37,324
+Nu. Nu!
+
+285
+00:18:40,911 --> 00:18:43,080
+- Du-te dracu'!
+- Dă-mi drumul!
+
+286
+00:18:43,163 --> 00:18:45,541
+Nu pot sta aici. Am o întâlnire.
+
+287
+00:18:45,624 --> 00:18:46,792
+Unde ți-e capul?
+
+288
+00:18:46,875 --> 00:18:47,960
+Ce, ești un bandit?
+
+289
+00:18:50,003 --> 00:18:52,381
+- Dă-ne drumul!
+- Spune-ne că minți!
+
+290
+00:18:53,465 --> 00:18:56,135
+Cineva! Nu poate face cineva ceva?
+
+291
+00:18:57,136 --> 00:18:58,428
+Vino cu mine, Klein!
+
+292
+00:19:01,807 --> 00:19:02,808
+Ascultă-mă!
+
+293
+00:19:03,058 --> 00:19:05,227
+Acum mă duc în satul următor.
+
+294
+00:19:05,310 --> 00:19:06,520
+Vino cu mine!
+
+295
+00:19:08,021 --> 00:19:10,232
+Dacă tot ce a spus e adevărat,
+
+296
+00:19:10,315 --> 00:19:14,361
+poți supraviețui în lumea asta
+doar dacă devii cât se poate de puternic.
+
+297
+00:19:14,903 --> 00:19:18,073
+{\an8}Resursele dintr-un MMORPG virtual,
+
+298
+00:19:18,448 --> 00:19:22,411
+{\an8}adică banii și punctele de experiență
+ce se pot câștiga, sunt limitate.
+
+299
+00:19:22,911 --> 00:19:25,122
+Câmpurile din jurul Orașului Începuturilor
+
+300
+00:19:25,205 --> 00:19:26,874
+vor fi golite rapid de vânat.
+
+301
+00:19:27,291 --> 00:19:31,378
+Ca să fim eficienți, trebuie să ne facem
+imediat tabăra în satul următor.
+
+302
+00:19:31,879 --> 00:19:34,882
+Știu toate drumurile
+și zonele periculoase.
+
+303
+00:19:34,965 --> 00:19:37,217
+Chiar și la nivelul 1
+pot ajunge acolo teafăr.
+
+304
+00:19:37,968 --> 00:19:39,928
+Dar... Știi...
+
+305
+00:19:40,846 --> 00:19:46,435
+Am stat toată noaptea la coadă
+cu prietenii ca să cumpăr jocul ăsta.
+
+306
+00:19:48,103 --> 00:19:50,689
+Trebuie să fie și ei în piață.
+
+307
+00:19:51,607 --> 00:19:53,108
+Nu-i pot abandona.
+
+308
+00:19:58,238 --> 00:19:59,781
+<i>Dacă era doar Klein...</i>
+
+309
+00:20:00,157 --> 00:20:01,366
+<i>Dar încă doi...</i>
+
+310
+00:20:01,700 --> 00:20:03,327
+<i>Sau chiar și unul...</i>
+
+311
+00:20:03,410 --> 00:20:04,661
+Îmi pare rău.
+
+312
+00:20:05,162 --> 00:20:08,373
+Nu prea îți mai pot cere nimic, nu?
+
+313
+00:20:09,666 --> 00:20:12,753
+Nu-ți face griji. Du-te în satul următor!
+
+314
+00:20:14,296 --> 00:20:17,883
+În ultimul meu joc conduceam o ghildă.
+
+315
+00:20:18,800 --> 00:20:21,345
+Pot folosi ce m-ai învățat
+ca să mă descurc.
+
+316
+00:20:22,930 --> 00:20:23,931
+Înțeleg.
+
+317
+00:20:24,848 --> 00:20:26,642
+Atunci hai să ne luăm rămas-bun.
+
+318
+00:20:27,267 --> 00:20:29,645
+Dacă se întâmplă ceva,
+trimite-mi un mesaj.
+
+319
+00:20:29,728 --> 00:20:30,562
+Sigur!
+
+320
+00:20:31,104 --> 00:20:32,814
+Bine. Pe curând, Klein.
+
+321
+00:20:33,232 --> 00:20:34,358
+Kirito!
+
+322
+00:20:40,322 --> 00:20:41,198
+Hei...
+
+323
+00:20:41,698 --> 00:20:42,616
+Kirito.
+
+324
+00:20:43,116 --> 00:20:46,536
+Ești drăguț în realitate.
+
+325
+00:20:48,038 --> 00:20:49,665
+Îmi placi mai mult așa.
+
+326
+00:20:52,000 --> 00:20:55,420
+Și fața aia neîngrijită a ta
+îți stă de zece ori mai bine.
+
+327
+00:21:29,413 --> 00:21:31,665
+<i>Am...</i>
+
+328
+00:21:32,749 --> 00:21:34,293
+<i>am să supraviețuiesc...</i>
+
+329
+00:21:38,880 --> 00:21:40,173
+<i>în lumea asta!</i>
+
+330
+00:23:23,819 --> 00:23:26,738
+{\an8}ÎN PRIMA LUNĂ DE JOC
+AU MURIT 2.000 DE OAMENI
+
+331
+00:23:28,990 --> 00:23:32,452
+NIVELUL 1 ÎNCĂ NU A FOST COMPLETAT
+2 DECEMBRIE 2022
+
+332
+00:23:36,248 --> 00:23:37,916
+<i>Data viitoare: Berișor.</i>
+
+333
+00:23:37,999 --> 00:23:39,960
+Subtitrarea: Vlad Dumitrescu
+

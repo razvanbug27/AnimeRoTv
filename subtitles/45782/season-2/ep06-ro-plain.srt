@@ -1,0 +1,775 @@
+1
+00:00:01,710 --> 00:00:03,420
+Numele ăsta.
+
+2
+00:00:04,170 --> 00:00:06,423
+Abilitățile alea de scrimă.
+
+3
+00:00:06,798 --> 00:00:10,343
+Ești autentică?
+
+4
+00:00:19,310 --> 00:00:22,731
+<i>Ar trebui să-l cunosc și eu pe tipul ăsta.</i>
+
+5
+00:00:24,983 --> 00:00:29,988
+<i>E un supraviețuitor din </i>SAO,<i> ca mine?</i>
+
+6
+00:00:35,368 --> 00:00:36,369
+<i>Cine e?</i>
+
+7
+00:00:37,579 --> 00:00:40,498
+<i>Unde ne-am întâlnit?</i>
+
+8
+00:01:27,045 --> 00:01:31,424
+Nu înțelegi întrebarea?
+
+9
+00:01:32,175 --> 00:01:33,802
+Nu, nu o înțeleg.
+
+10
+00:01:34,886 --> 00:01:36,930
+Cum adică „autentică”?
+
+11
+00:01:37,680 --> 00:01:38,973
+Nu contează.
+
+12
+00:01:39,474 --> 00:01:45,772
+Dar dacă ești o impostoare
+sau dacă ești cea autentică, atunci...
+
+13
+00:01:46,147 --> 00:01:48,108
+într-o zi, te voi ucide.
+
+14
+00:03:42,055 --> 00:03:45,975
+ÎNFRUNTARE ÎN SĂLBĂTICIE
+
+15
+00:03:52,649 --> 00:03:54,108
+<i>Sicriul Vesel...</i>
+
+16
+00:03:54,734 --> 00:03:56,319
+<i>Emblema aia...</i>
+
+17
+00:03:56,653 --> 00:03:59,405
+<i>Aparține ghildei criminale din </i>SAO.
+
+18
+00:03:59,948 --> 00:04:01,616
+<i>E Sicriul Vesel.</i>
+
+19
+00:04:02,617 --> 00:04:05,745
+<i>Atâția jucători au murit de mâna lor,</i>
+
+20
+00:04:07,372 --> 00:04:11,084
+<i>dar nu sunt singurii care au comis crime.</i>
+
+21
+00:04:49,831 --> 00:04:53,459
+Conform informației primite,
+ne apropiem de baza ghildei Sicriul Vesel<i>.</i>
+
+22
+00:04:53,543 --> 00:04:56,587
+Dar înainte să atacăm,
+vreau să înțelegeți bine.
+
+23
+00:04:57,839 --> 00:05:00,008
+Aceia sunt Jucători Roșii.
+
+24
+00:05:00,091 --> 00:05:04,971
+Când va începe bătălia,
+vă vor ucide fără să clipească.
+
+25
+00:05:05,221 --> 00:05:07,181
+Deci nu ezitați nici voi.
+
+26
+00:05:07,265 --> 00:05:09,183
+Dacă șovăiți, sunteți morți.
+
+27
+00:05:10,810 --> 00:05:14,022
+Acestea fiind spuse,
+ca membri ai Echipei de Asalt,
+
+28
+00:05:14,105 --> 00:05:16,190
+avem avantajul numărului
+și al experienței.
+
+29
+00:05:16,274 --> 00:05:18,818
+Cine știe, poate se vor preda fără luptă.
+
+30
+00:05:18,901 --> 00:05:20,903
+E posibil și lucrul ăsta, nu?
+
+31
+00:05:44,093 --> 00:05:48,389
+Nu se poate!
+Cineva le-a dat planul nostru de luptă?
+
+32
+00:06:11,287 --> 00:06:14,040
+<i>Ne-au luat pe nepregătite,</i>
+<i>dar ne-am revenit.</i>
+
+33
+00:06:15,083 --> 00:06:16,459
+<i>Putem să facem asta!</i>
+
+34
+00:06:26,928 --> 00:06:29,514
+S-a terminat. Predă-te acum!
+
+35
+00:06:30,723 --> 00:06:32,183
+Hei! Mă auzi?
+
+36
+00:06:33,559 --> 00:06:35,520
+Oprește-te! Încă o lovitură, și mori!
+
+37
+00:06:35,603 --> 00:06:37,146
+Oprește-te! Înapoi!
+
+38
+00:07:14,976 --> 00:07:18,438
+<i>Din acel moment, a devenit</i>
+<i>un iad scăldat în sânge.</i>
+
+39
+00:07:19,439 --> 00:07:25,820
+<i>Până am câștigat bătălia,</i>
+<i>am avut mai mult de zece morți.</i>
+
+40
+00:07:27,113 --> 00:07:28,865
+<i>Cât despre Sicriul Vesel,</i>
+
+41
+00:07:28,948 --> 00:07:31,909
+<i>mai mult de 20 n-au vrut să se predea</i>
+<i>și au fost eliminați.</i>
+
+42
+00:07:33,786 --> 00:07:37,373
+<i>Printre acei 20, doi au fost răpuși</i>
+
+43
+00:07:39,208 --> 00:07:40,793
+<i>de sabia mea.</i>
+
+44
+00:07:47,425 --> 00:07:49,260
+<i>Tipul ăsta de adineauri...</i>
+
+45
+00:07:49,343 --> 00:07:51,888
+<i>Dacă e dintre supraviețuitorii</i>
+<i>din Sicriul Vesel</i>
+
+46
+00:07:51,971 --> 00:07:54,056
+<i>atunci cândva, undeva după bătălie,</i>
+
+47
+00:07:54,140 --> 00:07:56,100
+<i>trebuie să fi vorbit cu mine.</i>
+
+48
+00:07:56,809 --> 00:07:58,811
+<i>Nu... sau poate...</i>
+
+49
+00:07:59,604 --> 00:08:02,398
+<i>E unul dintre cei doi pe care i-am ucis?</i>
+
+50
+00:08:03,191 --> 00:08:06,777
+<i>E ridicol. Nu poate fi adevărat.</i>
+
+51
+00:08:07,195 --> 00:08:10,490
+<i>Numele meu și numele acestei arme</i>
+<i>este Arma Morții!</i>
+
+52
+00:08:11,866 --> 00:08:13,034
+<i>Sunt identici!</i>
+
+53
+00:08:13,701 --> 00:08:16,078
+<i>Vocea lui era aceeași ca a Armei Morții!</i>
+
+54
+00:08:17,121 --> 00:08:17,955
+El e...
+
+55
+00:08:19,207 --> 00:08:22,251
+Tipul ăla în mantie gri e Arma Morții?
+
+56
+00:08:29,175 --> 00:08:31,219
+De ce ai expresia aia pe față?
+
+57
+00:08:32,261 --> 00:08:34,055
+Nu e nimic.
+
+58
+00:08:34,138 --> 00:08:36,265
+Așa de încrâncenată a fost?
+
+59
+00:08:36,641 --> 00:08:40,102
+Dar pentru un meci strâns,
+te-ai întors devreme.
+
+60
+00:08:42,355 --> 00:08:46,484
+Dacă ești așa după un meci,
+o să ajungi în finală doar în visele tale.
+
+61
+00:08:47,318 --> 00:08:50,947
+Îmbărbătează-te!
+Trebuie să mă răzbun, să știi!
+
+62
+00:08:54,158 --> 00:08:55,826
+Hei!
+
+63
+00:09:06,379 --> 00:09:07,296
+Ce s-a întâmplat?
+
+64
+00:09:11,175 --> 00:09:12,343
+A fost ceva...
+
+65
+00:09:30,403 --> 00:09:33,906
+{\an8}CÂMPUL DE LUPTĂ A CELEI
+DE-A DOUA RUNDE PRELIMINARE DIN GG
+
+66
+00:10:03,686 --> 00:10:07,148
+{\an8}CÂMPUL DE LUPTĂ A CELEI
+DE-A PATRA RUNDE PRELIMINARE DIN GG
+
+67
+00:10:16,115 --> 00:10:18,034
+Ce mod violent de luptă!
+
+68
+00:10:35,426 --> 00:10:39,305
+A câștigat toate meciurile așa.
+
+69
+00:10:39,639 --> 00:10:41,849
+Urmează deja semifinala.
+
+70
+00:10:44,185 --> 00:10:47,355
+Sinon, și următorul tău meci
+e în semifinală? Succes!
+
+71
+00:10:49,690 --> 00:10:52,610
+ÎNVINGĂTOR: KIRITO
+
+72
+00:10:53,486 --> 00:10:54,695
+CÂMPUL DE LUPTĂ A CELEI
+
+73
+00:10:54,779 --> 00:10:56,864
+DE-A CINCEA RUNDE
+PRELIMINARE DIN GG
+
+74
+00:10:57,823 --> 00:11:02,745
+<i>Adversarul meu, Stinger, are o carabină</i>
+<i>FN-SCAR ca armă principală.</i>
+
+75
+00:11:03,120 --> 00:11:07,333
+<i>Dacă se apropie prea mult,</i>
+<i>ca lunetist, n-am nicio șansă să câștig.</i>
+
+76
+00:11:08,209 --> 00:11:11,671
+<i>Dar dacă încearcă să se apropie de mine</i>
+<i>pe harta asta,</i>
+
+77
+00:11:11,754 --> 00:11:14,298
+<i>va trebui să treacă pe acolo, orice ar fi.</i>
+
+78
+00:11:14,507 --> 00:11:15,508
+<i>Acolo o să-l împușc.</i>
+
+79
+00:11:27,603 --> 00:11:29,146
+<i>E vina lui.</i>
+
+80
+00:11:42,952 --> 00:11:45,162
+<i>Deci vrea să mă facă să ratez primul foc,</i>
+
+81
+00:11:45,246 --> 00:11:47,331
+<i>apoi să se apropie</i>
+<i>până trag următorul foc.</i>
+
+82
+00:11:50,876 --> 00:11:55,005
+<i>Dar traiectoria primului glonț</i>
+<i>îmi e întipărită pe retină.</i>
+
+83
+00:11:55,423 --> 00:11:58,968
+<i>Al doilea foc va fi și mai precis.</i>
+
+84
+00:12:10,646 --> 00:12:13,190
+Dacă lăsai mașina și fugeai,
+
+85
+00:12:13,274 --> 00:12:15,985
+poate vedeai trasa predictivă
+la timp ca să te ferești.
+
+86
+00:12:20,739 --> 00:12:22,491
+FELICITĂRI!
+SINON ÎNVINGE!
+
+87
+00:12:32,543 --> 00:12:34,962
+SECUNDE RĂMASE: 57
+AUTOSTRADA INTERCONTINENTALĂ
+
+88
+00:12:35,546 --> 00:12:36,464
+{\an8}SECUNDE RĂMASE: 54
+
+89
+00:12:36,547 --> 00:12:37,465
+{\an8}SECUNDE RĂMASE: 53
+
+90
+00:12:37,548 --> 00:12:38,466
+{\an8}SECUNDE RĂMASE: 52
+
+91
+00:12:42,595 --> 00:12:46,515
+CÂMPUL DE LUPTĂ
+AL RUNDEI PRELIMINARE FINALE
+
+92
+00:13:09,872 --> 00:13:13,918
+<i>Se va apropia de mine din umbră.</i>
+
+93
+00:13:14,502 --> 00:13:18,923
+<i>Singura mea șansă va fi primul foc,</i>
+<i>înainte să mă localizeze.</i>
+
+94
+00:13:21,091 --> 00:13:23,177
+<i>O să-l nimeresc. Fără greș!</i>
+
+95
+00:13:28,724 --> 00:13:32,686
+<i>Oare de ce vreau așa de tare să-l înving?</i>
+
+96
+00:13:34,772 --> 00:13:37,316
+<i>Pentru că îmi amintește de mine?</i>
+
+97
+00:13:46,951 --> 00:13:50,204
+<i>Crede că se poate feri de gloanțele mele</i>
+<i>oricând dorește?</i>
+
+98
+00:14:06,720 --> 00:14:08,639
+<i>Nu vrea să se ferească?</i>
+
+99
+00:14:15,354 --> 00:14:16,397
+Nu...
+
+100
+00:14:18,691 --> 00:14:21,235
+Nu te juca cu mine!
+
+101
+00:15:15,080 --> 00:15:16,290
+Spune-mi de ce!
+
+102
+00:15:16,540 --> 00:15:19,376
+Meciul împotriva mea
+e atât de neînsemnat pentru tine?
+
+103
+00:15:20,711 --> 00:15:24,381
+Scopul meu e să particip
+la finala de mâine, atât.
+
+104
+00:15:25,549 --> 00:15:27,384
+Nu am niciun motiv să mai lupt.
+
+105
+00:15:27,676 --> 00:15:30,346
+Atunci, ar trebui să iei arma aia
+și să te împuști!
+
+106
+00:15:30,429 --> 00:15:31,847
+Sau ar fi o risipă de muniție?
+
+107
+00:15:32,306 --> 00:15:37,311
+Sau credeai că voi fi satisfăcută
+dacă te lași împușcat intenționat?
+
+108
+00:15:37,937 --> 00:15:41,357
+Sigur, e doar un joc
+în realitatea virtuală, e doar un meci.
+
+109
+00:15:41,815 --> 00:15:44,109
+Ai tot dreptul să îl vezi așa!
+
+110
+00:15:44,193 --> 00:15:48,989
+Dar nu îndrăzni să-mi bagi mie pe gât
+lucrurile astea!
+
+111
+00:15:49,782 --> 00:15:53,827
+Dar dacă ne întâlnim în finală,
+doar pentru că sunt preliminare,
+
+112
+00:15:54,328 --> 00:15:55,788
+nu înseamnă că am să mă abțin.
+
+113
+00:15:56,080 --> 00:15:58,832
+Da, sigur.
+
+114
+00:15:58,916 --> 00:16:01,627
+Desigur, dacă ne întâlnim,
+hai să dăm totul!
+
+115
+00:16:08,634 --> 00:16:11,845
+Îmi pare rău. M-am înșelat.
+
+116
+00:16:12,513 --> 00:16:15,474
+E doar un joc. E doar un meci.
+
+117
+00:16:15,766 --> 00:16:19,269
+Dar exact de asta trebuie să dai totul.
+
+118
+00:16:20,062 --> 00:16:23,816
+Altfel, nu ai niciun rost sau drept
+să trăiești în lumea asta.
+
+119
+00:16:25,275 --> 00:16:27,820
+Trebuia să știu asta.
+
+120
+00:16:30,906 --> 00:16:34,118
+Sinon, îmi oferi șansa să mă revanșez?
+
+121
+00:16:34,284 --> 00:16:36,370
+Împușcă-mă acum!
+
+122
+00:16:37,287 --> 00:16:39,415
+Acum? Dar asta e...
+
+123
+00:16:52,469 --> 00:16:55,264
+Ți-a mai rămas muniție, nu?
+
+124
+00:16:55,597 --> 00:16:57,558
+Da, doar un glonț.
+
+125
+00:16:57,850 --> 00:16:59,893
+Atunci, hai să ne duelăm!
+
+126
+00:17:00,561 --> 00:17:01,770
+Să vedem...
+
+127
+00:17:02,271 --> 00:17:03,605
+De la zece metri distanță,
+
+128
+00:17:03,939 --> 00:17:07,192
+tu stai cu pușca pregătită, eu, cu sabia.
+
+129
+00:17:07,276 --> 00:17:10,821
+Am să arunc în sus glonțul ăsta
+și, când atinge pământul, începem.
+
+130
+00:17:10,904 --> 00:17:12,114
+Ce zici?
+
+131
+00:17:12,990 --> 00:17:19,455
+Dacă suntem doar la zece metri,
+trasa predictivă nu ne va ajuta,
+
+132
+00:17:19,538 --> 00:17:22,332
+iar glonțul tras de mine te va lovi sigur.
+
+133
+00:17:22,416 --> 00:17:24,710
+Nu pot rata de la distanța asta.
+
+134
+00:17:25,544 --> 00:17:27,296
+Nu vom ști până nu încercăm.
+
+135
+00:17:28,839 --> 00:17:31,592
+<i>Stai, el are cumva un plan?</i>
+
+136
+00:17:32,301 --> 00:17:37,139
+<i>Dacă da, atunci ar trebui să-i văd planul.</i>
+
+137
+00:17:37,222 --> 00:17:38,265
+<i>Orice ar fi!</i>
+
+138
+00:17:39,433 --> 00:17:40,267
+Bine.
+
+139
+00:17:41,101 --> 00:17:43,187
+Am să te omor așa.
+
+140
+00:18:07,711 --> 00:18:10,881
+<i>Știam eu! Are un as în mânecă.</i>
+
+141
+00:18:15,469 --> 00:18:17,179
+Bine, începem!
+
+142
+00:18:58,178 --> 00:19:00,931
+<i>Nu se poate. E imposibil!</i>
+
+143
+00:19:15,988 --> 00:19:18,198
+Am țintit piciorul tău stâng.
+
+144
+00:19:18,782 --> 00:19:22,119
+Cum ai putut anticipa unde trag?
+
+145
+00:19:22,202 --> 00:19:25,664
+Ți-am văzut ochiul prin lentila lunetei.
+
+146
+00:19:27,082 --> 00:19:29,918
+<i>Chiar a ghicit traiectoria din ochi?</i>
+
+147
+00:19:30,961 --> 00:19:32,379
+<i>E așa de puternic!</i>
+
+148
+00:19:32,629 --> 00:19:36,592
+<i>Puterea lui e mult peste nivelul</i>
+<i>unui joc în realitatea virtuală.</i>
+
+149
+00:19:37,384 --> 00:19:41,972
+Dacă ești așa de puternic, de ce te temi?
+
+150
+00:19:43,807 --> 00:19:46,935
+Asta nu e putere, e doar experiență.
+
+151
+00:19:47,394 --> 00:19:49,354
+Nu se poate. Minți!
+
+152
+00:19:49,688 --> 00:19:53,233
+Nu poți tăia în două un glonț de Hécate
+doar cu tehnică.
+
+153
+00:19:53,734 --> 00:19:55,360
+Știi asta la fel de bine ca mine!
+
+154
+00:19:55,444 --> 00:19:58,655
+Ce trebuie să faci
+ca să câștigi o asemenea abilitate?
+
+155
+00:19:58,739 --> 00:20:02,701
+Asta vreau să aflu.
+
+156
+00:20:03,285 --> 00:20:04,411
+Dacă...
+
+157
+00:20:05,120 --> 00:20:06,788
+Dacă un glonț din arma aia
+
+158
+00:20:07,331 --> 00:20:10,876
+poate ucide un jucător din lumea reală.
+
+159
+00:20:11,460 --> 00:20:13,837
+Și, dacă nu-l ucizi tu,
+
+160
+00:20:13,921 --> 00:20:17,007
+vei fi ucisă tu sau va fi ucis
+cineva important pentru tine.
+
+161
+00:20:17,507 --> 00:20:21,303
+Dacă ar fi așa,
+atunci mai poți apăsa pe trăgaci?
+
+162
+00:20:23,472 --> 00:20:25,682
+<i>El știe?</i>
+
+163
+00:20:25,766 --> 00:20:28,727
+<i>Despre trecutul meu, despre incident?</i>
+
+164
+00:20:29,144 --> 00:20:33,232
+<i>Nu, nu e asta. E posibil ca el...</i>
+
+165
+00:20:36,818 --> 00:20:38,779
+Nu mai pot să fac asta.
+
+166
+00:20:41,073 --> 00:20:43,408
+Vezi tu, nu sunt deloc puternic.
+
+167
+00:20:44,034 --> 00:20:46,119
+Nu cunosc numele reale ale celor doi,
+
+168
+00:20:46,286 --> 00:20:49,790
+nu, trei oameni pe care i-am ucis atunci.
+
+169
+00:20:50,499 --> 00:20:53,627
+Tot ce am putut să fac
+a fost să închid ochii,
+
+170
+00:20:54,086 --> 00:20:56,588
+să-mi acopăr urechile și să uit totul.
+
+171
+00:21:08,016 --> 00:21:08,850
+Bine.
+
+172
+00:21:09,559 --> 00:21:13,021
+Acum suntem de acord
+că am câștigat înfruntarea?
+
+173
+00:21:13,313 --> 00:21:15,190
+Păi...
+
+174
+00:21:15,607 --> 00:21:20,404
+Atunci, vrei să te predai?
+Nu-mi place să omor fete.
+
+175
+00:21:27,744 --> 00:21:30,038
+Data viitoare, n-am să mai pierd!
+
+176
+00:21:30,414 --> 00:21:34,584
+În finala de mâine ai grijă
+să supraviețuiești până ajungi la mine!
+
+177
+00:21:35,711 --> 00:21:36,545
+Mă predau!
+
+178
+00:21:38,588 --> 00:21:41,550
+TE PREDAI?
+
+179
+00:21:42,050 --> 00:21:44,052
+{\an8}CÂȘTIGĂTORUL GRUPEI F
+
+180
+00:23:36,289 --> 00:23:38,542
+DATA VIITOARE: „AMINTIRI PURPURII.”
+
+181
+00:23:38,625 --> 00:23:40,252
+Subtitrarea: Vlad Dumitrescu
+

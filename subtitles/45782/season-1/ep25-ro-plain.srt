@@ -1,0 +1,930 @@
+1
+00:00:16,099 --> 00:00:17,142
+Asuna...
+
+2
+00:00:58,808 --> 00:01:00,935
+Ai întârziat, Kirito.
+
+3
+00:01:02,729 --> 00:01:03,855
+Tu...
+
+4
+00:01:04,064 --> 00:01:07,317
+Dacă aș fi răcit?
+
+5
+00:01:08,902 --> 00:01:10,528
+Sugou?
+
+6
+00:01:10,779 --> 00:01:16,367
+Ai făcut un lucru oribil, Kirito.
+Încă simt durerea.
+
+7
+00:01:16,451 --> 00:01:19,162
+Sugou, ești terminat.
+
+8
+00:01:19,454 --> 00:01:21,498
+Predă-te și lasă-te judecat!
+
+9
+00:01:21,581 --> 00:01:23,374
+Ce e terminat?
+
+10
+00:01:23,958 --> 00:01:26,920
+Sunt o mulțime de companii care mă vor.
+
+11
+00:01:27,003 --> 00:01:29,297
+Da, după ce cercetările mele vor fi gata,
+
+12
+00:01:29,380 --> 00:01:33,510
+pot deveni un adevărat rege,
+dumnezeul acestei lumi.
+
+13
+00:01:34,135 --> 00:01:35,220
+Tu...
+
+14
+00:01:35,887 --> 00:01:40,266
+Dar mai întâi am să te ucid, Kirito.
+
+15
+00:01:44,938 --> 00:01:46,439
+Hei, ridică-te!
+
+16
+00:01:47,315 --> 00:01:48,608
+Ridică-te!
+
+17
+00:01:55,615 --> 00:02:01,037
+Un gunoi ca tine îndrăznește
+să îmi stea în cale!
+
+18
+00:02:02,205 --> 00:02:05,375
+Firește, pedeapsa pentru asta e moartea.
+
+19
+00:02:05,583 --> 00:02:07,877
+Doar moartea e un rezultat acceptabil!
+
+20
+00:02:15,218 --> 00:02:20,640
+Ce? Vederea în ochiul meu drept
+e neclară, așa că am ratat.
+
+21
+00:02:26,229 --> 00:02:29,274
+Gunoiule, un prăpădit ca tine...
+
+22
+00:02:29,607 --> 00:02:34,195
+un prăpădit ca tine
+nu are niciun fel de putere!
+
+23
+00:02:36,531 --> 00:02:39,993
+<i>Sugou, tu nu ești diferit.</i>
+
+24
+00:02:41,161 --> 00:02:43,454
+Mori, gunoiule!
+
+25
+00:02:54,048 --> 00:02:55,842
+O armă slabă.
+
+26
+00:02:56,718 --> 00:02:59,220
+E ușoară și scurtă.
+
+27
+00:03:00,096 --> 00:03:03,057
+Dar e mai mult decât suficientă
+ca să te omor!
+
+28
+00:04:10,541 --> 00:04:12,794
+<i>Du-te, ea te așteaptă.</i>
+
+29
+00:04:39,821 --> 00:04:41,197
+Asuna.
+
+30
+00:04:43,116 --> 00:04:44,701
+Kirito.
+
+31
+00:04:58,381 --> 00:05:00,508
+Da. Ultima...
+
+32
+00:05:01,301 --> 00:05:05,305
+Ultima bătălie adevărată
+tocmai s-a încheiat.
+
+33
+00:05:06,472 --> 00:05:07,890
+S-a terminat.
+
+34
+00:05:10,476 --> 00:05:14,939
+Îmi pare rău. Încă nu aud bine.
+
+35
+00:05:15,773 --> 00:05:19,485
+Dar înțeleg ce spui, Kirito.
+
+36
+00:05:20,320 --> 00:05:21,988
+S-a terminat, nu-i așa?
+
+37
+00:05:23,656 --> 00:05:27,535
+În sfârșit...
+În sfârșit, te-am putut întâlni.
+
+38
+00:05:32,498 --> 00:05:36,335
+Bună! Numele meu e Asuna Yuki.
+
+39
+00:05:37,003 --> 00:05:38,755
+M-am întors, Kirito.
+
+40
+00:05:42,216 --> 00:05:44,302
+Eu sunt Kazuto Kirigaya.
+
+41
+00:05:45,386 --> 00:05:46,554
+Bine ai revenit, Asuna!
+
+42
+00:07:52,972 --> 00:07:56,893
+SĂMÂNȚA LUMII
+
+43
+00:07:57,727 --> 00:07:59,979
+{\an8}VINERI, 16 MAI 2025
+
+44
+00:08:00,062 --> 00:08:02,440
+{\an8}Deci sintaxa acestei fraze...
+
+45
+00:08:03,941 --> 00:08:06,027
+Asta e tot pe ziua de azi.
+
+46
+00:08:06,444 --> 00:08:12,450
+Vă voi trimite temele 25 și 26. Nu uitați
+să le trimiteți până săptămâna viitoare!
+
+47
+00:08:33,012 --> 00:08:34,764
+Scuze că am întârziat, Asuna.
+
+48
+00:08:37,225 --> 00:08:39,894
+Sunt obosit și mi-e foame.
+
+49
+00:08:40,436 --> 00:08:43,147
+Parcă ești un bătrân, Kirito.
+
+50
+00:08:43,231 --> 00:08:47,693
+Am senzația că, în ultima lună,
+am îmbătrânit cu cinci ani.
+
+51
+00:08:48,110 --> 00:08:51,948
+Și nu mă cheamă Kirito, ci Kazuto.
+
+52
+00:08:52,031 --> 00:08:55,326
+E nepoliticos să deconspiri numele
+personajelor aici.
+
+53
+00:08:55,409 --> 00:08:57,537
+Corect. Mi-a scăpat.
+
+54
+00:08:57,620 --> 00:09:01,082
+Dar cum rămâne cu mine?
+Toată lumea va ști!
+
+55
+00:09:01,165 --> 00:09:04,418
+Pentru că ți-ai folosit numele real
+ca nume al personajului.
+
+56
+00:09:04,585 --> 00:09:09,715
+Toți cei din școala asta
+au fost victime ale incidentului <i>SAO,</i>
+
+57
+00:09:09,799 --> 00:09:11,759
+deci pariez că și eu am fost deconspirat.
+
+58
+00:09:14,679 --> 00:09:15,721
+Asuna,
+
+59
+00:09:16,138 --> 00:09:18,015
+cum te simți fizic?
+
+60
+00:09:18,099 --> 00:09:20,268
+Ești încă în recuperare, nu?
+
+61
+00:09:20,351 --> 00:09:23,896
+Da, în sfârșit, pot merge fără cârje.
+
+62
+00:09:24,146 --> 00:09:26,941
+Dar mi-au spus să nu alerg încă.
+
+63
+00:09:27,149 --> 00:09:28,234
+Am înțeles.
+
+64
+00:09:29,443 --> 00:09:31,153
+Apropo, Kirito...
+
+65
+00:09:32,321 --> 00:09:36,284
+nu ți-ai dat seama că locul ăsta
+se vede foarte bine din cantină?
+
+66
+00:09:40,746 --> 00:09:42,456
+Serios,
+
+67
+00:09:43,082 --> 00:09:45,293
+greșeala asta te-a costat prânzul.
+
+68
+00:09:45,376 --> 00:09:47,086
+Îmi pare rău!
+
+69
+00:09:58,514 --> 00:10:00,766
+Apropo, tatăl tău e bine?
+
+70
+00:10:00,850 --> 00:10:04,478
+Da, dar o vreme a fost foarte deprimat.
+
+71
+00:10:04,562 --> 00:10:07,356
+Și-a dat demisia și e aproape pensionat.
+
+72
+00:10:07,523 --> 00:10:10,276
+Cred că vrea să renunțe
+la sarcinile rămase.
+
+73
+00:10:10,818 --> 00:10:14,196
+Sunt sigură că, în curând, își va găsi
+un hobby și se va înveseli.
+
+74
+00:10:14,572 --> 00:10:15,865
+Înțeleg.
+
+75
+00:10:18,367 --> 00:10:22,955
+<i>În acea zi cu ninsoare, Sugou</i>
+<i>a fost arestat în parcarea spitalului.</i>
+
+76
+00:10:24,832 --> 00:10:27,293
+<i>După arestare, a negat totul,</i>
+
+77
+00:10:27,376 --> 00:10:31,005
+<i>încercând să arunce toată vina</i>
+<i>pe Akihiko Kayaba.</i>
+
+78
+00:10:31,297 --> 00:10:35,051
+<i>Dar când unul din echipa lui</i>
+<i>a fost adus la interogatoriu,</i>
+
+79
+00:10:35,134 --> 00:10:37,219
+<i>a recunoscut rapid totul.</i>
+
+80
+00:10:38,179 --> 00:10:41,599
+<i>Din fericire, cei 300 de jucători</i>
+<i>care nu au scăpat din </i>SAO
+
+81
+00:10:41,682 --> 00:10:44,435
+<i>nu își amintesc experimentele.</i>
+
+82
+00:10:44,852 --> 00:10:48,022
+<i>Niciunul nu a avut probleme</i>
+<i>neurologice sau psihiatrice.</i>
+
+83
+00:10:48,105 --> 00:10:50,900
+<i>Au spus că toți se pot întoarce</i>
+<i>la viața normală.</i>
+
+84
+00:10:51,776 --> 00:10:58,532
+<i>Totuși, genul MMO virtual</i>
+<i>a primit o lovitură fatală.</i>
+
+85
+00:11:00,618 --> 00:11:03,788
+<i>În final, RCT Progress a fost desființată.</i>
+
+86
+00:11:04,205 --> 00:11:06,832
+<i>Iar sediul RCT a suferit</i>
+<i>un regres important.</i>
+
+87
+00:11:07,875 --> 00:11:11,379
+<i>Desigur, </i>ALO<i> a fost forțat să se închidă.</i>
+
+88
+00:11:11,462 --> 00:11:16,050
+<i>Iar cele cinci sau șase</i>
+<i>titluri MMO virtuale de pe piață</i>
+
+89
+00:11:16,133 --> 00:11:18,886
+<i>se spunea că vor fi închise.</i>
+
+90
+00:11:20,930 --> 00:11:24,975
+Apropo, ce s-a întâmplat cu comandantul?
+
+91
+00:11:27,269 --> 00:11:29,730
+Kayaba a murit.
+
+92
+00:11:30,106 --> 00:11:32,775
+- Au spus că a fost sinucidere.
+- Sinucidere?
+
+93
+00:11:32,858 --> 00:11:35,361
+Când lumea <i>SAO</i> s-a prăbușit,
+
+94
+00:11:35,444 --> 00:11:38,531
+se pare că și-a scanat creierul
+la intensitate mare.
+
+95
+00:11:38,614 --> 00:11:43,160
+Asta înseamnă că și-a copiat
+conștiința pe internet?
+
+96
+00:11:43,661 --> 00:11:48,457
+Am auzit că șansele lui de reușită
+erau sub una la o mie, dar...
+
+97
+00:11:48,666 --> 00:11:52,878
+<i>Știu că în acea zi am vorbit</i>
+<i>cu conștiința lui.</i>
+
+98
+00:11:54,964 --> 00:11:59,009
+- Ce e asta?
+- Începutul unei lumi, „Sămânța”.
+
+99
+00:12:00,761 --> 00:12:03,264
+Când va încolți, vei înțelege ce e.
+
+100
+00:12:03,347 --> 00:12:08,227
+Ce vei face atunci depinde de tine.
+Poți s-o ștergi și să uiți.
+
+101
+00:12:08,519 --> 00:12:14,108
+Totuși, dacă mai simți ceva
+pentru lumea asta, în afară de ură...
+
+102
+00:12:15,693 --> 00:12:16,986
+Kirito?
+
+103
+00:12:17,236 --> 00:12:20,322
+Kirito... În legătură cu întâlnirea de azi
+cu ceilalți...
+
+104
+00:12:20,656 --> 00:12:23,492
+Scuze. Eram pierdut în gânduri.
+
+105
+00:12:23,576 --> 00:12:24,910
+Of, tu!
+
+106
+00:12:24,994 --> 00:12:27,455
+În joc sau aici, când te relaxezi,
+
+107
+00:12:27,538 --> 00:12:30,249
+ești un tip foarte calm
+și pierdut în gânduri.
+
+108
+00:12:39,467 --> 00:12:44,138
+Hai, Liz... Rika!
+Nu fi așa de gălăgioasă când bei!
+
+109
+00:12:44,513 --> 00:12:49,018
+Dar... uite cum Kirito e grămadă pe ea.
+
+110
+00:12:49,643 --> 00:12:52,646
+Nu ar trebui să se poarte așa la școală.
+
+111
+00:12:53,230 --> 00:12:55,900
+E de prost gust să-i spionezi.
+
+112
+00:12:57,860 --> 00:13:02,698
+Dacă știam, nu aș fi acceptat
+un armistițiu de o lună.
+
+113
+00:13:02,781 --> 00:13:04,867
+A fost ideea ta.
+
+114
+00:13:04,950 --> 00:13:08,871
+Să-i lași pe ăia doi să se bucure
+de idila lor timp de o lună.
+
+115
+00:13:08,954 --> 00:13:10,956
+Trebuia să te aștepți.
+
+116
+00:13:15,753 --> 00:13:18,422
+Mergi la întâlnire azi?
+
+117
+00:13:21,008 --> 00:13:22,426
+Desigur!
+
+118
+00:13:33,312 --> 00:13:37,107
+Sugu, l-ai cunoscut pe Agil?
+
+119
+00:13:37,191 --> 00:13:42,071
+Da, am fost la vânătoare de două ori
+în <i>ALO.</i> E foarte mare.
+
+120
+00:13:42,154 --> 00:13:45,324
+Ca să știi, e la fel de mare
+și în realitate.
+
+121
+00:13:45,407 --> 00:13:46,575
+Pregătește-te!
+
+122
+00:13:51,830 --> 00:13:53,249
+ÎNCHIS
+PETRECERE PRIVATĂ
+
+123
+00:13:59,171 --> 00:14:02,591
+Nu-mi spune că am întârziat!
+
+124
+00:14:03,676 --> 00:14:06,887
+Vedetele trebuie să vină
+întotdeauna ultimele.
+
+125
+00:14:06,971 --> 00:14:10,516
+Așa că ți-am spus să vii puțin mai târziu.
+
+126
+00:14:10,599 --> 00:14:12,351
+Hai, intrați!
+
+127
+00:14:13,644 --> 00:14:18,065
+Oameni buni, pregătiți-vă de urale! Acum!
+
+128
+00:14:18,440 --> 00:14:22,695
+Kirito, felicitări
+pentru că ai învins <i>SAO!</i>
+
+129
+00:14:23,779 --> 00:14:24,613
+FELICITĂRI!
+
+130
+00:14:25,948 --> 00:14:27,032
+Poftim!
+
+131
+00:14:27,116 --> 00:14:28,075
+Noroc!
+
+132
+00:14:28,492 --> 00:14:30,035
+Noroc!
+
+133
+00:14:36,917 --> 00:14:39,420
+Barman, whisky cu gheață.
+
+134
+00:14:45,593 --> 00:14:49,680
+- Ceai <i>oolong?</i>
+<i>-</i> Agil, dă-mi unul adevărat!
+
+135
+00:14:49,763 --> 00:14:54,059
+Ești sigur, Klein?
+Nu mergi la serviciu după asta?
+
+136
+00:14:56,186 --> 00:14:59,356
+Nu pot face ore suplimentare fără alcool.
+Și...
+
+137
+00:15:02,818 --> 00:15:05,154
+- Nu ne-am văzut de mult.
+- Thinker.
+
+138
+00:15:05,487 --> 00:15:09,116
+Apropo, am auzit
+că te-ai căsătorit cu Yulier.
+
+139
+00:15:09,366 --> 00:15:11,911
+Știu că e tardiv, dar felicitări!
+
+140
+00:15:12,578 --> 00:15:17,875
+Da, dar încă sunt foarte ocupat
+cu acomodarea la lumea reală.
+
+141
+00:15:18,125 --> 00:15:20,461
+În plus, afacerea mea a început să meargă.
+
+142
+00:15:20,836 --> 00:15:26,133
+Felicitări!
+Am citit noul număr al<i> MMO Today.</i>
+
+143
+00:15:26,216 --> 00:15:30,137
+Ce stânjenitor!
+Încă nu are prea mult conținut.
+
+144
+00:15:30,387 --> 00:15:33,098
+Și, cu starea actuală a jocurilor MMO,
+
+145
+00:15:33,182 --> 00:15:36,977
+ghidurile și știrile vor deveni în curând
+irelevante.
+
+146
+00:15:37,061 --> 00:15:41,106
+E ca haosul de la nașterea Universului.
+
+147
+00:15:41,523 --> 00:15:44,777
+Agil, ce se întâmplă cu <i>Sămânța?</i>
+
+148
+00:15:45,235 --> 00:15:46,654
+E extraordinar.
+
+149
+00:15:46,987 --> 00:15:51,784
+Sunt cam 50 de servere-oglindă
+și 100.000 de descărcări în clipa asta.
+
+150
+00:15:52,201 --> 00:15:55,663
+Și 300 de servere importante
+care îl rulează.
+
+151
+00:15:57,247 --> 00:15:58,999
+<i>După ce am salvat-o pe Asuna,</i>
+
+152
+00:15:59,083 --> 00:16:05,214
+<i>am dus </i>Sămânța Lumii<i> de la Kayaba</i>
+<i>la Agil și i-am cerut să o analizeze.</i>
+
+153
+00:16:06,382 --> 00:16:10,177
+<i>Am aflat că </i>Sămânța Lumii
+<i>e un pachet de programe</i>
+
+154
+00:16:10,260 --> 00:16:17,017
+<i>care rulează un MMO complet virtual</i>
+<i>numit </i>Sămânța,<i> creat de Kayaba.</i>
+
+155
+00:16:17,851 --> 00:16:21,689
+<i>În esență, orice persoană cu acces</i>
+<i>la un server destul de bun</i>
+
+156
+00:16:21,772 --> 00:16:26,860
+<i>poate să descarce </i>Sămânța
+<i>și să-și creeze propria lume online.</i>
+
+157
+00:16:27,778 --> 00:16:34,743
+<i>L-am rugat pe Agil să o încarce pe servere</i>
+<i>din toată lumea, ca să o folosească toți.</i>
+
+158
+00:16:36,578 --> 00:16:42,292
+<i>Asta a reînviat genul MMO,</i>
+<i>aflat pe cale de dispariție.</i>
+
+159
+00:16:42,835 --> 00:16:47,673
+<i>Informațiile </i>ALfheim Online
+<i>au fost transferate la o companie nouă</i>
+
+160
+00:16:47,756 --> 00:16:49,133
+<i>și încă rulează.</i>
+
+161
+00:16:49,883 --> 00:16:54,096
+<i>Dar </i>ALfheim <i>nu a fost</i>
+<i>singura lume născută.</i>
+
+162
+00:16:54,596 --> 00:16:59,435
+<i>Mai multe sute de firme mijlocii</i>
+<i>și chiar persoane private</i>
+
+163
+00:16:59,518 --> 00:17:02,604
+<i>au lansat propriile servere</i>
+<i>de jocuri virtuale.</i>
+
+164
+00:17:03,105 --> 00:17:05,858
+<i>În cele din urmă, toate s-au interconectat</i>
+
+165
+00:17:06,316 --> 00:17:11,113
+<i>și s-a ajuns în punctul</i>
+<i>în care un personaj creat într-un joc</i>
+
+166
+00:17:11,196 --> 00:17:13,365
+<i>poate fi transferat în altul.</i>
+
+167
+00:17:15,325 --> 00:17:18,579
+După petrecere,
+rămâne cum am stabilit, da?
+
+168
+00:17:18,871 --> 00:17:20,998
+Da, e la ora 23:00.
+
+169
+00:17:21,498 --> 00:17:23,292
+Ne întâlnim în orașul Yggdrasil.
+
+170
+00:17:32,843 --> 00:17:36,055
+{\an8}ALFHEIM, TERITORIUL <i>CAIT SITH</i>
+DEASUPRA CAPITALEI FREELIA
+
+171
+00:18:02,831 --> 00:18:03,999
+ATENȚIE
+LIMITĂ DE ALTITUDINE
+
+172
+00:18:20,891 --> 00:18:23,602
+Mă temeam că vei urca prea sus.
+
+173
+00:18:24,394 --> 00:18:26,855
+E aproape timpul,
+așa că am venit să te iau.
+
+174
+00:18:27,272 --> 00:18:29,233
+Mulțumesc.
+
+175
+00:18:32,778 --> 00:18:35,072
+Frate... Kirito.
+
+176
+00:18:35,614 --> 00:18:41,829
+<i>ALO</i> e rulat acum de o companie nouă
+și îți poți folosi personajul din <i>SAO.</i>
+
+177
+00:18:42,121 --> 00:18:46,250
+De ce nu ți-ai folosit vechiul personaj,
+ca alții?
+
+178
+00:18:49,128 --> 00:18:52,464
+Misiunea lui Kirito din acea lume
+s-a încheiat.
+
+179
+00:18:55,092 --> 00:18:56,218
+Înțeleg.
+
+180
+00:18:58,095 --> 00:19:01,390
+Deci eu am fost prima
+care l-a întâlnit pe <i>sprigganul </i>Kirito
+
+181
+00:19:01,473 --> 00:19:05,185
+și a mers cu el la Copacul Lumii.
+
+182
+00:19:08,647 --> 00:19:11,191
+Kirito, hai să dansăm!
+
+183
+00:19:11,942 --> 00:19:15,028
+E o tehnică avansată,
+pe care tocmai au creat-o.
+
+184
+00:19:15,112 --> 00:19:18,073
+Plutești, apoi te miști încet
+pe orizontal.
+
+185
+00:19:21,160 --> 00:19:23,453
+Asta e! Te descurci de minune!
+
+186
+00:20:23,680 --> 00:20:24,681
+Leafa...
+
+187
+00:20:28,143 --> 00:20:30,312
+Acum mă duc acasă.
+
+188
+00:20:30,812 --> 00:20:32,773
+De ce?
+
+189
+00:20:33,941 --> 00:20:34,816
+Fiindcă...
+
+190
+00:20:37,069 --> 00:20:41,531
+e prea departe unde tu...
+unde sunteți toți.
+
+191
+00:20:42,658 --> 00:20:44,826
+Nu pot merge așa de departe.
+
+192
+00:20:44,910 --> 00:20:46,203
+Sugu...
+
+193
+00:20:47,913 --> 00:20:51,541
+Nu e adevărat. Poți merge oriunde vrei.
+
+194
+00:21:14,564 --> 00:21:15,774
+Sosește.
+
+195
+00:21:22,364 --> 00:21:24,992
+Ce-i cu luna?
+
+196
+00:21:45,304 --> 00:21:48,223
+Nu se poate. Nu se poate. Ăla e...
+
+197
+00:21:54,104 --> 00:21:58,233
+Exact. Castelul Plutitor Aincrad.
+
+198
+00:21:59,443 --> 00:22:02,946
+Dar de ce? Ce caută aici?
+
+199
+00:22:04,156 --> 00:22:05,574
+Am să termin asta.
+
+200
+00:22:07,242 --> 00:22:12,289
+De data asta, voi învinge toate cele
+100 de niveluri și voi cuceri castelul.
+
+201
+00:22:13,749 --> 00:22:14,708
+Leafa...
+
+202
+00:22:15,500 --> 00:22:19,546
+parametrii mei au fost resetați,
+deci sunt mult mai slab acum.
+
+203
+00:22:20,339 --> 00:22:21,757
+Ai să mă ajuți, da?
+
+204
+00:22:26,219 --> 00:22:28,096
+Da, sigur.
+
+205
+00:22:28,430 --> 00:22:30,891
+Voi merge oriunde cu tine.
+
+206
+00:22:39,024 --> 00:22:41,860
+<i>Hei! Ai întârziat, Kirito!</i>
+
+207
+00:22:53,955 --> 00:22:57,292
+- Vă lăsăm în urmă.
+- Ne vedem acolo!
+
+208
+00:22:57,375 --> 00:22:58,919
+- Veniți!
+- Grăbiți-vă!
+
+209
+00:23:00,754 --> 00:23:03,799
+Să mergem, Kirito, Leafa.
+
+210
+00:23:10,222 --> 00:23:12,432
+Hai, tati, grăbește-te!
+
+211
+00:23:25,112 --> 00:23:26,947
+Bine, să mergem!
+
+212
+00:23:35,247 --> 00:23:37,249
+Subtitrarea: Vlad Dumitrescu
+

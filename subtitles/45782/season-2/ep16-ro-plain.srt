@@ -1,0 +1,992 @@
+1
+00:00:12,220 --> 00:00:13,763
+Yui, ce e?
+
+2
+00:00:15,223 --> 00:00:18,184
+E doar o bănuială a mea, dar...
+
+3
+00:00:20,603 --> 00:00:26,568
+<i>ALfheim Online</i>, comparat cu alte
+MMO-uri virtuale create cu Sămânța,
+
+4
+00:00:26,651 --> 00:00:28,945
+are o diferență majoră.
+
+5
+00:00:29,654 --> 00:00:33,241
+Aceasta e faptul că Sistemul Cardinal,
+care rulează acest joc,
+
+6
+00:00:33,324 --> 00:00:39,164
+nu e o versiune limitată,
+ci o copie a sistemului complet,
+
+7
+00:00:39,247 --> 00:00:41,207
+folosit în <i>Sword Art Online.</i>
+
+8
+00:00:41,291 --> 00:00:42,542
+Versiune completă?
+
+9
+00:00:43,585 --> 00:00:47,922
+Sistemul Cardinal original
+are un generator automat de misiuni.
+
+10
+00:00:48,631 --> 00:00:53,261
+<i>Adună legende și basme din toată lumea,</i>
+<i>de pe internet,</i>
+
+11
+00:00:53,344 --> 00:00:56,264
+<i>și folosește numele proprii</i>
+<i>și poveștile,</i>
+
+12
+00:00:56,347 --> 00:01:00,602
+<i>adaptându-le, ca să genereze</i>
+<i>o infinitate de misiuni.</i>
+
+13
+00:01:01,269 --> 00:01:05,607
+Atunci, și misiunea asta a fost generată
+de Cardinal?
+
+14
+00:01:05,815 --> 00:01:10,570
+Ținând cont de comportamentul acelui NPC,
+e foarte posibil.
+
+15
+00:01:10,904 --> 00:01:13,907
+Dacă e așa,
+în funcție de cum progresează povestea,
+
+16
+00:01:13,990 --> 00:01:17,118
+e posibil să fie nevoie
+să mergi până la capăt.
+
+17
+00:01:18,078 --> 00:01:20,705
+Conform datelor pe care le-am arhivat,
+
+18
+00:01:20,789 --> 00:01:24,459
+misiunea actuală,
+alături de mitologia Nordică
+
+19
+00:01:24,542 --> 00:01:28,713
+pe care e bazat <i>ALO</i>,
+include o așa-numită Luptă Finală.
+
+20
+00:01:30,173 --> 00:01:35,178
+Nu va ataca doar tribul Uriașii de Gheață
+din Jotunheim și Niflheim,
+
+21
+00:01:35,887 --> 00:01:40,600
+<i>dar chiar și mai de jos, dintr-un tărâm</i>
+<i>în flăcări, numit Muspelheim,</i>
+
+22
+00:01:40,683 --> 00:01:46,189
+<i>de unde va veni tribul Uriașii de Foc</i>
+<i>și va arde Copacul Lumii.</i>
+
+23
+00:01:46,981 --> 00:01:49,567
+Apusul zeilor, Ragnarok!
+
+24
+00:01:50,276 --> 00:01:53,113
+Imposibil!
+Nu se poate ca sistemul jocului
+
+25
+00:01:53,196 --> 00:01:56,699
+să-și distrugă complet propriile hărți.
+Nu poate...
+
+26
+00:01:58,535 --> 00:02:05,083
+Sistemul Cardinal original are autoritatea
+să distrugă complet hărțile lumilor sale.
+
+27
+00:02:05,333 --> 00:02:09,212
+Motivul este că ultima sarcină
+a vechiului Cardinal
+
+28
+00:02:09,295 --> 00:02:13,508
+<i>era să distrugă castelul plutitor,</i>
+<i>Aincrad.</i>
+
+29
+00:02:14,676 --> 00:02:15,885
+Nu se poate!
+
+30
+00:02:17,887 --> 00:02:20,014
+Magazinul meu!
+
+31
+00:02:21,558 --> 00:02:25,019
+Eu încă nu mi-am întâlnit
+sufletul-pereche.
+
+32
+00:02:25,270 --> 00:02:28,982
+Chiar dacă se va întâmpla acest Ragnarok,
+
+33
+00:02:29,065 --> 00:02:32,360
+nu va fi posibilă restaurarea serverului
+din datele de rezervă?
+
+34
+00:02:33,736 --> 00:02:37,532
+Dacă a fost folosită partea de salvare
+automată a sistemului Cardinal,
+
+35
+00:02:37,615 --> 00:02:41,744
+doar informațiile jucătorilor
+pot fi recuperate, dar fără terenuri.
+
+36
+00:02:44,747 --> 00:02:46,040
+Am găsit!
+
+37
+00:02:48,960 --> 00:02:51,504
+- Nu merge.
+- Ce glumă e asta?
+
+38
+00:02:52,088 --> 00:02:57,343
+Voiam să-l sun pe administrator
+și să-l întreb dacă știe de asta,
+
+39
+00:02:58,219 --> 00:03:00,680
+dar departamentul de suport tehnic
+e închis acum.
+
+40
+00:03:01,389 --> 00:03:04,434
+E duminică dimineața la sfârșitul anului.
+
+41
+00:03:04,517 --> 00:03:05,602
+Frate!
+
+42
+00:03:06,477 --> 00:03:07,937
+Timpul...
+
+43
+00:03:08,771 --> 00:03:09,856
+Da.
+
+44
+00:03:10,815 --> 00:03:13,026
+Să ne grăbim spre nivelul cel mai de jos!
+
+45
+00:03:13,109 --> 00:03:14,485
+Da!
+
+46
+00:04:45,076 --> 00:04:48,997
+REGELE URIAȘILOR
+
+47
+00:05:08,975 --> 00:05:09,809
+La dracu'!
+
+48
+00:05:19,694 --> 00:05:20,778
+<i>Arată rău, frate!</i>
+
+49
+00:05:21,362 --> 00:05:23,990
+Cel auriu are o rezistență incredibilă.
+
+50
+00:05:24,073 --> 00:05:24,907
+Da.
+
+51
+00:05:25,158 --> 00:05:29,662
+La naiba! Măcar de am fi avut un vrăjitor
+care să facă o vrajă de atac.
+
+52
+00:05:30,788 --> 00:05:32,373
+Tu vorbești?
+
+53
+00:05:33,041 --> 00:05:34,876
+Asta l-ar face pe cel negru,
+
+54
+00:05:34,959 --> 00:05:37,962
+cu rezistența mare la magie,
+să treacă la atac.
+
+55
+00:05:38,212 --> 00:05:39,797
+Poate fi mai greu?
+
+56
+00:05:43,051 --> 00:05:44,886
+Atac cu undă de șoc în două secunde!
+
+57
+00:05:45,511 --> 00:05:46,846
+Unu. Zero.
+
+58
+00:06:12,914 --> 00:06:13,748
+Kirito!
+
+59
+00:06:14,540 --> 00:06:17,460
+În ritmul ăsta, magia mea
+se va epuiza în 150 de secunde!
+
+60
+00:06:18,211 --> 00:06:21,672
+- Bine.
+- Frate, medalionul!
+
+61
+00:06:22,298 --> 00:06:24,383
+E deja 70% negru.
+
+62
+00:06:24,467 --> 00:06:26,969
+Nu avem timp să reîncepem
+de la ultima salvare.
+
+63
+00:06:27,053 --> 00:06:29,055
+Am înțeles.
+
+64
+00:06:30,098 --> 00:06:33,684
+Prieteni! Acum, că suntem aici,
+putem face un singur lucru!
+
+65
+00:06:34,102 --> 00:06:37,396
+Ne va lăsa descoperiți, dar, dacă
+folosim abilități de sabie cu magie,
+
+66
+00:06:37,480 --> 00:06:40,274
+am putea să-l distrugem pe cel auriu.
+
+67
+00:06:42,193 --> 00:06:44,987
+O facem sau murim!
+Trebuie să-l eliminăm pe cel auriu
+
+68
+00:06:45,071 --> 00:06:46,739
+cu un atac concentrat cu sabia.
+
+69
+00:06:46,823 --> 00:06:50,243
+Da! Așteptam să spui asta,
+Kiri, moșule!
+
+70
+00:06:57,458 --> 00:06:59,752
+Silica, la semnalul meu,
+fă vrajă cu bule!
+
+71
+00:06:59,877 --> 00:07:00,878
+Da!
+
+72
+00:07:01,838 --> 00:07:03,339
+Doi, unu...
+
+73
+00:07:03,756 --> 00:07:05,967
+- Acum!
+- Pina! Respirație cu bule!
+
+74
+00:07:14,725 --> 00:07:15,726
+Acum!
+
+75
+00:08:00,062 --> 00:08:01,063
+Kirito!
+
+76
+00:08:02,565 --> 00:08:03,858
+Ai înțepenit?
+
+77
+00:08:07,236 --> 00:08:08,654
+Asta e!
+
+78
+00:09:57,972 --> 00:10:00,182
+Așa, găgăuță...
+
+79
+00:10:00,266 --> 00:10:02,393
+În genunchi, acum!
+
+80
+00:10:12,445 --> 00:10:14,071
+FELICITĂRI!!
+
+81
+00:10:15,197 --> 00:10:16,073
+Da!
+
+82
+00:10:18,618 --> 00:10:21,412
+Totuși, ce a fost aia de adineauri?
+
+83
+00:10:21,495 --> 00:10:22,913
+Trebuie să o spun?
+
+84
+00:10:22,997 --> 00:10:24,290
+Desigur!
+
+85
+00:10:24,373 --> 00:10:26,542
+N-am mai văzut așa ceva.
+
+86
+00:10:26,626 --> 00:10:30,296
+E o abilitate din afara sistemului.
+Conectarea abilităților.
+
+87
+00:10:30,379 --> 00:10:32,214
+Conectarea abilităților?
+
+88
+00:10:32,298 --> 00:10:36,969
+Știi că <i>ALO </i>a introdus abilități de sabie
+în ultimul update?
+
+89
+00:10:37,803 --> 00:10:41,223
+<i>Dar abilități unice precum mânuirea</i>
+<i>a două săbii sau Sabia Divină</i>
+
+90
+00:10:41,307 --> 00:10:42,808
+<i>nu au fost implementate.</i>
+
+91
+00:10:43,768 --> 00:10:46,854
+Da, dar adineauri l-ai spintecat
+cu ambele mâini.
+
+92
+00:10:46,937 --> 00:10:49,774
+Asta era mânuirea a două săbii.
+
+93
+00:10:50,399 --> 00:10:54,403
+<i>Mi-am activat abilitatea sabiei</i>
+<i>alternativ, la fiecare mână.</i>
+
+94
+00:10:54,904 --> 00:10:59,241
+<i>Dar pot face asta fără nicio întârziere</i>
+<i>doar de trei sau patru ori, dacă am noroc.</i>
+
+95
+00:11:02,328 --> 00:11:05,498
+Tocmai am avut un deja-vu.
+
+96
+00:11:06,666 --> 00:11:09,418
+Totuși, ce a fost aia adineauri?
+
+97
+00:11:10,920 --> 00:11:12,421
+Trebuie să o spun?
+
+98
+00:11:13,255 --> 00:11:16,133
+Desigur!
+Nu am mai văzut așa ceva.
+
+99
+00:11:18,260 --> 00:11:21,722
+O abilitate bonus.
+Mânuirea a două săbii.
+
+100
+00:11:25,017 --> 00:11:26,185
+E doar imaginația ta.
+
+101
+00:11:26,811 --> 00:11:29,897
+Hai, nu avem timp să stăm la discuții!
+
+102
+00:11:29,980 --> 00:11:32,441
+Leafa, cam cât timp mai avem?
+
+103
+00:11:32,525 --> 00:11:33,359
+Da...
+
+104
+00:11:34,151 --> 00:11:37,571
+În ritmul actual, am mai avea cam o oră.
+
+105
+00:11:37,822 --> 00:11:39,031
+Înțeleg!
+
+106
+00:11:39,532 --> 00:11:43,285
+Yui, donjonul ăsta e făcut
+din patru niveluri?
+
+107
+00:11:43,369 --> 00:11:44,286
+Da.
+
+108
+00:11:44,537 --> 00:11:47,915
+<i>Suprafața celui de-al treilea nivel</i>
+<i>e cam 70% din nivelul doi.</i>
+
+109
+00:11:47,998 --> 00:11:50,501
+<i>Nivelul patru e doar camera bossului.</i>
+
+110
+00:11:51,168 --> 00:11:54,547
+Considerând că lupta cu ultimul boss
+va ține cam 30 de minute,
+
+111
+00:11:54,797 --> 00:11:57,633
+trebuie să ajungem la camera ultimul boss
+în 30 de minute.
+
+112
+00:11:57,716 --> 00:12:01,971
+În ritmul ăsta, „Regele uriașilor”
+sau cum l-o chema,
+
+113
+00:12:02,054 --> 00:12:04,390
+am putea să riscăm totul pe o carte.
+
+114
+00:12:10,020 --> 00:12:10,855
+Da!
+
+115
+00:12:10,938 --> 00:12:13,232
+Imediat ce sănătatea și magia tuturor
+e la maxim,
+
+116
+00:12:13,315 --> 00:12:15,443
+trecem repede de nivelul trei!
+
+117
+00:12:15,860 --> 00:12:17,361
+Da!
+
+118
+00:13:03,115 --> 00:13:05,618
+Bine. Mai trebuie să ne ocupăm
+doar de ultimul boss.
+
+119
+00:13:28,307 --> 00:13:29,391
+Vă rog...
+
+120
+00:13:29,642 --> 00:13:32,603
+Eliberați-mă de aici!
+
+121
+00:13:36,690 --> 00:13:37,566
+E o capcană.
+
+122
+00:13:37,650 --> 00:13:39,276
+- E o capcană.
+- E clar o capcană.
+
+123
+00:13:40,778 --> 00:13:45,241
+E o capcană? O capcană, cred?
+
+124
+00:13:45,991 --> 00:13:48,702
+- Ce crezi, Yui?
+- Ea e NPC.
+
+125
+00:13:48,786 --> 00:13:53,290
+La fel ca Urd, e conectată
+la modulul de limbaj.
+
+126
+00:13:53,666 --> 00:13:59,046
+Totuși, există o diferență.
+Persoana asta are o bară de sănătate.
+
+127
+00:13:59,338 --> 00:14:04,301
+Dacă are sănătate, asta înseamnă
+că ne așteaptă o luptă.
+
+128
+00:14:04,385 --> 00:14:05,261
+E o capcană.
+
+129
+00:14:05,344 --> 00:14:07,846
+- Da, e o capcană.
+- Aș spune că e o capcană.
+
+130
+00:14:08,264 --> 00:14:10,849
+Desigur, poate nu e o capcană,
+
+131
+00:14:10,933 --> 00:14:13,477
+dar nu ne permitem niciun ocol.
+
+132
+00:14:13,686 --> 00:14:17,398
+Trebuie să ajungem în camera lui Thrymr,
+chiar dacă doar cu o clipă mai devreme.
+
+133
+00:14:17,481 --> 00:14:21,443
+Da. Cred că da.
+
+134
+00:14:23,988 --> 00:14:26,240
+Vă rog, cineva!
+
+135
+00:14:26,740 --> 00:14:28,033
+Vă rog!
+
+136
+00:14:33,414 --> 00:14:34,790
+Trebuie să fie o capcană.
+
+137
+00:14:35,457 --> 00:14:37,334
+E o capcană. Sunt sigur.
+
+138
+00:14:38,127 --> 00:14:40,004
+Da, dar și dacă e o capcană...
+
+139
+00:14:40,546 --> 00:14:42,339
+Chiar dacă știu că e o capcană.
+
+140
+00:14:43,173 --> 00:14:44,717
+Chiar și așa, eu...
+
+141
+00:14:45,092 --> 00:14:48,053
+Nu pot să o las acolo!
+
+142
+00:14:48,429 --> 00:14:51,724
+Chiar dacă asta înseamnă
+eșuarea misiunii.
+
+143
+00:14:51,807 --> 00:14:53,642
+Chiar dacă Arun e distrus...
+
+144
+00:14:53,934 --> 00:14:57,396
+O voi salva în ciuda acestor lucruri.
+Așa sunt eu!
+
+145
+00:14:57,479 --> 00:15:00,107
+Asta înseamnă să fii samurai!
+
+146
+00:15:01,692 --> 00:15:03,903
+Acum am să te salvez!
+
+147
+00:15:11,493 --> 00:15:14,121
+Mulțumesc, spadasinule zână.
+
+148
+00:15:17,082 --> 00:15:19,919
+Poți sta în picioare? Nu ești rănită?
+
+149
+00:15:23,631 --> 00:15:26,300
+Nu, n-am nimic.
+
+150
+00:15:28,093 --> 00:15:29,595
+Sus!
+
+151
+00:15:29,887 --> 00:15:34,433
+E mult de mers până la ieșire,
+dar poți pleca singură, domniță?
+
+152
+00:15:36,852 --> 00:15:41,190
+Nu pot scăpa din castel așa.
+
+153
+00:15:41,523 --> 00:15:46,362
+Nu până nu recuperez comoara tribului meu,
+furată de Thrymr, Regele uriașilor.
+
+154
+00:15:46,695 --> 00:15:51,492
+Te rog, nu vrei să mă iei cu tine
+în camera lui Thrymr?
+
+155
+00:15:54,745 --> 00:15:57,122
+Începe să pară dubios. Nu crezi?
+
+156
+00:15:57,206 --> 00:16:00,626
+- Ai dreptate.
+- Kiri, moșule!
+
+157
+00:16:02,962 --> 00:16:06,173
+Doamne... Bine!
+
+158
+00:16:06,507 --> 00:16:09,510
+Acum nu putem decât să urmăm
+calea asta până la capăt.
+
+159
+00:16:09,593 --> 00:16:12,179
+Oricum, nu suntem 100% siguri
+că e o capcană.
+
+160
+00:16:16,433 --> 00:16:18,936
+Da! Te poți baza pe noi, domniță.
+
+161
+00:16:19,019 --> 00:16:21,480
+„O cunoștință întâmplătoare
+e o soartă împărțită.”
+
+162
+00:16:21,563 --> 00:16:23,691
+Hai să-l demolăm pe nemernicul ăla
+de Thrymr!
+
+163
+00:16:24,149 --> 00:16:26,694
+Mulțumesc mult, mare spadasin.
+
+164
+00:16:31,448 --> 00:16:34,118
+Nu spune proverbe ciudate
+în fața lui Yui!
+
+165
+00:16:35,244 --> 00:16:37,121
+UN NPC VREA SĂ INTRE ÎN ECHIPĂ.
+ACCEPȚI?
+
+166
+00:16:38,497 --> 00:16:40,332
+- Numele meu e Klein.
+- Freyja?
+
+167
+00:16:41,583 --> 00:16:45,462
+Magia ei e foarte ridicată. E mag?
+
+168
+00:16:50,134 --> 00:16:52,052
+Ținând cont de structura donjonului,
+
+169
+00:16:52,136 --> 00:16:55,723
+dacă vom coborî pe scara aia, probabil
+vom ajunge în camera ultimului boss.
+
+170
+00:16:56,098 --> 00:16:58,767
+Probabil e mult mai puternic
+decât cei anteriori,
+
+171
+00:16:58,851 --> 00:17:02,062
+dar, din momentul ăsta,
+singura noastră speranță e să dăm totul.
+
+172
+00:17:02,688 --> 00:17:06,316
+În prima fază, ne apărăm
+până îi învățăm stilul de atac.
+
+173
+00:17:06,400 --> 00:17:08,485
+Voi da ordinul să lansăm
+un contraatac.
+
+174
+00:17:09,236 --> 00:17:12,448
+Când bara de sănătate a bossului
+devine galbenă sau roșie,
+
+175
+00:17:12,531 --> 00:17:15,159
+tipul de atac ar trebui să se schimbe,
+deci aveți grijă.
+
+176
+00:17:16,076 --> 00:17:18,954
+Ultima luptă. Cu toată viteza înainte!
+
+177
+00:17:19,371 --> 00:17:20,748
+Da!
+
+178
+00:18:02,206 --> 00:18:05,876
+N-am mai auzit de o vrajă
+care îți crește sănătatea.
+
+179
+00:18:27,815 --> 00:18:30,400
+Câți Yuld valorează astea?
+
+180
+00:18:35,739 --> 00:18:38,075
+<i>Zboară gândăcei.</i>
+
+181
+00:18:41,537 --> 00:18:45,124
+<i>Aud zumzetul enervant al aripilor lor.</i>
+
+182
+00:18:47,292 --> 00:18:48,585
+<i>Să vedem!</i>
+
+183
+00:18:52,381 --> 00:18:54,800
+<i>Înainte să facă pagube,</i>
+
+184
+00:18:55,843 --> 00:18:59,847
+<i>n-ar fi mai bine să-i zdrobesc?</i>
+
+185
+00:19:28,125 --> 00:19:30,335
+Insecte înaripate din ALfheim,
+
+186
+00:19:30,419 --> 00:19:34,756
+ați fost seduși de Urd
+să coborâți până aici?
+
+187
+00:19:35,132 --> 00:19:38,010
+Ce ziceți, prăpădiți mititei ce sunteți?
+
+188
+00:19:38,093 --> 00:19:40,470
+Dacă îmi spuneți unde o pot găsi
+pe femeia aia,
+
+189
+00:19:40,554 --> 00:19:45,225
+vă dau tot aurul pe care îl puteți căra
+din camera asta. De acord?
+
+190
+00:19:46,226 --> 00:19:49,021
+„Un samurai râde în hohote
+chiar și când moare de foame!”
+
+191
+00:19:49,104 --> 00:19:53,734
+Crezi că aș accepta o ispită
+așa de ieftină ca asta?
+
+192
+00:20:02,659 --> 00:20:06,371
+Tu ești, Lady Freyja?
+
+193
+00:20:06,455 --> 00:20:08,832
+Dacă ai ieșit din cușca aia,
+
+194
+00:20:08,916 --> 00:20:13,045
+poate te-ai hotărât
+să devii mireasa mea?
+
+195
+00:20:13,921 --> 00:20:15,672
+A spus „mireasă”?
+
+196
+00:20:16,006 --> 00:20:17,507
+Da.
+
+197
+00:20:17,591 --> 00:20:21,929
+Acea domniță a venit în castelul ăsta
+ca să-mi devină soție.
+
+198
+00:20:22,012 --> 00:20:24,765
+Dar, în noaptea dinaintea banchetului,
+
+199
+00:20:24,848 --> 00:20:28,393
+a încercat să se strecoare
+în visteria mea,
+
+200
+00:20:28,477 --> 00:20:32,731
+așa că, drept pedeapsă,
+am închis-o într-o cușcă de gheață.
+
+201
+00:20:34,942 --> 00:20:36,318
+Frate!
+
+202
+00:20:36,401 --> 00:20:42,366
+Cred că am citit asta într-o carte.
+Thrymr și Freyja. Comoara furată.
+
+203
+00:20:42,449 --> 00:20:44,910
+Asta a fost... Cred...
+
+204
+00:20:45,244 --> 00:20:47,204
+Cui îi spui tu „viitoarea ta soție”?
+
+205
+00:20:47,788 --> 00:20:51,250
+Dacă tot s-a ajuns aici,
+eu și acești spadasini te vom învinge
+
+206
+00:20:51,333 --> 00:20:53,377
+și voi lua înapoi ce mi-ai furat!
+
+207
+00:20:54,795 --> 00:20:56,880
+Așa te vreau!
+
+208
+00:20:56,964 --> 00:21:00,884
+Exact ce așteptam de la Lady Freyja.
+Frumusețea și vitejia ei sunt renumite
+
+209
+00:21:00,968 --> 00:21:02,761
+până la capătul lumii.
+
+210
+00:21:02,844 --> 00:21:05,180
+Dar se spune așa:
+cu cât e mai nobilă floarea,
+
+211
+00:21:05,264 --> 00:21:08,392
+cu atât va fi mai îmbucurător să o rupi.
+
+212
+00:21:08,475 --> 00:21:11,270
+După ce voi stoarce viața
+din insectele astea micuțe,
+
+213
+00:21:11,353 --> 00:21:14,523
+voi avea grijă să te copleșesc
+cu mai multă afecțiune.
+
+214
+00:21:22,739 --> 00:21:25,617
+Ticălosule! Peste cadavrul meu!
+
+215
+00:21:25,701 --> 00:21:28,870
+Eu, Lord Klein, nu-ți voi permite
+să te atingi de Lady Freyja!
+
+216
+00:21:30,872 --> 00:21:34,751
+Aud zumzetul aripilor lor.
+
+217
+00:21:35,043 --> 00:21:36,003
+Ce spuneți?
+
+218
+00:21:36,086 --> 00:21:40,132
+Ca o sărbătorire anticipată
+a cuceririi Jotunheim de către mine,
+
+219
+00:21:40,215 --> 00:21:43,427
+am să încep distrugându-vă pe voi.
+
+220
+00:21:50,642 --> 00:21:51,643
+Vine!
+
+221
+00:21:51,852 --> 00:21:55,522
+Ascultați atent instrucțiunile lui Yui!
+În prima fază, doar feriți-vă!
+
+222
+00:23:35,080 --> 00:23:39,459
+DATA VIITOARE: „EXCALIBUR.”
+
+223
+00:23:39,543 --> 00:23:40,961
+Subtitrarea:<i> </i>Vlad Dumitrescu
+

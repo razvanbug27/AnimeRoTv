@@ -1,0 +1,1095 @@
+1
+00:00:40,582 --> 00:00:42,709
+Rezultat:
+Experiență 8120, <i>coli </i>1000, echipament 0
+
+2
+00:00:53,470 --> 00:00:57,348
+<i>Au trecut aproape doi ani</i>
+<i>de când a început acest joc mortal.</i>
+
+3
+00:00:58,391 --> 00:01:02,145
+<i>Încă lupt singur în zonele de conflict.</i>
+
+4
+00:01:05,732 --> 00:01:09,360
+<i>Akihiko Kayaba e undeva acolo</i>
+<i>și privește lumea asta.</i>
+
+5
+00:01:09,736 --> 00:01:12,280
+<i>Ce o simți acum?</i>
+
+6
+00:01:17,368 --> 00:01:18,661
+Cred că o să plec acasă.
+
+7
+00:01:30,465 --> 00:01:32,967
+17 OCTOMBRIE 2024
+NIVELUL 74: DONJON
+
+8
+00:03:03,016 --> 00:03:06,936
+DANSUL SĂBIILOR ÎN ALB ȘI NEGRU
+
+9
+00:03:21,451 --> 00:03:22,702
+Ăla e...
+
+10
+00:03:40,511 --> 00:03:42,096
+{\an8}NIVELUL 50: ALGADE
+
+11
+00:03:42,180 --> 00:03:44,015
+{\an8}Pe bune?
+
+12
+00:03:44,098 --> 00:03:45,016
+RAGUT DE IEPURE
+
+13
+00:03:45,099 --> 00:03:47,185
+E un obiect rar de clasa S!
+
+14
+00:03:47,727 --> 00:03:50,855
+Nu am mai văzut așa ceva până acum.
+
+15
+00:03:51,481 --> 00:03:52,857
+Kirito.
+
+16
+00:03:52,941 --> 00:03:55,318
+Nu ai deja destui bani?
+
+17
+00:03:55,401 --> 00:03:59,155
+Să-l cumpăr de la tine?
+Nu preferi să-l mănânci chiar tu?
+
+18
+00:03:59,239 --> 00:04:00,573
+Mi-ar plăcea să-l mănânc.
+
+19
+00:04:00,657 --> 00:04:03,243
+Probabil, nu voi mai găsi altul.
+
+20
+00:04:03,326 --> 00:04:04,160
+Atunci...
+
+21
+00:04:04,577 --> 00:04:08,081
+Dar cine are abilitățile de gătit
+așa de mari,
+
+22
+00:04:08,164 --> 00:04:10,458
+ca să prepare un asemenea lucru?
+
+23
+00:04:10,541 --> 00:04:13,628
+Așa e. Dacă am încerca, l-am arde.
+
+24
+00:04:16,756 --> 00:04:17,590
+Kirito.
+
+25
+00:04:23,805 --> 00:04:24,847
+Bucătar...
+
+26
+00:04:24,931 --> 00:04:26,474
+Poftim?
+
+27
+00:04:29,143 --> 00:04:33,731
+Bună! Ce neobișnuit să te văd
+într-o bombă ca asta, Asuna.
+
+28
+00:04:33,815 --> 00:04:36,526
+E aproape timpul pentru următorul raid,
+
+29
+00:04:36,609 --> 00:04:38,987
+așa că am venit să văd dacă ești viu.
+
+30
+00:04:39,070 --> 00:04:43,074
+Sunt în lista ta de prieteni.
+Puteai vedea acolo, nu?
+
+31
+00:04:43,157 --> 00:04:45,243
+Atâta timp cât ești viu, e suficient.
+
+32
+00:04:45,535 --> 00:04:48,496
+În fine, ce se întâmplă?
+Ziceai ceva de un bucătar?
+
+33
+00:04:48,579 --> 00:04:50,290
+Da.
+
+34
+00:04:50,373 --> 00:04:53,084
+Care e abilitatea ta la gătit?
+
+35
+00:04:54,669 --> 00:04:56,379
+E la maxim de săptămâna trecută.
+
+36
+00:04:56,462 --> 00:04:57,630
+Poftim?
+
+37
+00:04:57,714 --> 00:04:59,132
+Incredibil, nu?
+
+38
+00:04:59,215 --> 00:05:01,843
+Dacă ești așa bună,
+vreau să-ți cer o favoare.
+
+39
+00:05:07,807 --> 00:05:10,476
+E ragut de iepure!
+
+40
+00:05:10,560 --> 00:05:11,853
+Facem schimb.
+
+41
+00:05:11,936 --> 00:05:15,273
+Dacă îl gătești, te las să guști.
+
+42
+00:05:17,567 --> 00:05:19,652
+Ai să-mi dai jumătate!
+
+43
+00:05:21,779 --> 00:05:22,905
+Bine.
+
+44
+00:05:23,865 --> 00:05:24,907
+Bine!
+
+45
+00:05:28,036 --> 00:05:29,037
+Scuze.
+
+46
+00:05:29,120 --> 00:05:31,164
+Înseamnă că înțelegerea noastră a picat.
+
+47
+00:05:31,247 --> 00:05:35,043
+Suntem prieteni, da? Da?
+Lasă-mă măcar să-l gust.
+
+48
+00:05:35,126 --> 00:05:38,546
+O să-ți scriu un referat
+de 800 de cuvinte sau mai puține.
+
+49
+00:05:40,298 --> 00:05:42,842
+Fii serios!
+
+50
+00:05:44,010 --> 00:05:46,262
+Unde ar trebui să gătesc?
+
+51
+00:05:46,345 --> 00:05:48,264
+Păi...
+
+52
+00:05:48,347 --> 00:05:51,809
+Probabil nu ai vase de gătit bune
+acasă, nu?
+
+53
+00:05:53,352 --> 00:05:54,562
+Doar de data asta,
+
+54
+00:05:54,645 --> 00:05:58,816
+datorită ingredientului,
+nu m-ar deranja să folosim casa mea.
+
+55
+00:06:01,152 --> 00:06:04,322
+Asta e tot pentru azi.
+Mulțumesc pentru efort.
+
+56
+00:06:04,405 --> 00:06:09,118
+Lady Asuna, nu poți lăsa pe cineva
+așa dubios să te însoțească acasă.
+
+57
+00:06:11,370 --> 00:06:15,083
+Nu-i cunosc trecutul,
+dar abilitățile lui sunt reale.
+
+58
+00:06:15,166 --> 00:06:18,628
+Probabil e cu minimum zece niveluri
+peste tine, Kuradeel.
+
+59
+00:06:18,711 --> 00:06:21,422
+Spui că îi sunt inferior
+unui asemenea individ?
+
+60
+00:06:22,381 --> 00:06:23,549
+Am înțeles.
+
+61
+00:06:23,633 --> 00:06:25,093
+E un berișor.
+
+62
+00:06:26,719 --> 00:06:28,304
+Așa e.
+
+63
+00:06:28,763 --> 00:06:32,308
+Lady Asuna, lor nu le pasă decât de ei!
+
+64
+00:06:32,391 --> 00:06:35,269
+Nu va ieși nimic bun
+din tovărășia cu cineva ca el.
+
+65
+00:06:36,479 --> 00:06:37,730
+Ce se întâmplă?
+
+66
+00:06:37,814 --> 00:06:39,857
+E Fulgerul Asuna!
+
+67
+00:06:39,941 --> 00:06:41,692
+Ai dreptate, e foarte drăguță!
+
+68
+00:06:42,568 --> 00:06:45,321
+Du-te acasă.
+
+69
+00:06:45,404 --> 00:06:47,365
+E un ordin de la vicecomandantul tău.
+
+70
+00:06:50,326 --> 00:06:52,453
+Ești sigură de asta?
+
+71
+00:06:52,537 --> 00:06:53,412
+Sunt sigură!
+
+72
+00:06:59,293 --> 00:07:02,630
+{\an8}NIVELUL 61: SELMBURG
+
+73
+00:07:04,423 --> 00:07:08,636
+E uriaș și nu e aproape nimeni aici.
+E foarte liniștitor.
+
+74
+00:07:08,719 --> 00:07:11,431
+Atunci de ce nu te muți și tu aici?
+
+75
+00:07:11,973 --> 00:07:14,767
+Fiindcă nu am bani.
+
+76
+00:07:15,935 --> 00:07:17,270
+În fine...
+
+77
+00:07:17,645 --> 00:07:20,648
+ești sigură de tipul ăla?
+
+78
+00:07:21,065 --> 00:07:23,151
+Am spus că nu vreau unul,
+
+79
+00:07:23,234 --> 00:07:26,279
+dar noua politică e să asigurăm
+gardă personală conducerii.
+
+80
+00:07:27,905 --> 00:07:31,659
+Înainte, membrii ghildei
+erau invitați personal de comandant.
+
+81
+00:07:31,742 --> 00:07:33,744
+Eram doar o ghildă mică.
+
+82
+00:07:33,828 --> 00:07:36,831
+Dar am început să primim
+tot mai mulți oameni.
+
+83
+00:07:36,914 --> 00:07:39,459
+Când am devenit cea mai puternică ghildă,
+
+84
+00:07:39,542 --> 00:07:41,210
+lucrurile au devenit ciudate.
+
+85
+00:07:44,380 --> 00:07:47,592
+Nu e mare lucru, așa că nu-ți face griji.
+
+86
+00:07:48,759 --> 00:07:51,262
+Ar trebui să ne grăbim. Se întunecă.
+
+87
+00:07:51,345 --> 00:07:53,055
+Da.
+
+88
+00:07:56,642 --> 00:07:58,936
+Scuză-mă.
+
+89
+00:08:02,023 --> 00:08:04,609
+Cât au costat toate astea?
+
+90
+00:08:06,402 --> 00:08:09,697
+Camera și mobila au costat probabil
+patru milioane de <i>coli.</i>
+
+91
+00:08:10,281 --> 00:08:11,949
+Mă duc să mă schimb. Ia loc.
+
+92
+00:08:12,658 --> 00:08:14,243
+Bine.
+
+93
+00:08:19,207 --> 00:08:21,042
+Patru milioane de <i>coli.</i>
+
+94
+00:08:21,125 --> 00:08:23,294
+Patru <i>megacoli.</i>
+
+95
+00:08:23,961 --> 00:08:27,465
+Sunt sigur că am câștigat și eu atât,
+dar...
+
+96
+00:08:34,639 --> 00:08:36,807
+Cât ai de gând să rămâi îmbrăcat așa?
+
+97
+00:08:37,141 --> 00:08:39,060
+Da, sigur.
+
+98
+00:08:44,315 --> 00:08:47,276
+Deci ăsta e legendarul ingredient
+din clasa S?
+
+99
+00:08:47,360 --> 00:08:49,529
+Cum vrei să-l gătesc?
+
+100
+00:08:49,612 --> 00:08:51,989
+Las la alegerea bucătarului.
+
+101
+00:08:52,073 --> 00:08:53,866
+Să vedem...
+
+102
+00:08:53,950 --> 00:08:55,952
+Atunci hai să facem o tocăniță.
+
+103
+00:08:56,327 --> 00:08:57,161
+Ragut...
+
+104
+00:08:57,870 --> 00:09:00,831
+„Tocăniță”, cum se spune, în fond.
+
+105
+00:09:11,884 --> 00:09:15,888
+În mod normal ar fi mai mulți pași.
+
+106
+00:09:17,139 --> 00:09:21,394
+Dar gătitul în <i>SAO</i> e supersimplificat.
+E plictisitor.
+
+107
+00:09:24,146 --> 00:09:26,524
+Asta a fost cu tocănița.
+
+108
+00:09:27,650 --> 00:09:29,610
+Acum am să fac câteva garnituri.
+
+109
+00:09:56,429 --> 00:09:58,222
+Sunt aici de doi ani
+
+110
+00:09:58,306 --> 00:10:00,766
+și e prima dată când mănânc
+o mâncare de clasa S.
+
+111
+00:10:01,475 --> 00:10:04,562
+Mă bucur că am supraviețuit atât.
+
+112
+00:10:04,645 --> 00:10:06,063
+Da...
+
+113
+00:10:07,440 --> 00:10:08,816
+E ciudat.
+
+114
+00:10:08,899 --> 00:10:14,280
+Aproape am senzația că m-am născut
+și am crescut aici toată viața.
+
+115
+00:10:14,363 --> 00:10:15,740
+Asta e senzația mea.
+
+116
+00:10:16,741 --> 00:10:21,245
+În ultima vreme sunt zile
+când nici nu-mi amintesc lumea cealaltă.
+
+117
+00:10:22,163 --> 00:10:23,873
+Și nu numai mie mi se întâmplă.
+
+118
+00:10:23,956 --> 00:10:29,670
+Zilele astea, tot mai puțini oameni
+par disperați să scape din joc.
+
+119
+00:10:29,754 --> 00:10:35,259
+Acum nu mai sunt nici 500 de jucători
+care luptă, nu?
+
+120
+00:10:36,093 --> 00:10:40,222
+Toți s-au obișnuit cu lumea asta.
+
+121
+00:10:42,516 --> 00:10:44,644
+Dar eu vreau să mă întorc.
+
+122
+00:10:46,103 --> 00:10:49,523
+Până la urmă, sunt multe lucruri
+pe care n-am apucat să le fac acolo.
+
+123
+00:10:50,775 --> 00:10:51,901
+Da.
+
+124
+00:10:51,984 --> 00:10:57,198
+Trebuie să facem totul,
+sau nu vom mai putea da ochi cu negustorii
+
+125
+00:10:57,281 --> 00:10:59,450
+și ceilalți care ne-au sprijinit.
+
+126
+00:11:03,996 --> 00:11:05,498
+Oprește-te!
+
+127
+00:11:06,374 --> 00:11:07,500
+Ce e?
+
+128
+00:11:07,583 --> 00:11:11,712
+Mai mulți oameni cu aceeași expresie
+pe chip mi-au mai cerut mâna.
+
+129
+00:11:15,132 --> 00:11:18,386
+Din câte se pare,
+nu ești apropiat de alte fete, nu?
+
+130
+00:11:20,304 --> 00:11:22,848
+E în regulă. Joc pe cont propriu.
+
+131
+00:11:28,938 --> 00:11:31,732
+Nu vrei să intri într-o ghildă, Kirito?
+
+132
+00:11:33,359 --> 00:11:36,570
+Știu că beta testerii
+nu se integrează în grupuri.
+
+133
+00:11:36,654 --> 00:11:37,696
+Dar...
+
+134
+00:11:38,406 --> 00:11:40,533
+De când am ajuns la nivelul 70,
+
+135
+00:11:40,616 --> 00:11:44,954
+par să fie tot mai multe neregularități
+în algoritmii monștrilor.
+
+136
+00:11:48,541 --> 00:11:52,795
+Sunt lucruri neprevăzute la care
+un jucător singuratic nu poate face față.
+
+137
+00:11:52,878 --> 00:11:55,840
+Și nu poți întotdeauna
+să te teleportezi afară.
+
+138
+00:11:55,923 --> 00:11:58,426
+Îmi păstrez o marjă de siguranță
+sănătoasă.
+
+139
+00:11:59,593 --> 00:12:01,679
+Și, de cele mai multe ori, membrii echipei
+
+140
+00:12:01,762 --> 00:12:05,391
+mai mult mă încurcă decât să mă ajute.
+
+141
+00:12:05,474 --> 00:12:06,308
+Da?
+
+142
+00:12:09,061 --> 00:12:11,939
+Am înțeles. Tu ești excepția.
+
+143
+00:12:12,022 --> 00:12:12,857
+Da?
+
+144
+00:12:14,442 --> 00:12:17,111
+Atunci fă echipă cu mine.
+A trecut o veșnicie.
+
+145
+00:12:18,320 --> 00:12:20,406
+Iar negrul e culoarea mea norocoasă.
+
+146
+00:12:20,489 --> 00:12:21,699
+Ce spui acolo?
+
+147
+00:12:21,782 --> 00:12:25,202
+Ție ți-e ușor să vorbești, Asuna,
+dar cum rămâne cu ghilda ta?
+
+148
+00:12:25,286 --> 00:12:27,580
+Nu avem normă de avansare.
+
+149
+00:12:27,663 --> 00:12:29,206
+Dar garda ta personală?
+
+150
+00:12:29,290 --> 00:12:30,207
+Am să scap de el.
+
+151
+00:12:47,808 --> 00:12:50,060
+{\an8}ASUNA TE INVITĂ ÎN ECHIPA EI
+
+152
+00:12:54,815 --> 00:12:56,817
+Zonele de luptă sunt periculoase.
+
+153
+00:13:02,031 --> 00:13:03,491
+Bine.
+
+154
+00:13:10,498 --> 00:13:13,876
+<i>Cred că ar trebui să-ți mulțumesc</i>
+<i>pentru azi.</i>
+
+155
+00:13:13,959 --> 00:13:15,461
+<i>Mulțumesc pentru masă.</i>
+
+156
+00:13:15,544 --> 00:13:16,795
+Asemenea.
+
+157
+00:13:16,879 --> 00:13:19,673
+Aș vrea să-ți spun să mă mai ajuți,
+
+158
+00:13:19,757 --> 00:13:22,301
+dar mă îndoiesc că voi mai găsi așa ceva.
+
+159
+00:13:22,384 --> 00:13:25,346
+Și ingredientele normale
+pot fi rafinate dacă te pricepi.
+
+160
+00:13:31,602 --> 00:13:33,729
+Așa cum e lumea acum,
+
+161
+00:13:33,812 --> 00:13:39,735
+asta a vrut Akihiko Kayaba să creeze?
+
+162
+00:13:45,324 --> 00:13:49,453
+{\an8}18 OCTOMBRIE 2024
+NIVELUL 74: CALMDET
+
+163
+00:13:50,204 --> 00:13:51,664
+Ea nu mai vine.
+
+164
+00:13:57,127 --> 00:13:58,128
+Atenție!
+
+165
+00:14:05,135 --> 00:14:05,970
+Ce...
+
+166
+00:14:07,846 --> 00:14:08,681
+e asta?
+
+167
+00:14:31,579 --> 00:14:33,956
+Bună dimineața, Asuna!
+
+168
+00:14:40,754 --> 00:14:41,589
+Ce e?
+
+169
+00:14:45,384 --> 00:14:48,554
+Lady Asuna, nu se poate
+să vă luați asemenea libertăți.
+
+170
+00:14:49,346 --> 00:14:51,265
+Să ne întoarcem la sediul ghildei.
+
+171
+00:14:51,348 --> 00:14:52,558
+Nu!
+
+172
+00:14:52,641 --> 00:14:57,146
+Și de ce îmi supravegheai casa
+așa de dimineață?
+
+173
+00:14:57,229 --> 00:15:00,983
+M-am gândit că se va întâmpla asta,
+așa că, în ultima lună,
+
+174
+00:15:01,066 --> 00:15:04,653
+mi-am stabilit misiunea
+să te urmăresc în Selmburg.
+
+175
+00:15:04,737 --> 00:15:07,865
+Ăsta nu e un ordin
+de la comandantul ghildei, nu?
+
+176
+00:15:07,948 --> 00:15:11,118
+Misiunea mea e să te păzesc.
+
+177
+00:15:11,201 --> 00:15:13,579
+Desigur, asta înseamnă și acasă.
+
+178
+00:15:13,662 --> 00:15:15,581
+Ba nu, idiotule!
+
+179
+00:15:16,957 --> 00:15:19,835
+Te rog, nu fi irațională!
+
+180
+00:15:20,878 --> 00:15:23,047
+Acum hai să ne întoarcem la sediu.
+
+181
+00:15:28,552 --> 00:15:29,762
+Scuze.
+
+182
+00:15:29,845 --> 00:15:33,933
+Vicecomandantul tău
+e rezervat de mine pentru azi.
+
+183
+00:15:35,059 --> 00:15:37,895
+Îmi asum responsabilitatea
+pentru siguranța Asunei.
+
+184
+00:15:37,978 --> 00:15:40,940
+Nu mergem într-un raid contra unui boss.
+
+185
+00:15:41,023 --> 00:15:43,150
+Te poți întoarce la sediu singur.
+
+186
+00:15:43,233 --> 00:15:44,818
+Nu te pune cu mine!
+
+187
+00:15:44,902 --> 00:15:49,156
+Un jucător de nivel mic ca tine
+nu o poate proteja!
+
+188
+00:15:49,239 --> 00:15:51,659
+Sunt în ghilda
+Cavalerii Jurământului de Sânge.
+
+189
+00:15:51,992 --> 00:15:53,994
+Știu că mă descurc mai bine decât tine.
+
+190
+00:15:56,538 --> 00:16:01,585
+Dacă dai așa din gură,
+ești pregătit să o dovedești, da?
+
+191
+00:16:03,045 --> 00:16:05,422
+ACCEPȚI CEREREA DE DUEL?
+ADVERSAR: KURADEEL, UNU CONTRA UNU
+
+192
+00:16:08,175 --> 00:16:09,635
+Ești sigură?
+
+193
+00:16:09,718 --> 00:16:10,970
+E în regulă.
+
+194
+00:16:11,053 --> 00:16:13,347
+Îi voi raporta asta comandantului.
+
+195
+00:16:14,974 --> 00:16:16,225
+{\an8}MODUL: UN SINGUR ATAC
+
+196
+00:16:19,228 --> 00:16:21,188
+Privește cu atenție, Lady Asuna!
+
+197
+00:16:21,271 --> 00:16:25,109
+Voi dovedi că nimeni nu te poate proteja
+în afară de mine.
+
+198
+00:16:30,239 --> 00:16:33,784
+Kirito și un membru al Cavalerilor
+Jurământului de Sânge se vor duela.
+
+199
+00:16:33,867 --> 00:16:34,827
+Va fi distractiv.
+
+200
+00:16:54,013 --> 00:16:54,930
+ÎNCEPE DUELUL
+
+201
+00:17:19,997 --> 00:17:21,623
+Imposibil.
+
+202
+00:17:29,339 --> 00:17:30,424
+A distrus arma.
+
+203
+00:17:30,507 --> 00:17:31,550
+A fost intenționat?
+
+204
+00:17:33,218 --> 00:17:36,680
+Dacă vrei să încerci cu altă armă,
+m-aș bucura să te înfrunt.
+
+205
+00:17:36,764 --> 00:17:38,348
+Dar ți-a ajuns, nu crezi?
+
+206
+00:17:47,649 --> 00:17:49,359
+Lady Asuna...
+
+207
+00:17:52,321 --> 00:17:54,114
+A trișat cumva!
+
+208
+00:17:54,198 --> 00:17:57,743
+Mi-a distrus sabia.
+Trebuie să fi folosit un truc!
+
+209
+00:17:57,826 --> 00:18:02,581
+Altfel nu aș fi pierdut în fața
+unui berișor mizerabil ca el!
+
+210
+00:18:03,248 --> 00:18:04,416
+Kuradeel,
+
+211
+00:18:04,500 --> 00:18:07,169
+îți ordon, ca vicecomandant al ghildei.
+
+212
+00:18:07,628 --> 00:18:10,672
+De azi înainte
+nu mai ești gardă personală.
+
+213
+00:18:10,756 --> 00:18:14,676
+Așteaptă la sediul ghildei
+până primești noi ordine. Asta e tot.
+
+214
+00:18:14,760 --> 00:18:16,595
+Poftim?
+
+215
+00:18:16,678 --> 00:18:17,513
+Tu...
+
+216
+00:18:31,235 --> 00:18:33,570
+Teleportează: Grandzam.
+
+217
+00:18:38,742 --> 00:18:41,662
+ÎNVINGĂTOR: KIRITO
+
+218
+00:18:47,668 --> 00:18:50,963
+Scuze că te-am implicat
+într-o situație neplăcută.
+
+219
+00:18:51,046 --> 00:18:53,132
+Nu, e în regulă.
+
+220
+00:18:53,215 --> 00:18:55,551
+Dar tu? Ești bine?
+
+221
+00:18:55,634 --> 00:18:56,468
+Da.
+
+222
+00:18:57,427 --> 00:18:59,680
+Cred că ghilda pare foarte sufocantă acum,
+
+223
+00:18:59,763 --> 00:19:02,391
+fiindcă sunt așa de concentrată
+să termin jocul
+
+224
+00:19:02,474 --> 00:19:06,145
+și pentru modul în care am impus
+regulile asupra celorlalți membri.
+
+225
+00:19:07,855 --> 00:19:11,275
+Dar nu ai avut de ales, până la urmă.
+
+226
+00:19:11,358 --> 00:19:16,238
+Dacă nu ai fi fost așa,
+ghilda ta nu ar fi ajuns așa de departe.
+
+227
+00:19:18,407 --> 00:19:22,244
+Eu joc pe cont propriu,
+deci nu am dreptul să judec.
+
+228
+00:19:22,828 --> 00:19:23,829
+Totuși,
+
+229
+00:19:23,912 --> 00:19:29,084
+chiar dacă hotărăști să-ți iei o zi liberă
+ca să o petreci cu un pierde-vară ca mine,
+
+230
+00:19:29,668 --> 00:19:33,255
+nu cred că cineva are dreptul
+să se plângă.
+
+231
+00:19:36,717 --> 00:19:39,219
+Cred că am să-ți mulțumesc.
+
+232
+00:19:39,845 --> 00:19:43,724
+Îți accept oferta și azi mă voi relaxa.
+
+233
+00:19:43,807 --> 00:19:44,933
+Poți fi avangardă.
+
+234
+00:19:45,017 --> 00:19:46,685
+Stai puțin!
+
+235
+00:19:46,768 --> 00:19:48,687
+N-ar trebui să facem cu rândul?
+
+236
+00:19:48,770 --> 00:19:51,064
+Am să fiu mâine!
+
+237
+00:19:56,236 --> 00:19:59,615
+{\an8}NIVELUL 74: DONJON
+
+238
+00:20:19,468 --> 00:20:22,638
+E mai ușor să lupt în avangardă aici
+cu cineva capabil.
+
+239
+00:20:22,721 --> 00:20:24,348
+Kirito, schimbăm acum!
+
+240
+00:20:24,848 --> 00:20:25,682
+Da!
+
+241
+00:20:44,493 --> 00:20:46,036
+Kirito, uite!
+
+242
+00:20:53,919 --> 00:20:55,462
+Aia nu e...
+
+243
+00:20:56,088 --> 00:20:57,965
+Probabil că da.
+
+244
+00:20:58,632 --> 00:21:00,300
+E camera bossului.
+
+245
+00:21:00,759 --> 00:21:01,760
+Ce facem?
+
+246
+00:21:02,386 --> 00:21:04,221
+Aruncăm o privire?
+
+247
+00:21:04,763 --> 00:21:09,142
+Monștrii-boși nu părăsesc camera
+pe care o păzesc.
+
+248
+00:21:09,726 --> 00:21:11,770
+Dacă doar deschidem ușa, e în regulă.
+
+249
+00:21:11,853 --> 00:21:13,647
+Da.
+
+250
+00:21:13,730 --> 00:21:18,068
+Pregătește un cristal de teleportare,
+pentru orice eventualitate. Da.
+
+251
+00:21:19,903 --> 00:21:21,613
+Gata? Hai să o deschidem.
+
+252
+00:21:21,697 --> 00:21:22,531
+Da.
+
+253
+00:22:02,029 --> 00:22:03,947
+OCHI SCÂNTEIETORI
+
+254
+00:23:36,456 --> 00:23:38,667
+<i>Data viitoare: „Demonul cu ochi albaștri”.</i>
+
+255
+00:23:38,750 --> 00:23:39,876
+Subtitrarea: Vlad Dumitrescu
+
