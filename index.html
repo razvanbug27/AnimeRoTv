@@ -2946,6 +2946,10 @@ function atvValidEmbed(value){
  const u=new URL(safe);
  if(u.port)return null;
 
+ // Bungo Stray Dogs S1E1: exact Romanian subtitle URL.
+ if(u.origin==='https://bingeapi.st'&&u.pathname==='/embed/tv/65931/1/1'){
+  return !u.hash&&u.href==="https://bingeapi.st/embed/tv/65931/1/1?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F65931%2Fseason-1%2Fep01-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&color=ef4444&bg=d02f2f&servers=80,85,87,81,95,96,86,88,93,84,82,92,91,94"?u.href:null;
+ }
  // Sword Art Online S1-S2: exact Romanian WEB-DL subtitle URLs.
  if(u.origin==='https://bingeapi.st'&&!u.hash&&!u.username&&!u.password){
   const match=/^\/embed\/tv\/45782\/(1|2)\/([1-9]|1\d|2[0-5])$/.exec(u.pathname);

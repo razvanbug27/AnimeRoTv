@@ -241,6 +241,28 @@ async function waitForSwordArtOnlineRelease(event){
   }
   throw new Error('Sword Art Online Firebase publication not confirmed; no announcement sent.');
 }
+// Bungo Stray Dogs: announce the first episode only after the catalog, player rule and subtitle are live.
+async function waitForBungoRelease(event){
+  const source=event.all[0]?.surse?.[0];
+  const exact="https://bingeapi.st/embed/tv/65931/1/1?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F65931%2Fseason-1%2Fep01-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&color=ef4444&bg=d02f2f&servers=80,85,87,81,95,96,86,88,93,84,82,92,91,94";
+  if(event.all.length!==1||epKey(event.all[0])!=='1:1'||source?.embed!==exact||source?.limba!=='ro')throw new Error('Bungo Stray Dogs S1E1 release not exact');
+  const base='https://anime-ro-tv.web.app/';
+  for(let i=0;i<16;i++){
+    try{
+      const suffix='?oniko='+process.env.AFTER_SHA+'&attempt='+i;
+      const opts={cache:'no-store',signal:AbortSignal.timeout(15000)};
+      const [r,html,track]=await Promise.all([fetch(base+'anime.json'+suffix,opts),fetch(base+'index.html'+suffix,opts),fetch("https://anime-ro-tv.web.app/subtitles/65931/season-1/ep01-ro-plain.srt"+suffix,{...opts,headers:{Origin:'https://bingeapi.st'}})]);
+      if(r.ok&&html.ok&&track.ok){
+        const eps=usable((await r.json()).find(a=>Number(a.id)===21311));
+        if(eps.length===1&&epKey(eps[0])==='1:1'&&eps[0].surse.some(s=>s.embed===exact&&s.limba==='ro')&&(await html.text()).includes('Bungo Stray Dogs S1E1: exact Romanian subtitle URL.')&&/^text\/plain\b/i.test(track.headers.get('content-type')||'')&&track.headers.get('access-control-allow-origin')==='*'&&(await track.text()).includes('-->')){
+          console.log('Bungo Stray Dogs: live S1E1 catalog, player rule and Romanian SRT verified.');return;
+        }
+      }
+    }catch{}
+    if(i<15)await sleep(25000);
+  }
+  throw new Error('Bungo Stray Dogs Firebase publication not confirmed; no announcement sent.');
+}
 // Chainsaw Man: post only after the catalog, player validation and every subtitle are live.
 async function waitForChainsawRelease(event){
   const expected=event.all;
@@ -360,7 +382,16 @@ async function main(){
     const fetched=await metadata(event.a.id);
     const meta={...fetched,synopsis:await synopsisFor(event.a,fetched)};
     const kind=classify(event,meta);
-    if(Number(event.a.id)===11757&&!event.p&&event.all.length===49){
+    if(Number(event.a.id)===21311&&!event.p&&event.all.length===1){
+      await waitForBungoRelease(event);
+      const embed=makeEmbed(event,meta);
+      embed.title='🐅 BUNGO STRAY DOGS — EPISODUL 1 DISPONIBIL!';
+      embed.description='Primul episod din sezonul 1 este acum disponibil pe AnimeRoTv, cu subtitrare în limba română! 🇷🇴\n\n🔧 Lucrăm în continuare la traducerea și pregătirea restului episoadelor. Le vom publica treptat, pe măsură ce sunt gata. Vă mulțumim pentru răbdare și susținere! ❤️\n\n▶️ **Vizionează pe AnimeRoTv**\nhttps://anime-ro-tv.web.app/';
+      const lang=embed.fields.find(f=>f.name==='Limba');
+      if(lang)lang.name='Subtitrări';
+      embed.fields.push({name:'Status',value:'S1E1 disponibil · Restul episoadelor în lucru'});
+      announcements.push({id:event.a.id,channel:'anime',embed,roles:roleMentions(event,meta,kind,config)});
+    }else if(Number(event.a.id)===11757&&!event.p&&event.all.length===49){
       await waitForSwordArtOnlineRelease(event);
       const embed=makeEmbed(event,meta);
       embed.title='⚔️ SWORD ART ONLINE — SEZOANELE 1 ȘI 2 COMPLETE';

@@ -15337,5 +15337,32 @@
         ]
       }
     ]
+  },
+  {
+    "id": 21311,
+    "titlu": "Bungo Stray Dogs",
+    "format": "TV",
+    "completed": false,
+    "addedAt": "2027-01-02",
+    "descriere": "Atsushi Nakajima, un tânăr rămas fără adăpost, ajunge alături de Osamu Dazai într-o agenție de detectivi cu abilități supranaturale. Împreună investighează cazuri misterioase și înfruntă amenințările din Yokohama.",
+    "genuri": [
+      "Action",
+      "Mystery",
+      "Supernatural"
+    ],
+    "episoade": [
+      {
+        "nr": 1,
+        "sezon": 1,
+        "titlu": "Episodul 1",
+        "surse": [
+          {
+            "nume": "BingeAPI",
+            "embed": "https://bingeapi.st/embed/tv/65931/1/1?sub_url=https%3A%2F%2Fanime-ro-tv.web.app%2Fsubtitles%2F65931%2Fseason-1%2Fep01-ro-plain.srt&sub_label=Rom%C3%A2n%C4%83%20%5BAnimeRoTv%5D&color=ef4444&bg=d02f2f&servers=80,85,87,81,95,96,86,88,93,84,82,92,91,94",
+            "limba": "ro"
+          }
+        ]
+      }
+    ]
   }
 ]
